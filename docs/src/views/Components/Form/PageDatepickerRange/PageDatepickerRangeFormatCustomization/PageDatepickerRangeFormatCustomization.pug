@@ -3,10 +3,12 @@ aloha-example(
   :code-js="codeJs"
   header="_PAGE_DATEPICKER_RANGE_FORMAT_CUSTOMIZATION_HEADER_"
   description="_PAGE_DATEPICKER_RANGE_FORMAT_CUSTOMIZATION_DESCRIPTION_"
-  :props="['v-model', 'format', 'formatSave']"
+  :props="['v-model', 'format', 'format-save']"
 )
   a-datepicker-range(
     v-model="model"
     format="DD.MM.YY"
     format-save="YY-MM-DD"
+    label="Aloha"
   )
+  .a_mt_3 model: {{ model }}

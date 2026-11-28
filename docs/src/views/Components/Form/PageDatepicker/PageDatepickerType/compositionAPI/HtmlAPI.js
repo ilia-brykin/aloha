@@ -13,6 +13,7 @@ export default function HtmlAPI() {
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model2"
+      class="a_mt_3"
       :minute-step="1"
       format="HH:mm"
       label="_PAGE_DATEPICKER_LBL_TYPE_TIME_"
@@ -25,6 +26,7 @@ export default function HtmlAPI() {
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model3"
+      class="a_mt_3"
       label="_PAGE_DATEPICKER_LBL_TYPE_DATETIME_"
       type="datetime"
     ></a-datepicker>

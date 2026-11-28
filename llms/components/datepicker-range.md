@@ -12,7 +12,7 @@ A simple datepicker range component allowing the user to select a date range wit
 <a-datepicker-range
   v-model="model"
   label="Aloha"
-</a-datepicker-range>
+></a-datepicker-range>
 <div class="a_mt_3">model: {{ model }}</div>
 ```
 
@@ -44,14 +44,14 @@ export default {
 
 Utilizing the 'firstDayOfWeek' prop to set the beginning of the week to Thursday (4) in the Datepicker range component.
 
-*props: `v-model`, `label`, `firstDayOfWeek`*
+*props: `v-model`, `label`, `first-day-of-week`*
 
 ```html
 <a-datepicker-range
   v-model="model"
   label="_PAGE_DATEPICKER_RANGE_CUSTOM_FIRST_DAY_EXAMPLE_"
-  first-day-of-week=4
-</a-datepicker-range>
+  :first-day-of-week="4"
+></a-datepicker-range>
 ```
 
 ```js
@@ -82,21 +82,26 @@ export default {
 
 use of 'disabled', 'disabledFrom', and 'disabledUntil' props, each affecting the availability of selections in the Datepicker range component.
 
-*props: `v-model`, `disabled`, `disabledFrom`, `disabledUntil`*
+*props: `v-model`, `disabled`, `disabled-from`, `disabled-until`*
 
 ```html
 <a-datepicker-range
- v-model="model"
-  :disabled="true">
-</a-datepicker-range>
+  v-model="model"
+  :disabled="true"
+  label="disabled"
+></a-datepicker-range>
 <a-datepicker-range
- v-model="model"
-  :disabled-from="true">
-</a-datepicker-range>
+  v-model="model"
+  :disabled-from="true"
+  class="a_mt_3"
+  label="disabled-from"
+></a-datepicker-range>
 <a-datepicker-range
- v-model="model"
-  :disabled-until="true">
-</a-datepicker-range>
+  v-model="model"
+  :disabled-until="true"
+  class="a_mt_3"
+  label="disabled-until"
+></a-datepicker-range>
 ```
 
 ```js
@@ -127,14 +132,16 @@ export default {
 
 use of 'format' and 'formatSave' props for custom display and save formats in the Datepicker range component.
 
-*props: `v-model`, `format`, `formatSave`*
+*props: `v-model`, `format`, `format-save`*
 
 ```html
 <a-datepicker-range
   v-model="model"
   format="DD.MM.YY"
   format-save="YY-MM-DD"
-</a-datepicker-range>
+  label="Aloha"
+></a-datepicker-range>
+<div class="a_mt_3">model: {{ model }}</div>
 ```
 
 ```js
@@ -165,14 +172,14 @@ export default {
 
 Incorporating the 'helpText' prop to provide additional context or instructions for the Datepicker range component.
 
-*props: `v-model`, `label`, `helpText`*
+*props: `v-model`, `label`, `help-text`*
 
 ```html
 <a-datepicker-range
   v-model="model"
   label="Aloha"
   help-text="Aloha helpText"
-</a-datepicker-range>
+></a-datepicker-range>
 ```
 
 ```js
@@ -242,34 +249,34 @@ export default {
 
 In this example, the component is used in **readonly** mode, where the value is displayed as text and cannot be modified by the user.
 
-*props: `readonly`, `readonly-default`, `readonly-default-from`, `readonly-default-from`*
+*props: `readonly`, `readonly-default`, `readonly-default-from`, `readonly-default-until`*
 
 ```html
 <a-datepicker-range
   :model-value="model1"
   :readonly="true"
   label="Input 1"
-</a-datepicker-range>
+></a-datepicker-range>
 <a-datepicker-range
   :model-value="model2"
   :readonly="true"
   class="a_mt_3"
   label="Input 2"
   readonly-default-until="-"
-</a-datepicker-range>
+></a-datepicker-range>
 <a-datepicker-range
   :model-value="model3"
   :readonly="true"
   class="a_mt_3"
   label="Input 3"
   readonly-default-from="-"
-</a-datepicker-range>
+></a-datepicker-range>
 <a-datepicker-range
   :model-value="model4"
   :readonly="true"
   class="a_mt_3"
   label="Input 4"
-</a-datepicker-range>
+></a-datepicker-range>
 <a-datepicker-range
   :model-value="model4"
   :readonly="true"
@@ -277,7 +284,7 @@ In this example, the component is used in **readonly** mode, where the value is 
   help-text="Aloha"
   label="Input 5"
   readonly-default="-"
-</a-datepicker-range>
+></a-datepicker-range>
 ```
 
 ```js

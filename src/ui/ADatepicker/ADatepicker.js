@@ -24,7 +24,6 @@ import {
 
 import ADatepickerCalendarPanel from "./ADatepickerCalendarPanel/ADatepickerCalendarPanel";
 import ADatepickerIcon from "./ADatepickerIcon/ADatepickerIcon";
-import Close from "../../AIcon/Icons/Close";
 
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 import EventsAPI from "./compositionAPI/EventsAPI";
@@ -38,6 +37,7 @@ import {
 } from "../../ATranslation/compositionAPI/UtilsAPI";
 
 import AOnHooks from "../../directives/AOnHooks";
+import Close from "../../AIcon/Icons/Close";
 import UiMixinProps from "../mixins/UiMixinProps";
 import {
   getPropDefault,

@@ -3,17 +3,22 @@ aloha-example(
   :code-js="codeJs"
   header="_PAGE_DATEPICKER_RANGE_DISABLED_VARIANTS_HEADER_"
   description="_PAGE_DATEPICKER_RANGE_DISABLED_VARIANTS_DESCRIPTION_"
-  :props="['v-model', 'disabled', 'disabledFrom', 'disabledUntil']"
+  :props="['v-model', 'disabled', 'disabled-from', 'disabled-until']"
 )
   a-datepicker-range(
     v-model="model"
     :disabled="true"
+    label="disabled"
   )
   a-datepicker-range(
     v-model="model"
     :disabled-from="true"
+    class="a_mt_3"
+    label="disabled-from"
   )
   a-datepicker-range(
     v-model="model"
     :disabled-until="true"
+    class="a_mt_3"
+    label="disabled-until"
   )

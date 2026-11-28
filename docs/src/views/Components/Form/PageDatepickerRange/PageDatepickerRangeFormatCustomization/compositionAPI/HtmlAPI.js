@@ -3,7 +3,9 @@ export default function HtmlAPI() {
   v-model="model"
   format="DD.MM.YY"
   format-save="YY-MM-DD"
-</a-datepicker-range>`;
+  label="Aloha"
+></a-datepicker-range>
+<div class="a_mt_3">model: {{ model }}</div>`;
 
   return {
     codeHtml,

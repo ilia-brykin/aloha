@@ -408,7 +408,8 @@ export default {
 
     return h("div", {
       ...this.$attrs,
-      class: "a_input_number_range",
+      // the own class of the component and the class of the parent (it was replaced before)
+      class: ["a_input_number_range", this.$attrs.class],
       style: this.componentStyleHide,
       ...this.attributesToExcludeFromRender,
     }, [

@@ -3,7 +3,7 @@ export default function HtmlAPI() {
   v-model="model"
   label="Aloha"
   help-text="Aloha helpText"
-</a-datepicker-range>`;
+></a-datepicker-range>`;
 
   return {
     codeHtml,

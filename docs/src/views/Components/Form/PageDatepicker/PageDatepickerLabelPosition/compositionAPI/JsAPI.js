@@ -14,8 +14,10 @@ export default {
   },
   setup() {
     const model = ref("2022-10-18");
+    const labelPositions = ["float", "inset", "top"];
 
     return {
+      labelPositions,
       model,
     };
   },

@@ -12,6 +12,7 @@ export default function HtmlAPI() {
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model2"
+      class="a_mt_3"
       label="_PAGE_DATEPICKER_LBL_INPUT_2_"
     ></a-datepicker>
     <div>model2: {{ model2 }}</div>
@@ -21,6 +22,7 @@ export default function HtmlAPI() {
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model3"
+      class="a_mt_3"
       label="_PAGE_DATEPICKER_LBL_INPUT_3_"
     ></a-datepicker>
     <div>model3: {{ model3 }}</div>
