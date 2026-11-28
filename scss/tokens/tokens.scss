@@ -180,8 +180,9 @@
     --a_color_#{$name}: #{hsl-of($name, $l)};
     --a_color_#{$name}_hover: #{hsl-of($name, calc(#{$l} + var(--a_tone_hover)))};
     --a_color_#{$name}_active: #{hsl-of($name, calc(#{$l} + var(--a_tone_active)))};
-    // white or black, whichever is readable on the color
-    --a_color_#{$name}_contrast: hsl(0 0% calc((#{$l} - var(--a_#{$name}_contrast_threshold)) * -1000));
+    // white or black, whichever is readable on the color; the lightness is clamped to 0-100%:
+    // unclamped (e.g. 3000%) Chrome lost the antialiasing of white icons and text on the color (they looked bold)
+    --a_color_#{$name}_contrast: hsl(0 0% clamp(0%, calc((#{$l} - var(--a_#{$name}_contrast_threshold)) * -1000), 100%));
     --a_color_#{$name}_50: #{hsl-of($name, calc((#{$l} + var(--a_tone_surface_l)) / 2))};
     --a_color_#{$name}_bg_subtle: hsl(var(--a_#{$name}_h) calc(var(--a_#{$name}_s) * var(--a_tone_subtle_saturation)) var(--a_tone_bg_subtle_l));
     --a_color_#{$name}_border_subtle: hsl(var(--a_#{$name}_h) calc(var(--a_#{$name}_s) * var(--a_tone_subtle_saturation)) var(--a_tone_border_subtle_l));
