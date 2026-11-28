@@ -20,6 +20,7 @@ Allows interactive selection of a date and, depending on the configuration, also
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model2"
+      class="a_mt_3"
       label="_PAGE_DATEPICKER_LBL_INPUT_2_"
     ></a-datepicker>
     <div>model2: {{ model2 }}</div>
@@ -29,6 +30,7 @@ Allows interactive selection of a date and, depending on the configuration, also
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model3"
+      class="a_mt_3"
       label="_PAGE_DATEPICKER_LBL_INPUT_3_"
     ></a-datepicker>
     <div>model3: {{ model3 }}</div>
@@ -71,21 +73,19 @@ export default {
 *props: `label-position`*
 
 ```html
-<a-datepicker
-  v-model="model"
-  label="label-position: float"
-  label-position="float"
-></a-datepicker>
-<a-datepicker
-  v-model="model"
-  label="label-position: inset"
-  label-position="inset"
-></a-datepicker>
-<a-datepicker
-  v-model="model"
-  label="label-position: top"
-  label-position="top"
-></a-datepicker>
+<div class="a_columns a_columns_count_12">
+  <div
+    v-for="position in labelPositions"
+    :key="position"
+    class="a_column a_column_4 a_columns_count_12_touch"
+  >
+    <a-datepicker
+      v-model="model"
+      :label="`label-position: ${ position }`"
+      :label-position="position"
+    ></a-datepicker>
+  </div>
+</div>
 <div>model: {{ model }}</div>
 ```
 
@@ -105,8 +105,10 @@ export default {
   },
   setup() {
     const model = ref("2022-10-18");
+    const labelPositions = ["float", "inset", "top"];
 
     return {
+      labelPositions,
       model,
     };
   },
@@ -477,6 +479,7 @@ Use the **start-date** and **focus-start-date** props to control the initial foc
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model2"
+      class="a_mt_3"
       :start-date="dateNextYear"
       label="_PAGE_DATEPICKER_LBL_START_DATE_NEXT_YEAR_AND_MODEL_"
       type="date"
@@ -488,6 +491,7 @@ Use the **start-date** and **focus-start-date** props to control the initial foc
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model3"
+      class="a_mt_3"
       :focus-start-date="true"
       :start-date="dateNextYear"
       label="_PAGE_DATEPICKER_LBL_START_DATE_NEXT_YEAR_AND_MODEL_AND_FOCUS_START_DATE_"
@@ -670,6 +674,7 @@ Use the **type** prop to switch between date, time, and datetime selection modes
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model2"
+      class="a_mt_3"
       :minute-step="1"
       format="HH:mm"
       label="_PAGE_DATEPICKER_LBL_TYPE_TIME_"
@@ -682,6 +687,7 @@ Use the **type** prop to switch between date, time, and datetime selection modes
   <div class="a_column a_column_6 a_columns_count_12_touch">
     <a-datepicker
       v-model="model3"
+      class="a_mt_3"
       label="_PAGE_DATEPICKER_LBL_TYPE_DATETIME_"
       type="datetime"
     ></a-datepicker>
