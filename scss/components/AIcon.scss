@@ -11,7 +11,10 @@
   > svg {
     width: inherit;
     height: inherit;
-    fill: currentColor;
     vertical-align: unset;
+  }
+  // filled icons get the color of the text; an outline icon (fill="none", stroke) stays an outline
+  > svg:not([fill="none"]) {
+    fill: currentColor;
   }
 }

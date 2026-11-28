@@ -4,8 +4,8 @@ export const IconUndo = svg("<path d=\"M5.5 3 2.5 6l3 3\"/><path d=\"M2.5 6h7a4 
 export const IconRedo = svg("<path d=\"M10.5 3l3 3-3 3\"/><path d=\"M13.5 6h-7a4 4 0 0 0 0 8H9\"/>");
 export const IconReset = svg("<path d=\"M2.5 8a5.5 5.5 0 1 0 1.6-3.9\"/><path d=\"M2.5 2.5v3h3\"/>");
 export const IconHistory = svg("<circle cx=\"8\" cy=\"8\" r=\"5.5\"/><path d=\"M8 5v3l2 1.5\"/>");
-export const IconExpandAll = svg("<path d=\"M4 6l4 4 4-4\"/><path d=\"M4 2.5l4 4 4-4\"/>");
-export const IconCollapseAll = svg("<path d=\"M4 10l4-4 4 4\"/><path d=\"M4 13.5l4-4 4 4\"/>");
+export const IconExpandAll = svg("<path d=\"M4 4l4 4 4-4\"/><path d=\"M4 8l4 4 4-4\"/>");
+export const IconCollapseAll = svg("<path d=\"M4 8l4-4 4 4\"/><path d=\"M4 12l4-4 4 4\"/>");
 export const IconSearch = svg("<circle cx=\"7\" cy=\"7\" r=\"4.5\"/><path d=\"M10.5 10.5 14 14\"/>");
 export const IconPrev = svg("<path d=\"M4 10l4-4 4 4\"/>");
 export const IconNext = svg("<path d=\"M4 6l4 4 4-4\"/>");
