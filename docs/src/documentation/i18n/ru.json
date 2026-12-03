@@ -83,5 +83,17 @@
   "_DOCS_MENU_TABLE_SORT_": "ATable · Сортировка",
   "_DOCS_MENU_TABLE_PREVIEW_": "ATable · Предпросмотр строки",
   "_DOCS_MENU_TABLE_PREVIEW_DOWN_": "ATable · Предпросмотр снизу",
-  "_DOCS_MENU_TABLE_TREE_": "ATable · Древовидные данные"
+  "_DOCS_MENU_TABLE_TREE_": "ATable · Древовидные данные",
+  "_DOCS_TRANSLATION_VISIBILITY_HEADER_": "Скрытие содержимого без перевода",
+  "_DOCS_TRANSLATION_COMPONENT_DESCRIPTION_": "Переключи пропс, чтобы сравнить существующий перевод, отсутствующий ключ и пустой перевод. При включённом пропсе скрывается весь компонент вместе с иконками, слотами и элементами управления. Само содержимое слотов не проверяется. ADisclosure проверяет переданный текст обоих состояний.",
+  "_DOCS_TRANSLATION_FIELD_DESCRIPTION_": "Независимые флаги скрывают только необязательные подсказки и описания. Поле, его подпись и ошибки валидации остаются видимыми. Ссылки на скрытые пояснения удаляются из aria-describedby. Флаги также работают для подсказок в режиме чтения.",
+  "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_": "При true скрывает весь компонент, если ключ перевода переданного содержимого отсутствует, равен null или пустой строке. Обычный текст и перевод 0 остаются видимыми. По умолчанию false.",
+  "_DOCS_TRANSLATION_HIDE_HELP_PROP_": "Скрывает help-text при отсутствующем, null или пустом переводе и удаляет его ссылку из aria-describedby. Само поле остаётся видимым. По умолчанию false.",
+  "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_": "Скрывает label-description при отсутствующем, null или пустом переводе и удаляет его ссылку из aria-describedby. Подпись и поле остаются видимыми. По умолчанию false.",
+  "_DOCS_TRANSLATION_AVAILABLE_": "Этот перевод существует. Переключай флаги, чтобы сравнить отображение необязательного переведённого содержимого.",
+  "_DOCS_TRANSLATION_EMPTY_": "",
+  "_DOCS_TRANSLATION_CASE_PRESENT_": "Существующий перевод",
+  "_DOCS_TRANSLATION_CASE_MISSING_": "Отсутствующий ключ перевода",
+  "_DOCS_TRANSLATION_CASE_EMPTY_": "Пустой перевод",
+  "_DOCS_TRANSLATION_FIELD_LABEL_": "Пример поля"
 }

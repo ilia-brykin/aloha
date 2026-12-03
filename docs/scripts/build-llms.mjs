@@ -346,7 +346,8 @@ async function renderNode(node, ctx, out) {
     return;
   }
   const LOCAL = ctx.component.imports[toPascal(node.name)];
-  if (LOCAL && !LOCAL.includes(`${ path.sep }global${ path.sep }`)) {
+  // This shared example supplies component-specific code, unlike the layout helpers.
+  if (LOCAL && (!LOCAL.includes(`${ path.sep }global${ path.sep }`) || node.name === "aloha-translation-visibility-example")) {
     await renderComponent(LOCAL, getAttrsCamel(ATTRS), ctx.page, out);
     return;
   }

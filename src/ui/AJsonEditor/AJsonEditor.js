@@ -86,6 +86,8 @@ export default {
     errorsClass: any([String, Object]),
     excludeRenderAttributes: any(Array, () => []),
     extra: any(Object),
+    hideHelpTextWithoutTranslation: bool(),
+    hideLabelDescriptionWithoutTranslation: bool(),
     helpText: any(String),
     htmlId: any(String),
     id: any([String, Number], () => uniqueId("a_json_editor_")),
@@ -960,6 +962,7 @@ export default {
           required: this.required,
         }),
         h(AFormLabelDescription, {
+          hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
           id: this.labelDescriptionId,
           alwaysTranslate: this.alwaysTranslate,
           html: this.labelDescription,
@@ -994,6 +997,7 @@ export default {
           }, this.API.announcement.value),
         ]),
         h(AFormHelpText, {
+          hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
           id: this.helpTextId,
           alwaysTranslate: this.alwaysTranslate,
           html: this.helpText,

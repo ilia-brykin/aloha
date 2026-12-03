@@ -1,6 +1,7 @@
 import AlohaFormTypes from "../../../../global/components/AlohaFormTypes/AlohaFormTypes.vue";
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageFormElementBasic from "./PageFormElementBasic/PageFormElementBasic.vue";
 import PageFormElementReadonly from "./PageFormElementReadonly/PageFormElementReadonly.vue";
 import {
@@ -14,6 +15,7 @@ import PropsAPI from "./compositionAPI/PropsAPI";
 export default {
   name: "PageFormElement",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaFormTypes,
     AlohaPage,
     AlohaTableProps,

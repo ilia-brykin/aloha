@@ -1,7 +1,7 @@
 import {
   h,
   onBeforeUnmount,
-  onMounted,
+  watch,
 } from "vue";
 
 import AButton from "../AButton/AButton";
@@ -11,6 +11,9 @@ import BtnAttributesAPI from "./compositionAPI/BtnAttributesAPI";
 import ExpandedAPI from "./compositionAPI/ExpandedAPI";
 import HeightAPI from "./compositionAPI/HeightAPI";
 import IsOpenAPI from "./compositionAPI/IsOpenAPI";
+import MissingTranslationAPI, {
+  getTranslationContent,
+} from "../ATranslation/compositionAPI/MissingTranslationAPI";
 import ObservingAPI from "./compositionAPI/ObservingAPI";
 import ScreenReaderAPI from "./compositionAPI/ScreenReaderAPI";
 import TextLengthAPI from "./compositionAPI/TextLengthAPI";
@@ -105,6 +108,11 @@ export default {
       required: false,
       default: 200,
       validator: value => value >= 0,
+    },
+    hideWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
     html: {
       type: String,
@@ -247,16 +255,25 @@ export default {
       toggleButton,
     });
 
-    onMounted(() => {
+    // The content can mount again when a translation arrives or the language changes.
+    watch(containerRef, () => {
+      stopObservingMutation();
       checkHeight();
       startObservingMutation();
-    });
+    }, { flush: "post" });
 
     onBeforeUnmount(() => {
       stopObservingMutation();
     });
 
+    const {
+      hasMissingTranslation,
+    } = MissingTranslationAPI(props, {
+      values: () => [getTranslationContent(props)],
+    });
+
     return {
+      hasMissingTranslation,
       ariaExpanded,
       btnIconLeft,
       btnIconRight,
@@ -276,6 +293,10 @@ export default {
     };
   },
   render() {
+    if (this.hasMissingTranslation) {
+      return null;
+    }
+
     return h("div", {
       class: [
         "a_show_more",

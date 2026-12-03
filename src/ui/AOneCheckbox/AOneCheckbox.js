@@ -67,6 +67,11 @@ export default {
       required: false,
       default: undefined,
     },
+    hideHelpTextWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     helpText: {
       type: String,
       required: false,
@@ -260,6 +265,7 @@ export default {
         excludeRenderAttributes: this.excludeRenderAttributes,
         extra: this.extra,
         helpText: this.helpText,
+        hideHelpTextWithoutTranslation: this.hideHelpTextWithoutTranslation,
         label: this.label,
         labelClass: this.labelClass,
         labelScreenReader: this.labelScreenReader,
@@ -355,6 +361,7 @@ export default {
           ]),
         ]),
         h(AFormHelpText, {
+          hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
           id: this.helpTextId,
           alwaysTranslate: this.alwaysTranslate,
           html: this.helpText,

@@ -76,6 +76,11 @@ export default {
       required: false,
       default: undefined,
     },
+    hideWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     html: {
       type: [String, Number, Object, Array],
       required: false,

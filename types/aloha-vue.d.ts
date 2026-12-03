@@ -65,6 +65,8 @@ export interface AAlertProps {
   /** @default false */
   closable?: boolean;
   extra?: Record<string, any>;
+  /** @default false */
+  hideWithoutTranslation?: boolean;
   html?: string;
   icon?: string;
   iconClass?: string;
@@ -147,6 +149,8 @@ export interface AButtonProps {
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
   extraData?: string | number | boolean | any[] | Record<string, any> | Date | ((...args: any[]) => any) | symbol;
+  /** @default false */
+  hideWithoutTranslation?: boolean;
   html?: string | number | Record<string, any> | any[];
   htmlScreenReader?: string | number | Record<string, any> | any[];
   /** @default {} */
@@ -344,6 +348,8 @@ export interface ACheckboxProps {
   /** @default true */
   hasBorder?: boolean;
   hasControlCheckbox?: boolean;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_checkbox_5" */
@@ -374,6 +380,8 @@ export interface ACheckboxProps {
   keyTitleCallback?: ((...args: any[]) => any);
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   loading?: boolean;
@@ -487,6 +495,8 @@ export interface AColorPickerProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_color_picker_6" */
@@ -501,6 +511,8 @@ export interface AColorPickerProps {
   isRender?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   /** @default {} */
@@ -542,6 +554,8 @@ export interface AComboboxProps {
   filterCallback?: ((...args: any[]) => any);
   /** @default "contains" */
   filterMode?: string;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_combobox_7" */
@@ -575,6 +589,8 @@ export interface AComboboxProps {
   keyLabelCallback?: ((...args: any[]) => any);
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   /** @default 10 */
@@ -628,6 +644,8 @@ export interface ADateInputProps {
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
   firstDayOfWeek?: number;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_date_input_8" */
@@ -649,6 +667,8 @@ export interface ADateInputProps {
   isRender?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelPosition?: string;
   labelScreenReader?: string | number;
@@ -787,6 +807,8 @@ export interface ADatepickerRangeProps {
   format?: string | Record<string, any>;
   /** @default "YYYY-MM-DD" */
   formatSave?: string;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   iconDay?: number | string;
@@ -814,6 +836,8 @@ export interface ADatepickerRangeProps {
   keyUntil?: any;
   label?: string | number;
   labelClass?: any;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   /** @default "_A_DATEPICKER_RANGE_FROM_" */
   labelFrom?: string;
@@ -870,6 +894,8 @@ export interface ADisclosureProps {
   btnTitlePlacement?: string;
   /** @default false */
   disabled?: boolean;
+  /** @default false */
+  hideWithoutTranslation?: boolean;
   htmlLess?: string;
   htmlMore?: string;
   /** @default "a_disclosure_10" */
@@ -1073,6 +1099,8 @@ export interface AElementProps {
   extra?: Record<string, any>;
   extraData?: string | number | boolean | any[] | Record<string, any> | Date | ((...args: any[]) => any) | symbol;
   href?: string;
+  /** @default false */
+  hideWithoutTranslation?: boolean;
   html?: string | number | Record<string, any> | any[];
   htmlScreenReader?: string | number | Record<string, any> | any[];
   /** @default {} */
@@ -1186,6 +1214,8 @@ export interface AFieldsetProps {
   extra?: Record<string, any>;
   /** @default true */
   hasBorder?: boolean;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_fieldset_14" */
@@ -1197,6 +1227,8 @@ export interface AFieldsetProps {
   isRender?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   labelTitle?: string | number;
@@ -1368,6 +1400,8 @@ export interface AFormElementProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   id?: string | number;
@@ -1377,6 +1411,8 @@ export interface AFormElementProps {
   isRender?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   /** @default {} */
@@ -1415,6 +1451,8 @@ export declare const AFormElementBtnClear: DefineComponent<AFormElementBtnClearP
 export interface AFormHelpTextProps {
   alwaysTranslate?: boolean;
   extra?: Record<string, any>;
+  /** @default false */
+  hideWithoutTranslation?: boolean;
   html?: string | number;
   id: string;
 }
@@ -1423,6 +1461,8 @@ export declare const AFormHelpText: DefineComponent<AFormHelpTextProps, {}, {}, 
 export interface AFormLabelDescriptionProps {
   alwaysTranslate?: boolean;
   extra?: Record<string, any>;
+  /** @default false */
+  hideWithoutTranslation?: boolean;
   html?: string | number;
   id: string;
   isLabelFloat?: boolean;
@@ -1435,6 +1475,8 @@ export interface AFormReadonlyProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   id: string;
   isCollapsed?: boolean;
@@ -1486,6 +1528,8 @@ export interface AGroupProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_group_16" */
@@ -1581,6 +1625,8 @@ export interface AInputProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   iconAppend?: string;
@@ -1600,6 +1646,8 @@ export interface AInputProps {
   isRender?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   maxlength?: string | number;
@@ -1650,6 +1698,8 @@ export interface AInputCurrencyProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   iconPrepend?: string;
@@ -1672,6 +1722,8 @@ export interface AInputCurrencyProps {
   isRender?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   /** @default 999999999999999 */
@@ -1783,6 +1835,8 @@ export interface AInputNumberRangeProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   iconPrepend?: string;
@@ -1806,6 +1860,8 @@ export interface AInputNumberRangeProps {
   keyMin?: any;
   label?: string | number;
   labelClass?: any;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   /** @default "_A_INPUT_NUMBER_RANGE_LABEL_MAX_" */
   labelMax?: string;
@@ -1852,6 +1908,8 @@ export interface AInputOtpProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_input_otp_20" */
@@ -1868,6 +1926,8 @@ export interface AInputOtpProps {
   isUppercase?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   /** @default 6 */
@@ -1917,6 +1977,8 @@ export interface AInputTagsProps {
   filterCallback?: ((...args: any[]) => any);
   /** @default "contains" */
   filterMode?: string;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_input_tags_21" */
@@ -1960,6 +2022,8 @@ export interface AInputTagsProps {
   keyLabelCallback?: ((...args: any[]) => any);
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelPosition?: string;
   labelScreenReader?: string | number;
@@ -2024,6 +2088,8 @@ export interface AJsonProps {
   extra?: Record<string, any>;
   /** @default "400px;" */
   heightCss?: string;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_json_22" */
@@ -2037,6 +2103,8 @@ export interface AJsonProps {
   isRender?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   /** @default {} */
@@ -2063,6 +2131,10 @@ export interface AJsonEditorProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_json_editor_23" */
@@ -2282,6 +2354,8 @@ export interface ALinkProps {
   extra?: Record<string, any>;
   extraData?: string | number | boolean | any[] | Record<string, any> | Date | ((...args: any[]) => any) | symbol;
   href?: string;
+  /** @default false */
+  hideWithoutTranslation?: boolean;
   html?: string | number | Record<string, any> | any[];
   htmlScreenReader?: string | number | Record<string, any> | any[];
   /** @default {} */
@@ -2810,6 +2884,8 @@ export interface AMultiselectOrderedProps {
   extra?: Record<string, any>;
   /** @default true */
   hasBorder?: boolean;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_m_select_ordered_29" */
@@ -2834,6 +2910,8 @@ export interface AMultiselectOrderedProps {
   keyLabelCallback?: ((...args: any[]) => any);
   label?: string | number;
   labelClass?: any;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string;
   labelTitle?: string | number;
@@ -2973,6 +3051,8 @@ export interface AOneCheckboxProps {
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
   falseValue?: boolean | string | number;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_one_checkbox_31" */
@@ -3195,6 +3275,8 @@ export interface ARadioProps {
   extra?: Record<string, any>;
   /** @default true */
   hasBorder?: boolean;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_radio_34" */
@@ -3222,6 +3304,8 @@ export interface ARadioProps {
   keyTitleCallback?: ((...args: any[]) => any);
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   loading?: boolean;
@@ -3275,6 +3359,8 @@ export interface ARateProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   /** @default 4 */
   highThreshold?: number;
@@ -3288,6 +3374,8 @@ export interface ARateProps {
   isRender?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   /** @default 2 */
@@ -3360,6 +3448,8 @@ export interface ARouterLinkConfigProps {
   filterRoutes?: ((...args: any[]) => any);
   /** @default true */
   hasBorder?: boolean;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   /** @default "_A_ROUTER_LINK_CONFIG_HELP_TEXT_PARAM_" */
   helpTextParam?: string;
@@ -3383,6 +3473,8 @@ export interface ARouterLinkConfigProps {
   keyLabelRoute?: string;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   /** @default "_A_ROUTER_LINK_CONFIG_LABEL_PARAM_" */
   labelParam?: string;
@@ -3497,6 +3589,8 @@ export interface ASelectProps {
   extra?: Record<string, any>;
   /** @default true */
   hasCaret?: boolean;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_ui_37" */
@@ -3535,6 +3629,8 @@ export interface ASelectProps {
   keyTitleCallback?: ((...args: any[]) => any);
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string;
   /** @default "_A_SELECT_LABEL_NOT_FOUND_" */
@@ -3628,6 +3724,8 @@ export interface ASelectIconProps {
   extra?: Record<string, any>;
   /** @default true */
   hasCaret?: boolean;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_select_icon_38" */
@@ -3660,6 +3758,8 @@ export interface ASelectIconProps {
   keyTitleCallback?: ((...args: any[]) => any);
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string;
   maxCountMultiselect?: number;
@@ -3733,6 +3833,8 @@ export interface ASelectStyleProps {
   filterGroups?: any[] | Record<string, any>;
   /** @default true */
   hasCaret?: boolean;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_select_styles_39" */
@@ -3765,6 +3867,8 @@ export interface ASelectStyleProps {
   keyTitleCallback?: ((...args: any[]) => any);
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string;
   maxCountMultiselect?: number;
@@ -3831,6 +3935,8 @@ export interface AShowMoreProps {
   disabled?: boolean;
   /** @default 200 */
   height?: number;
+  /** @default false */
+  hideWithoutTranslation?: boolean;
   html?: string;
   /** @default "a_show_more_40" */
   id?: string;
@@ -3901,6 +4007,8 @@ export interface ASliderProps {
   extra?: Record<string, any>;
   formatValue?: ((...args: any[]) => any);
   height?: string;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_slider_41" */
@@ -3916,6 +4024,8 @@ export interface ASliderProps {
   keyLabel?: string;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   marks?: Record<string, any>;
@@ -3985,6 +4095,8 @@ export interface ASwitchProps {
   /** @default false */
   falseValue?: boolean | string | number;
   fullWidth?: boolean;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_switch_42" */
@@ -4001,6 +4113,8 @@ export interface ASwitchProps {
   isTitleHtml?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   /** @default {} */
@@ -4293,6 +4407,8 @@ export interface ATextareaProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   /** @default "a_textarea_46" */
@@ -4311,6 +4427,8 @@ export interface ATextareaProps {
   isScalable?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   maxlength?: string | number;
@@ -4441,6 +4559,8 @@ export interface AValidatedJsonProps {
   /** @default [] */
   excludeRenderAttributes?: any[];
   extra?: Record<string, any>;
+  /** @default false */
+  hideHelpTextWithoutTranslation?: boolean;
   helpText?: string;
   htmlId?: string;
   keyId?: string;
@@ -4453,6 +4573,8 @@ export interface AValidatedJsonProps {
   isRender?: boolean;
   label?: string | number;
   labelClass?: string | Record<string, any>;
+  /** @default false */
+  hideLabelDescriptionWithoutTranslation?: boolean;
   labelDescription?: string;
   labelScreenReader?: string | number;
   mode?: string;

@@ -16,6 +16,11 @@ export default {
       required: false,
       default: undefined,
     },
+    hideWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     html: {
       type: [String, Number],
       required: false,
@@ -36,6 +41,7 @@ export default {
         alwaysTranslate: this.alwaysTranslate,
         class: "a_form_element__label_description",
         html: this.html,
+        hideWithoutTranslation: this.hideWithoutTranslation,
         extra: this.extra,
       }) :
       "";

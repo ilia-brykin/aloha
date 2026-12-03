@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageColorPickerBasic from "./PageColorPickerBasic/PageColorPickerBasic.vue";
 import PageColorPickerColorFormat from "./PageColorPickerColorFormat/PageColorPickerColorFormat.vue";
 import PageColorPickerDisabled from "./PageColorPickerDisabled/PageColorPickerDisabled.vue";
@@ -22,6 +23,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageColorPicker",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

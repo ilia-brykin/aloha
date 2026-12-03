@@ -83,5 +83,17 @@
   "_DOCS_MENU_TABLE_SORT_": "ATable · Sortierung",
   "_DOCS_MENU_TABLE_PREVIEW_": "ATable · Zeilenvorschau",
   "_DOCS_MENU_TABLE_PREVIEW_DOWN_": "ATable · Vorschau darunter",
-  "_DOCS_MENU_TABLE_TREE_": "ATable · Baumdaten"
+  "_DOCS_MENU_TABLE_TREE_": "ATable · Baumdaten",
+  "_DOCS_TRANSLATION_VISIBILITY_HEADER_": "Inhalte ohne Übersetzung ausblenden",
+  "_DOCS_TRANSLATION_COMPONENT_DESCRIPTION_": "Vergleiche mit dem Schalter eine vorhandene Übersetzung, einen fehlenden Schlüssel und eine leere Übersetzung. Bei aktiviertem Prop wird die ganze Komponente mit Icons, Slots und Bedienelementen weggelassen. Slots allein werden nicht geprüft. ADisclosure prüft den angegebenen Inhalt beider Zustände.",
+  "_DOCS_TRANSLATION_FIELD_DESCRIPTION_": "Die unabhängigen Flags blenden nur optionale Hilfetexte und Beschreibungen aus. Feld, Beschriftung und Validierungsfehler bleiben sichtbar. Verweise auf ausgeblendete Texte werden aus aria-describedby entfernt. Das gilt auch für Hilfetexte in der Nur-Lesen-Ansicht.",
+  "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_": "Lässt die ganze Komponente weg, wenn ein Übersetzungsschlüssel ihres verwalteten Inhalts fehlt, null oder leer ist. Literaler Inhalt und eine übersetzte 0 bleiben sichtbar. Standard: false.",
+  "_DOCS_TRANSLATION_HIDE_HELP_PROP_": "Blendet help-text bei fehlender, null oder leerer Übersetzung aus und entfernt den Verweis aus aria-describedby. Das Feld bleibt sichtbar. Standard: false.",
+  "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_": "Blendet label-description bei fehlender, null oder leerer Übersetzung aus und entfernt den Verweis aus aria-describedby. Beschriftung und Feld bleiben sichtbar. Standard: false.",
+  "_DOCS_TRANSLATION_AVAILABLE_": "Diese Übersetzung ist vorhanden. Vergleiche mit den Schaltern die Anzeige optionaler übersetzter Inhalte.",
+  "_DOCS_TRANSLATION_EMPTY_": "",
+  "_DOCS_TRANSLATION_CASE_PRESENT_": "Vorhandene Übersetzung",
+  "_DOCS_TRANSLATION_CASE_MISSING_": "Fehlender Übersetzungsschlüssel",
+  "_DOCS_TRANSLATION_CASE_EMPTY_": "Leere Übersetzung",
+  "_DOCS_TRANSLATION_FIELD_LABEL_": "Beispielfeld"
 }

@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageInputFileBasic from "./PageInputFileBasic/PageInputFileBasic.vue";
 import PageInputFileDisabled from "./PageInputFileDisabled/PageInputFileDisabled.vue";
 import PageInputFileDropzone from "./PageInputFileDropzone/PageInputFileDropzone.vue";
@@ -24,6 +25,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageInputFile",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

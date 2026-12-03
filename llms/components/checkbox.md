@@ -2,6 +2,52 @@
 
 The **ACheckbox** component provides an interface for creating a group of checkboxes, allowing users to select multiple options from a list. The component supports various settings such as collapsible groups, button group display, search functionality, and many more.
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-checkbox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-checkbox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-checkbox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Basic usage
 
 *props: `data`, `model-value`, `label`*
@@ -2730,6 +2776,8 @@ export default {
 
 | name | type | default | required | description |
 | --- | --- | --- | --- | --- |
+| hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
+| hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
 | always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
 | api-save-id | String |  |  | A unique identifier for saving data retrieved from the **API**. This can be useful for caching or reusing data within a session. |
 | attributes-fieldset | Object | () => ({}) |  | **HTML** attributes to be added to the **fieldset** tag. |

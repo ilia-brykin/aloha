@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageDatepickerBasic from "./PageDatepickerBasic/PageDatepickerBasic.vue";
 import PageDatepickerErrorIcon from "./PageDatepickerErrorIcon/PageDatepickerErrorIcon.vue";
 import PageDatepickerLabelDescription from "./PageDatepickerLabelDescription/PageDatepickerLabelDescription.vue";
@@ -23,6 +24,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageDatepicker",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

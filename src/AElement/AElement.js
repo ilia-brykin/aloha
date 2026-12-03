@@ -16,6 +16,9 @@ import DisabledAPI from "./compositionAPI/DisabledAPI";
 import HtmlTitleAPI from "./compositionAPI/HtmlTitleAPI";
 import KeydownAPI from "./compositionAPI/KeydownAPI";
 import LoadingAPI from "./compositionAPI/LoadingAPI";
+import MissingTranslationAPI, {
+  getTranslationContent,
+} from "../ATranslation/compositionAPI/MissingTranslationAPI";
 import RouterLinkAPI from "./compositionAPI/RouterLinkAPI";
 import SwitchAPI from "./compositionAPI/SwitchAPI";
 import TagAPI from "./compositionAPI/TagAPI";
@@ -96,6 +99,11 @@ export default {
       type: String,
       required: false,
       default: undefined,
+    },
+    hideWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
     html: {
       type: [String, Number, Object, Array],
@@ -361,7 +369,14 @@ export default {
     } = KeydownAPI(props, context);
 
 
+    const {
+      hasMissingTranslation,
+    } = MissingTranslationAPI(props, {
+      values: () => [getTranslationContent(props), props.textBefore, props.textAfter, getTranslationContent({ text: props.textScreenReader, safeHtml: props.safeHtmlScreenReader, html: props.htmlScreenReader }), props.title, props.ariaLabel],
+    });
+
     return {
+      hasMissingTranslation,
       ariaLabelAttributes,
       attributesToExcludeFromRender,
       componentLocal,
@@ -384,6 +399,10 @@ export default {
     };
   },
   render() {
+    if (this.hasMissingTranslation) {
+      return null;
+    }
+
     return h(this.componentLocal, {
       ...this.$attrs,
       ...this.htmlTitleAttributes,

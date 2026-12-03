@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageFieldsetBasic from "./PageFieldsetBasic/PageFieldsetBasic.vue";
 import PageFieldsetChange from "./PageFieldsetChange/PageFieldsetChange.vue";
 import PageFieldsetCollapse from "./PageFieldsetCollapse/PageFieldsetCollapse.vue";
@@ -21,6 +22,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageFieldset",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

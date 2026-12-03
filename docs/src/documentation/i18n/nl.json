@@ -83,5 +83,17 @@
   "_DOCS_MENU_TABLE_SORT_": "ATable · Sortering",
   "_DOCS_MENU_TABLE_PREVIEW_": "ATable · Rijvoorbeeld",
   "_DOCS_MENU_TABLE_PREVIEW_DOWN_": "ATable · Voorbeeld eronder",
-  "_DOCS_MENU_TABLE_TREE_": "ATable · Boomgegevens"
+  "_DOCS_MENU_TABLE_TREE_": "ATable · Boomgegevens",
+  "_DOCS_TRANSLATION_VISIBILITY_HEADER_": "Inhoud zonder vertaling verbergen",
+  "_DOCS_TRANSLATION_COMPONENT_DESCRIPTION_": "Vergelijk een beschikbare vertaling, een ontbrekende sleutel en een lege vertaling. De ingeschakelde prop laat het hele component weg, met pictogrammen, slots en bediening. Alleen slots worden niet onderzocht. ADisclosure controleert beide toestanden.",
+  "_DOCS_TRANSLATION_FIELD_DESCRIPTION_": "De onafhankelijke opties verbergen alleen optionele hulp en beschrijvingen. Veld, label en fouten blijven zichtbaar. Verborgen verwijzingen verdwijnen uit aria-describedby, ook bij alleen-lezenweergave.",
+  "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_": "Laat het component weg als een inhoudsvertaling ontbreekt, null of leeg is. Letterlijke tekst en de vertaalde waarde 0 blijven zichtbaar. Standaard: false.",
+  "_DOCS_TRANSLATION_HIDE_HELP_PROP_": "Verbergt help-text zonder geldige vertaling en verwijdert de verwijzing uit aria-describedby. Het veld blijft zichtbaar. Standaard: false.",
+  "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_": "Verbergt label-description zonder geldige vertaling en verwijdert de verwijzing uit aria-describedby. Label en veld blijven zichtbaar. Standaard: false.",
+  "_DOCS_TRANSLATION_AVAILABLE_": "Deze vertaling is beschikbaar. Gebruik de schakelaars om optionele vertaalde inhoud te vergelijken.",
+  "_DOCS_TRANSLATION_EMPTY_": "",
+  "_DOCS_TRANSLATION_CASE_PRESENT_": "Beschikbare vertaling",
+  "_DOCS_TRANSLATION_CASE_MISSING_": "Ontbrekende vertaalsleutel",
+  "_DOCS_TRANSLATION_CASE_EMPTY_": "Lege vertaling",
+  "_DOCS_TRANSLATION_FIELD_LABEL_": "Voorbeeldveld"
 }

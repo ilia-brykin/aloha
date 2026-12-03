@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageComboboxBasic from "./PageComboboxBasic/PageComboboxBasic.vue";
 import PageComboboxFilter from "./PageComboboxFilter/PageComboboxFilter.vue";
 import PageComboboxForm from "./PageComboboxForm/PageComboboxForm.vue";
@@ -18,6 +19,7 @@ import PropsAPI from "./compositionAPI/PropsAPI";
 export default {
   name: "PageCombobox",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

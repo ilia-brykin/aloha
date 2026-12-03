@@ -1,6 +1,7 @@
 import AlohaPage from "../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageDisclosureBasic from "./PageDisclosureBasic/PageDisclosureBasic.vue";
 import PageDisclosureBtnClass from "./PageDisclosureBtnClass/PageDisclosureBtnClass.vue";
 import PageDisclosureBtnIcons from "./PageDisclosureBtnIcons/PageDisclosureBtnIcons.vue";
@@ -30,6 +31,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageDisclosure",
   components: {
+    AlohaTranslationVisibilityExample,
     PageDisclosureVModel,
     AlohaPage,
     AlohaTableProps,

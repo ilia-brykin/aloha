@@ -20,6 +20,52 @@ Keys in the tree:
 - Space select a row, Shift+↑ Shift+↓ more rows, Ctrl+A all, Escape clear the selection; in a text Shift+Enter a new line
 - Ctrl+H search and replace; in the text with an error the button **Repair**
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-json-editor
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-json-editor
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-json-editor
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Basic usage
 
 Arrows move, Enter edits, the menu of a row has all actions. The model changes with every step.
@@ -1221,6 +1267,8 @@ export default {
 | height | String |  |  | Fixed height of the tree and the text, e.g. "24rem". |
 | help-text | String |  |  | Help text displayed below the component. Provides the user with additional information or instruction. |
 | hidden-paths | Array | [] |  | Paths that are not shown, e.g. ["/password"]. |
+| hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
+| hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
 | html-id | String |  |  | Sets the **HTML ID** of the element. Can be used to uniquely identify the component on the page. |
 | id | String / Number | uniqueId(\"a_json_editor_\") |  | The identifier of the component, which can be used to track or refer to the component in the code. |
 | id-prefix | String |  |  | Prefix for the component's **ID**. Used to create a unique identifier based on the specified prefix. |

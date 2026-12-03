@@ -207,6 +207,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "html",
               "type": "string"
             },
@@ -475,6 +480,11 @@
             {
               "name": "extraData",
               "type": "string | number | boolean | any[] | Record<string, any> | Date | ((...args: any[]) => any) | symbol"
+            },
+            {
+              "name": "hideWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "html",
@@ -1116,6 +1126,11 @@
               "type": "boolean"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -1216,6 +1231,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -1628,6 +1648,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -1673,6 +1698,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -1819,6 +1849,11 @@
               "default": "\"contains\""
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -1916,6 +1951,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -2092,6 +2132,11 @@
               "type": "number"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -2159,6 +2204,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -2619,6 +2669,11 @@
               "default": "\"YYYY-MM-DD\""
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -2695,6 +2750,11 @@
             {
               "name": "labelClass",
               "type": "any"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -2863,6 +2923,11 @@
             },
             {
               "name": "disabled",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
+              "name": "hideWithoutTranslation",
               "type": "boolean",
               "default": "false"
             },
@@ -3493,6 +3558,11 @@
               "type": "string"
             },
             {
+              "name": "hideWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "html",
               "type": "string | number | Record<string, any> | any[]"
             },
@@ -3865,6 +3935,11 @@
               "default": "true"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -3901,6 +3976,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -4501,6 +4581,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -4532,6 +4617,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -4659,6 +4749,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "html",
               "type": "string | number"
             },
@@ -4687,6 +4782,11 @@
             {
               "name": "extra",
               "type": "Record<string, any>"
+            },
+            {
+              "name": "hideWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "html",
@@ -4730,6 +4830,11 @@
             {
               "name": "extra",
               "type": "Record<string, any>"
+            },
+            {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "helpText",
@@ -4903,6 +5008,11 @@
             {
               "name": "extra",
               "type": "Record<string, any>"
+            },
+            {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "helpText",
@@ -5213,6 +5323,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -5275,6 +5390,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -5442,6 +5562,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -5510,6 +5635,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -5892,6 +6022,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -5958,6 +6093,11 @@
             {
               "name": "labelClass",
               "type": "any"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -6112,6 +6252,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -6162,6 +6307,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -6331,6 +6481,11 @@
               "default": "\"contains\""
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -6459,6 +6614,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -6670,6 +6830,11 @@
               "default": "\"400px;\""
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -6711,6 +6876,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -6807,6 +6977,16 @@
             {
               "name": "extra",
               "type": "Record<string, any>"
+            },
+            {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "helpText",
@@ -7493,6 +7673,11 @@
             {
               "name": "href",
               "type": "string"
+            },
+            {
+              "name": "hideWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "html",
@@ -9091,6 +9276,11 @@
               "default": "true"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -9167,6 +9357,11 @@
             {
               "name": "labelClass",
               "type": "any"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -9596,6 +9791,11 @@
             {
               "name": "falseValue",
               "type": "boolean | string | number"
+            },
+            {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "helpText",
@@ -10308,6 +10508,11 @@
               "default": "true"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -10402,6 +10607,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -10605,6 +10815,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -10646,6 +10861,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -10897,6 +11117,11 @@
               "default": "true"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -10963,6 +11188,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -11305,6 +11535,11 @@
               "default": "true"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -11422,6 +11657,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -11719,6 +11959,11 @@
               "default": "true"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -11821,6 +12066,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -12050,6 +12300,11 @@
               "default": "true"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -12149,6 +12404,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -12357,6 +12617,11 @@
               "name": "height",
               "type": "number",
               "default": "200"
+            },
+            {
+              "name": "hideWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "html",
@@ -12586,6 +12851,11 @@
               "type": "string"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -12635,6 +12905,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -12857,6 +13132,11 @@
               "type": "boolean"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -12907,6 +13187,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -13856,6 +14141,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -13914,6 +14204,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",
@@ -14357,6 +14652,11 @@
               "type": "Record<string, any>"
             },
             {
+              "name": "hideHelpTextWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "helpText",
               "type": "string"
             },
@@ -14397,6 +14697,11 @@
             {
               "name": "labelClass",
               "type": "string | Record<string, any>"
+            },
+            {
+              "name": "hideLabelDescriptionWithoutTranslation",
+              "type": "boolean",
+              "default": "false"
             },
             {
               "name": "labelDescription",

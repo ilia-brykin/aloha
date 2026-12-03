@@ -1,5 +1,8 @@
 // shared descriptions of the form elements (_A_UI_PROPS_*), own ones only for the tags
 const SHARED = [
+  ["hide-help-text-without-translation", "_DOCS_TRANSLATION_HIDE_HELP_PROP_", "Boolean", false],
+  ["hide-label-description-without-translation", "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_", "Boolean", false],
+
   ["always-translate", "_A_TRANSLATION_PROPS_ALWAYS_TRANSLATE_DESCRIPTION_", "Boolean", undefined],
   ["change", "_A_UI_PROPS_CHANGE_DESCRIPTION_", "Function", "() => {}"],
   ["dependencies", "_A_UI_PROPS_DEPENDENCIES_DESCRIPTION_", "Array / Object", undefined],
@@ -81,7 +84,10 @@ const OWN = [
 ];
 
 export default function PropsAPI() {
-  const dataProps = [...SHARED, ...OWN]
+  const dataProps = [
+    ...SHARED,
+    ...OWN,
+  ]
     .map(([name, description, type, defaultValue]) => ({
       name,
       description,

@@ -1,5 +1,6 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageOneCheckboxBasic from "./PageOneCheckboxBasic/PageOneCheckboxBasic.vue";
 import PageOneCheckboxChange from "./PageOneCheckboxChange/PageOneCheckboxChange.vue";
 import PageOneCheckboxErrors from "./PageOneCheckboxErrors/PageOneCheckboxErrors.vue";
@@ -21,6 +22,7 @@ import PropsAPI from "./compositionAPI/PropsAPI";
 export default {
   name: "PageOneCheckbox",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     ATranslation,

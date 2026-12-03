@@ -1,5 +1,6 @@
 import AlohaPage from "../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../global/components/AlohaTableProps/AlohaTableProps.vue";
+import AlohaTranslationVisibilityExample from "../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageAlertAnnounce from "./PageAlertAnnounce/PageAlertAnnounce.vue";
 import PageAlertBasic from "./PageAlertBasic/PageAlertBasic.vue";
 import PageAlertBtnClose from "./PageAlertBtnClose/PageAlertBtnClose.vue";
@@ -27,6 +28,7 @@ import SlotsAPI from "./compositionAPI/SlotsAPI";
 export default {
   name: "PageAlert",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     ATranslation,

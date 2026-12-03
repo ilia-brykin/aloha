@@ -83,5 +83,17 @@
   "_DOCS_MENU_TABLE_SORT_": "ATable · Sorting",
   "_DOCS_MENU_TABLE_PREVIEW_": "ATable · Row preview",
   "_DOCS_MENU_TABLE_PREVIEW_DOWN_": "ATable · Preview below",
-  "_DOCS_MENU_TABLE_TREE_": "ATable · Tree data"
+  "_DOCS_MENU_TABLE_TREE_": "ATable · Tree data",
+  "_DOCS_TRANSLATION_VISIBILITY_HEADER_": "Hiding content without a translation",
+  "_DOCS_TRANSLATION_COMPONENT_DESCRIPTION_": "Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.",
+  "_DOCS_TRANSLATION_FIELD_DESCRIPTION_": "These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.",
+  "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_": "When true, omits the whole component if a supplied translation key for its managed content is missing, null or empty. Literal content and translated 0 remain visible. Default: false.",
+  "_DOCS_TRANSLATION_HIDE_HELP_PROP_": "Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false.",
+  "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_": "Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false.",
+  "_DOCS_TRANSLATION_AVAILABLE_": "This translation is available. Use the switches to compare how optional translated content is displayed.",
+  "_DOCS_TRANSLATION_EMPTY_": "",
+  "_DOCS_TRANSLATION_CASE_PRESENT_": "Available translation",
+  "_DOCS_TRANSLATION_CASE_MISSING_": "Missing translation key",
+  "_DOCS_TRANSLATION_CASE_EMPTY_": "Empty translation",
+  "_DOCS_TRANSLATION_FIELD_LABEL_": "Example field"
 }

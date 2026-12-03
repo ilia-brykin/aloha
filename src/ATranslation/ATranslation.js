@@ -1,28 +1,16 @@
 import {
-  computed,
   h,
 } from "vue";
 
-import AMobileAPI from "../compositionAPI/AMobileAPI";
 import AriaLabelAPI from "./compositionAPI/AriaLabelAPI";
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 import HtmlAPI from "./compositionAPI/HtmlAPI";
+import MissingTranslationAPI from "./compositionAPI/MissingTranslationAPI";
 import PlaceholderAPI from "./compositionAPI/PlaceholderAPI";
 import RestAttributesAPI from "./compositionAPI/RestAttributesAPI";
 import TextAPI from "./compositionAPI/TextAPI";
 import TextAfterBeforeAPI from "./compositionAPI/TextAfterBeforeAPI";
 import TitleAPI from "./compositionAPI/TitleAPI";
-import {
-  isPlaceholderTranslate,
-} from "./compositionAPI/UtilsAPI";
-import {
-  timeTranslationLastChanged,
-  translation,
-} from "./compositionAPI/ATranslationAPI";
-
-import {
-  isPlainObject,
-} from "lodash-es";
 
 export default {
   name: "ATranslation",
@@ -145,27 +133,16 @@ export default {
     });
 
     const {
-      isMobileWidth,
-    } = AMobileAPI();
-
-    const hasMissingTranslation = computed(() => {
-      if (!props.hideWithoutTranslation || !timeTranslationLastChanged.value) {
-        return false;
-      }
-      const content = hasText.value ? props.text : hasSafeHtml.value ? props.safeHtml : props.html;
-      return [content, props.textBefore, props.textAfter, props.title, props.placeholder, props.ariaLabel]
-        .some(value => {
-          const valueForCurrentDevice = isPlainObject(value) ?
-            value[isMobileWidth.value ? "mobile" : "desktop"] :
-            value;
-          return [].concat(valueForCurrentDevice).some(text => {
-            if (!isPlaceholderTranslate(text)) {
-              return false;
-            }
-            const translated = translation?.[text];
-            return translated === undefined || translated === null || translated === "";
-          });
-        });
+      hasMissingTranslation,
+    } = MissingTranslationAPI(props, {
+      values: () => [
+        hasText.value ? props.text : hasSafeHtml.value ? props.safeHtml : props.html,
+        props.textBefore,
+        props.textAfter,
+        props.title,
+        props.placeholder,
+        props.ariaLabel,
+      ],
     });
 
     return {

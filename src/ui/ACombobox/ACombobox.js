@@ -107,6 +107,11 @@ export default {
       default: () => getPropDefault("ACombobox", "filterMode", "contains"),
       validator: value => ["contains", "startsWith"].indexOf(value) !== -1,
     },
+    hideHelpTextWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     helpText: {
       type: String,
       required: false,
@@ -193,6 +198,11 @@ export default {
       type: [String, Object],
       required: false,
       default: undefined,
+    },
+    hideLabelDescriptionWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
     labelDescription: {
       type: String,
@@ -366,6 +376,7 @@ export default {
         excludeRenderAttributes: this.excludeRenderAttributes,
         extra: this.extra,
         helpText: this.helpText,
+        hideHelpTextWithoutTranslation: this.hideHelpTextWithoutTranslation,
         label: this.label,
         labelClass: this.labelClass,
         labelScreenReader: this.labelScreenReader,
@@ -400,6 +411,7 @@ export default {
           required: this.required,
         }),
         h(AFormLabelDescription, {
+          hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
           id: this.labelDescriptionId,
           alwaysTranslate: this.alwaysTranslate,
           html: this.labelDescription,
@@ -456,6 +468,7 @@ export default {
           renderListboxStatus(this),
         ]),
         h(AFormHelpText, {
+          hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
           id: this.helpTextId,
           alwaysTranslate: this.alwaysTranslate,
           html: this.helpText,

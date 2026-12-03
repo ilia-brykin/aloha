@@ -1,6 +1,21 @@
 export default function PropsAPI() {
   const dataProps = [
     {
+      name: "hide-help-text-without-translation",
+      description: "_DOCS_TRANSLATION_HIDE_HELP_PROP_",
+      type: "Boolean",
+      default: false,
+      required: false,
+    },
+    {
+      name: "hide-label-description-without-translation",
+      description: "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_",
+      type: "Boolean",
+      default: false,
+      required: false,
+    },
+
+    {
       name: "is-close-by-button-invisible-in-viewport",
       description: "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_",
       type: "Boolean",

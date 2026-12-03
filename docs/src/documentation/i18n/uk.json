@@ -83,5 +83,17 @@
   "_DOCS_MENU_TABLE_SORT_": "ATable · Сортування",
   "_DOCS_MENU_TABLE_PREVIEW_": "ATable · Попередній перегляд рядка",
   "_DOCS_MENU_TABLE_PREVIEW_DOWN_": "ATable · Перегляд знизу",
-  "_DOCS_MENU_TABLE_TREE_": "ATable · Деревоподібні дані"
+  "_DOCS_MENU_TABLE_TREE_": "ATable · Деревоподібні дані",
+  "_DOCS_TRANSLATION_VISIBILITY_HEADER_": "Приховування вмісту без перекладу",
+  "_DOCS_TRANSLATION_COMPONENT_DESCRIPTION_": "Перемикай пропс, щоб порівняти наявний переклад, відсутній ключ і порожній переклад. Увімкнений пропс приховує весь компонент з іконками, слотами та елементами керування. Сам вміст слотів не перевіряється. ADisclosure перевіряє обидва стани.",
+  "_DOCS_TRANSLATION_FIELD_DESCRIPTION_": "Незалежні прапорці приховують лише необов’язкові підказки й описи. Поле, підпис і помилки залишаються видимими. Посилання на приховані пояснення видаляються з aria-describedby, також у режимі читання.",
+  "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_": "При true приховує компонент, якщо переклад вмісту відсутній, має значення null або порожній. Звичайний текст і переклад 0 залишаються видимими. Типово false.",
+  "_DOCS_TRANSLATION_HIDE_HELP_PROP_": "Приховує help-text без дійсного перекладу та видаляє посилання з aria-describedby. Поле залишається видимим. Типово false.",
+  "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_": "Приховує label-description без дійсного перекладу та видаляє посилання з aria-describedby. Підпис і поле залишаються видимими. Типово false.",
+  "_DOCS_TRANSLATION_AVAILABLE_": "Цей переклад існує. Перемикай прапорці, щоб порівняти відображення необов’язкового перекладеного вмісту.",
+  "_DOCS_TRANSLATION_EMPTY_": "",
+  "_DOCS_TRANSLATION_CASE_PRESENT_": "Наявний переклад",
+  "_DOCS_TRANSLATION_CASE_MISSING_": "Відсутній ключ перекладу",
+  "_DOCS_TRANSLATION_CASE_EMPTY_": "Порожній переклад",
+  "_DOCS_TRANSLATION_FIELD_LABEL_": "Приклад поля"
 }

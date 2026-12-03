@@ -83,5 +83,17 @@
   "_DOCS_MENU_TABLE_SORT_": "ATable · Sortowanie",
   "_DOCS_MENU_TABLE_PREVIEW_": "ATable · Podgląd wiersza",
   "_DOCS_MENU_TABLE_PREVIEW_DOWN_": "ATable · Podgląd poniżej",
-  "_DOCS_MENU_TABLE_TREE_": "ATable · Dane drzewiaste"
+  "_DOCS_MENU_TABLE_TREE_": "ATable · Dane drzewiaste",
+  "_DOCS_TRANSLATION_VISIBILITY_HEADER_": "Ukrywanie treści bez tłumaczenia",
+  "_DOCS_TRANSLATION_COMPONENT_DESCRIPTION_": "Porównaj dostępne tłumaczenie, brakujący klucz i puste tłumaczenie. Włączony prop pomija cały komponent z ikonami, slotami i kontrolkami. Same sloty nie są sprawdzane. ADisclosure sprawdza oba stany.",
+  "_DOCS_TRANSLATION_FIELD_DESCRIPTION_": "Niezależne flagi ukrywają tylko opcjonalną pomoc i opisy. Pole, etykieta i błędy pozostają widoczne. Ukryte odwołania są usuwane z aria-describedby, również w trybie tylko do odczytu.",
+  "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_": "Pomija komponent, gdy tłumaczenie treści nie istnieje, ma wartość null lub jest puste. Zachowuje tekst dosłowny i przetłumaczoną wartość 0. Domyślnie: false.",
+  "_DOCS_TRANSLATION_HIDE_HELP_PROP_": "Ukrywa help-text bez poprawnego tłumaczenia i usuwa odwołanie z aria-describedby. Zachowuje pole. Domyślnie: false.",
+  "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_": "Ukrywa label-description bez poprawnego tłumaczenia i usuwa odwołanie z aria-describedby. Zachowuje etykietę i pole. Domyślnie: false.",
+  "_DOCS_TRANSLATION_AVAILABLE_": "To tłumaczenie jest dostępne. Użyj przełączników, aby porównać opcjonalną przetłumaczoną treść.",
+  "_DOCS_TRANSLATION_EMPTY_": "",
+  "_DOCS_TRANSLATION_CASE_PRESENT_": "Dostępne tłumaczenie",
+  "_DOCS_TRANSLATION_CASE_MISSING_": "Brakujący klucz tłumaczenia",
+  "_DOCS_TRANSLATION_CASE_EMPTY_": "Puste tłumaczenie",
+  "_DOCS_TRANSLATION_FIELD_LABEL_": "Przykładowe pole"
 }

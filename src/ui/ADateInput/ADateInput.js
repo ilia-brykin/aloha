@@ -30,6 +30,9 @@ import TimeListAPI from "./compositionAPI/TimeListAPI";
 import {
   getTranslatedText,
 } from "../../ATranslation/compositionAPI/UtilsAPI";
+import {
+  hasMissingTranslation,
+} from "../../ATranslation/compositionAPI/MissingTranslationAPI";
 
 import Calendar from "../../AIcon/Icons/Calendar";
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
@@ -109,6 +112,11 @@ export default {
       type: Number,
       required: false,
       default: undefined,
+    },
+    hideHelpTextWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
     helpText: {
       type: String,
@@ -195,6 +203,11 @@ export default {
       type: [String, Object],
       required: false,
       default: undefined,
+    },
+    hideLabelDescriptionWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
     labelDescription: {
       type: String,
@@ -569,8 +582,11 @@ export default {
     const ariaDescribedbyInput = computed(() => {
       return [
         formatHintId.value,
-        props.labelDescription && !isLabelFloatEffective.value ? labelDescriptionId.value : undefined,
-        props.helpText ? helpTextId.value : undefined,
+        props.labelDescription && !isLabelFloatEffective.value &&
+        !(props.hideLabelDescriptionWithoutTranslation && hasMissingTranslation([props.labelDescription]))
+? labelDescriptionId.value
+: undefined,
+        props.helpText && !(props.hideHelpTextWithoutTranslation && hasMissingTranslation([props.helpText])) ? helpTextId.value : undefined,
         isErrorsAll.value ? errorsId.value : undefined,
       ].filter(Boolean).join(" ");
     });
@@ -684,6 +700,7 @@ export default {
         excludeRenderAttributes: this.excludeRenderAttributes,
         extra: this.extra,
         helpText: this.helpText,
+        hideHelpTextWithoutTranslation: this.hideHelpTextWithoutTranslation,
         label: this.label,
         labelClass: this.labelClass,
         labelScreenReader: this.labelScreenReader,
@@ -905,6 +922,7 @@ export default {
           required: this.required,
         }),
         h(AFormLabelDescription, {
+          hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
           id: this.labelDescriptionId,
           alwaysTranslate: this.alwaysTranslate,
           html: this.labelDescription,
@@ -967,6 +985,7 @@ export default {
         renderInlineCalendar(),
         IS_FLOAT && FORMAT_HINT,
         h(AFormHelpText, {
+          hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
           id: this.helpTextId,
           alwaysTranslate: this.alwaysTranslate,
           html: this.helpText,

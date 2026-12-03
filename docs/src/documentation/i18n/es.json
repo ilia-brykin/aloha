@@ -83,5 +83,17 @@
   "_DOCS_MENU_TABLE_SORT_": "ATable · Ordenación",
   "_DOCS_MENU_TABLE_PREVIEW_": "ATable · Vista previa de fila",
   "_DOCS_MENU_TABLE_PREVIEW_DOWN_": "ATable · Vista previa inferior",
-  "_DOCS_MENU_TABLE_TREE_": "ATable · Datos en árbol"
+  "_DOCS_MENU_TABLE_TREE_": "ATable · Datos en árbol",
+  "_DOCS_TRANSLATION_VISIBILITY_HEADER_": "Ocultar contenido sin traducción",
+  "_DOCS_TRANSLATION_COMPONENT_DESCRIPTION_": "Compara una traducción disponible, una clave ausente y una traducción vacía. Al activar la prop se omite todo el componente, incluidos iconos, slots y controles. Los slots por sí solos no se comprueban. ADisclosure comprueba ambos estados.",
+  "_DOCS_TRANSLATION_FIELD_DESCRIPTION_": "Los indicadores independientes ocultan solo la ayuda y las descripciones opcionales. El campo, su etiqueta y los errores siguen visibles. Se eliminan las referencias ocultas de aria-describedby, también en modo de solo lectura.",
+  "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_": "Omite el componente si una traducción de su contenido falta, es null o está vacía. Conserva el texto literal y el valor traducido 0. Por defecto: false.",
+  "_DOCS_TRANSLATION_HIDE_HELP_PROP_": "Oculta help-text sin traducción válida y elimina su referencia de aria-describedby. Conserva el campo. Por defecto: false.",
+  "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_": "Oculta label-description sin traducción válida y elimina su referencia de aria-describedby. Conserva la etiqueta y el campo. Por defecto: false.",
+  "_DOCS_TRANSLATION_AVAILABLE_": "Esta traducción está disponible. Usa los interruptores para comparar el contenido traducido opcional.",
+  "_DOCS_TRANSLATION_EMPTY_": "",
+  "_DOCS_TRANSLATION_CASE_PRESENT_": "Traducción disponible",
+  "_DOCS_TRANSLATION_CASE_MISSING_": "Clave de traducción ausente",
+  "_DOCS_TRANSLATION_CASE_EMPTY_": "Traducción vacía",
+  "_DOCS_TRANSLATION_FIELD_LABEL_": "Campo de ejemplo"
 }

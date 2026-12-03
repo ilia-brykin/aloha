@@ -2,6 +2,43 @@
 
 Provides a connection to an internal or external source that the user can access by clicking or keyboard tapping.
 
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-link
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+  to="/"
+/>
+<a-link
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+  to="/"
+/>
+<a-link
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+  to="/"
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Basic usage
 
 *props: `text`, `href`, `to`*
@@ -1193,6 +1230,7 @@ An example of a more complex usage of  ALink component.
 
 | name | type | default | required | description |
 | --- | --- | --- | --- | --- |
+| hide-without-translation | Boolean | false |  | When true, omits the whole component if a supplied translation key for its managed content is missing, null or empty. Literal content and translated 0 remain visible. Default: false. |
 | always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
 | attributes | Object | () => ({}) |  | Non-prop attributes to be passed to component. |
 | class | String / Object |  |  | An extra CSS class. |

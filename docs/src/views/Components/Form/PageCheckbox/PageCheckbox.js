@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageCheckboxBasic from "./PageCheckboxBasic/PageCheckboxBasic.vue";
 import PageCheckboxChange from "./PageCheckboxChange/PageCheckboxChange.vue";
 import PageCheckboxCollapse from "./PageCheckboxCollapse/PageCheckboxCollapse.vue";
@@ -42,6 +43,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageCheckbox",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

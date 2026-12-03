@@ -83,5 +83,17 @@
   "_DOCS_MENU_TABLE_SORT_": "ATable · الفرز",
   "_DOCS_MENU_TABLE_PREVIEW_": "ATable · معاينة الصف",
   "_DOCS_MENU_TABLE_PREVIEW_DOWN_": "ATable · المعاينة بالأسفل",
-  "_DOCS_MENU_TABLE_TREE_": "ATable · البيانات الشجرية"
+  "_DOCS_MENU_TABLE_TREE_": "ATable · البيانات الشجرية",
+  "_DOCS_TRANSLATION_VISIBILITY_HEADER_": "إخفاء المحتوى دون ترجمة",
+  "_DOCS_TRANSLATION_COMPONENT_DESCRIPTION_": "قارن ترجمة متاحة ومفتاحًا مفقودًا وترجمة فارغة. عند تفعيل الخاصية يُحذف المكون كله بما فيه الأيقونات والفتحات وعناصر التحكم. لا يُفحص محتوى الفتحات وحده. يتحقق ADisclosure من الحالتين.",
+  "_DOCS_TRANSLATION_FIELD_DESCRIPTION_": "تخفي العلامات المستقلة المساعدة والأوصاف الاختيارية فقط. يبقى الحقل وتسميته والأخطاء مرئية. تُحذف المراجع المخفية من aria-describedby، بما في ذلك وضع القراءة فقط.",
+  "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_": "يحذف المكون إذا كانت ترجمة محتواه مفقودة أو null أو فارغة. يبقى النص المباشر والقيمة المترجمة 0 مرئيين. الافتراضي false.",
+  "_DOCS_TRANSLATION_HIDE_HELP_PROP_": "يخفي help-text دون ترجمة صالحة ويحذف مرجعه من aria-describedby. يبقى الحقل مرئيًا. الافتراضي false.",
+  "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_": "يخفي label-description دون ترجمة صالحة ويحذف مرجعه من aria-describedby. تبقى التسمية والحقل مرئيين. الافتراضي false.",
+  "_DOCS_TRANSLATION_AVAILABLE_": "هذه الترجمة متاحة. استخدم المفاتيح لمقارنة عرض المحتوى المترجم الاختياري.",
+  "_DOCS_TRANSLATION_EMPTY_": "",
+  "_DOCS_TRANSLATION_CASE_PRESENT_": "ترجمة متاحة",
+  "_DOCS_TRANSLATION_CASE_MISSING_": "مفتاح ترجمة مفقود",
+  "_DOCS_TRANSLATION_CASE_EMPTY_": "ترجمة فارغة",
+  "_DOCS_TRANSLATION_FIELD_LABEL_": "حقل تجريبي"
 }

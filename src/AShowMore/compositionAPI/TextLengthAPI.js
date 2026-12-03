@@ -4,10 +4,18 @@ import {
   toRef,
 } from "vue";
 
+import {
+  getTranslatedText,
+} from "../../ATranslation/compositionAPI/UtilsAPI";
+
 export default function TextLengthAPI(props, {
   isOpen = ref(false),
 }) {
-  const text = toRef(props, "text");
+  // Translate before truncating, so a dictionary key is never cut into a literal.
+  const text = computed(() => {
+    const translated = getTranslatedText({ placeholder: props.text, alwaysTranslate: props.alwaysTranslate });
+    return translated === undefined || translated === null ? translated : String(translated);
+  });
   const textLength = toRef(props, "textLength");
 
   const hasTextAndLength = computed(() => {

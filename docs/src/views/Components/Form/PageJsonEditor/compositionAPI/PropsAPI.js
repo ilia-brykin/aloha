@@ -1,5 +1,8 @@
 // the props of the form elements use the shared descriptions
 const PROPS = [
+  ["hide-help-text-without-translation", "_DOCS_TRANSLATION_HIDE_HELP_PROP_", "Boolean", false],
+  ["hide-label-description-without-translation", "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_", "Boolean", false],
+
   ["allow-replace", "_A_JSON_EDITOR_PROPS_ALLOW_REPLACE_DESCRIPTION_", "Boolean", true],
   ["big-numbers", "_A_JSON_EDITOR_PROPS_BIG_NUMBERS_DESCRIPTION_", "String", "\"warn\""],
   ["allow-fullscreen", "_A_JSON_EDITOR_PROPS_ALLOW_FULLSCREEN_DESCRIPTION_", "Boolean", true],

@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageInputOtpBasic from "./PageInputOtpBasic/PageInputOtpBasic.vue";
 import PageInputOtpCharType from "./PageInputOtpCharType/PageInputOtpCharType.vue";
 import PageInputOtpDisabled from "./PageInputOtpDisabled/PageInputOtpDisabled.vue";
@@ -28,6 +29,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageInputOtp",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

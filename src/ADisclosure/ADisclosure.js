@@ -8,6 +8,9 @@ import {
 
 import BtnAttributesAPI from "./compositionAPI/BtnAttributesAPI";
 import IsOpenAPI from "./compositionAPI/IsOpenAPI";
+import MissingTranslationAPI, {
+  getTranslationContent,
+} from "../ATranslation/compositionAPI/MissingTranslationAPI";
 import TextOrHtmlAPI from "./compositionAPI/TextOrHtmlAPI";
 import ToggleAPI from "./compositionAPI/ToggleAPI";
 
@@ -90,6 +93,11 @@ export default {
       default: undefined,
     },
     disabled: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
+    hideWithoutTranslation: {
       type: Boolean,
       required: false,
       default: false,
@@ -206,7 +214,14 @@ export default {
       toggleButton,
     });
 
+    const {
+      hasMissingTranslation,
+    } = MissingTranslationAPI(props, {
+      values: () => [getTranslationContent({ text: props.textLess, safeHtml: props.safeHtmlLess, html: props.htmlLess }), getTranslationContent({ text: props.textMore, safeHtml: props.safeHtmlMore, html: props.htmlMore })],
+    });
+
     return {
+      hasMissingTranslation,
       btnIconLeft,
       btnIconRight,
       btnText,
@@ -223,6 +238,10 @@ export default {
     };
   },
   render() {
+    if (this.hasMissingTranslation) {
+      return null;
+    }
+
     return h("div", {
       class: [
         "a_show_more",

@@ -1,5 +1,6 @@
 import AlohaPage from "../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../global/components/AlohaTableProps/AlohaTableProps.vue";
+import AlohaTranslationVisibilityExample from "../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageLinkBasic from "./PageLinkBasic/PageLinkBasic.vue";
 import PageLinkClass from "./PageLinkClass/PageLinkClass.vue";
 import PageLinkComplex from "./PageLinkComplex/PageLinkComplex.vue";
@@ -36,6 +37,7 @@ import SlotsAPI from "./compositionAPI/SlotsAPI";
 export default {
   name: "PageLink",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     ATranslation,

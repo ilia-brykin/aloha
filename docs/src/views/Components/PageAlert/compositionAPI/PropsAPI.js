@@ -1,6 +1,14 @@
 export default function PropsAPI() {
   const dataProps = [
     {
+      name: "hide-without-translation",
+      description: "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_",
+      type: "Boolean",
+      default: false,
+      required: false,
+    },
+
+    {
       name: "alert-class",
       description: "_A_ALERT_PROPS_ALERT_CLASS_DESCRIPTION_",
       type: "String / Object",

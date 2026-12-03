@@ -138,6 +138,11 @@ export default {
       required: false,
       default: undefined,
     },
+    hideHelpTextWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     helpText: {
       type: String,
       required: false,
@@ -218,6 +223,11 @@ export default {
       type: [String, Object],
       required: false,
       default: undefined,
+    },
+    hideLabelDescriptionWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
     labelDescription: {
       type: String,
@@ -474,6 +484,7 @@ export default {
         excludeRenderAttributes: this.excludeRenderAttributes,
         extra: this.extra,
         helpText: this.helpText,
+        hideHelpTextWithoutTranslation: this.hideHelpTextWithoutTranslation,
         label: this.label,
         labelClass: this.labelClass,
         labelScreenReader: this.labelScreenReader,
@@ -519,6 +530,7 @@ export default {
             }) :
             "",
           h(AFormLabelDescription, {
+            hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
             id: this.labelDescriptionId,
             alwaysTranslate: this.alwaysTranslate,
             html: this.labelDescription,
@@ -633,6 +645,7 @@ export default {
             ]),
           ]),
           h(AFormHelpText, {
+            hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
             id: this.helpTextId,
             html: this.helpText,
             extra: this.extra,

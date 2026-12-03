@@ -83,5 +83,17 @@
   "_DOCS_MENU_TABLE_SORT_": "ATable · Sortiranje",
   "_DOCS_MENU_TABLE_PREVIEW_": "ATable · Pregled retka",
   "_DOCS_MENU_TABLE_PREVIEW_DOWN_": "ATable · Pregled ispod",
-  "_DOCS_MENU_TABLE_TREE_": "ATable · Stablasta struktura"
+  "_DOCS_MENU_TABLE_TREE_": "ATable · Stablasta struktura",
+  "_DOCS_TRANSLATION_VISIBILITY_HEADER_": "Skrivanje sadržaja bez prijevoda",
+  "_DOCS_TRANSLATION_COMPONENT_DESCRIPTION_": "Usporedite dostupan prijevod, nedostajući ključ i prazan prijevod. Uključeni prop izostavlja cijelu komponentu s ikonama, slotovima i kontrolama. Sami slotovi se ne provjeravaju. ADisclosure provjerava oba stanja.",
+  "_DOCS_TRANSLATION_FIELD_DESCRIPTION_": "Neovisne zastavice skrivaju samo neobaveznu pomoć i opise. Polje, oznaka i pogreške ostaju vidljivi. Skrivene reference uklanjaju se iz aria-describedby, i u načinu samo za čitanje.",
+  "_DOCS_TRANSLATION_HIDE_COMPONENT_PROP_": "Izostavlja komponentu ako prijevod sadržaja nedostaje, ima vrijednost null ili je prazan. Doslovni tekst i prevedena vrijednost 0 ostaju vidljivi. Zadano: false.",
+  "_DOCS_TRANSLATION_HIDE_HELP_PROP_": "Skriva help-text bez valjanog prijevoda i uklanja referencu iz aria-describedby. Polje ostaje vidljivo. Zadano: false.",
+  "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_": "Skriva label-description bez valjanog prijevoda i uklanja referencu iz aria-describedby. Oznaka i polje ostaju vidljivi. Zadano: false.",
+  "_DOCS_TRANSLATION_AVAILABLE_": "Ovaj prijevod postoji. Prekidačima usporedite prikaz neobaveznog prevedenog sadržaja.",
+  "_DOCS_TRANSLATION_EMPTY_": "",
+  "_DOCS_TRANSLATION_CASE_PRESENT_": "Dostupan prijevod",
+  "_DOCS_TRANSLATION_CASE_MISSING_": "Nedostajući ključ prijevoda",
+  "_DOCS_TRANSLATION_CASE_EMPTY_": "Prazan prijevod",
+  "_DOCS_TRANSLATION_FIELD_LABEL_": "Primjer polja"
 }

@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageJsonEditorBasic from "./PageJsonEditorBasic/PageJsonEditorBasic.vue";
 import PageJsonEditorBig from "./PageJsonEditorBig/PageJsonEditorBig.vue";
 import PageJsonEditorBigNumbers from "./PageJsonEditorBigNumbers/PageJsonEditorBigNumbers.vue";
@@ -33,6 +34,7 @@ import PropsAPI from "./compositionAPI/PropsAPI";
 export default {
   name: "PageJsonEditor",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

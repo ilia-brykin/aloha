@@ -1,6 +1,21 @@
 export default function PropsAPI() {
   const dataProps = [
     {
+      name: "hide-help-text-without-translation",
+      description: "_DOCS_TRANSLATION_HIDE_HELP_PROP_",
+      type: "Boolean",
+      default: false,
+      required: false,
+    },
+    {
+      name: "hide-label-description-without-translation",
+      description: "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_",
+      type: "Boolean",
+      default: false,
+      required: false,
+    },
+
+    {
       name: "always-translate",
       description: "_A_TRANSLATION_PROPS_ALWAYS_TRANSLATE_DESCRIPTION_",
       type: "Boolean",

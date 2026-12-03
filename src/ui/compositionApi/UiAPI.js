@@ -7,6 +7,9 @@ import {
 
 import UiErrorsAPI from "./UiErrorsAPI";
 import UiLabelPositionAPI from "./UiLabelPositionAPI";
+import {
+  hasMissingTranslation,
+} from "../../ATranslation/compositionAPI/MissingTranslationAPI";
 
 import {
   isUndefined,
@@ -97,10 +100,11 @@ export default function UiAPI(props, { emit }, {
 
   const ariaDescribedbyLocal = computed(() => {
     const ariaDescribedby = [];
-    if (labelDescription.value && !isLabelFloatLocal.value) {
+    if (labelDescription.value && !isLabelFloatLocal.value &&
+      !(props.hideLabelDescriptionWithoutTranslation && hasMissingTranslation([labelDescription.value]))) {
       ariaDescribedby.push(labelDescriptionId.value);
     }
-    if (helpText.value) {
+    if (helpText.value && !(props.hideHelpTextWithoutTranslation && hasMissingTranslation([helpText.value]))) {
       ariaDescribedby.push(helpTextId.value);
     }
     if (isErrors.value) {

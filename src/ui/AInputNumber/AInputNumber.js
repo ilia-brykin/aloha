@@ -354,6 +354,7 @@ export default {
         excludeRenderAttributes: this.excludeRenderAttributes,
         extra: this.extra,
         helpText: this.helpText,
+        hideHelpTextWithoutTranslation: this.hideHelpTextWithoutTranslation,
         label: this.label,
         labelClass: this.labelClass,
         labelScreenReader: this.labelScreenReader,
@@ -397,6 +398,7 @@ export default {
             isError: this.isErrors,
           }),
           h(AFormLabelDescription, {
+            hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
             id: this.labelDescriptionId,
             alwaysTranslate: this.alwaysTranslate,
             html: this.labelDescription,
@@ -505,6 +507,7 @@ export default {
             ]),
           ]),
           h(AFormHelpText, {
+            hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
             id: this.helpTextId,
             alwaysTranslate: this.alwaysTranslate,
             html: this.helpText,

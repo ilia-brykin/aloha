@@ -1,5 +1,6 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageSelectBasic from "./PageSelectBasic/PageSelectBasic.vue";
 import PageSelectDataExtra from "./PageSelectDataExtra/PageSelectDataExtra.vue";
 import PageSelectErrorIcon from "./PageSelectErrorIcon/PageSelectErrorIcon.vue";
@@ -33,6 +34,7 @@ import SlotsAPI from "./compositionAPI/SlotsAPI";
 export default {
   name: "PageSelect",
   components: {
+    AlohaTranslationVisibilityExample,
     PageSelectMultiselectCloseable,
     AIcon,
     AlohaPage,

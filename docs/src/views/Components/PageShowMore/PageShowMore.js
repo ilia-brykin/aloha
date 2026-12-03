@@ -1,6 +1,7 @@
 import AlohaPage from "../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageShowMoreBasic from "./PageShowMoreBasic/PageShowMoreBasic.vue";
 import PageShowMoreBtnClass from "./PageShowMoreBtnClass/PageShowMoreBtnClass.vue";
 import PageShowMoreBtnIcons from "./PageShowMoreBtnIcons/PageShowMoreBtnIcons.vue";
@@ -34,6 +35,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageShowMore",
   components: {
+    AlohaTranslationVisibilityExample,
     PageShowMoreLinks,
     PageShowMoreVModel,
     AlohaPage,

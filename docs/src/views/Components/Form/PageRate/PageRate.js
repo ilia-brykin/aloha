@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageRateAllowHalf from "./PageRateAllowHalf/PageRateAllowHalf.vue";
 import PageRateBasic from "./PageRateBasic/PageRateBasic.vue";
 import PageRateClearable from "./PageRateClearable/PageRateClearable.vue";
@@ -27,6 +28,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageRate",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

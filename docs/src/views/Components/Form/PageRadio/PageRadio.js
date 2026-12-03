@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageRadioBasic from "./PageRadioBasic/PageRadioBasic.vue";
 import PageRadioChange from "./PageRadioChange/PageRadioChange.vue";
 import PageRadioCollapse from "./PageRadioCollapse/PageRadioCollapse.vue";
@@ -41,6 +42,7 @@ import TranslateAPI from "./compositionAPI/TranslateAPI";
 export default {
   name: "PageRadio",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

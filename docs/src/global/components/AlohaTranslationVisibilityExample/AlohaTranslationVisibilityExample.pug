@@ -1,0 +1,34 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_DOCS_TRANSLATION_VISIBILITY_HEADER_"
+  :description="description"
+  :props="propsUsed"
+)
+  template(v-if="isField")
+    a-switch.a_mb_3(
+      v-model="hideHelp"
+      label="hideHelpTextWithoutTranslation"
+    )
+    a-switch.a_mb_3(
+      v-if="hasDescription"
+      v-model="hideDescription"
+      label="hideLabelDescriptionWithoutTranslation"
+    )
+  a-switch.a_mb_3(
+    v-else
+    v-model="hide"
+    label="hideWithoutTranslation"
+  )
+  .a_mb_3(
+    v-for="item in cases"
+    :key="item.id"
+  )
+    a-translation.a_mb_2.a_d_block(
+      tag="strong"
+      :text="item.label"
+    )
+    component(
+      :is="componentLocal"
+      v-bind="exampleProps(item)"
+    )

@@ -6,6 +6,52 @@ Accessibility (WAI-ARIA combobox): the input has `role="combobox"` and the focus
 
 With an active suggestion Home and End go to the first and the last suggestion (without one they move the caret), PageDown and PageUp go 10 suggestions further. Disabled suggestions (key-disabled) have `aria-disabled` and are skipped. A group has a header, the screen reader reads it with the suggestion. With inline-autocomplete the field has `aria-autocomplete="both"`: the added text is selected, typing replaces it, Backspace removes it, Enter or Tab takes it.
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-combobox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-combobox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-combobox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Basic usage
 
 The data are filtered by the text (also in the middle of a word). **select** gets the chosen suggestion with id, label and item; an own text is also allowed.
@@ -360,6 +406,8 @@ export default {
 | filter-callback | Function |  |  | Own filter of the local data: **({ item, label, search }) => boolean**. |
 | filter-mode | String | "contains" |  | contains: the text in any place, startsWith: only at the start. |
 | help-text | String |  |  | Help text displayed below the component. Provides the user with additional information or instruction. |
+| hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
+| hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
 | html-id | String |  |  | Sets the **HTML ID** of the element. Can be used to uniquely identify the component on the page. |
 | id | String / Number | uniqueId("a_combobox_") |  | The identifier of the component, which can be used to track or refer to the component in the code. |
 | id-prefix | String |  |  | Prefix for the component's **ID**. Used to create a unique identifier based on the specified prefix. |

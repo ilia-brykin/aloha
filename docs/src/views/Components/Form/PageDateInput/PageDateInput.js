@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageDateInputBasic from "./PageDateInputBasic/PageDateInputBasic.vue";
 import PageDateInputBooking from "./PageDateInputBooking/PageDateInputBooking.vue";
 import PageDateInputEvents from "./PageDateInputEvents/PageDateInputEvents.vue";
@@ -31,6 +32,7 @@ import SlotsAPI from "./compositionAPI/SlotsAPI";
 export default {
   name: "PageDateInput",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

@@ -1,5 +1,6 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageSelectIconBasic from "./PageSelectIconBasic/PageSelectIconBasic.vue";
 import PageSelectIconChange from "./PageSelectIconChange/PageSelectIconChange.vue";
 import PageSelectIconErrors from "./PageSelectIconErrors/PageSelectIconErrors.vue";
@@ -18,6 +19,7 @@ import PropsAPI from "./compositionAPI/PropsAPI";
 export default {
   name: "PageSelectIcon",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     ATranslation,

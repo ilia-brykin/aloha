@@ -1,6 +1,7 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageTextareaBasic from "./PageTextareaBasic/PageTextareaBasic.vue";
 import PageTextareaChange from "./PageTextareaChange/PageTextareaChange.vue";
 import PageTextareaErrorIcon from "./PageTextareaErrorIcon/PageTextareaErrorIcon.vue";
@@ -23,6 +24,7 @@ import PropsAPI from "./compositionAPI/PropsAPI";
 export default {
   name: "PageTextarea",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     AlohaTableProps,
     AlohaTableTranslate,

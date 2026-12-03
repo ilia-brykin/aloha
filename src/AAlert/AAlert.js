@@ -11,6 +11,9 @@ import AttributesAPI from "./compositionAPI/AttributesAPI";
 import ClassAPI from "./compositionAPI/ClassAPI";
 import CloseAPI from "./compositionAPI/CloseAPI";
 import IconAPI from "./compositionAPI/IconAPI";
+import MissingTranslationAPI, {
+  getTranslationContent,
+} from "../ATranslation/compositionAPI/MissingTranslationAPI";
 
 import Close from "../AIcon/Icons/Close";
 import {
@@ -64,6 +67,11 @@ export default {
       type: Object,
       required: false,
       default: () => getPropDefault("AAlert", "extra"),
+    },
+    hideWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
     html: {
       type: String,
@@ -153,7 +161,14 @@ export default {
       isHidden,
     });
 
+    const {
+      hasMissingTranslation,
+    } = MissingTranslationAPI(props, {
+      values: () => [getTranslationContent(props)],
+    });
+
     return {
+      hasMissingTranslation,
       alertClassLocal,
       alertParentClassLocal,
       ariaAtomicLocal,
@@ -164,6 +179,10 @@ export default {
     };
   },
   render() {
+    if (this.hasMissingTranslation) {
+      return null;
+    }
+
     if (this.isHidden) {
       return null;
     }

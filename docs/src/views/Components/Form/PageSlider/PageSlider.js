@@ -1,4 +1,5 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
+import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageSliderBasic from "./PageSliderBasic/PageSliderBasic.vue";
 import PageSliderChange from "./PageSliderChange/PageSliderChange.vue";
 import PageSliderData from "./PageSliderData/PageSliderData.vue";
@@ -18,6 +19,7 @@ import PageTitleAPI from "./compositionAPI/PageTitleAPI";
 export default {
   name: "PageSlider",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaPage,
     ATranslation,
     PageSliderBasic,

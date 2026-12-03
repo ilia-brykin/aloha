@@ -5,6 +5,10 @@ import {
 } from "vue";
 
 import {
+  hasMissingTranslation,
+} from "../../../ATranslation/compositionAPI/MissingTranslationAPI";
+
+import {
   isNil,
 } from "lodash-es";
 
@@ -45,7 +49,8 @@ export default function AttributesAPI(props) {
       return undefined;
     }
 
-    if (!isNil(helpText.value) && helpText.value !== "") {
+    if (!isNil(helpText.value) && helpText.value !== "" &&
+      !(props.hideHelpTextWithoutTranslation && hasMissingTranslation([helpText.value]))) {
       return `${ valueId.value } ${ helpTextId.value }`;
     }
 

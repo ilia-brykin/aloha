@@ -1,6 +1,21 @@
 export default function PropsAPI() {
   const dataProps = [
     {
+      name: "hide-help-text-without-translation",
+      description: "_DOCS_TRANSLATION_HIDE_HELP_PROP_",
+      type: "Boolean",
+      default: false,
+      required: false,
+    },
+    {
+      name: "hide-label-description-without-translation",
+      description: "_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_",
+      type: "Boolean",
+      default: false,
+      required: false,
+    },
+
+    {
       name: "allow-half",
       description: "_A_RATE_PROPS_ALLOW_HALF_DESCRIPTION_",
       type: "Boolean",

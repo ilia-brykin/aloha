@@ -56,6 +56,11 @@ export default {
       required: false,
       default: undefined,
     },
+    hideHelpTextWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     helpText: {
       type: String,
       required: false,
@@ -95,6 +100,11 @@ export default {
       type: [String, Object],
       required: false,
       default: undefined,
+    },
+    hideLabelDescriptionWithoutTranslation: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
     labelDescription: {
       type: String,

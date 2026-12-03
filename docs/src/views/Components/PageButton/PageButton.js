@@ -1,6 +1,7 @@
 import AlohaHighlightjs from "../../../global/components/AlohaHighlightjs/AlohaHighlightjs";
 import AlohaPage from "../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../global/components/AlohaTableProps/AlohaTableProps.vue";
+import AlohaTranslationVisibilityExample from "../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageButtonAriaDisabled from "./PageButtonAriaDisabled/PageButtonAriaDisabled.vue";
 import PageButtonBasic from "./PageButtonBasic/PageButtonBasic.vue";
 import PageButtonComplex from "./PageButtonComplex/PageButtonComplex.vue";
@@ -41,6 +42,7 @@ import SlotsAPI from "./compositionAPI/SlotsAPI";
 export default {
   name: "PageButton",
   components: {
+    AlohaTranslationVisibilityExample,
     AlohaHighlightjs,
     AlohaPage,
     AlohaTableProps,
