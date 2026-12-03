@@ -39,9 +39,9 @@ import {
   AI18nPlugin,
   AIconPlugin,
   AMobilePlugin,
-  i18nDE,
-  i18nEN,
 } from "aloha-vue";
+import de from "aloha-vue/i18n/de";
+import en from "aloha-vue/i18n/en";
 import Bell from "aloha-svg/dist/js/bootstrap/Bell";
 import myDe from "./i18n/de.json";
 import myEn from "./i18n/en.json";
@@ -50,8 +50,8 @@ const app = createApp(App);
 
 // Translations: dictionaries of the library + own dictionaries, start language
 app.use(AI18nPlugin, {
-  de: { ...i18nDE, ...myDe },
-  en: { ...i18nEN, ...myEn },
+  de: { ...de, ...myDe },
+  en: { ...en, ...myEn },
 }, "de");
 
 // Icons for the props icon, icon-left, icon-right… (name → svg string)
@@ -88,7 +88,17 @@ Other plugins (`AHttpPlugin`, `ADataRetrievePlugin`, `AFormPlugin`, `APageTabTit
 - Own texts in templates: `<a-translation tag="p" text="_MY_KEY_" />`, see `llms/components/translation.md`.
 - In JavaScript: `getTranslatedText({ placeholder: "_MY_KEY_", extra })`.
 - Change the language: `setLanguage("en")`. Add keys later: `updateI18nForLanguage({ language: "en", i18n: { … } })`.
-- Dictionaries of the library: `i18nAR`, `i18nDE`, `i18nEN`, `i18nES`, `i18nFR`, `i18nHR`, `i18nIT`, `i18nNL`, `i18nPL`, `i18nRU`, `i18nUK`. Their keys are listed in the section **Translations** of each component page.
+- Dictionaries of the library: one file per language (`ar`, `de`, `en`, `es`, `fr`, `hr`, `it`, `nl`, `pl`, `ru`, `uk`) with the texts of all components, about 60 kB: `import de from "aloha-vue/i18n/de"`. Their keys are listed in the section **Translations** of each component page. Do not use `i18nDE` & co: they were removed from `aloha-vue` in 3.0, a static import of them put all languages into the bundle.
+- Lazy loading (a separate file per language, only the used ones are loaded): call `loadI18n` after `app.use(AI18nPlugin, {}, "de")` and mount the app when it is done, otherwise the keys are shown for a moment. Own texts in the option `i18n` overwrite the keys of the library (an object or a function with a dynamic import). Switching later: `await loadI18n("en", { i18n: { en: () => import("./i18n/en.json") } }); setLanguage("en");`.
+
+  ```js
+  import { AI18nPlugin, loadI18n } from "aloha-vue";
+
+  app.use(AI18nPlugin, {}, "de");
+  loadI18n("de", { i18n: { de: () => import("./i18n/de.json") } }).then(() => app.mount("#app"));
+  ```
+
+- All languages in one object, only if they are really needed: `import i18nAll from "aloha-vue/i18n/all"` (also `{ de, en }`).
 
 ## Filters and utils
 

@@ -1,4 +1,36 @@
 export default function CodeAPI() {
+  const codeTranslations = `// 2.x
+import { AI18nPlugin, i18nDE, i18nEN } from "aloha-vue";
+
+app.use(AI18nPlugin, {
+  de: { ...i18nDE, ...myDe },
+  en: { ...i18nEN, ...myEn },
+}, "de");
+
+// 3.x: one file per language, only the imported languages are in the bundle
+import { AI18nPlugin } from "aloha-vue";
+import de from "aloha-vue/i18n/de";
+import en from "aloha-vue/i18n/en";
+
+app.use(AI18nPlugin, {
+  de: { ...de, ...myDe },
+  en: { ...en, ...myEn },
+}, "de");
+
+// 3.x: lazy, a separate file per language is loaded when it is needed
+import { AI18nPlugin, loadI18n, setLanguage } from "aloha-vue";
+
+app.use(AI18nPlugin, {}, "de");
+loadI18n("de", { i18n: { de: () => import("./i18n/de.json") } })
+  .then(() => app.mount("#app"));
+
+// switch the language later
+await loadI18n("en", { i18n: { en: () => import("./i18n/en.json") } });
+setLanguage("en");
+
+// 3.x: all languages like i18nAll in 2.x (all languages are in the bundle)
+import i18nAll from "aloha-vue/i18n/all";`;
+
   const codeConfigBefore = `// 2.x: SCSS variables
 @use "aloha-vue/scss/utils/color_utils" with (
   $a_primary: #0775b0,
@@ -117,5 +149,6 @@ app.use(AComponentsPlugin, {
     codeConfigAfter,
     codeConfigBefore,
     codeRgb,
+    codeTranslations,
   };
 }

@@ -1,16 +1,16 @@
 import {
-  i18nAR,
-  i18nDE,
-  i18nEN,
-  i18nES,
-  i18nFR,
-  i18nHR,
-  i18nIT,
-  i18nNL,
-  i18nPL,
-  i18nRU,
-  i18nUK,
-} from "aloha-vue";
+  ar as i18nAR,
+  de as i18nDE,
+  en as i18nEN,
+  es as i18nES,
+  fr as i18nFR,
+  hr as i18nHR,
+  it as i18nIT,
+  nl as i18nNL,
+  pl as i18nPL,
+  ru as i18nRU,
+  uk as i18nUK,
+} from "aloha-vue/i18n/all";
 
 import DocumentationI18n from "./documentation/i18n";
 import FormI18n from "./views/Components/Form/i18n/FormI18n";

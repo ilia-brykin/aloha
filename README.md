@@ -91,6 +91,39 @@ export default {
 </script>
 ```
 
+## Translations
+
+The dictionaries of the library (the texts of all components) are separate files, one per language: `ar`, `de`, `en`, `es`, `fr`, `hr`, `it`, `nl`, `pl`, `ru`, `uk`. Only the languages that you use are part of your bundle.
+
+```javascript
+import { createApp } from "vue";
+import { AI18nPlugin } from "aloha-vue";
+import de from "aloha-vue/i18n/de";
+import myDe from "./i18n/de.json";
+
+const app = createApp(App);
+
+// Own texts overwrite the keys of the library
+app.use(AI18nPlugin, { de: { ...de, ...myDe } }, "de");
+```
+
+Lazy loading, one chunk per language (works with Vite and webpack code splitting):
+
+```javascript
+import { AI18nPlugin, loadI18n, setLanguage } from "aloha-vue";
+
+app.use(AI18nPlugin, {}, "de");
+
+// mount the app after the dictionary is loaded
+loadI18n("de", { i18n: { de: () => import("./i18n/de.json") } }).then(() => app.mount("#app"));
+
+// switch the language later
+await loadI18n("en", { i18n: { en: () => import("./i18n/en.json") } });
+setLanguage("en");
+```
+
+`aloha-vue/i18n/all` exports all languages (`{ ar, de, … }`), if you really need them in one bundle. Migration from 2.x (`i18nDE` & co were removed): see the docs page **Migration 2.x → 3.0**.
+
 ## AI agents
 
 The package contains documentation for AI coding agents (Claude Code, Cursor, Copilot, Codex…): `node_modules/aloha-vue/AGENTS.md` (setup, translations, filters, styles) and one markdown file per docs page in `node_modules/aloha-vue/llms/`. Add this line to the `AGENTS.md` / `CLAUDE.md` of your project:

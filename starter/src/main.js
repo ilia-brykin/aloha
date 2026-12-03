@@ -5,9 +5,9 @@ import {
   AI18nPlugin,
   AIconPlugin,
   AMobilePlugin,
-  i18nDE,
-  i18nEN,
 } from "aloha-vue";
+import de from "aloha-vue/i18n/de";
+import en from "aloha-vue/i18n/en";
 import Trash from "aloha-svg/dist/js/bootstrap/Trash";
 import myDe from "./i18n/de.json";
 import myEn from "./i18n/en.json";
@@ -16,8 +16,8 @@ const app = createApp(App);
 
 // Translations: dictionaries of the library + own dictionaries, start language
 app.use(AI18nPlugin, {
-  de: { ...i18nDE, ...myDe },
-  en: { ...i18nEN, ...myEn },
+  de: { ...de, ...myDe },
+  en: { ...en, ...myEn },
 }, "de");
 
 // Icons for the props icon, icon-left, icon-right… (name → svg string)

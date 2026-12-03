@@ -7,6 +7,19 @@
 ---
 # Versions
 
+## Unreleased
+
+Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
+
+### Breaking
+
+- build!: the dictionaries of the library are no longer part of the main bundle (before, `i18nAll` and `i18nDE` & co put all 11 languages into every build). Removed from `aloha-vue`: `i18nAll`, `i18nAR` … `i18nUK` and the exports of single components (`AAlertI18n`, `ATableI18n`, `Filters18n` …). Instead: `import de from "aloha-vue/i18n/de"` (one language, all components), `import i18nAll from "aloha-vue/i18n/all"` (all languages, as before) or `loadI18n`.
+
+### Features
+
+- `loadI18n(languages, { i18n })`: loads the dictionaries of the library lazily, one file per language (code splitting in Vite and webpack), merges own dictionaries (an object or `() => import("./i18n/de.json")`, they overwrite the library) and updates `ATranslation`.
+- `aloha-vue/i18n/<language>` and `aloha-vue/i18n/all` with types. The files are generated from `src/<Component>/i18n/<language>.json` by `npm run build-i18n` (part of `npm run build`), a test checks that they are up to date.
+
 ## 3.0.0-alpha.5
 
 - fix(AAlert, ANotification): the close button gets the padding of the alert again (the tokens are also on .a_alert__parent, the button is next to .a_alert), no gray box on hover in an alert; no horizontal scrollbar under the notifications (overflow-x hidden)

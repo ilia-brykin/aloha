@@ -47,8 +47,9 @@
     "url": "https://github.com/ilia-brykin/aloha.git"
   },
   "scripts": {
-    "build": "npm run lint && npm test && npm run build-types && npm run build-llms && npm run build-lib && npm run build-styles",
-    "build-lib": "vite build --config vite.lib.config.mjs",
+    "build": "npm run build-i18n && npm run lint && npm test && npm run build-types && npm run build-llms && npm run build-lib && npm run build-styles",
+    "build-i18n": "node scripts/build-i18n.mjs",
+    "build-lib": "vite build --config vite.lib.config.mjs && vite build --config vite.i18n.config.mjs",
     "build-styles": "sass scss/aloha-vue.scss dist/aloha-vue.css",
     "build-llms": "cd docs && node scripts/build-llms.mjs",
     "build-types": "node scripts/build-types.mjs",
@@ -66,6 +67,11 @@
       "types": "./types/aloha-vue.d.ts",
       "import": "./dist/aloha-vue.es.js",
       "require": "./dist/aloha-vue.umd.js"
+    },
+    "./i18n/*": {
+      "types": "./types/i18n.d.ts",
+      "import": "./dist/i18n/*.js",
+      "default": "./dist/i18n/*.js"
     },
     "./dist/*": "./dist/*",
     "./scss/*": "./scss/*",

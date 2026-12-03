@@ -21,6 +21,7 @@ export default {
       codeConfigAfter,
       codeConfigBefore,
       codeRgb,
+      codeTranslations,
     } = CodeAPI();
 
     return {
@@ -30,6 +31,7 @@ export default {
       codeConfigAfter,
       codeConfigBefore,
       codeRgb,
+      codeTranslations,
     };
   },
 };

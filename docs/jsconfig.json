@@ -2,6 +2,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
+      "aloha-vue/i18n/all": ["../src/i18n/allLanguages.js"],
+      "aloha-vue/i18n/*": ["../src/i18n/languages/*"],
       "aloha-vue": ["../src/index.js"]
     }
   },

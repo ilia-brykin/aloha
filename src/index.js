@@ -374,73 +374,8 @@ export {
   typesLabelProps as AUiTypes_typesLabelProps,
 } from "./ui/const/AUiTypes";
 
-// translations
-export {
-  default as i18nAll,
-  ar as i18nAR,
-  de as i18nDE,
-  en as i18nEN,
-  es as i18nES,
-  fr as i18nFR,
-  hr as i18nHR,
-  it as i18nIT,
-  nl as i18nNL,
-  pl as i18nPL,
-  ru as i18nRU,
-  uk as i18nUK,
-} from "./i18n/allLanguages";
-export { default as AAlertI18n } from "./AAlert/i18n/AAlertI18n";
-export { default as AAvatarI18n } from "./AAvatar/i18n/AAvatarI18n";
-export { default as ACalendarI18n } from "./ACalendar/i18n/ACalendarI18n";
-export { default as ACarouselI18n } from "./ACarousel/i18n/ACarouselI18n";
-export { default as ACheckboxI18n } from "./ui/ACheckbox/i18n/ACheckboxI18n";
-export { default as ACloakI18n } from "./ACloak/i18n/ACloakI18n";
-export { default as ADatepickerRangeI18n } from "./ui/ADatepickerRange/i18n/ADatepickerRangeI18n";
-export { default as ADatepickerI18n } from "./ui/ADatepicker/i18n/ADatepickerI18n";
-export { default as ADateInputI18n } from "./ui/ADateInput/i18n/ADateInputI18n";
-export { default as ADisclosureI18n } from "./ADisclosure/i18n/ADisclosureI18n";
-export { default as AFieldsetI18n } from "./ui/AFieldset/i18n/AFieldsetI18n";
-export { default as AErrorsI18n } from "./ui/AErrors/i18n/AErrorsI18n";
-export { default as AFormElementBtnClearI18n } from "./ui/AFormElementBtnClear/i18n/AFormElementBtnClearI18n";
-export { default as AFiltersI18n } from "./AFilters/i18n/AFiltersI18n";
-export { default as AInputCurrencyI18n } from "./ui/AInputCurrency/i18n/AInputCurrencyI18n";
-export { default as AInputFileI18n } from "./ui/AInputFile/i18n/AInputFileI18n";
-export { default as AInputI18n } from "./ui/AInput/i18n/AInputI18n";
-export { default as AInputNumberI18n } from "./ui/AInputNumber/i18n/AInputNumberI18n";
-export { default as AInputNumberRangeI18n } from "./ui/AInputNumberRange/i18n/AInputNumberRangeI18n";
-export { default as AInputOtpI18n } from "./ui/AInputOtp/i18n/AInputOtpI18n";
-export { default as AInputTagsI18n } from "./ui/AInputTags/i18n/AInputTagsI18n";
-export { default as AComboboxI18n } from "./ui/ACombobox/i18n/AComboboxI18n";
-export { default as ARateI18n } from "./ui/ARate/i18n/ARateI18n";
-export { default as AJsonI18n } from "./ui/AJson/i18n/AJsonI18n";
-export { default as AJsonEditorI18n } from "./ui/AJsonEditor/i18n/AJsonEditorI18n";
-export { default as ALinkCopyI18n } from "./ALinkCopy/i18n/ALinkCopyI18n";
-export { default as ALoadingI18n } from "./ALoading/i18n/ALoadingI18n";
-export { default as AMenu2I18n } from "./AMenu/i18n/AMenu2I18n";
-export { default as AModalI18n } from "./AModal/i18n/AModalI18n";
-export { default as ANavbarI18n } from "./ANavbar/i18n/ANavbarI18n";
-export { default as AMultiselectOrderedI18n } from "./ui/AMultiselectOrdered/i18n/AMultiselectOrderedI18n";
-export { default as APaginationI18n } from "./APagination/i18n/APaginationI18n";
-export { default as APopoverI18n } from "./APopover/i18n/APopoverI18n";
-export { default as ARadioI18n } from "./ui/ARadio/i18n/ARadioI18n";
-export { default as ARequiredI18n } from "./ui/ARequired/i18n/ARequiredI18n";
-export { default as ARouterLinkConfigI18n } from "./ui/ARouterLinkConfig/i18n/ARouterLinkConfigI18n";
-export { default as ASelectI18n } from "./ui/ASelect/i18n/ASelectI18n";
-export { default as ASelectStyleI18n } from "./ui/ASelectStyle/i18n/ASelectStyleI18n";
-export { default as AShowMoreI18n } from "./AShowMore/i18n/AShowMoreI18n";
-export { default as ASkeletonI18n } from "./ASkeleton/i18n/ASkeletonI18n";
-export { default as ASkipLinkI18n } from "./ASkipLink/i18n/ASkipLinkI18n";
-export { default as ATableFormI18n } from "./ATableForm/i18n/ATableFormI18n";
-export { default as ASpinnerI18n } from "./ASpinner/i18n/ASpinnerI18n";
-export { default as ASwitchI18n } from "./ui/ASwitch/i18n/ASwitchI18n";
-export { default as ATableI18n } from "./ATable/i18n/ATableI18n";
-export { default as ATreeI18n } from "./ATree/i18n/ATreeI18n";
-export { default as AVerticalScrollI18n } from "./AVerticalScroll/i18n/AVerticalScrollI18n";
-export { default as AWizardI18n } from "./AWizard/i18n/AWizardI18n";
-export { default as Filters18n } from "./filters/i18n/Filters18n";
-export { default as AValidatedJsonI18n } from "./ui/AValidatedJson/i18n/AValidatedJsonI18n";
-export { default as ASliderI18n } from "./ui/ASlider/i18n/ASliderI18n";
-export { default as AColorPickerI18n } from "./ui/AColorPicker/i18n/AColorPickerI18n";
+// translations (languages are not exported here: use loadI18n() or "aloha-vue/i18n/<language>")
+export { loadI18n } from "./i18n/loadI18n";
 export {
   getTranslatedAttributes,
   getTranslatedText,

@@ -59,6 +59,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      // before "aloha-vue": the subpaths of the package (see exports in package.json)
+      "aloha-vue/i18n/all": path.resolve(docsRoot, "../src/i18n/allLanguages.js"),
+      "aloha-vue/i18n": path.resolve(docsRoot, "../src/i18n/languages"),
       "aloha-vue": path.resolve(docsRoot, "../src/index.js"),
       axios: path.resolve(docsRoot, "node_modules/axios"),
       fecha: path.resolve(docsRoot, "node_modules/fecha"),
