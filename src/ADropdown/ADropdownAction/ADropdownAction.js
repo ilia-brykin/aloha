@@ -1,10 +1,9 @@
 import {
   h,
 } from "vue";
-import {
-  AButton,
-  ALink,
-} from "../../index";
+
+import AButton from "../../AButton/AButton";
+import ALink from "../../ALink/ALink";
 
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 

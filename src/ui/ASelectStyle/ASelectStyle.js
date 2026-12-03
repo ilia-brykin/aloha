@@ -1,17 +1,18 @@
 import {
   h,
 } from "vue";
-import {
-  APlacements,
-  ASelect,
-  getTranslatedText,
-} from "../../index";
+
+import ASelect from "../ASelect/ASelect";
 
 import DataAPI from "./compositionAPI/DataAPI";
 import EventsAPI from "./compositionAPI/EventsAPI";
 import KeyLabelCallbackAPI from "./compositionAPI/KeyLabelCallbackAPI";
 import TypeAPI from "./compositionAPI/TypeAPI";
+import {
+  getTranslatedText,
+} from "../../ATranslation/compositionAPI/UtilsAPI";
 
+import APlacements from "../../const/placements";
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
 import {
   getPropDefault,

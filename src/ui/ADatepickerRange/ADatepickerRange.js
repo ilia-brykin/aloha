@@ -2,26 +2,25 @@ import {
   h,
   onBeforeUnmount,
 } from "vue";
-import {
-  ADatepicker,
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  ALabel,
-  APlacements,
-  UiAPI,
-  UIExcludeRenderAttributesAPI,
-  UiLabelClickEventBusAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import ADatepicker from "../ADatepicker/ADatepicker";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import ALabel from "../ALabel/ALabel";
 
 import FocusAPI from "./compositionAPI/FocusAPI";
 import IdAPI from "./compositionAPI/IdAPI";
 import InputAttributesAPI from "./compositionAPI/InputAttributesAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import ReadonlyAPI from "./compositionAPI/ReadonlyAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiLabelClickEventBusAPI from "../compositionApi/UiLabelClickEventBusAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
+import APlacements from "../../const/placements";
 import UiDependenciesMixinProps from "../mixins/UiDependenciesMixinProps";
 import {
   uniqueId,

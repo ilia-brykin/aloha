@@ -4,35 +4,33 @@ import {
   provide,
   watch,
 } from "vue";
-import {
-  AElement,
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  APlacements,
-  ASelect,
-  ATranslation,
-  UiAPI,
-  UiDataFromServerAPI,
-  UiDataSortAPI,
-  UiDataWatchEmitAPI,
-  UiDataWithKeyIdAndLabelAPI,
-  UIExcludeRenderAttributesAPI,
-  UiLoadingAPI,
-  UiStyleHideAPI,
-  UiTextAfterLabelAPI,
-} from "../../index";
 
+import AElement from "../../AElement/AElement";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
 import AMultiselectOrderedItem from "./AMultiselectOrderedItem/AMultiselectOrderedItem";
+import ASelect from "../ASelect/ASelect";
 import ASelectLabelElement from "../ASelect/ASelectLabelElement/ASelectLabelElement";
+import ATranslation from "../../ATranslation/ATranslation";
 
 import AllAPI from "./compositionAPI/AllAPI";
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 import DataAPI from "./compositionAPI/DataAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import TextsAPI from "./compositionAPI/TextsAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiDataFromServerAPI from "../compositionApi/UiDataFromServerAPI";
+import UiDataSortAPI from "../compositionApi/UiDataSortAPI";
+import UiDataWatchEmitAPI from "../compositionApi/UiDataWatchEmitAPI";
+import UiDataWithKeyIdAndLabelAPI from "../compositionApi/UiDataWithKeyIdAndLabelAPI";
+import UiLoadingAPI from "../compositionApi/UiLoadingAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
+import UiTextAfterLabelAPI from "../compositionApi/UiTextAfterLabelAPI";
 
+import APlacements from "../../const/placements";
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
 import ChevronUp from "../../AIcon/Icons/ChevronUp";
 import Trash from "../../AIcon/Icons/Trash";

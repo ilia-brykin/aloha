@@ -1,6 +1,4 @@
-import {
-  AKeysCode,
-} from "../../../../../index";
+import AKeysCode from "../../../../../const/AKeysCode";
 
 export default function SelectAPI(props, { emit }, {
   isDisabled = () => false,

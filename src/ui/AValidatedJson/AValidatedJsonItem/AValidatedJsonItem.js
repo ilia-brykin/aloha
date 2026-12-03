@@ -1,11 +1,9 @@
 import {
   h,
 } from "vue";
-import {
-  AElement,
-  AFieldset,
-} from "../../../index";
 
+import AElement from "../../../AElement/AElement";
+import AFieldset from "../../AFieldset/AFieldset";
 import AValidatedJsonModalCreateOrUpdate from "../AValidatedJsonModalCreateOrUpdate/AValidatedJsonModalCreateOrUpdate";
 
 import DeleteAPI from "./compositionAPI/DeleteAPI";

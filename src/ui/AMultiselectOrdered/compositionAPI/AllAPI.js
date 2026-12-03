@@ -2,10 +2,10 @@ import {
   computed,
   toRef,
 } from "vue";
+
 import {
   AKeyId,
-} from "../../../index";
-
+} from "../../../const/AKeys";
 import {
   cloneDeep,
   filter,

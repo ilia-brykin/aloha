@@ -5,21 +5,15 @@ import {
   ref,
   Teleport,
 } from "vue";
-import {
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AIcon,
-  ALabel,
-  UiAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
 
 import ADateInputDialog from "./ADateInputDialog/ADateInputDialog";
 import ADateInputTimeList from "./ADateInputTimeList/ADateInputTimeList";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AIcon from "../../AIcon/AIcon";
+import ALabel from "../ALabel/ALabel";
 
 import DialogAPI from "./compositionAPI/DialogAPI";
 import FieldsAPI from "./compositionAPI/FieldsAPI";
@@ -27,6 +21,10 @@ import LocaleAPI from "./compositionAPI/LocaleAPI";
 import PlaceholderAPI from "../../ATranslation/compositionAPI/PlaceholderAPI";
 import PopperContainerAPI from "../../ATooltip/compositionAPI/PopperContainerAPI";
 import TimeListAPI from "./compositionAPI/TimeListAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import {
   getTranslatedText,
 } from "../../ATranslation/compositionAPI/UtilsAPI";

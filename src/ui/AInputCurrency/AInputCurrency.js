@@ -5,25 +5,24 @@ import {
   watch,
   withDirectives,
 } from "vue";
-import {
-  AElement,
-  AErrorsText,
-  AFormElementBtnClear,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AIcon,
-  ALabel,
-  UiAPI,
-  UiClearButtonAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import AElement from "../../AElement/AElement";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormElementBtnClear from "../AFormElementBtnClear/AFormElementBtnClear";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AIcon from "../../AIcon/AIcon";
+import ALabel from "../ALabel/ALabel";
 
 import IncreaseDecreaseAPI from "./compositionAPI/IncreaseDecreaseAPI";
 import InputEventsAPI from "./compositionAPI/InputEventsAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import PlaceholderAPI from "../../ATranslation/compositionAPI/PlaceholderAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiClearButtonAPI from "../compositionApi/UiClearButtonAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import UtilsAPI from "./compositionAPI/UtilsAPI";
 import VerifyAPI from "./compositionAPI/VerifyAPI";
 import WidthAPI from "./compositionAPI/WidthAPI";

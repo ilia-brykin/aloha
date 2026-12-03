@@ -1,17 +1,15 @@
 import {
   h,
 } from "vue";
-import {
-  APlacements,
-  ASelect,
-} from "../../index";
 
+import ASelect from "../ASelect/ASelect";
 import ASelectIconSlot from "./ASelectIconSlot/ASelectIconSlot";
 
 import EventsAPI from "./compositionAPI/EventsAPI";
 import IconsAPI from "./compositionAPI/IconsAPI";
 import TypeAPI from "./compositionAPI/TypeAPI";
 
+import APlacements from "../../const/placements";
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
 import {
   getPropDefault,

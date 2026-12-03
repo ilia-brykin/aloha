@@ -2,9 +2,8 @@ import {
   computed,
   toRef,
 } from "vue";
-import {
-  AFiltersAPI,
-} from "../../../index";
+
+import AFiltersAPI from "../../../compositionAPI/AFiltersAPI";
 
 import {
   isNil,

@@ -1,10 +1,9 @@
 import {
   h,
 } from "vue";
-import {
-  AButton,
-  AForm,
-} from "../../index";
+
+import AButton from "../../AButton/AButton";
+import AForm from "../../ui/AForm/AForm";
 
 import IdAPI from "./compositionAPI/IdAPI";
 import MainFilterAPI from "./compositionAPI/MainFilterAPI";

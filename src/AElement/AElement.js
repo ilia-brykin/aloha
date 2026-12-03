@@ -1,12 +1,10 @@
 import {
   h,
 } from "vue";
-import {
-  AIcon,
-  APlacements,
-  ASpinner,
-  ATranslation,
-} from "../index";
+
+import AIcon from "../AIcon/AIcon";
+import ASpinner from "../ASpinner/ASpinner";
+import ATranslation from "../ATranslation/ATranslation";
 
 import AriaLabelAPI from "../ATranslation/compositionAPI/AriaLabelAPI";
 import AttributesAPI from "./compositionAPI/AttributesAPI";
@@ -26,6 +24,7 @@ import TextAPI from "./compositionAPI/TextAPI";
 import TitleAPI from "./compositionAPI/TitleAPI";
 import UIExcludeRenderAttributesAPI from "../ui/compositionApi/UIExcludeRenderAttributesAPI";
 
+import APlacements from "../const/placements";
 import {
   isInteger,
   isString,

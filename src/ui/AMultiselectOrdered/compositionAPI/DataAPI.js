@@ -1,10 +1,10 @@
 import {
   computed,
 } from "vue";
+
 import {
   AKeyId,
-} from "../../../index";
-
+} from "../../../const/AKeys";
 import {
   filter,
 } from "lodash-es";

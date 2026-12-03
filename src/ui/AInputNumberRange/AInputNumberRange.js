@@ -2,18 +2,13 @@ import {
   h,
   onBeforeUnmount,
 } from "vue";
-import {
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AInputNumber,
-  ALabel,
-  UiAPI,
-  UIExcludeRenderAttributesAPI,
-  UiLabelClickEventBusAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AInputNumber from "../AInputNumber/AInputNumber";
+import ALabel from "../ALabel/ALabel";
 
 import FocusAPI from "./compositionAPI/FocusAPI";
 import IdAPI from "./compositionAPI/IdAPI";
@@ -21,6 +16,10 @@ import InputAttributesAPI from "./compositionAPI/InputAttributesAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import ReadonlyAPI from "./compositionAPI/ReadonlyAPI";
 import TypeAPI from "./compositionAPI/TypeAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiLabelClickEventBusAPI from "../compositionApi/UiLabelClickEventBusAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
 import Types from "./utils/Types";
 import UiDependenciesMixinProps from "../mixins/UiDependenciesMixinProps";

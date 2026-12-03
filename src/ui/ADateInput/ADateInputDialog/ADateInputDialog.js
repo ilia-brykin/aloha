@@ -3,9 +3,8 @@ import {
   onMounted,
   ref,
 } from "vue";
-import {
-  AIcon,
-} from "../../../index";
+
+import AIcon from "../../../AIcon/AIcon";
 
 import FloatingAPI from "../compositionAPI/FloatingAPI";
 import GridAPI from "./compositionAPI/GridAPI";

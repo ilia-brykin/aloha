@@ -8,22 +8,15 @@ import {
   watch,
   withDirectives,
 } from "vue";
-import {
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AIcon,
-  ALabel,
-  APlacements,
-  UiAPI,
-  UIExcludeRenderAttributesAPI,
-  UiInputAutofillAPI,
-  UiStyleHideAPI,
-} from "../../index";
 
 import ADatepickerCalendarPanel from "./ADatepickerCalendarPanel/ADatepickerCalendarPanel";
 import ADatepickerIcon from "./ADatepickerIcon/ADatepickerIcon";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AIcon from "../../AIcon/AIcon";
+import ALabel from "../ALabel/ALabel";
 
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 import EventsAPI from "./compositionAPI/EventsAPI";
@@ -32,11 +25,16 @@ import PlaceholderAPI from "./compositionAPI/PlaceholderAPI";
 import PopoverAPI from "./compositionAPI/PopoverAPI";
 import RefsAPI from "./compositionAPI/RefsAPI";
 import TypeAPI from "./compositionAPI/TypeAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiInputAutofillAPI from "../compositionApi/UiInputAutofillAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import {
   getTranslatedText,
 } from "../../ATranslation/compositionAPI/UtilsAPI";
 
 import AOnHooks from "../../directives/AOnHooks";
+import APlacements from "../../const/placements";
 import Close from "../../AIcon/Icons/Close";
 import UiMixinProps from "../mixins/UiMixinProps";
 import {

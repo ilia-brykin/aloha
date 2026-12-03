@@ -3,19 +3,13 @@ import {
   onBeforeUnmount,
   onMounted,
 } from "vue";
-import {
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  ALabel,
-  UiAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
 
 import AElement from "../../AElement/AElement";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import ALabel from "../ALabel/ALabel";
 
 import AriaAttributesAPI from "./compositionAPI/AriaAttributesAPI";
 import AttributesAPI from "./compositionAPI/AttributesAPI";
@@ -27,6 +21,10 @@ import SliderAPI from "./compositionAPI/SliderAPI";
 import StopsAPI from "./compositionAPI/StopsAPI";
 import StylesAPI from "./compositionAPI/StylesAPI";
 import TitleAPI from "./compositionAPI/TitleAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
 import {
   uniqueId,

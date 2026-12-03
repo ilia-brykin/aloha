@@ -1,17 +1,12 @@
 import {
   h,
 } from "vue";
-import {
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  ALabel,
-  UiAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import ALabel from "../ALabel/ALabel";
 
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 import CharsAPI from "./compositionAPI/CharsAPI";
@@ -20,6 +15,10 @@ import InputAPI from "./compositionAPI/InputAPI";
 import KeyboardAPI from "./compositionAPI/KeyboardAPI";
 import ReadonlyAPI from "./compositionAPI/ReadonlyAPI";
 import SeparatorAPI from "./compositionAPI/SeparatorAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import {
   getTranslatedText,
 } from "../../ATranslation/compositionAPI/UtilsAPI";

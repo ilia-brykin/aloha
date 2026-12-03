@@ -3,11 +3,11 @@ import {
   ref,
   toRef,
 } from "vue";
-import {
-  AKeysCode,
-  setFocusToElement,
-} from "../../../../../index";
 
+import AKeysCode from "../../../../../const/AKeysCode";
+import {
+  setFocusToElement,
+} from "../../../../../utils/utilsDOM";
 import {
   isUndefined,
 } from "lodash-es";

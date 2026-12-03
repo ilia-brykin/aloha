@@ -2,9 +2,8 @@ import {
   computed,
   toRef,
 } from "vue";
-import {
-  AKeysCode,
-} from "../../../../../index";
+
+import AKeysCode from "../../../../../const/AKeysCode";
 
 export default function SelectAPI(props, { emit }, {
   isDisabledLocal = computed(() => false),

@@ -1,20 +1,19 @@
 import {
   h,
 } from "vue";
-import {
-  AElement,
-  AErrorsText,
-  AFormHelpText,
-  AFormReadonly,
-  UiAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import AElement from "../../AElement/AElement";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
 
 import LabelAPI from "./compositionAPI/LabelAPI";
 import ReadonlyAPI from "./compositionAPI/ReadonlyAPI";
 import TrueFalseValueAPI from "./compositionAPI/TrueFalseValueAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
 import {
   uniqueId,

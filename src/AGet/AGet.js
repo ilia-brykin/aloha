@@ -2,11 +2,10 @@ import {
   h,
   withDirectives,
 } from "vue";
-import {
-  AFiltersAPI,
-  ASafeHtml,
-} from "../index";
 
+import AFiltersAPI from "../compositionAPI/AFiltersAPI";
+
+import ASafeHtml from "../directives/ASafeHtml";
 import {
   isDev,
 } from "../utils/isDev";

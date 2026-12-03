@@ -1,9 +1,8 @@
 import {
   h,
 } from "vue";
-import {
-  AElement,
-} from "../../index";
+
+import AElement from "../../AElement/AElement";
 
 import ClearAPI from "./compositionAPI/ClearAPI";
 

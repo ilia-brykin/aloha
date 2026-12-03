@@ -3,15 +3,14 @@ import {
   provide,
   toRef,
 } from "vue";
-import {
-  AFormHelpText,
-  ALabel,
-  ATranslation,
-  UIExcludeRenderAttributesAPI,
-} from "../../index";
+
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import ALabel from "../ALabel/ALabel";
+import ATranslation from "../../ATranslation/ATranslation";
 
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
 
 export default {
   name: "AFormReadonly",

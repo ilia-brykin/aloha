@@ -3,10 +3,9 @@ import {
   onBeforeUnmount,
   watch,
 } from "vue";
-import {
-  AElement,
-  ATranslation,
-} from "../../../index";
+
+import AElement from "../../../AElement/AElement";
+import ATranslation from "../../../ATranslation/ATranslation";
 
 import CloseFilterValueAPI from "./compositionAPI/CloseFilterValueAPI";
 import FilterVisibleAPI from "./compositionAPI/FilterVisibleAPI";

@@ -1,10 +1,8 @@
 import {
   h,
 } from "vue";
-import {
-  AElement,
-} from "../../../index";
 
+import AElement from "../../../AElement/AElement";
 import ASelectLabelElement from "../../ASelect/ASelectLabelElement/ASelectLabelElement";
 
 import AttributesAPI from "./compositionAPI/AttributesAPI";

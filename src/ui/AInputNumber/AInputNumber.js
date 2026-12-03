@@ -5,21 +5,15 @@ import {
   toRef,
   watch,
 } from "vue";
-import {
-  AElement,
-  AErrorsText,
-  AFormElementBtnClear,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AIcon,
-  ALabel,
-  UiAPI,
-  UiClearButtonAPI,
-  UIExcludeRenderAttributesAPI,
-  UiInputAutofillAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import AElement from "../../AElement/AElement";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormElementBtnClear from "../AFormElementBtnClear/AFormElementBtnClear";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AIcon from "../../AIcon/AIcon";
+import ALabel from "../ALabel/ALabel";
 
 import IncreaseDecreaseAPI from "./compositionAPI/IncreaseDecreaseAPI";
 import InputEventsAPI from "./compositionAPI/InputEventsAPI";
@@ -27,6 +21,11 @@ import MinAPI from "./compositionAPI/MinAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import NumberAttributesAPI from "./compositionAPI/NumberAttributesAPI";
 import PlaceholderAPI from "../../ATranslation/compositionAPI/PlaceholderAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiClearButtonAPI from "../compositionApi/UiClearButtonAPI";
+import UiInputAutofillAPI from "../compositionApi/UiInputAutofillAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import VerifyAPI from "./compositionAPI/VerifyAPI";
 import WidthAPI from "./compositionAPI/WidthAPI";
 

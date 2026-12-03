@@ -2,26 +2,19 @@ import {
   h,
   Teleport,
 } from "vue";
-import {
-  AButton,
-  AErrorsText,
-  AFormElementBtnClear,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AIcon,
-  AInput,
-  ALabel,
-  ATranslation,
-  UiAPI,
-  UiClearButtonAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
 
+import AButton from "../../AButton/AButton";
 import AColorPickerSaturation from "./AColorPickerSaturation/AColorPickerSaturation";
 import AColorPickerSlider from "./AColorPickerSlider/AColorPickerSlider";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormElementBtnClear from "../AFormElementBtnClear/AFormElementBtnClear";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AIcon from "../../AIcon/AIcon";
+import AInput from "../AInput/AInput";
+import ALabel from "../ALabel/ALabel";
+import ATranslation from "../../ATranslation/ATranslation";
 
 import ClearAPI from "./compositionAPI/ClearAPI";
 import ColorStateAPI from "./compositionAPI/ColorStateAPI";
@@ -32,6 +25,11 @@ import InputAPI from "./compositionAPI/InputAPI";
 import PopoverAPI from "./compositionAPI/PopoverAPI";
 import PredefineAPI from "./compositionAPI/PredefineAPI";
 import ToggleClassAPI from "./compositionAPI/ToggleClassAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiClearButtonAPI from "../compositionApi/UiClearButtonAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
 import placements from "../../const/placements";
 import {

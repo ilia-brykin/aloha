@@ -3,27 +3,26 @@ import {
   h,
   toRef,
 } from "vue";
-import {
-  AElement,
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AIcon,
-  ALabel,
-  APlacements,
-  ATranslation,
-  UiAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import AElement from "../../AElement/AElement";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AIcon from "../../AIcon/AIcon";
+import ALabel from "../ALabel/ALabel";
+import ATranslation from "../../ATranslation/ATranslation";
 
 import CheckedAPI from "./compositionAPI/CheckedAPI";
 import LabelAPI from "./compositionAPI/LabelAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import OnInputAPI from "./compositionAPI/OnInputAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
+import APlacements from "../../const/placements";
 import {
   uniqueId,
 } from "lodash-es";

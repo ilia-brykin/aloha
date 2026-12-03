@@ -3,10 +3,10 @@ import {
   nextTick,
   toRef,
 } from "vue";
+
 import {
   setFocusToElement,
-} from "../../../index";
-
+} from "../../../utils/utilsDOM";
 import {
   cloneDeep,
   filter,

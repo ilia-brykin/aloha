@@ -3,25 +3,24 @@ import {
   h,
   ref,
 } from "vue";
-import {
-  AErrorsText,
-  AFormElementBtnClear,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  ALabel,
-  ASpinner,
-  UiAPI,
-  UiClearButtonAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormElementBtnClear from "../AFormElementBtnClear/AFormElementBtnClear";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import ALabel from "../ALabel/ALabel";
+import ASpinner from "../../ASpinner/ASpinner";
 
 import ComboboxAPI, {
   TEXTS_SUGGESTIONS_DEFAULT,
 } from "./compositionAPI/ComboboxAPI";
 import PlaceholderAPI from "../../ATranslation/compositionAPI/PlaceholderAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiClearButtonAPI from "../compositionApi/UiClearButtonAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
 import {
   getPropDefault,

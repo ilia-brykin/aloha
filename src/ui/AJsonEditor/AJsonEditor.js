@@ -8,27 +8,25 @@ import {
   ref,
   watch,
 } from "vue";
-import {
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  ALabel,
-  UiAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
 
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
 import AJsonEditorCode from "./AJsonEditorCode/AJsonEditorCode";
 import AJsonEditorErrorSummary from "./AJsonEditorErrorSummary/AJsonEditorErrorSummary";
 import AJsonEditorStatusBar from "./AJsonEditorStatusBar/AJsonEditorStatusBar";
 import AJsonEditorToolbar from "./AJsonEditorToolbar/AJsonEditorToolbar";
 import AJsonEditorTree from "./AJsonEditorTree/AJsonEditorTree";
+import ALabel from "../ALabel/ALabel";
 
 import DocumentAPI from "./compositionAPI/DocumentAPI";
 import ExpandAPI from "./compositionAPI/ExpandAPI";
 import OperationsAPI from "./compositionAPI/OperationsAPI";
 import PluginsAPI from "./compositionAPI/PluginsAPI";
 import SearchAPI from "./compositionAPI/SearchAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import ValidationAPI from "./compositionAPI/ValidationAPI";
 import VariablesAPI from "./compositionAPI/VariablesAPI";
 import {

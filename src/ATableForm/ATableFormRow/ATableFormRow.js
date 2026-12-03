@@ -2,11 +2,9 @@ import {
   h,
   nextTick,
 } from "vue";
-import {
-  AAlert,
-  AErrors,
-} from "../../index";
 
+import AAlert from "../../AAlert/AAlert";
+import AErrors from "../../ui/AErrors/AErrors";
 import ATableFormCell from "../ATableFormCell/ATableFormCell";
 import ATableFormCellAction from "../ATableFormCellAction/ATableFormCellAction";
 import ATableFormCellDnd from "../ATableFormCellDnd/ATableFormCellDnd";

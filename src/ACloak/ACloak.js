@@ -1,10 +1,9 @@
 import {
   h,
 } from "vue";
-import {
-  ASpinner,
-  ATranslation,
-} from "../index";
+
+import ASpinner from "../ASpinner/ASpinner";
+import ATranslation from "../ATranslation/ATranslation";
 
 import ClassAPI from "./compositionAPI/ClassAPI";
 

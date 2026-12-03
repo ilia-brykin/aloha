@@ -2,9 +2,8 @@ import {
   h,
   withDirectives,
 } from "vue";
-import {
-  AIcon,
-} from "../../../index";
+
+import AIcon from "../../../AIcon/AIcon";
 
 import ASafeHtml from "../../../directives/ASafeHtml";
 

@@ -3,22 +3,15 @@ import {
   toRef,
   watch,
 } from "vue";
-import {
-  AButton,
-  AErrorsText,
-  AFormElementBtnClear,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AIcon,
-  ALabel,
-  UiAPI,
-  UiClearButtonAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiInputAutofillAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import AButton from "../../AButton/AButton";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormElementBtnClear from "../AFormElementBtnClear/AFormElementBtnClear";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AIcon from "../../AIcon/AIcon";
+import ALabel from "../ALabel/ALabel";
 
 import ClassAPI from "./compositionAPI/ClassAPI";
 import ColorAPI from "./compositionAPI/ColorAPI";
@@ -28,6 +21,12 @@ import PasswordAPI from "./compositionAPI/PasswordAPI";
 import PlaceholderAPI from "../../ATranslation/compositionAPI/PlaceholderAPI";
 import ReadonlyAPI from "./compositionAPI/ReadonlyAPI";
 import TypeAPI from "./compositionAPI/TypeAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiClearButtonAPI from "../compositionApi/UiClearButtonAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiInputAutofillAPI from "../compositionApi/UiInputAutofillAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
 import {
   isInteger,

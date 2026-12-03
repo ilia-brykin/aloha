@@ -3,11 +3,15 @@ import {
   nextTick,
   toRef,
 } from "vue";
+
+import AConfirmAPI from "../../../../compositionAPI/AConfirmAPI";
+
 import {
-  AConfirmAPI,
   AKeyId,
+} from "../../../../const/AKeys";
+import {
   setFocusToElement,
-} from "../../../../index";
+} from "../../../../utils/utilsDOM";
 
 export default function DeleteAPI(props, { emit }) {
   const elementLabel = toRef(props, "elementLabel");

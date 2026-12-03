@@ -1,18 +1,12 @@
 import {
   h,
 } from "vue";
-import {
-  AElement,
-  AErrorsText,
-  AFieldset,
-  AKeyId,
-  AOneCheckbox,
-  ATranslation,
-  UiAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
 
+import AElement from "../../AElement/AElement";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFieldset from "../AFieldset/AFieldset";
+import AOneCheckbox from "../AOneCheckbox/AOneCheckbox";
+import ATranslation from "../../ATranslation/ATranslation";
 import AValidatedJsonItem from "./AValidatedJsonItem/AValidatedJsonItem";
 import AValidatedJsonModalCreateOrUpdate from "./AValidatedJsonModalCreateOrUpdate/AValidatedJsonModalCreateOrUpdate";
 
@@ -24,8 +18,14 @@ import ListModeAPI from "./compositionAPI/ListModeAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import SingleModeAPI from "./compositionAPI/SingleModeAPI";
 import TranslateAPI from "./compositionAPI/TranslateAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
 import UiDependenciesMixinProps from "../mixins/UiDependenciesMixinProps";
+import {
+  AKeyId,
+} from "../../const/AKeys";
 import {
   uniqueId,
 } from "lodash-es";

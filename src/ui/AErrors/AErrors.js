@@ -3,12 +3,10 @@ import {
   onMounted,
   watch,
 } from "vue";
-import {
-  AAlert,
-  ATranslation,
-} from "../../index";
 
+import AAlert from "../../AAlert/AAlert";
 import AErrorsElement from "./AErrorsElement/AErrorsElement";
+import ATranslation from "../../ATranslation/ATranslation";
 
 import CloseAPI from "./compositionAPI/CloseAPI";
 import ErrorsAPI from "./compositionAPI/ErrorsAPI";

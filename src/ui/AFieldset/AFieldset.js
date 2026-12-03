@@ -4,31 +4,33 @@ import {
   resolveComponent,
   toRef,
 } from "vue";
-import {
-  AElement,
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormPluginOptions,
-  AFormReadonly,
-  AGroup,
-  AUiTypes_typesContainer,
-  UiAPI,
-  UiCollapseAPI,
-  UIExcludeRenderAttributesAPI,
-  UiModelDependenciesProvideAPI,
-  UiStyleHideAPI,
-  UiTextAfterLabelAPI,
-} from "../../index";
+
+import AElement from "../../AElement/AElement";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AGroup from "../AGroup/AGroup";
 
 import AttributesAPI from "../ACheckbox/compositionAPI/AttributesAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import ReadonlyAPI from "./compositionAPI/ReadonlyAPI";
-import {
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI, {
   getHtmlId,
 } from "../compositionApi/UiAPI";
+import UiCollapseAPI from "../compositionApi/UiCollapseAPI";
+import UiModelDependenciesProvideAPI from "../compositionApi/UiModelDependenciesProvideAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
+import UiTextAfterLabelAPI from "../compositionApi/UiTextAfterLabelAPI";
 
 import AUiComponents from "../AUiComponents";
+import {
+  AFormPluginOptions,
+} from "../../plugins/AFormPlugin";
+import {
+  typesContainer as AUiTypes_typesContainer,
+} from "../const/AUiTypes";
 import {
   cloneDeep,
   get,

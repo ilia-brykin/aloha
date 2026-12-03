@@ -3,10 +3,12 @@ import {
   nextTick,
   toRef,
 } from "vue";
+
+import AConfirmAPI from "../../../compositionAPI/AConfirmAPI";
+
 import {
-  AConfirmAPI,
   setFocusToElement,
-} from "../../../index";
+} from "../../../utils/utilsDOM";
 
 export default function DeleteAPI(props, {
   idBtnDelete = computed(() => ""),

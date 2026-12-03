@@ -3,9 +3,8 @@ import {
   h,
   toRef,
 } from "vue";
-import {
-  ATranslation,
-} from "../../index";
+
+import ATranslation from "../../ATranslation/ATranslation";
 
 import {
   isString,

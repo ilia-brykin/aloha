@@ -4,19 +4,25 @@ import {
   ref,
   toRef,
 } from "vue";
+
 import {
-  AKeyId,
-  AKeyLabel,
-  AKeyLabelSearch,
   extractTextFromHtml,
-  getTranslatedText,
   isArrayOfArrays,
+} from "../../utils/utils";
+
+import {
+  getTranslatedText,
   isPlaceholderTranslate,
-} from "../../index";
+} from "../../ATranslation/compositionAPI/UtilsAPI";
 
 import {
   AIsDataPreparedInjection,
 } from "../const/UiInjectionKeys";
+import {
+  AKeyId,
+  AKeyLabel,
+  AKeyLabelSearch,
+} from "../../const/AKeys";
 import {
   cloneDeep,
   forEach,

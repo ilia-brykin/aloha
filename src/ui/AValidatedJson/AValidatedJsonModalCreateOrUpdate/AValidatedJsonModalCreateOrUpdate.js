@@ -1,9 +1,8 @@
 import {
   h,
 } from "vue";
-import {
-  AModalForm,
-} from "../../../index";
+
+import AModalForm from "../../../AModalForm/AModalForm";
 
 import DataFormAPI from "./composiitionAPI/DataFormAPI";
 import DisabledAPI from "./composiitionAPI/DisabledAPI";

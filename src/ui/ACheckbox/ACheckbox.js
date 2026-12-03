@@ -3,37 +3,35 @@ import {
   h,
   watch,
 } from "vue";
-import {
-  ACheckboxRadioGroups,
-  ACloak,
-  AElement,
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AInput,
-  ATranslation,
-  UiAPI,
-  UiCollapseAPI,
-  UiDataFromServerAPI,
-  UIDataGroupAPI,
-  UiDataSortAPI,
-  UiDataWatchEmitAPI,
-  UiDataWithKeyIdAndLabelAPI,
-  UIExcludeRenderAttributesAPI,
-  UiLoadingAPI,
-  UiSearchAPI,
-  UiStyleHideAPI,
-  UiTextAfterLabelAPI,
-} from "../../index";
 
 import ACheckboxItem from "./ACheckboxItem/ACheckboxItem";
 import ACheckboxLegend from "./ACheckboxLegend/ACheckboxLegend";
+import ACheckboxRadioGroups from "../ACheckboxRadioGroups/ACheckboxRadioGroups";
+import ACloak from "../../ACloak/ACloak";
+import AElement from "../../AElement/AElement";
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AInput from "../AInput/AInput";
+import ATranslation from "../../ATranslation/ATranslation";
 
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 import ChangeAPI from "./compositionAPI/ChangeAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import SelectAllAPI from "./compositionAPI/SelectAllAPI";
+import UIDataGroupAPI from "../compositionApi/UIDataGroupAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiCollapseAPI from "../compositionApi/UiCollapseAPI";
+import UiDataFromServerAPI from "../compositionApi/UiDataFromServerAPI";
+import UiDataSortAPI from "../compositionApi/UiDataSortAPI";
+import UiDataWatchEmitAPI from "../compositionApi/UiDataWatchEmitAPI";
+import UiDataWithKeyIdAndLabelAPI from "../compositionApi/UiDataWithKeyIdAndLabelAPI";
+import UiLoadingAPI from "../compositionApi/UiLoadingAPI";
+import UiSearchAPI from "../compositionApi/UiSearchAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
+import UiTextAfterLabelAPI from "../compositionApi/UiTextAfterLabelAPI";
 
 import {
   uniqueId,

@@ -27,7 +27,8 @@ const ENTRY = {
 export default defineConfig({
   build: {
     outDir: "dist/i18n",
-    emptyOutDir: true,
+    // dist/i18n also has the modules of src/i18n from vite.lib.config.mjs (loadI18n etc.): do not clean
+    emptyOutDir: false,
     lib: {
       entry: ENTRY,
       formats: ["es"],

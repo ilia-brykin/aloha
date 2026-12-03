@@ -1,11 +1,10 @@
 import {
   h,
 } from "vue";
-import {
-  AButton,
-  AIcon,
-  ATranslation,
-} from "../index";
+
+import AButton from "../AButton/AButton";
+import AIcon from "../AIcon/AIcon";
+import ATranslation from "../ATranslation/ATranslation";
 
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 import ClassAPI from "./compositionAPI/ClassAPI";

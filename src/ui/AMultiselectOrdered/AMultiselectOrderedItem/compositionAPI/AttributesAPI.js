@@ -2,10 +2,11 @@ import {
   computed,
   toRef,
 } from "vue";
+
 import {
   getTranslatedText,
   getTranslationAttributes,
-} from "../../../../index";
+} from "../../../../ATranslation/compositionAPI/UtilsAPI";
 
 export default function AttributesAPI(props) {
   const btnGroupAriaLabel = toRef(props, "btnGroupAriaLabel");

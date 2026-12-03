@@ -2,11 +2,9 @@ import {
   h,
   resolveComponent,
 } from "vue";
-import {
-  ATranslation,
-} from "../index";
 
 import ADropdownAction from "./ADropdownAction/ADropdownAction";
+import ATranslation from "../ATranslation/ATranslation";
 
 export default {
   name: "ADropdownGroup",

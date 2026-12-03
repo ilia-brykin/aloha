@@ -5,14 +5,12 @@ import {
   ref,
   toRef,
 } from "vue";
-import {
-  AFormLabelDescription,
-  AFormReadonly,
-} from "../../index";
 
 import AButton from "../../AButton/AButton";
 import AErrorsText from "../AErrorsText/AErrorsText";
 import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
 import AIcon from "../../AIcon/AIcon";
 import ALabel from "../ALabel/ALabel";
 import AProgress from "../../AProgress/AProgress";

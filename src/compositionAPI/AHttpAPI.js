@@ -2,7 +2,6 @@ import {
   ref,
 } from "vue";
 
-import axios from "axios";
 import {
   forEach,
   isArray,
@@ -15,7 +14,10 @@ import {
 
 
 const BASE_URL = ref("/api/");
-const API = ref(axios.create());
+// The axios instance (a callable). It is created at the first request, so axios is loaded only when a request is sent.
+const API = ref(null);
+let axiosCreateOptionsSaved = {};
+let axiosPromise;
 const API_SAVED = ref({});
 const ERROR_CALLBACKS = ref({});
 const HEADER_PARAMS = ref({});
@@ -26,8 +28,22 @@ export const API_CONFIG = ref({
   setUrlForArray: setUrlForArray,
 });
 
-export function create({ axiosCreateOptions = {} }) {
-  API.value = axios.create(axiosCreateOptions);
+export function create({ axiosCreateOptions = {} } = {}) {
+  axiosCreateOptionsSaved = axiosCreateOptions;
+  API.value = null;
+}
+
+function getClient() {
+  if (API.value) {
+    return Promise.resolve(API.value);
+  }
+  axiosPromise = axiosPromise || import("axios").then(module => module.default);
+  return axiosPromise.then(axios => {
+    if (!API.value) {
+      API.value = axios.create(axiosCreateOptionsSaved);
+    }
+    return API.value;
+  });
 }
 
 export function setBaseUrl({ baseUrl = "" }) {
@@ -375,14 +391,14 @@ export function callHttpRequestAndCheckSavedApi({
     const signal = getAbortGroupSignal({ abortGroup, abortable });
     setAbortGroupPendingCurrent({ abortGroup, abortable });
 
-    API.value({
+    getClient().then(client => client({
       method: methodHttp,
       url: urlFull,
       data,
       headers: HEADER_PARAMS_LOCAL,
       responseType,
       signal,
-    }).then(
+    })).then(
       response => {
         if (fullResponse) {
           return resolve(response);

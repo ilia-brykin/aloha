@@ -8,13 +8,9 @@ import {
   toRef,
   withDirectives,
 } from "vue";
-import {
-  AElement,
-  AIcon,
-  AOnHooks,
-  APlacements,
-  focusableSelector,
-} from "../index";
+
+import AElement from "../AElement/AElement";
+import AIcon from "../AIcon/AIcon";
 
 import APopupAPI from "../compositionAPI/APopupAPI";
 import ActionsAPI from "./compositionAPI/ActionsAPI";
@@ -28,6 +24,11 @@ import RefsAPI from "./compositionAPI/RefsAPI";
 import ToggleAPI from "./compositionAPI/ToggleAPI";
 
 import ADropdownGroup from "./ADropdownGroup";
+import AOnHooks from "../directives/AOnHooks";
+import APlacements from "../const/placements";
+import {
+  focusableSelector,
+} from "../const/AFocusableElements";
 import {
   difference,
   uniqueId,

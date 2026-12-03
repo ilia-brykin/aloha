@@ -1,10 +1,9 @@
 import {
   h,
 } from "vue";
-import {
-  AAlert,
-  AModalForm,
-} from "../../index";
+
+import AAlert from "../../AAlert/AAlert";
+import AModalForm from "../../AModalForm/AModalForm";
 
 import DataFormAPI from "./compositionAPI/DataFormAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";

@@ -1,19 +1,13 @@
 import {
   h,
 } from "vue";
-import {
-  AErrorsText,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  ALabel,
-  UiAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
 
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
 import AIcon from "../../AIcon/AIcon";
+import ALabel from "../ALabel/ALabel";
 import ATranslation from "../../ATranslation/ATranslation";
 
 import DeprecatedAPI from "./compositionAPI/DeprecatedAPI";
@@ -22,6 +16,10 @@ import LevelAPI from "./compositionAPI/LevelAPI";
 import ModelAPI from "./compositionAPI/ModelAPI";
 import PointerAPI from "./compositionAPI/PointerAPI";
 import TextAPI from "./compositionAPI/TextAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import {
   getTranslatedText,
 } from "../../ATranslation/compositionAPI/UtilsAPI";

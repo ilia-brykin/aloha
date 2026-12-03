@@ -5,20 +5,15 @@ import {
   shallowRef,
   watch,
 } from "vue";
-import {
-  AErrorsText,
-  AFormElementBtnClear,
-  AFormHelpText,
-  AFormLabelDescription,
-  AFormReadonly,
-  AIcon,
-  ALabel,
-  ASpinner,
-  UiAPI,
-  UiDisabledAPI,
-  UIExcludeRenderAttributesAPI,
-  UiStyleHideAPI,
-} from "../../index";
+
+import AErrorsText from "../AErrorsText/AErrorsText";
+import AFormElementBtnClear from "../AFormElementBtnClear/AFormElementBtnClear";
+import AFormHelpText from "../AFormHelpText/AFormHelpText";
+import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescription";
+import AFormReadonly from "../AFormReadonly/AFormReadonly";
+import AIcon from "../../AIcon/AIcon";
+import ALabel from "../ALabel/ALabel";
+import ASpinner from "../../ASpinner/ASpinner";
 
 import AHttpAPI from "../../compositionAPI/AHttpAPI";
 import ComboboxAPI, {
@@ -26,6 +21,10 @@ import ComboboxAPI, {
 } from "../ACombobox/compositionAPI/ComboboxAPI";
 import PlaceholderAPI from "../../ATranslation/compositionAPI/PlaceholderAPI";
 import TagsAPI from "./compositionAPI/TagsAPI";
+import UIExcludeRenderAttributesAPI from "../compositionApi/UIExcludeRenderAttributesAPI";
+import UiAPI from "../compositionApi/UiAPI";
+import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
+import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import UiUrlAPI from "../compositionApi/UiUrlAPI";
 
 import Close from "../../AIcon/Icons/Close";

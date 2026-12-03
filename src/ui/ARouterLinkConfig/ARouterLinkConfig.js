@@ -1,16 +1,15 @@
 import {
   h,
 } from "vue";
-import {
-  AFieldset,
-  ASelect,
-  UiAPI,
-} from "../../index";
+
+import AFieldset from "../AFieldset/AFieldset";
+import ASelect from "../ASelect/ASelect";
 
 import DataFormAPI from "./compositionAPI/DataFormAPI";
 import ModelLocalAPI from "./compositionAPI/ModelLocalAPI";
 import ParamAPI from "./compositionAPI/ParamAPI";
 import RouteAPI from "./compositionAPI/RouteAPI";
+import UiAPI from "../compositionApi/UiAPI";
 
 import UiDependenciesMixinProps from "../mixins/UiDependenciesMixinProps";
 import {

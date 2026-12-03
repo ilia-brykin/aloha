@@ -1,10 +1,9 @@
 import {
   h,
 } from "vue";
-import {
-  AElement,
-  ATranslation,
-} from "../index";
+
+import AElement from "../AElement/AElement";
+import ATranslation from "../ATranslation/ATranslation";
 
 import BtnAttributesAPI from "./compositionAPI/BtnAttributesAPI";
 import IsOpenAPI from "./compositionAPI/IsOpenAPI";
