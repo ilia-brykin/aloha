@@ -2,6 +2,52 @@
 
 A component based on **ASelect** that allows selecting one or multiple icons available in the system. Supports search, grouping, display customization, and icon management.
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-select-icon
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select-icon
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select-icon
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Basic usage
 
 *props: `model-value`, `type`*
@@ -352,6 +398,8 @@ export default {
 
 | name | type | default | required | description |
 | --- | --- | --- | --- | --- |
+| hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
+| hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
 | always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
 | button-class | String |  |  | Additional CSS class of the button that opens the list. |
 | button-class-default | String / Object | a_form_control a_select_toggle |  | Default CSS classes of the button that opens the list. Replace them to change the look completely. |

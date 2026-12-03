@@ -11,6 +11,52 @@ Accessibility:
 
 Keyboard on the values: ArrowLeft at the start of the field goes to the values, the arrows go between them, Home / End to the first / last one, Delete or Backspace removes the value and the focus stays on the values, ArrowRight after the last one goes back to the field. With data or url the field is a combobox like **ACombobox** (`role="combobox"`, the suggestions in a listbox). "+N" (max-visible-tags) has aria-expanded, its name contains the visible text. The counter of max-tags is read with the field.
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-input-tags
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-tags
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-tags
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Basic usage
 
 Type a value and press Enter or a comma. The text that is still in the field is added when the field loses the focus.
@@ -385,6 +431,8 @@ export default {
 | filter-callback | Function |  |  | Own filter of the local data: **({ item, label, search }) => boolean**. |
 | filter-mode | String | "contains" |  | contains: the text in any place, startsWith: only at the start. |
 | help-text | String |  |  | Help text displayed below the component. Provides the user with additional information or instruction. |
+| hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
+| hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
 | html-id | String |  |  | Sets the **HTML ID** of the element. Can be used to uniquely identify the component on the page. |
 | icon-append | String |  |  | Icon at the end of the field, a name of AIconPlugin. |
 | icon-prepend | String |  |  | Specifies the icon that will be displayed before the input field. This icon can be used to enhance the visual perception or indicate the type of input data. |

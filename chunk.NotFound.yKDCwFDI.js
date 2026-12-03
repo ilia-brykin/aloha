@@ -1,1 +1,0 @@
-import{Wt as e,an as t}from"./chunk.vendor.BCS40aN7.js";import{t as n}from"./chunk._plugin-vue_export-helper.BDNMzG2s.js";var r={};function i(n,r){return t(),e(`div`,null,`NOT FOUND`)}var a=n(r,[[`render`,i]]);export{a as default};

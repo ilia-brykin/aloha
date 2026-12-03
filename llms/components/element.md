@@ -2,6 +2,43 @@
 
 The **AElement** component is a universal element with advanced configuration through props, allowing customization of accessibility, classes, IDs, loading state, and other parameters. It supports styling, text, icons, and event handling such as click, making it a powerful tool for building interfaces.
 
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-element
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+  type="button"
+/>
+<a-element
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+  type="button"
+/>
+<a-element
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+  type="button"
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Basic usage
 
 There are several types you can use with the element: **button**, **link**, **text**, **submit**, and **reset**.
@@ -1886,6 +1923,7 @@ export default {
 
 | name | type | default | required | description |
 | --- | --- | --- | --- | --- |
+| hide-without-translation | Boolean | false |  | When true, omits the whole component if a supplied translation key for its managed content is missing, null or empty. Literal content and translated 0 remain visible. Default: false. |
 | always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
 | aria-disabled | Boolean |  |  | Determines whether the element is inactive. If set to **true**, the element will appear as inactive, and the "**aria-disabled**" accessibility attribute will be added. |
 | aria-label | String / Number / Object |  |  | Defines the **ARIA** label for the element. You can use a string, number, or object as the value to set the desired label. |

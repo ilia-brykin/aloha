@@ -13,6 +13,52 @@ Accessibility:
 - Week numbers are row headers, two months are two grids with the name of the month. The period under the mouse is only a visual help; the chosen dates are said by the buttons and the fields. The button "Today" is disabled when today cannot be chosen.
 - The list of times is a `role="listbox"` with the focus on the list and the active option in aria-activedescendant; the arrows skip disabled times, Escape closes it. The inline calendar is a `role="group"` and does not take the focus; after a click a live region says the chosen start and period. With `in-body` the popups are in a container that stays usable in a modal.
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-date-input
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-date-input
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-date-input
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Basic usage
 
 Type a date, e.g. `17.5.90`, and leave the field, or choose it in the calendar. The text is shown in the full format afterwards.
@@ -863,6 +909,8 @@ export default {
 | extra | Object |  |  | Variables for translations. |
 | first-day-of-week | Number |  |  | First day of the week in the calendar: 0 Sunday, 1 Monday. By default from the language (en-US Sunday, de Monday). |
 | help-text | String |  |  | Help text displayed below the component. Provides the user with additional information or instruction. |
+| hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
+| hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
 | html-id | String |  |  | Sets the **HTML ID** of the element. Can be used to uniquely identify the component on the page. |
 | id | String / Number | uniqueId("a_date_input_") |  | The identifier of the component, which can be used to track or refer to the component in the code. |
 | id-prefix | String |  |  | Prefix for the component's **ID**. Used to create a unique identifier based on the specified prefix. |

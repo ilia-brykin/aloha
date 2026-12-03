@@ -2,6 +2,43 @@
 
 Displays important alert messages.
 
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-alert
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+  :is-visible="true"
+/>
+<a-alert
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+  :is-visible="true"
+/>
+<a-alert
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+  :is-visible="true"
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Basic usage
 
 *props: `is-visible`*
@@ -619,6 +656,7 @@ export default {
 
 | name | type | default | required | description |
 | --- | --- | --- | --- | --- |
+| hide-without-translation | Boolean | false |  | When true, omits the whole component if a supplied translation key for its managed content is missing, null or empty. Literal content and translated 0 remain visible. Default: false. |
 | alert-class | String / Object |  |  | Additional CSS class |
 | alert-content-class | String / Object |  |  | Additional CSS class for content |
 | always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
