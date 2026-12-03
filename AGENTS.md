@@ -262,7 +262,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
   - [filterBoolean](llms/functions/filter-boolean.md) — The function **filterBoolean** is used to convert a **boolean value** into translated text.
   - [filterCapitalize](llms/functions/filter-capitalize.md) — Converts the first character of string to upper case and the remaining to lower case.
   - [filterCurrency](llms/functions/filter-currency.md) — The function **filterCurrency** is a specialized extension of the [**filterFloat**](llms/functions/filter-float.md) function and serves to format numeric values as currency.
-  - [filterDate](llms/functions/filter-date.md) — The function **filterDate** uses the [moment.js](https://momentjs.com/docs/#/displaying/format/) library to format dates and times.
+  - [filterDate](llms/functions/filter-date.md) — The function **filterDate** formats dates and times without an external library.
   - [filterDateRelative](llms/functions/filter-date-relative.md) — The function **filterDateRelative** formats a date relative to now, e.g.
   - [filterDefaultForEmpty](llms/functions/filter-default-for-empty.md) — The function **filterDefaultForEmpty** is used to check a value and return a default value if the checked value is considered empty.
   - [filterDuration](llms/functions/filter-duration.md) — The function **filterDuration** formats a duration, e.g.

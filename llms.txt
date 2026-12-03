@@ -131,7 +131,7 @@ Start with [AGENTS.md](https://ilia-brykin.github.io/aloha/AGENTS.md): setup in 
 - [Filters: filterBoolean](https://ilia-brykin.github.io/aloha/llms/functions/filter-boolean.md): The function **filterBoolean** is used to convert a **boolean value** into translated text.
 - [Filters: filterCapitalize](https://ilia-brykin.github.io/aloha/llms/functions/filter-capitalize.md): Converts the first character of string to upper case and the remaining to lower case.
 - [Filters: filterCurrency](https://ilia-brykin.github.io/aloha/llms/functions/filter-currency.md): The function **filterCurrency** is a specialized extension of the **filterFloat** function and serves to format numeric values as currency.
-- [Filters: filterDate](https://ilia-brykin.github.io/aloha/llms/functions/filter-date.md): The function **filterDate** uses the moment.js library to format dates and times.
+- [Filters: filterDate](https://ilia-brykin.github.io/aloha/llms/functions/filter-date.md): The function **filterDate** formats dates and times without an external library.
 - [Filters: filterDateRelative](https://ilia-brykin.github.io/aloha/llms/functions/filter-date-relative.md): The function **filterDateRelative** formats a date relative to now, e.g.
 - [Filters: filterDefaultForEmpty](https://ilia-brykin.github.io/aloha/llms/functions/filter-default-for-empty.md): The function **filterDefaultForEmpty** is used to check a value and return a default value if the checked value is considered empty.
 - [Filters: filterDuration](https://ilia-brykin.github.io/aloha/llms/functions/filter-duration.md): The function **filterDuration** formats a duration, e.g.
