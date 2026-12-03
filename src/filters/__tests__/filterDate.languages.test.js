@@ -169,7 +169,7 @@ describe("filterDate: input", () => {
   it("a string with an offset is shown in the local time", () => {
     const TEXT = "2026-12-03T10:05:00Z";
     expect(filterDate(TEXT, { format: "datetime" })).toBe(
-      `${ String(new Date(TEXT).getDate()).padStart(2, "0") }.12.2026 ${ String(new Date(TEXT).getHours()).padStart(2, "0") }:05`,
+      `${ String(new Date(TEXT).getDate()).padStart(2, "0") }.12.2026 ${ String(new Date(TEXT).getHours()).padStart(2, "0") }:${ String(new Date(TEXT).getMinutes()).padStart(2, "0") }`,
     );
   });
 

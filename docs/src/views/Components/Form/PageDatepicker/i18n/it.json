@@ -65,5 +65,6 @@
   "_PAGE_DATEPICKER_LBL_INPUT_2_": "Campo 2",
   "_PAGE_DATEPICKER_LBL_INPUT_3_": "Campo 3",
   "_PAGE_DATEPICKER_LBL_INPUT_4_": "Campo 4",
-  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha"
+  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha",
+  "_A_DATEPICKER_PROPS_LOCALE_": "La lingua dei nomi dei mesi e dei giorni, ad es. \"de\". Predefinito: la lingua corrente della libreria."
 }

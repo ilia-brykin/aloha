@@ -14,6 +14,11 @@ import {
   parseDate,
   parseTime,
 } from "../utils";
+import {
+  useLanguage,
+} from "../../../utils/__tests__/utilsDate.helpers";
+
+useLanguage("en");
 
 describe("ADatepicker utils: formatDate", () => {
   it.each([

@@ -7,19 +7,21 @@ import {
   getTranslatedText,
 } from "../../ATranslation/compositionAPI/UtilsAPI";
 
-export default function TextsAPI() {
+export default function TextsAPI(props = {}) {
   const { language } = ATranslationAPI();
+  // the language of the prop locale, else the language of the library
+  const localeLocal = computed(() => props.locale || language.value);
 
   const formatDay = computed(() => {
-    return new Intl.DateTimeFormat(language.value || undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return new Intl.DateTimeFormat(localeLocal.value || undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   });
 
   const formatDate = computed(() => {
-    return new Intl.DateTimeFormat(language.value || undefined, { day: "numeric", month: "short" });
+    return new Intl.DateTimeFormat(localeLocal.value || undefined, { day: "numeric", month: "short" });
   });
 
   const formatTime = computed(() => {
-    return new Intl.DateTimeFormat(language.value || undefined, { hour: "2-digit", minute: "2-digit" });
+    return new Intl.DateTimeFormat(localeLocal.value || undefined, { hour: "2-digit", minute: "2-digit" });
   });
 
   const getEventTimeText = event => {
@@ -79,7 +81,7 @@ export default function TextsAPI() {
   };
 
   const formatAgendaDay = computed(() => {
-    return new Intl.DateTimeFormat(language.value || undefined, { weekday: "short", day: "numeric", month: "short" });
+    return new Intl.DateTimeFormat(localeLocal.value || undefined, { weekday: "short", day: "numeric", month: "short" });
   });
 
   // Agenda: the day of a group

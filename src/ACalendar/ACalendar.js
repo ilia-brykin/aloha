@@ -59,6 +59,12 @@ export default {
       required: false,
       default: () => [],
     },
+    // the language of the names of the months and of the days; the language of the library by default
+    locale: {
+      type: String,
+      required: false,
+      default: undefined,
+    },
     firstDayOfWeek: {
       type: Number,
       required: false,
@@ -377,7 +383,7 @@ export default {
       getHourText,
       getMoreText,
       getText,
-    } = TextsAPI();
+    } = TextsAPI(props);
 
     const {
       downloadIcs,

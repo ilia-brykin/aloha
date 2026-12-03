@@ -90,6 +90,12 @@ export default {
       type: Boolean,
       default: false,
     },
+    // the language of the names of the months and of the days; the language of the library by default
+    locale: {
+      type: String,
+      required: false,
+      default: undefined,
+    },
     editable: {
       type: Boolean,
       default: () => getPropDefault("ADatepicker", "editable", true),
@@ -722,6 +728,7 @@ export default {
                     id: this.idForPanel,
                     currentLanguage: this.currentLanguage,
                     dateFormat: this.innerDateFormat,
+                    locale: this.locale,
                     firstDayOfWeek: this.firstDayOfWeek,
                     focusStartDate: this.focusStartDate,
                     index: -1,
@@ -745,6 +752,7 @@ export default {
                       id: this.idsForPanelRange[0],
                       currentLanguage: this.currentLanguage,
                       dateFormat: this.innerDateFormat,
+                      locale: this.locale,
                       endAt: this.currentValue[1],
                       firstDayOfWeek: this.firstDayOfWeek,
                       focusStartDate: this.focusStartDate,
@@ -768,6 +776,7 @@ export default {
                       id: this.idsForPanelRange[1],
                       currentLanguage: this.currentLanguage,
                       dateFormat: this.innerDateFormat,
+                      locale: this.locale,
                       endAt: null,
                       firstDayOfWeek: this.firstDayOfWeek,
                       index: 1,

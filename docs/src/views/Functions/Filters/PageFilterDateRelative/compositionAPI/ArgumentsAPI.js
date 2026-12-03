@@ -17,6 +17,13 @@ export default function ArgumentsAPI() {
       text: "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_NOW_",
     },
     {
+      value: "[locale]",
+      types: [
+        "String",
+      ],
+      text: "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_LOCALE_",
+    },
+    {
       value: "[numeric=\"auto\"]",
       types: [
         "String",

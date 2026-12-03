@@ -135,5 +135,6 @@
   "_A_CALENDAR_EXPOSES_GO_TO_NEXT_MONTH_": "Isto kao <code>goToNext</code> (naziv iz prve verzije).",
   "_A_CALENDAR_EXPOSES_GO_TO_PREVIOUS_": "Prikazuje prethodni mjesec, tjedan ili dan.",
   "_A_CALENDAR_EXPOSES_GO_TO_PREVIOUS_MONTH_": "Isto kao <code>goToPrevious</code> (naziv iz prve verzije).",
-  "_A_CALENDAR_EXPOSES_GO_TO_TODAY_": "Prikazuje trenutačni mjesec."
+  "_A_CALENDAR_EXPOSES_GO_TO_TODAY_": "Prikazuje trenutačni mjesec.",
+  "_A_CALENDAR_PROPS_LOCALE_": "Jezik naziva mjeseci i dana, npr. \"de\". Zadano: trenutni jezik biblioteke."
 }

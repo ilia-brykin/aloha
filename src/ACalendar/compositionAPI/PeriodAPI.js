@@ -29,6 +29,8 @@ export default function PeriodAPI(props, { emit }) {
   const workWeekDays = toRef(props, "workWeekDays");
 
   const { language } = ATranslationAPI();
+  // the language of the prop locale, else the language of the library
+  const localeLocal = computed(() => props.locale || language.value);
 
   const modelValueKey = computed(() => toDayKey(modelValue.value));
 
@@ -131,21 +133,21 @@ export default function PeriodAPI(props, { emit }) {
 
   const title = computed(() => {
     if (viewLocal.value === "day") {
-      return new Intl.DateTimeFormat(language.value || undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+      return new Intl.DateTimeFormat(localeLocal.value || undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
         .format(timeGridDays.value[0].date);
     }
     if (viewLocal.value === "week" || viewLocal.value === "workweek") {
       const DAYS = timeGridDays.value;
-      const FORMAT = new Intl.DateTimeFormat(language.value || undefined, { day: "numeric", month: "long", year: "numeric" });
+      const FORMAT = new Intl.DateTimeFormat(localeLocal.value || undefined, { day: "numeric", month: "long", year: "numeric" });
       return FORMAT.formatRange(DAYS[0].date, DAYS[DAYS.length - 1].date);
     }
-    return new Intl.DateTimeFormat(language.value || undefined, { month: "long", year: "numeric" })
+    return new Intl.DateTimeFormat(localeLocal.value || undefined, { month: "long", year: "numeric" })
       .format(toDate(viewDate.value));
   });
 
   const weekdays = computed(() => {
-    const FORMAT_SHORT = new Intl.DateTimeFormat(language.value || undefined, { weekday: "short" });
-    const FORMAT_LONG = new Intl.DateTimeFormat(language.value || undefined, { weekday: "long" });
+    const FORMAT_SHORT = new Intl.DateTimeFormat(localeLocal.value || undefined, { weekday: "short" });
+    const FORMAT_LONG = new Intl.DateTimeFormat(localeLocal.value || undefined, { weekday: "long" });
     return weekDays.value.map(day => ({
       short: FORMAT_SHORT.format(day.date),
       long: FORMAT_LONG.format(day.date),
@@ -154,7 +156,7 @@ export default function PeriodAPI(props, { emit }) {
   });
 
   const timeGridWeekdays = computed(() => {
-    const FORMAT = new Intl.DateTimeFormat(language.value || undefined, { weekday: viewLocal.value === "day" ? "long" : "short" });
+    const FORMAT = new Intl.DateTimeFormat(localeLocal.value || undefined, { weekday: viewLocal.value === "day" ? "long" : "short" });
     return timeGridDays.value.map(day => FORMAT.format(day.date));
   });
 

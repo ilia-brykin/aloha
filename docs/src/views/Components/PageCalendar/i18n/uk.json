@@ -135,5 +135,6 @@
   "_A_CALENDAR_EXPOSES_GO_TO_NEXT_MONTH_": "Те саме, що <code>goToNext</code> (ім'я з першої версії).",
   "_A_CALENDAR_EXPOSES_GO_TO_PREVIOUS_": "Показує попередній місяць, тиждень або день.",
   "_A_CALENDAR_EXPOSES_GO_TO_PREVIOUS_MONTH_": "Те саме, що <code>goToPrevious</code> (ім'я з першої версії).",
-  "_A_CALENDAR_EXPOSES_GO_TO_TODAY_": "Показує поточний місяць."
+  "_A_CALENDAR_EXPOSES_GO_TO_TODAY_": "Показує поточний місяць.",
+  "_A_CALENDAR_PROPS_LOCALE_": "Мова назв місяців і днів, наприклад \"de\". За замовчуванням: поточна мова бібліотеки."
 }

@@ -24,11 +24,12 @@ const UNITS = [
  * @param {*} value - The date
  * @param {Object} [options] - Optional parameters
  * @param {*} [options.now=new Date()] - The date the value is compared to
+ * @param {string} [options.locale] - The language of the text (default: the current language of the library)
  * @param {string} [options.numeric="auto"] - "auto" ("gestern", "morgen") or "always" ("vor 1 Tag", "in 1 Tag")
  *
  * @returns {string} - The relative date.
  */
-export default function(value, { now = new Date(), numeric = "auto" } = {}) {
+export default function(value, { now = new Date(), numeric = "auto", locale } = {}) {
   if (isNil(value) || value === "") {
     return "";
   }
@@ -41,5 +42,5 @@ export default function(value, { now = new Date(), numeric = "auto" } = {}) {
   const { unit, seconds } = UNITS.find(item => Math.abs(SECONDS) >= item.seconds) || UNITS[UNITS.length - 1];
   const { language } = ATranslationAPI();
 
-  return new Intl.RelativeTimeFormat(language.value || undefined, { numeric }).format(Math.trunc(SECONDS / seconds), unit);
+  return new Intl.RelativeTimeFormat(locale || language.value || undefined, { numeric }).format(Math.trunc(SECONDS / seconds), unit);
 }

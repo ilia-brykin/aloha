@@ -65,5 +65,6 @@
   "_PAGE_DATEPICKER_LBL_INPUT_2_": "Input 2",
   "_PAGE_DATEPICKER_LBL_INPUT_3_": "Input 3",
   "_PAGE_DATEPICKER_LBL_INPUT_4_": "Input 4",
-  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha"
+  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha",
+  "_A_DATEPICKER_PROPS_LOCALE_": "The language of the names of the months and of the days, e.g. \"de\". Default: the current language of the library."
 }

@@ -7,12 +7,16 @@ import {
 
 import {
   LANGUAGES,
+  useLanguage,
   useTimeZone,
 } from "./utilsDate.helpers";
 import {
   formatDate,
   getIsoWeek,
 } from "../utilsDate";
+
+// the names are English unless a test says otherwise
+useLanguage("en");
 
 // Thursday, 3 December 2026 (created in the test, so the time zone of the test is used)
 let DATE;
@@ -347,12 +351,15 @@ describe("formatDate: the names in all languages of the library", () => {
     }
   });
 
-  it("the default language is English", () => {
+  it("the default language is the language of the library", () => {
     expect(formatDate("2026-12-03", "dddd MMMM")).toBe("Thursday December");
   });
 
   it("an unknown language falls back to English", () => {
     expect(formatDate("2026-12-03", "dddd MMMM", { locale: "xx-invalid-locale-zz" })).toBe("Thursday December");
+  });
+
+  it("an empty language falls back to the language of the library", () => {
     expect(formatDate("2026-12-03", "dddd MMMM", { locale: "" })).toBe("Thursday December");
   });
 

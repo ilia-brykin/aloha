@@ -204,6 +204,7 @@ export interface ACalendarProps {
   disabledDates?: any[] | ((...args: any[]) => any);
   /** @default [] */
   events?: any[];
+  locale?: string;
   /** @default 1 */
   firstDayOfWeek?: number;
   /** @default 24 */
@@ -728,6 +729,7 @@ export interface ADatepickerProps {
   dateFormat?: string;
   /** @default false */
   disabled?: boolean;
+  locale?: string;
   /** @default true */
   editable?: boolean;
   errorIcon?: string | Record<string, any>;

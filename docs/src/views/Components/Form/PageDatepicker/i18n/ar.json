@@ -65,5 +65,6 @@
   "_PAGE_DATEPICKER_LBL_INPUT_2_": "الحقل 2",
   "_PAGE_DATEPICKER_LBL_INPUT_3_": "الحقل 3",
   "_PAGE_DATEPICKER_LBL_INPUT_4_": "الحقل 4",
-  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha"
+  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha",
+  "_A_DATEPICKER_PROPS_LOCALE_": "لغة أسماء الأشهر والأيام، مثل \"de\". الافتراضي: لغة المكتبة الحالية."
 }

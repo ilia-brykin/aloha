@@ -65,5 +65,6 @@
   "_PAGE_DATEPICKER_LBL_INPUT_2_": "Поле 2",
   "_PAGE_DATEPICKER_LBL_INPUT_3_": "Поле 3",
   "_PAGE_DATEPICKER_LBL_INPUT_4_": "Поле 4",
-  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha"
+  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha",
+  "_A_DATEPICKER_PROPS_LOCALE_": "Мова назв місяців і днів, наприклад \"de\". За замовчуванням: поточна мова бібліотеки."
 }

@@ -65,5 +65,6 @@
   "_PAGE_DATEPICKER_LBL_INPUT_2_": "Polje 2",
   "_PAGE_DATEPICKER_LBL_INPUT_3_": "Polje 3",
   "_PAGE_DATEPICKER_LBL_INPUT_4_": "Polje 4",
-  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha"
+  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha",
+  "_A_DATEPICKER_PROPS_LOCALE_": "Jezik naziva mjeseci i dana, npr. \"de\". Zadano: trenutni jezik biblioteke."
 }

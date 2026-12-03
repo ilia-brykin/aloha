@@ -17,10 +17,14 @@ import {
   toDate,
 } from "../utilsDate";
 import {
+  useLanguage,
   useTimeZone,
 } from "./utilsDate.helpers";
 
 moment.suppressDeprecationWarnings = true;
+
+// moment is English, so the names of the library are English
+useLanguage("en");
 
 const VALUES = [
   "2025-03-05",

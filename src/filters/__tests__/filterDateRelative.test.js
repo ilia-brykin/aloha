@@ -52,3 +52,27 @@ describe("filterDateRelative", () => {
     expect(filterDateRelative("")).toBe("");
   });
 });
+
+describe("filterDateRelative: language", () => {
+  afterEach(() => {
+    setLanguage("de");
+  });
+
+  it("follows the language of the library", () => {
+    setLanguage("en");
+    expect(filterDateRelative("2026-03-10T11:55:00", { now: NOW })).toBe("5 minutes ago");
+    setLanguage("fr");
+    expect(filterDateRelative("2026-03-10T11:55:00", { now: NOW })).toBe("il y a 5 minutes");
+  });
+
+  it("the option locale wins over the language of the library", () => {
+    setLanguage("en");
+    expect(filterDateRelative("2026-03-10T11:55:00", { now: NOW, locale: "de" })).toBe("vor 5 Minuten");
+    expect(filterDateRelative("2026-03-10T11:55:00", { now: NOW, locale: "es" })).toBe("hace 5 minutos");
+  });
+
+  it("an empty language of the library: the default of Intl", () => {
+    setLanguage("");
+    expect(typeof filterDateRelative("2026-03-10T11:55:00", { now: NOW })).toBe("string");
+  });
+});

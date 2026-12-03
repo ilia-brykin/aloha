@@ -29,6 +29,13 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "locale",
+      description: "_A_CALENDAR_PROPS_LOCALE_",
+      type: "String",
+      default: "undefined",
+      required: false,
+    },
+    {
       name: "hourEnd",
       description: "_A_CALENDAR_PROPS_HOUR_END_",
       type: "Number",

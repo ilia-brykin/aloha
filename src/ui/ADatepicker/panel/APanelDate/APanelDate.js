@@ -30,6 +30,10 @@ export default {
       type: String,
       default: "YYYY-MM-DD",
     },
+    locale: {
+      type: String,
+      default: undefined,
+    },
     disabledDate: {
       type: Function,
       default: () => {

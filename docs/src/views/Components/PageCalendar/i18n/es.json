@@ -135,5 +135,6 @@
   "_A_CALENDAR_EXPOSES_GO_TO_NEXT_MONTH_": "Igual que <code>goToNext</code> (el nombre de la primera versión).",
   "_A_CALENDAR_EXPOSES_GO_TO_PREVIOUS_": "Muestra el mes, la semana o el día anterior.",
   "_A_CALENDAR_EXPOSES_GO_TO_PREVIOUS_MONTH_": "Igual que <code>goToPrevious</code> (el nombre de la primera versión).",
-  "_A_CALENDAR_EXPOSES_GO_TO_TODAY_": "Muestra el mes actual."
+  "_A_CALENDAR_EXPOSES_GO_TO_TODAY_": "Muestra el mes actual.",
+  "_A_CALENDAR_PROPS_LOCALE_": "El idioma de los nombres de los meses y de los días, p. ej. \"de\". Por defecto: el idioma actual de la biblioteca."
 }

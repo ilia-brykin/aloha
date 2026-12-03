@@ -1,17 +1,3 @@
-import {
-  ar as i18nAR,
-  de as i18nDE,
-  en as i18nEN,
-  es as i18nES,
-  fr as i18nFR,
-  hr as i18nHR,
-  it as i18nIT,
-  nl as i18nNL,
-  pl as i18nPL,
-  ru as i18nRU,
-  uk as i18nUK,
-} from "aloha-vue/i18n/all";
-
 import DocumentationI18n from "./documentation/i18n";
 import FormI18n from "./views/Components/Form/i18n/FormI18n";
 import PageAAlertI18n from "./views/Components/PageAlert/i18n/PageAAlertI18n";
@@ -168,6 +154,19 @@ import nl from "./i18n/nl.json";
 import pl from "./i18n/pl.json";
 import ru from "./i18n/ru.json";
 import uk from "./i18n/uk.json";
+import {
+  ar as i18nAR,
+  de as i18nDE,
+  en as i18nEN,
+  es as i18nES,
+  fr as i18nFR,
+  hr as i18nHR,
+  it as i18nIT,
+  nl as i18nNL,
+  pl as i18nPL,
+  ru as i18nRU,
+  uk as i18nUK,
+} from "aloha-vue/i18n/all";
 
 export const mainTranslation = {
   ar: {

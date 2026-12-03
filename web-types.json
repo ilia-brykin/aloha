@@ -661,6 +661,10 @@
               "default": "[]"
             },
             {
+              "name": "locale",
+              "type": "string"
+            },
+            {
               "name": "firstDayOfWeek",
               "type": "number",
               "default": "1"
@@ -2404,6 +2408,10 @@
               "name": "disabled",
               "type": "boolean",
               "default": "false"
+            },
+            {
+              "name": "locale",
+              "type": "string"
             },
             {
               "name": "editable",

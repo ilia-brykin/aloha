@@ -65,5 +65,6 @@
   "_PAGE_DATEPICKER_LBL_INPUT_2_": "Invoer 2",
   "_PAGE_DATEPICKER_LBL_INPUT_3_": "Invoer 3",
   "_PAGE_DATEPICKER_LBL_INPUT_4_": "Invoer 4",
-  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha"
+  "_PAGE_DATEPICKER_TXT_ALOHA_": "Aloha",
+  "_A_DATEPICKER_PROPS_LOCALE_": "De taal van de namen van de maanden en dagen, bijv. \"de\". Standaard: de huidige taal van de bibliotheek."
 }

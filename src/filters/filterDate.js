@@ -1,5 +1,3 @@
-import ATranslationAPI from "../ATranslation/compositionAPI/ATranslationAPI";
-
 import {
   formatDate,
   toDate,
@@ -39,7 +37,5 @@ export default function(value, { format = "date", locale } = {}) {
   if (isFunction(DATE_FORMAT[format])) {
     format = DATE_FORMAT[format]();
   }
-  const { language } = ATranslationAPI();
-
-  return formatDate(DATE, format, { locale: locale || language.value || undefined });
+  return formatDate(DATE, format, { locale });
 }

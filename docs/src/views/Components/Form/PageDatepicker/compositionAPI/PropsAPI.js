@@ -79,6 +79,13 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "locale",
+      description: "_A_DATEPICKER_PROPS_LOCALE_",
+      type: "String",
+      default: undefined,
+      required: false,
+    },
+    {
       name: "editable",
       description: "_A_DATEPICKER_PROP_EDITABLE_DESCRIPTION_",
       type: "Boolean",

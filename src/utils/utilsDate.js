@@ -5,7 +5,24 @@
  * the names of the months and of the days come from Intl.
  */
 
+import ATranslationAPI from "../ATranslation/compositionAPI/ATranslationAPI";
+
 const DEFAULT_LOCALE = "en";
+
+// The language of the library (setLanguage, AI18nPlugin): the fallback when no language is given
+const { language: LIBRARY_LANGUAGE } = ATranslationAPI();
+
+/**
+ * The language of the names of the months and of the days: the given one, else the current language of the library
+ * (ATranslation), else English. Called in a computed or in a render function it follows the language of the library.
+ *
+ * @param {string} [locale]
+ *
+ * @returns {string}
+ */
+export function resolveLocale(locale) {
+  return locale || LIBRARY_LANGUAGE.value || DEFAULT_LOCALE;
+}
 
 const MS = {
   second: 1000,
@@ -237,12 +254,12 @@ function formatOffset(minutes, separator) {
  * @param {Date | number | string} value
  * @param {string} [format] - without a format: "YYYY-MM-DDTHH:mm:ssZ" (ISO 8601 with the offset)
  * @param {Object} [options]
- * @param {string} [options.locale="en"] - the language of the names of the months and of the days
+ * @param {string} [options.locale] - the language of the names of the months and of the days (default: the language of the library, see resolveLocale)
  * @param {boolean} [options.utc=false] - the time in UTC instead of the local time
  *
  * @returns {string} - an empty string for an invalid value
  */
-export function formatDate(value, format = "YYYY-MM-DDTHH:mm:ssZ", { locale = DEFAULT_LOCALE, utc = false } = {}) {
+export function formatDate(value, format = "YYYY-MM-DDTHH:mm:ssZ", { locale, utc = false } = {}) {
   const DATE = toDate(value);
   if (!DATE) {
     return "";
@@ -272,7 +289,7 @@ export function formatDate(value, format = "YYYY-MM-DDTHH:mm:ssZ", { locale = DE
 };
   // week, day of the year and quarter always from the shown day
   const SHOWN = utc ? new Date(GET.year, GET.month, GET.date) : DATE;
-  const NAMES_LOCAL = getNames(locale);
+  const NAMES_LOCAL = getNames(resolveLocale(locale));
   const IS_MONTH_IN_DATE = MONTH_IN_DATE.test(format);
   const MONTHS_LONG = IS_MONTH_IN_DATE ? NAMES_LOCAL.monthsInDate : NAMES_LOCAL.months;
   const MONTHS_SHORT = IS_MONTH_IN_DATE ? NAMES_LOCAL.monthsShortInDate : NAMES_LOCAL.monthsShort;
@@ -384,7 +401,7 @@ const normalizeName = text => text.toLocaleLowerCase().replace(/\.$/, "");
 
 function findMonth(word, locale) {
   const WORD_LOCAL = normalizeName(word);
-  for (const names of [getNames(locale), getNames(DEFAULT_LOCALE)]) {
+  for (const names of [getNames(resolveLocale(locale)), getNames(DEFAULT_LOCALE)]) {
     for (const list of [names.months, names.monthsShort, names.monthsInDate, names.monthsShortInDate]) {
       const INDEX = list.findIndex(name => normalizeName(name) === WORD_LOCAL);
       if (INDEX !== -1) {
@@ -403,11 +420,11 @@ const parseTwoDigitYear = year => year + (year > 68 ? 1900 : 2000);
  * @param {string} text
  * @param {string} format
  * @param {Object} [options]
- * @param {string} [options.locale="en"] - the language of the names of the months
+ * @param {string} [options.locale] - the language of the names of the months (default: the language of the library, see resolveLocale)
  *
  * @returns {Date | null} - null if nothing could be read or a part does not exist (month 13)
  */
-export function parseDateByFormat(text, format, { locale = DEFAULT_LOCALE } = {}) {
+export function parseDateByFormat(text, format, { locale } = {}) {
   if (text instanceof Date) {
     return toDate(text);
   }

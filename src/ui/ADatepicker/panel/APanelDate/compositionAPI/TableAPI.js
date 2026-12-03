@@ -3,8 +3,6 @@ import {
   toRef,
 } from "vue";
 
-import ATranslationAPI from "../../../../../ATranslation/compositionAPI/ATranslationAPI";
-
 import {
   formatDate,
 } from "../../../utils";
@@ -15,7 +13,7 @@ export default function TableAPI(props, {
   const calendarMonth = toRef(props, "calendarMonth");
   const currentLanguage = toRef(props, "currentLanguage");
   const disabledDate = toRef(props, "disabledDate");
-  const { language } = ATranslationAPI();
+  const locale = toRef(props, "locale");
 
   const dateFormat = toRef(props, "dateFormat");
   const endAt = toRef(props, "endAt");
@@ -88,7 +86,7 @@ export default function TableAPI(props, {
   };
 
   const getCellTitle = ({ year, month, day }) => {
-    return formatDate(new Date(year, month, day), dateFormat.value, language.value);
+    return formatDate(new Date(year, month, day), dateFormat.value, locale.value);
   };
 
   const trsWithTds = computed(() => {
