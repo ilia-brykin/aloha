@@ -118,7 +118,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 
 ### Installation
 
-- [Quick start](llms/installation/quick-start.md)
+- [Installation](llms/installation/quick-start.md)
 
 ### Migrations
 

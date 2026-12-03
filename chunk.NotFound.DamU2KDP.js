@@ -1,1 +1,0 @@
-import{Wt as e,an as t}from"./chunk.vendor.SEynj6EJ.js";import{t as n}from"./bundle.index.T9KGE8SN.js";var r={};function i(n,r){return t(),e(`div`,null,`NOT FOUND`)}var a=n(r,[[`render`,i]]);export{a as default};

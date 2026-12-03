@@ -6,7 +6,7 @@ Start with [AGENTS.md](https://ilia-brykin.github.io/aloha/AGENTS.md): setup in 
 
 ## Installation
 
-- [Quick start](https://ilia-brykin.github.io/aloha/llms/installation/quick-start.md)
+- [Installation](https://ilia-brykin.github.io/aloha/llms/installation/quick-start.md)
 
 ## Migrations
 
