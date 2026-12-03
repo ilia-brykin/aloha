@@ -27,6 +27,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Fixes
 
+- **ASelect**, **AColorPicker**: the menu did not close by a click outside on devices with touch and a mouse (e.g. a laptop with a touch screen), because only `touchstart` was observed there. `AEventOutsideAPI` observes `click` always and `touchstart` additionally; elements that are not rendered yet are ignored.
 - fix(AFiltersAPI): `filterDate` and `filterDateRelative` pass the option `locale` to the filter (it was dropped).
 - fix(AFiltersAPI): `filterList` passes all options (`defaultValue`, `lastSeparator`, `separatorHtml`) and no longer adds ", " to the items of an HTML list.
 - fix(AHttpAPI): `getUrlParams` reads an array in the url with several values in the encoded form (`%5B%22a%22%2C%22b%22%5D`) instead of throwing.

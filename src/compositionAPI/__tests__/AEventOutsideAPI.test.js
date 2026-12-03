@@ -42,8 +42,6 @@ const createElements = () => {
   return { INSIDE, CHILD, OTHER, OUTSIDE };
 };
 
-// jsdom can have ontouchend: then the API listens to touchstart instead of click
-const EVENT_NAME = "ontouchend" in document ? "touchstart" : "click";
 // Makes "ontouchend" in document true or false (in jsdom it lives on a prototype) and gives back a restore function
 const setTouch = hasTouch => {
   let owner = document;
@@ -66,7 +64,7 @@ const setTouch = hasTouch => {
     },
   };
 };
-const click = element => element.dispatchEvent(new Event(EVENT_NAME, { bubbles: true }));
+const click = element => element.dispatchEvent(new Event("click", { bubbles: true }));
 
 describe("AEventOutsideAPI", () => {
   afterEach(() => {
@@ -177,20 +175,41 @@ describe("AEventOutsideAPI", () => {
     expect([callbackA.mock.calls.length, callbackB.mock.calls.length]).toEqual([1, 1]);
   });
 
-  it("uses touchstart in a touch environment", () => {
+  it("ignores elements that are not rendered yet (undefined)", () => {
+    const { INSIDE, OUTSIDE } = createElements();
+    const clickOutsideCallback = vi.fn();
+    const { api } = mountHost({ $elements: computed(() => [undefined, INSIDE, null]), clickOutsideCallback });
+    api.setEventClickOutside();
+    expect(() => click(OUTSIDE)).not.toThrow();
+    expect(clickOutsideCallback).toHaveBeenCalledTimes(1);
+    click(INSIDE);
+    expect(clickOutsideCallback).toHaveBeenCalledTimes(1);
+  });
+
+  it("with touch the mouse click still works (laptop with a touch screen)", () => {
     const owner = setTouch(true);
     const { INSIDE, OUTSIDE } = createElements();
     const clickOutsideCallback = vi.fn();
     const { api } = mountHost({ $elements: computed(() => [INSIDE]), clickOutsideCallback });
     api.setEventClickOutside();
     OUTSIDE.dispatchEvent(new Event("click", { bubbles: true }));
-    expect(clickOutsideCallback).not.toHaveBeenCalled();
-    OUTSIDE.dispatchEvent(new Event("touchstart", { bubbles: true }));
     expect(clickOutsideCallback).toHaveBeenCalledTimes(1);
     owner.restore();
   });
 
-  it("uses click without touch", () => {
+  it("with touch touchstart works and the click after it is not counted twice", () => {
+    const owner = setTouch(true);
+    const { INSIDE, OUTSIDE } = createElements();
+    const clickOutsideCallback = vi.fn();
+    const { api } = mountHost({ $elements: computed(() => [INSIDE]), clickOutsideCallback });
+    api.setEventClickOutside();
+    OUTSIDE.dispatchEvent(new Event("touchstart", { bubbles: true }));
+    OUTSIDE.dispatchEvent(new Event("click", { bubbles: true }));
+    expect(clickOutsideCallback).toHaveBeenCalledTimes(1);
+    owner.restore();
+  });
+
+  it("without touch touchstart is not observed", () => {
     const owner = setTouch(false);
     const { INSIDE, OUTSIDE } = createElements();
     const clickOutsideCallback = vi.fn();
@@ -200,6 +219,19 @@ describe("AEventOutsideAPI", () => {
     expect(clickOutsideCallback).not.toHaveBeenCalled();
     OUTSIDE.dispatchEvent(new Event("click", { bubbles: true }));
     expect(clickOutsideCallback).toHaveBeenCalledTimes(1);
+    owner.restore();
+  });
+
+  it("destroyEventClickOutside removes both listeners", () => {
+    const owner = setTouch(true);
+    const { INSIDE, OUTSIDE } = createElements();
+    const clickOutsideCallback = vi.fn();
+    const { api } = mountHost({ $elements: computed(() => [INSIDE]), clickOutsideCallback });
+    api.setEventClickOutside();
+    api.destroyEventClickOutside();
+    OUTSIDE.dispatchEvent(new Event("touchstart", { bubbles: true }));
+    OUTSIDE.dispatchEvent(new Event("click", { bubbles: true }));
+    expect(clickOutsideCallback).not.toHaveBeenCalled();
     owner.restore();
   });
 });
