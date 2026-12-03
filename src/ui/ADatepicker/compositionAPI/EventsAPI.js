@@ -5,6 +5,8 @@ import {
   toRef,
 } from "vue";
 
+import ATranslationAPI from "../../../ATranslation/compositionAPI/ATranslationAPI";
+
 import {
   formatDate as formatDateByTokens,
   parseDateByFormat,
@@ -37,6 +39,8 @@ export default function EventsAPI(props, { emit }, {
   const minDate = toRef(props, "minDate");
   const type = toRef(props, "type");
 
+  const { language } = ATranslationAPI();
+
   const currentValue = ref(null);
   const userInput = ref(null);
 
@@ -45,13 +49,13 @@ export default function EventsAPI(props, { emit }, {
   };
 
   const isValidValueText = value => {
-    return !!parseDate(value, formatLocal.value, formatSaveLocal.value);
+    return !!parseDate(value, formatLocal.value, formatSaveLocal.value, language.value);
   };
 
   const valueToText = value => {
     try {
-      const DATE = parseDateByFormat(value, formatSaveLocal.value);
-      return DATE ? formatDateByTokens(DATE, formatLocal.value) : "";
+      const DATE = parseDateByFormat(value, formatSaveLocal.value, { locale: language.value });
+      return DATE ? formatDateByTokens(DATE, formatLocal.value, { locale: language.value }) : "";
     } catch(e) {
       return "";
     }
@@ -68,7 +72,7 @@ export default function EventsAPI(props, { emit }, {
   const stringify = date => {
     return (isPlainObject(formatLocal.value) && typeof formatLocal.value.stringify === "function")
       ? formatLocal.value.stringify(date)
-      : formatDate(date, formatLocal.value);
+      : formatDate(date, formatLocal.value, language.value);
   };
 
   const text = computed(() => {
@@ -170,12 +174,12 @@ export default function EventsAPI(props, { emit }, {
   const parse = value => {
     return (isPlainObject(formatLocal.value) && typeof formatLocal.value.parse === "function")
       ? formatLocal.value.parse(value)
-      : parseDate(value, formatLocal.value, formatSaveLocal.value);
+      : parseDate(value, formatLocal.value, formatSaveLocal.value, language.value);
   };
 
   const fromValueToDate = value => {
     try {
-      const DATE = parseDateByFormat(value, formatLocal.value);
+      const DATE = parseDateByFormat(value, formatLocal.value, { locale: language.value });
       return DATE ? formatDateByTokens(DATE) : null;
     } catch(e) {
       return null;

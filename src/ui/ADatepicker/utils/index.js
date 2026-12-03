@@ -57,21 +57,24 @@ export function formatTime(time, type = "24", a = "a") {
   return result;
 }
 
-export function formatDate(date, format) {
+export function formatDate(date, format, locale) {
   if (!date) {
     return "";
   }
   try {
-    return formatDateByTokens(date, format);
+    return formatDateByTokens(date, format, { locale });
   } catch(e) {
     return "";
   }
 }
 
-export function parseDate(value, format, formatSave) {
+/**
+ * Reads a text by formatSave and writes it by format. The locale is the language of the names of the months (English names are always read).
+ */
+export function parseDate(value, format, formatSave, locale) {
   try {
-    const DATE = parseDateByFormat(value, formatSave);
-    return DATE ? formatDateByTokens(DATE, format) : null;
+    const DATE = parseDateByFormat(value, formatSave, { locale });
+    return DATE ? formatDateByTokens(DATE, format, { locale }) : null;
   } catch(e) {
     return null;
   }

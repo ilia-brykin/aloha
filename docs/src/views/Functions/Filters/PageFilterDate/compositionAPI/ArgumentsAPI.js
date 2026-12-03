@@ -14,6 +14,13 @@ export default function ArgumentsAPI() {
       ],
       text: "_PAGE_FILTER_DATE_ARGUMENTS_FORMAT_",
     },
+    {
+      value: "[locale]",
+      types: [
+        "String",
+      ],
+      text: "_PAGE_FILTER_DATE_ARGUMENTS_LOCALE_",
+    },
   ];
 
   return {

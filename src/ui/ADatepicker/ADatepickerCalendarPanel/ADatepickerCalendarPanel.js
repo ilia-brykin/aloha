@@ -8,6 +8,7 @@ import APanelMonth from "../panel/APanelMonth/APanelMonth";
 import APanelTime from "../panel/APanelTime/APanelTime";
 import APanelYear from "../panel/APanelYear/APanelYear";
 
+import ATranslationAPI from "../../../ATranslation/compositionAPI/ATranslationAPI";
 import CalendarAPI from "./compositionAPI/CalendarAPI";
 
 import AKeysCode from "../../../const/AKeysCode";
@@ -192,7 +193,7 @@ export default {
       if (this.type === "time") {
         return this.formatForTimePanel;
       }
-      return this.value && formatDate(this.value, this.dateFormat);
+      return this.value && formatDate(this.value, this.dateFormat, ATranslationAPI().language.value);
     },
 
     yearHeader() {

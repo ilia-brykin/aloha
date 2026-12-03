@@ -1,3 +1,5 @@
+import ATranslationAPI from "../ATranslation/compositionAPI/ATranslationAPI";
+
 import {
   formatDate,
   toDate,
@@ -22,10 +24,11 @@ const DATE_FORMAT = {
  * @param {*} value - The value to convert
  * @param {Object} [options] - Optional parameters
  * @param {string} [options.format="date"] - The format to convert the value to
+ * @param {string} [options.locale] - The language of the names of the months and of the days (default: the current language of the library)
  *
  * @returns {string} - The converted value in the specified format.
  */
-export default function(value, { format = "date" } = {}) {
+export default function(value, { format = "date", locale } = {}) {
   if (isNil(value) || value === "") {
     return "";
   }
@@ -36,5 +39,7 @@ export default function(value, { format = "date" } = {}) {
   if (isFunction(DATE_FORMAT[format])) {
     format = DATE_FORMAT[format]();
   }
-  return formatDate(DATE, format);
+  const { language } = ATranslationAPI();
+
+  return formatDate(DATE, format, { locale: locale || language.value || undefined });
 }

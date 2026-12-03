@@ -1,6 +1,6 @@
 # filterDate
 
-The function **filterDate** formats dates and times without an external library. It takes a `Date`, a timestamp or an ISO 8601 string (a string without an offset is the local time, also for a date like `2025-03-05`) and returns it in the specified format. An invalid value is returned unchanged. The names of the months and of the days are in English.
+The function **filterDate** formats dates and times without an external library. It takes a `Date`, a timestamp or an ISO 8601 string (a string without an offset is the local time, also for a date like `2025-03-05`) and returns it in the specified format. An invalid value is returned unchanged. The names of the months and of the days are in the current language of the library (all 11 languages) or in the language of the option `locale`, e.g. `"en"`.
 
 ## Import as Function
 
@@ -30,6 +30,7 @@ filterDate(value, { [format="date"] })
 
 - **value** (Any): The date or time to be formatted
 - **[format="date"]** (String): The display format for the date. Possible values: "date" (date), "datetime" (date and time), "fullDate" (full date and time), "time" (time), "timeWithSeconds" (time with seconds) or a format with the tokens `YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, `dddd`, `MMMM` and so on, e.g. `DD.MM.YYYY`. A text in square brackets stays as it is: `YYYY-MM-DD[T]HH:mm`
+- **[locale]** (String): The language of the names of the months and of the days, e.g. `"de"`. Default: the current language of the library.
 
 ## Basic usage
 

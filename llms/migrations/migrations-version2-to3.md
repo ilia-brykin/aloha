@@ -364,5 +364,5 @@ import i18nAll from "aloha-vue/i18n/all";
 aloha-vue no longer needs `moment`: it is no longer in the `dependencies` and no longer an external of the build. If you installed it only for aloha-vue, you can remove it from your project.
 
 - `filterDate` and `filterDateRelative` accept a `Date`, a timestamp or an ISO 8601 string. A string without an offset is the local time, also a date like `2025-03-05`. An invalid value is returned unchanged.
-- The format tokens are the same as before (`YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, `dddd`, `MMMM`, text in square brackets). The names of the months and of the days are English. A global `moment.locale()` no longer changes the output of aloha-vue.
+- The format tokens are the same as before (`YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, `dddd`, `MMMM`, text in square brackets). The names of the months and of the days follow the current language of the library (all 11 languages, also in `ADatepicker`), not a global `moment.locale()` any more.
 - `ADatepicker` and `ACalendar` work as before, their formats (`format`, `format-save`) use the same tokens. An invalid date is now an empty text instead of "Invalid date".

@@ -751,7 +751,7 @@ import i18nAll from "aloha-vue/i18n/all";
 aloha-vue no longer needs `moment`: it is no longer in the `dependencies` and no longer an external of the build. If you installed it only for aloha-vue, you can remove it from your project.
 
 - `filterDate` and `filterDateRelative` accept a `Date`, a timestamp or an ISO 8601 string. A string without an offset is the local time, also a date like `2025-03-05`. An invalid value is returned unchanged.
-- The format tokens are the same as before (`YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, `dddd`, `MMMM`, text in square brackets). The names of the months and of the days are English. A global `moment.locale()` no longer changes the output of aloha-vue.
+- The format tokens are the same as before (`YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, `dddd`, `MMMM`, text in square brackets). The names of the months and of the days follow the current language of the library (all 11 languages, also in `ADatepicker`), not a global `moment.locale()` any more.
 - `ADatepicker` and `ACalendar` work as before, their formats (`format`, `format-save`) use the same tokens. An invalid date is now an empty text instead of "Invalid date".
 
 
@@ -60990,7 +60990,7 @@ filterCurrency(1000222.55, { digitGrouping: true });
 
 # filterDate
 
-The function **filterDate** formats dates and times without an external library. It takes a `Date`, a timestamp or an ISO 8601 string (a string without an offset is the local time, also for a date like `2025-03-05`) and returns it in the specified format. An invalid value is returned unchanged. The names of the months and of the days are in English.
+The function **filterDate** formats dates and times without an external library. It takes a `Date`, a timestamp or an ISO 8601 string (a string without an offset is the local time, also for a date like `2025-03-05`) and returns it in the specified format. An invalid value is returned unchanged. The names of the months and of the days are in the current language of the library (all 11 languages) or in the language of the option `locale`, e.g. `"en"`.
 
 ## Import as Function
 
@@ -61020,6 +61020,7 @@ filterDate(value, { [format="date"] })
 
 - **value** (Any): The date or time to be formatted
 - **[format="date"]** (String): The display format for the date. Possible values: "date" (date), "datetime" (date and time), "fullDate" (full date and time), "time" (time), "timeWithSeconds" (time with seconds) or a format with the tokens `YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, `dddd`, `MMMM` and so on, e.g. `DD.MM.YYYY`. A text in square brackets stays as it is: `YYYY-MM-DD[T]HH:mm`
+- **[locale]** (String): The language of the names of the months and of the days, e.g. `"de"`. Default: the current language of the library.
 
 ## Basic usage
 

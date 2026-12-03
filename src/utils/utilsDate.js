@@ -80,8 +80,8 @@ export function getIsoWeek(value) {
  * Parsing of a value
  */
 
-const ISO_TIME = "(?:[T ](\\d\\d)(?::(\\d\\d)(?::(\\d\\d)(?:[.,](\\d+))?)?)?\\s*(Z|[+-]\\d\\d(?::?\\d\\d)?)?)?";
-const ISO_TIME_BASIC = "(?:[T ](\\d\\d)(?:(\\d\\d)(?:(\\d\\d)(?:[.,](\\d+))?)?)?\\s*(Z|[+-]\\d\\d(?::?\\d\\d)?)?)?";
+const ISO_TIME = "(?:[T ](\\d\\d)(?::(\\d\\d)(?::(\\d\\d)(?:[.,](\\d+))?)?)?\\s*([Zz]|[+-]\\d\\d(?::?\\d\\d)?)?)?";
+const ISO_TIME_BASIC = "(?:[T ](\\d\\d)(?:(\\d\\d)(?:(\\d\\d)(?:[.,](\\d+))?)?)?\\s*([Zz]|[+-]\\d\\d(?::?\\d\\d)?)?)?";
 const ISO_EXTENDED = new RegExp(`^\\s*(\\d{4})(?:-(\\d\\d)(?:-(\\d\\d))?)?${ ISO_TIME }\\s*$`);
 const ISO_BASIC = new RegExp(`^\\s*(\\d{4})(\\d\\d)(\\d\\d)${ ISO_TIME_BASIC }\\s*$`);
 
@@ -192,9 +192,14 @@ function getNames(locale) {
     const MONTHS = Array.from({ length: 12 }, (_, month) => new Date(Date.UTC(2023, month, 15)));
     // 2023-01-01 is a Sunday
     const DAYS = Array.from({ length: 7 }, (_, day) => new Date(Date.UTC(2023, 0, 1 + day)));
+    // The month next to a day (ru: "3 декабря", not "декабрь"); in most languages it is the same word
+    const formatInDate = (options, date) => new Intl.DateTimeFormat(localeLocal, { ...options, day: "numeric", timeZone: "UTC" })
+      .formatToParts(date).find(part => part.type === "month")?.value;
     return {
       months: MONTHS.map(date => format({ month: "long" }, date)),
       monthsShort: MONTHS.map(date => format({ month: "short" }, date)),
+      monthsInDate: MONTHS.map(date => formatInDate({ month: "long" }, date)),
+      monthsShortInDate: MONTHS.map(date => formatInDate({ month: "short" }, date)),
       days: DAYS.map(date => format({ weekday: "long" }, date)),
       daysShort: DAYS.map(date => format({ weekday: "short" }, date)),
     };
@@ -214,6 +219,9 @@ function getNames(locale) {
  */
 
 const FORMAT_TOKENS = /\[([^\]]*)\]|YYYY|YY|MMMM|MMM|MM|M|DDDD|DDD|DD|D|dddd|ddd|dd|d|E|GGGG|GG|WW|W|Q|HH|H|hh|h|kk|k|mm|m|ss|s|S{1,9}|ZZ|Z|A|a|X|x|./g;
+
+// A month after a day ("DD. MMMM YYYY", "D MMMM"): some languages use another form of the name (genitive)
+const MONTH_IN_DATE = /D{1,2}o?(?:\[[^\]]*\]|[^A-Za-z[\]]){1,3}MMMM?/;
 
 const pad = (value, length = 2) => String(Math.abs(value)).padStart(length, "0");
 
@@ -265,14 +273,17 @@ export function formatDate(value, format = "YYYY-MM-DDTHH:mm:ssZ", { locale = DE
   // week, day of the year and quarter always from the shown day
   const SHOWN = utc ? new Date(GET.year, GET.month, GET.date) : DATE;
   const NAMES_LOCAL = getNames(locale);
+  const IS_MONTH_IN_DATE = MONTH_IN_DATE.test(format);
+  const MONTHS_LONG = IS_MONTH_IN_DATE ? NAMES_LOCAL.monthsInDate : NAMES_LOCAL.months;
+  const MONTHS_SHORT = IS_MONTH_IN_DATE ? NAMES_LOCAL.monthsShortInDate : NAMES_LOCAL.monthsShort;
   const HOURS_12 = GET.hours % 12 || 12;
 
   return format.replace(FORMAT_TOKENS, (token, escaped) => {
     switch (token) {
       case "YYYY": return pad(GET.year, 4);
       case "YY": return pad(GET.year % 100);
-      case "MMMM": return NAMES_LOCAL.months[GET.month];
-      case "MMM": return NAMES_LOCAL.monthsShort[GET.month];
+      case "MMMM": return MONTHS_LONG[GET.month];
+      case "MMM": return MONTHS_SHORT[GET.month];
       case "MM": return pad(GET.month + 1);
       case "M": return String(GET.month + 1);
       case "DDDD": return pad(getDayOfYear(SHOWN), 3);
@@ -359,6 +370,14 @@ const PARSE_REGEXES = {
   x: /[+-]?\d+/,
 };
 
+// Milliseconds: S SS SSS read up to 3 digits, a longer token all digits (the part after the third digit is cut off)
+function getParseRegex(token) {
+  if (token[0] === "S") {
+    return token.length <= 3 ? /\d{1,3}/ : /\d+/;
+  }
+  return PARSE_REGEXES[token];
+}
+
 const escapeRegExp = text => text.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
 
 const normalizeName = text => text.toLocaleLowerCase().replace(/\.$/, "");
@@ -366,7 +385,7 @@ const normalizeName = text => text.toLocaleLowerCase().replace(/\.$/, "");
 function findMonth(word, locale) {
   const WORD_LOCAL = normalizeName(word);
   for (const names of [getNames(locale), getNames(DEFAULT_LOCALE)]) {
-    for (const list of [names.months, names.monthsShort]) {
+    for (const list of [names.months, names.monthsShort, names.monthsInDate, names.monthsShortInDate]) {
       const INDEX = list.findIndex(name => normalizeName(name) === WORD_LOCAL);
       if (INDEX !== -1) {
         return INDEX;
@@ -403,7 +422,7 @@ export function parseDateByFormat(text, format, { locale = DEFAULT_LOCALE } = {}
   let isRead = false;
 
   for (const [token, escaped] of [...format.matchAll(PARSE_TOKENS)].map(match => [match[0], match[1]])) {
-    const REGEX = escaped === undefined ? PARSE_REGEXES[token] : undefined;
+    const REGEX = escaped === undefined ? getParseRegex(token) : undefined;
     const MATCH = (REGEX ?? new RegExp(escapeRegExp(escaped ?? token))).exec(rest);
     if (!MATCH) {
       continue;
