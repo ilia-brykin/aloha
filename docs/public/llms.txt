@@ -170,8 +170,3 @@ Start with [AGENTS.md](https://ilia-brykin.github.io/aloha/AGENTS.md): setup in 
 - [About skills](https://ilia-brykin.github.io/aloha/llms/skills/skills-about.md): Skills are small folders with a **SKILL.md** file.
 - [client-aloha-vue](https://ilia-brykin.github.io/aloha/llms/skills/skill-client-aloha-vue.md): The base skill for client projects: build and update Vue interfaces with **aloha-vue** components, plugins, translations, icons, HTTP helpers and styles.
 - [client-aloha-vue-modal](https://ilia-brykin.github.io/aloha/llms/skills/skill-client-aloha-vue-modal.md): The structure for application modal forms and confirmations with **AModalForm**, **AModal** and **AConfirmAPI**.
-
-## Rest
-
-- [Scale](https://ilia-brykin.github.io/aloha/llms/rest/scale.md)
-- [Svg](https://ilia-brykin.github.io/aloha/llms/rest/svg.md)

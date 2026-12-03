@@ -5,7 +5,6 @@ import FunctionItemsAPI from "./FunctionItemsAPI";
 import InstallationItemsAPI from "./InstallationItemsAPI";
 import MigrationItemsAPI from "./MigrationItemsAPI";
 import PluginsItemsAPI from "./PluginsItemsAPI";
-import RestItemsAPI from "./RestItemsAPI";
 import SkillsItemsAPI from "./SkillsItemsAPI";
 
 import {
@@ -42,10 +41,6 @@ export default function MenuItemsAPI() {
   } = FunctionItemsAPI();
 
   const {
-    restItems,
-  } = RestItemsAPI();
-
-  const {
     skillsItems,
   } = SkillsItemsAPI();
 
@@ -66,7 +61,6 @@ export default function MenuItemsAPI() {
     directiveItems,
     functionItems,
     skillsItems,
-    restItems,
   ];
 
   return {

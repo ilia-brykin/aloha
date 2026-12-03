@@ -104,6 +104,3 @@
   - Utils math
     - isEven
     - isOdd
-- Rest
-  - Scale
-  - Svg

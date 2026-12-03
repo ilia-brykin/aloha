@@ -303,8 +303,3 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [About skills](llms/skills/skills-about.md) — Skills are small folders with a **SKILL.md** file.
 - [client-aloha-vue](llms/skills/skill-client-aloha-vue.md) — The base skill for client projects: build and update Vue interfaces with **aloha-vue** components, plugins, translations, icons, HTTP helpers and styles.
 - [client-aloha-vue-modal](llms/skills/skill-client-aloha-vue-modal.md) — The structure for application modal forms and confirmations with **AModalForm**, **AModal** and **AConfirmAPI**.
-
-### Rest
-
-- [Scale](llms/rest/scale.md)
-- [Svg](llms/rest/svg.md)

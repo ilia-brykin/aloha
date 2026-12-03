@@ -45,8 +45,6 @@ const LABELS = {
   Filters: "FILTERS",
   Utils: "UTILS",
   "Utils math": "MATH",
-  Rest: "MORE",
-  Scale: "SCALE",
 };
 
 export function localizeMenuItems(items) {
@@ -57,7 +55,7 @@ export function localizeMenuItems(items) {
       ...item,
       // Stable English labels also keep generated llms paths independent of locale.
       documentationLabel: item.label,
-      label: component?.label ?? (key ? `_DOCS_MENU_${ key }_` : item.label === "OnHooks" ? "AOnHooks" : item.label === "Svg" ? "SVG" : item.label),
+      label: component?.label ?? (key ? `_DOCS_MENU_${ key }_` : item.label === "OnHooks" ? "AOnHooks" : item.label),
       ...(component ? { slot: "component", searchKeys: component.searchKeys } : {}),
       ...(item.children ? { children: localizeMenuItems(item.children) } : {}),
     };
