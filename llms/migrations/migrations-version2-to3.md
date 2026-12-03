@@ -314,3 +314,47 @@ app.use(AComponentsPlugin, {
 
 - `AKeysCode` is deprecated and will be removed in a later version. It contains values of `$event.keyCode`, which is deprecated in the browsers. Use `$event.key` in own code, e.g. `$event.key === "Enter"` instead of `$event.keyCode === AKeysCode.enter`. In fields with input of Chinese or Japanese (IME) also check `$event.isComposing`.
 - `AInputNumber` checks minus, plus and `"e"` by the typed character (`$event.key`). Before, the minus with `min` ≥ 0 and the plus were not blocked in Firefox and on the numpad, because these keys have another `keyCode` there.
+
+## 10. Translations
+
+The dictionaries of the library are no longer part of the main bundle: a static import put all 11 languages into every build. `i18nAll`, `i18nAR` … `i18nUK` and the exports of single components (`AAlertI18n`, `ATableI18n`, `Filters18n` …) were removed from `aloha-vue`.
+
+- One language, static: `import de from "aloha-vue/i18n/de"`. It contains the texts of all components in this language, about 60 kB (about 14 kB gzip).
+- Lazy: `loadI18n("de")` loads the dictionary as a separate file, only for the requested languages. Call it after `app.use(AI18nPlugin, {}, "de")` and mount the app when the promise is resolved, otherwise the keys are shown for a moment. Afterwards `setLanguage("en")` switches the language.
+- All languages as in 2.x: `import i18nAll from "aloha-vue/i18n/all"` (or `import { de, en } from "aloha-vue/i18n/all"`). Then every language is part of your bundle.
+- Own texts overwrite the keys of the library: `{ ...de, ...myDe }` or the option `i18n` of `loadI18n`, e.g. `loadI18n("en", { i18n: { en: () => import("./i18n/en.json") } })`.
+- The dictionary of a single component is not available separately any more. The keys are listed in the section **Translations** of each component page.
+
+```javascript
+// 2.x
+import { AI18nPlugin, i18nDE, i18nEN } from "aloha-vue";
+
+app.use(AI18nPlugin, {
+  de: { ...i18nDE, ...myDe },
+  en: { ...i18nEN, ...myEn },
+}, "de");
+
+// 3.x: one file per language, only the imported languages are in the bundle
+import { AI18nPlugin } from "aloha-vue";
+import de from "aloha-vue/i18n/de";
+import en from "aloha-vue/i18n/en";
+
+app.use(AI18nPlugin, {
+  de: { ...de, ...myDe },
+  en: { ...en, ...myEn },
+}, "de");
+
+// 3.x: lazy, a separate file per language is loaded when it is needed
+import { AI18nPlugin, loadI18n, setLanguage } from "aloha-vue";
+
+app.use(AI18nPlugin, {}, "de");
+loadI18n("de", { i18n: { de: () => import("./i18n/de.json") } })
+  .then(() => app.mount("#app"));
+
+// switch the language later
+await loadI18n("en", { i18n: { en: () => import("./i18n/en.json") } });
+setLanguage("en");
+
+// 3.x: all languages like i18nAll in 2.x (all languages are in the bundle)
+import i18nAll from "aloha-vue/i18n/all";
+```
