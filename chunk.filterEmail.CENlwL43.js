@@ -1,0 +1,1 @@
+import{H as e,M as t}from"./chunk.vendor-lodash.6GKqynKW.js";function n(n,{linkClass:r}={}){if(t(n)||n===``||!e(n)||!/^\S+@\S+\.\S+$/.test(n))return``;let i=``;return r&&(i=` class="${r}"`),`<a href="mailto:${n}"${i}>${n}</a>`}export{n as t};

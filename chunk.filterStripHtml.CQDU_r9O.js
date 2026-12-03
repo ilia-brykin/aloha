@@ -1,0 +1,1 @@
+import{M as e,dt as t}from"./chunk.vendor-lodash.6GKqynKW.js";function n(n){if(e(n))return``;let r=new DOMParser().parseFromString(t(n),`text/html`);return r.querySelectorAll(`script, style`).forEach(e=>e.remove()),r.body.textContent||``}export{n as t};
