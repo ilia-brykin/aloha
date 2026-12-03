@@ -55,12 +55,12 @@ export default function AFiltersAPI() {
     return _filterFloat(value, { suffix, digits, digitGrouping });
   };
 
-  const filterDate = (value, { format = "date" } = {}) => {
-    return _filterDate(value, { format });
+  const filterDate = (value, { format = "date", locale } = {}) => {
+    return _filterDate(value, { format, locale });
   };
 
-  const filterDateRelative = (value, { now = new Date(), numeric = "auto" } = {}) => {
-    return _filterDateRelative(value, { now, numeric });
+  const filterDateRelative = (value, { now = new Date(), numeric = "auto", locale } = {}) => {
+    return _filterDateRelative(value, { now, numeric, locale });
   };
 
   const filterDefaultForEmpty = (value, { emptyValue = "-" } = {}) => {
@@ -115,16 +115,31 @@ export default function AFiltersAPI() {
   };
 
   const filterList = (value, {
+    defaultValue = "",
     isHtml = true,
     isSimpleArray = false,
     keyChildren = "",
     keyLabel = "",
     keyLabelCallback,
+    lastSeparator,
     listClass = "",
-    separator = ", ",
+    separator,
+    separatorHtml = "",
     tag = "ul",
   } = {}) => {
-    return _filterList(value, { isHtml, listClass, keyLabel, keyLabelCallback, keyChildren, isSimpleArray, separator, tag });
+    return _filterList(value, {
+      defaultValue,
+      isHtml,
+      isSimpleArray,
+      keyChildren,
+      keyLabel,
+      keyLabelCallback,
+      lastSeparator,
+      listClass,
+      separator,
+      separatorHtml,
+      tag,
+    });
   };
 
   const filterLowerCase = value => {

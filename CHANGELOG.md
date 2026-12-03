@@ -24,6 +24,12 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 - `loadI18n(languages, { i18n })`: loads the dictionaries of the library lazily, one file per language (code splitting in Vite and webpack), merges own dictionaries (an object or `() => import("./i18n/de.json")`, they overwrite the library) and updates `ATranslation`.
 - `aloha-vue/i18n/<language>` and `aloha-vue/i18n/all` with types. The files are generated from `src/<Component>/i18n/<language>.json` by `npm run build-i18n` (part of `npm run build`), a test checks that they are up to date.
 
+### Fixes
+
+- fix(AFiltersAPI): `filterDate` and `filterDateRelative` pass the option `locale` to the filter (it was dropped).
+- fix(AFiltersAPI): `filterList` passes all options (`defaultValue`, `lastSeparator`, `separatorHtml`) and no longer adds ", " to the items of an HTML list.
+- fix(AHttpAPI): `getUrlParams` reads an array in the url with several values in the encoded form (`%5B%22a%22%2C%22b%22%5D`) instead of throwing.
+
 ## 3.0.0-alpha.5
 
 - fix(AAlert, ANotification): the close button gets the padding of the alert again (the tokens are also on .a_alert__parent, the button is next to .a_alert), no gray box on hover in an alert; no horizontal scrollbar under the notifications (overflow-x hidden)

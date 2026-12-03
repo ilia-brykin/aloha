@@ -586,7 +586,7 @@ export function getUrlParams({ url, allCommasToArray = false, keysCommaToArray =
     const pair = item.split("=");
     if (pair && pair.length === 2) {
       if (pair[1].indexOf("[") !== -1 || pair[1].indexOf("%5B") !== -1) { // Wenn in URL array steht. Z.B.: doc_type1=%5B%22uuid1%22%5D oder doc_type1=["uuid1"]
-        const stringValue = pair[1].replace("%5B", "[").replace("%5D", "]").replace(/%22/g, `"`);
+        const stringValue = pair[1].replace("%5B", "[").replace("%5D", "]").replace(/%22/g, `"`).replace(/%2C/gi, ",");
         urlParamsObj[pair[0]] = JSON.parse(stringValue);
       } else if (pair[1].indexOf(",") !== -1 &&
         (allCommasToArray ||
