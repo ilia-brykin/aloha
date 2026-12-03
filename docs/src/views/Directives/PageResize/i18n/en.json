@@ -1,0 +1,8 @@
+{
+  "_A_RESIZE_DIRECTIVE_NAME_": "Size observer",
+  "_A_RESIZE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AResize</strong> calls a function when the size of the element changes. It uses <strong lang=\"en\">ResizeObserver</strong> and observes the element itself, not the window. The function is called once at the start and after each change.</p>",
+  "_A_RESIZE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>The function that is called with the size of the element.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>The same function inside an object.</td></tr><tr><td><code lang=\"en\">box</code></td><td>Which box is measured: <code lang=\"en\">content-box</code> (default), <code lang=\"en\">border-box</code> or <code lang=\"en\">device-pixel-content-box</code>.</td></tr><tr><td><code lang=\"en\">immediate</code></td><td><code lang=\"en\">false</code> skips the first call at the start (default <code lang=\"en\">true</code>).</td></tr></tbody></table>",
+  "_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_": "Basic usage",
+  "_A_RESIZE_DIRECTIVE_HINT_": "Drag the corner of the box to change its size.",
+  "_A_RESIZE_DIRECTIVE_SIZE_": "Size"
+}

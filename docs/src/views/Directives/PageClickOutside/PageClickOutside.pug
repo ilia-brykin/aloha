@@ -1,0 +1,17 @@
+aloha-page(
+  :page-title="pageTitle"
+)
+  template(
+    v-slot:body
+  )
+    a-translation(
+      tag="div"
+      html="_A_CLICK_OUTSIDE_DIRECTIVE_DESCRIPTION_"
+    )
+
+    a-translation.a_mt_3(
+      tag="div"
+      html="_A_CLICK_OUTSIDE_DIRECTIVE_OPTIONS_"
+    )
+
+    page-click-outside-example

@@ -1,0 +1,8 @@
+{
+  "_A_RESIZE_DIRECTIVE_NAME_": "Osservatore delle dimensioni",
+  "_A_RESIZE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AResize</strong> chiama una funzione quando cambiano le dimensioni dell’elemento. Usa <strong lang=\"en\">ResizeObserver</strong> e osserva l’elemento stesso, non la finestra. La funzione viene chiamata una volta all’avvio e dopo ogni modifica.</p>",
+  "_A_RESIZE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Valore</th><th scope=\"col\">Descrizione</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>La funzione chiamata con le dimensioni dell’elemento.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>La stessa funzione dentro un oggetto.</td></tr><tr><td><code lang=\"en\">box</code></td><td>Quale riquadro viene misurato: <code lang=\"en\">content-box</code> (predefinito), <code lang=\"en\">border-box</code> o <code lang=\"en\">device-pixel-content-box</code>.</td></tr><tr><td><code lang=\"en\">immediate</code></td><td><code lang=\"en\">false</code> salta la prima chiamata all’avvio (predefinito <code lang=\"en\">true</code>).</td></tr></tbody></table>",
+  "_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_": "Utilizzo di base",
+  "_A_RESIZE_DIRECTIVE_HINT_": "Trascina l’angolo del riquadro per cambiarne le dimensioni.",
+  "_A_RESIZE_DIRECTIVE_SIZE_": "Dimensioni"
+}

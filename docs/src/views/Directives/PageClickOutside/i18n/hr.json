@@ -1,0 +1,8 @@
+{
+  "_A_CLICK_OUTSIDE_DIRECTIVE_NAME_": "Klik izvana",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AClickOutside</strong> poziva funkciju kada korisnik klikne ili dodirne izvan elementa. Slušatelj se pokreće nakon trenutnog događaja, pa klik koji prikazuje element ne zatvara ga. Radi s mišem i dodirom.</p>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Vrijednost</th><th scope=\"col\">Opis</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Funkcija koja se poziva s događajem i elementom.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Ista funkcija unutar objekta.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td><code lang=\"en\">false</code> isključuje direktivu (zadano <code lang=\"en\">true</code>).</td></tr><tr><td><code lang=\"en\">exclude</code></td><td>Elementi, refs, instance komponenti ili CSS selektori. Klik u njima smatra se klikom unutra.</td></tr></tbody></table>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_EXAMPLE_BASIC_": "Osnovna uporaba",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPEN_": "Otvori ploču",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_PANEL_": "Kliknite izvan ove ploče da je zatvorite."
+}

@@ -192,7 +192,10 @@ export { default as UiSearchAPI } from "./ui/compositionApi/UiSearchAPI";
 export { default as UiTextAfterLabelAPI } from "./ui/compositionApi/UiTextAfterLabelAPI";
 
 // directives
+export { default as AClickOutside } from "./directives/AClickOutside";
+export { default as AFocus } from "./directives/AFocus";
 export { default as AOnHooks } from "./directives/AOnHooks";
+export { default as AResize } from "./directives/AResize";
 export { default as ASafeHtml } from "./directives/ASafeHtml";
 
 // plugins

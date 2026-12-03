@@ -1,0 +1,8 @@
+{
+  "_A_RESIZE_DIRECTIVE_NAME_": "Спостереження за розміром",
+  "_A_RESIZE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AResize</strong> викликає функцію, коли змінюється розмір елемента. Використовує <strong lang=\"en\">ResizeObserver</strong> і стежить за самим елементом, а не за вікном. Функція викликається один раз на старті та після кожної зміни.</p>",
+  "_A_RESIZE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Значення</th><th scope=\"col\">Опис</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Функція, яка викликається з розміром елемента.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Та сама функція всередині об’єкта.</td></tr><tr><td><code lang=\"en\">box</code></td><td>Яка область вимірюється: <code lang=\"en\">content-box</code> (за замовчуванням), <code lang=\"en\">border-box</code> або <code lang=\"en\">device-pixel-content-box</code>.</td></tr><tr><td><code lang=\"en\">immediate</code></td><td><code lang=\"en\">false</code> пропускає перший виклик на старті (за замовчуванням <code lang=\"en\">true</code>).</td></tr></tbody></table>",
+  "_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_": "Базове використання",
+  "_A_RESIZE_DIRECTIVE_HINT_": "Потягніть за кут блока, щоб змінити його розмір.",
+  "_A_RESIZE_DIRECTIVE_SIZE_": "Розмір"
+}

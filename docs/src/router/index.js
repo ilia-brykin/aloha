@@ -464,6 +464,21 @@ const ROUTES = [
     component: () => import("../views/Components/PageLinkCopy/PageLinkCopy.vue"),
   },
   {
+    path: "/focus",
+    name: "PageFocus",
+    component: () => import("../views/Directives/PageFocus/PageFocus.vue"),
+  },
+  {
+    path: "/resize",
+    name: "PageResize",
+    component: () => import("../views/Directives/PageResize/PageResize.vue"),
+  },
+  {
+    path: "/click-outside",
+    name: "PageClickOutside",
+    component: () => import("../views/Directives/PageClickOutside/PageClickOutside.vue"),
+  },
+  {
     path: "/on-hooks",
     name: "PageOnHooks",
     component: () => import("../views/Directives/PageOnHooks/PageOnHooks.vue"),

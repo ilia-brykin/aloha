@@ -1,0 +1,8 @@
+{
+  "_A_FOCUS_DIRECTIVE_NAME_": "Définir le focus",
+  "_A_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AFocus</strong> place le focus sur un élément lorsqu’il est affiché. Utilisez-la pour les champs des fenêtres modales et des formulaires. Si l’élément lui-même ne peut pas recevoir le focus (par exemple un conteneur), le premier élément focalisable à l’intérieur le reçoit.</p>",
+  "_A_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Valeur</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"en\">true</code> / <code lang=\"en\">false</code></td><td>Active ou désactive le focus (<code lang=\"en\">true</code> par défaut). Lorsque la valeur passe de <code lang=\"en\">false</code> à <code lang=\"en\">true</code>, l’élément reçoit à nouveau le focus.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>Sélecteur CSS du descendant qui reçoit le focus. Une chaîne équivaut à <code lang=\"en\">{ selector }</code>.</td></tr><tr><td><code lang=\"en\">select</code></td><td>Sélectionne le texte du champ. Le modificateur <code lang=\"en\">.select</code> fait de même.</td></tr><tr><td><code lang=\"en\">preventScroll</code></td><td>La page ne défile pas jusqu’à l’élément.</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Délai en millisecondes (<code lang=\"en\">0</code> par défaut).</td></tr></tbody></table>",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Focus à l’affichage de l’élément",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_SELECT_": "Sélectionner le texte",
+  "_A_FOCUS_DIRECTIVE_SHOW_": "Afficher le champ"
+}

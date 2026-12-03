@@ -1,0 +1,8 @@
+{
+  "_A_CLICK_OUTSIDE_DIRECTIVE_NAME_": "Клік ззовні",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AClickOutside</strong> викликає функцію, коли користувач клікає або торкається поза елементом. Слухач запускається після поточної події, тож клік, який показує елемент, його не закриває. Працює з мишею та дотиком.</p>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Значення</th><th scope=\"col\">Опис</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Функція, яка викликається з подією та елементом.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Та сама функція всередині об’єкта.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td><code lang=\"en\">false</code> вимикає директиву (за замовчуванням <code lang=\"en\">true</code>).</td></tr><tr><td><code lang=\"en\">exclude</code></td><td>Елементи, refs, екземпляри компонентів або CSS-селектори. Клік у них вважається кліком усередині.</td></tr></tbody></table>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_EXAMPLE_BASIC_": "Базове використання",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPEN_": "Відкрити панель",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_PANEL_": "Клікніть поза цією панеллю, щоб закрити її."
+}

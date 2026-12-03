@@ -1,0 +1,8 @@
+{
+  "_A_CLICK_OUTSIDE_DIRECTIVE_NAME_": "Clic à l’extérieur",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AClickOutside</strong> appelle une fonction lorsque l’utilisateur clique ou touche en dehors de l’élément. L’écouteur démarre après l’événement en cours : le clic qui affiche l’élément ne le ferme donc pas. Fonctionne avec la souris et le tactile.</p>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Valeur</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>La fonction appelée avec l’événement et l’élément.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>La même fonction dans un objet.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td><code lang=\"en\">false</code> désactive la directive (<code lang=\"en\">true</code> par défaut).</td></tr><tr><td><code lang=\"en\">exclude</code></td><td>Éléments, refs, instances de composants ou sélecteurs CSS. Un clic dedans compte comme un clic à l’intérieur.</td></tr></tbody></table>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_EXAMPLE_BASIC_": "Utilisation de base",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPEN_": "Ouvrir le panneau",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_PANEL_": "Cliquez en dehors de ce panneau pour le fermer."
+}

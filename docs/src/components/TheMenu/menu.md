@@ -74,7 +74,10 @@
 - CSS
   - Columns
 - Directives
+  - AClickOutside
+  - AFocus
   - OnHooks
+  - AResize
 - Functions
   - Filters
     - filterBoolean

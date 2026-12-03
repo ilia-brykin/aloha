@@ -1036,6 +1036,7 @@ export interface ADropdownProps {
   dropdownRenderDefault?: boolean;
   /** @default "ul" */
   dropdownTag?: string;
+  /** @default "a[href]:not([tabindex='-1']), button:not([disabled]):not([tabindex='-1']), area[href]:not([tabindex='-1']), input:not([disabled]):not([tabindex='-1']), select:not([disabled]):not([tabindex='-1']), textarea:not([disabled]):not([tabindex='-1']), iframe:not([tabindex='-1']), [tabindex]:not([tabindex='-1']), [contentEditable=true]:not([tabindex='-1'])" */
   elementsForArrows?: string;
   extra?: Record<string, any>;
   keyGroup?: string | number | any[];
@@ -4714,6 +4715,7 @@ export interface AWizardProps {
 export declare const AWizard: DefineComponent<AWizardProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("changeStep" | "finish" | "goStepBack" | "goStepForward")[]>;
 
 // shortcut: functions, plugins and constants are not typed yet, upgrade when JSDoc types exist in src/
+export declare const AClickOutside: any;
 export declare const AComponentsPlugin: any;
 export declare const AConfirmAPI: any;
 export declare const AConfirmAPI_changeConfirmOptions: any;
@@ -4730,6 +4732,7 @@ export declare const AEventOutsideAPI: any;
 export declare const AFiltersAPI: any;
 export declare const AFiltersAPI_additionFilters: any;
 export declare const aFirst: any;
+export declare const AFocus: any;
 export declare const AFormPlugin: any;
 export declare const AFormPluginOptions: any;
 export declare const AHttpAPI: any;
@@ -4803,6 +4806,7 @@ export declare const ARemPxAPI_defaultRemPx: any;
 export declare const ARemPxAPI_remPx: any;
 export declare const ARemPxAPI_scalePxWithRem: any;
 export declare const ARemPxPlugin: any;
+export declare const AResize: any;
 export declare const ASafeHtml: any;
 export declare const aSortBy: any;
 export declare const AUiTypes_typesContainer: any;

@@ -1,0 +1,8 @@
+{
+  "_A_FOCUS_DIRECTIVE_NAME_": "تعيين التركيز",
+  "_A_FOCUS_DIRECTIVE_DESCRIPTION_": "<p>تضع التوجيهة <strong lang=\"en\">AFocus</strong> التركيز على العنصر عند ظهوره. استخدمها لحقول النوافذ المنبثقة والنماذج. إذا تعذّر على العنصر نفسه تلقي التركيز (مثل حاوية)، يحصل أول عنصر قابل للتركيز بداخله على التركيز.</p>",
+  "_A_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">القيمة</th><th scope=\"col\">الوصف</th></tr></thead><tbody><tr><td><code lang=\"en\">true</code> / <code lang=\"en\">false</code></td><td>تشغّل التركيز أو توقفه (الافتراضي <code lang=\"en\">true</code>). عندما تتغير القيمة من <code lang=\"en\">false</code> إلى <code lang=\"en\">true</code> يحصل العنصر على التركيز مرة أخرى.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>محدّد CSS للعنصر الفرعي الذي يحصل على التركيز. القيمة النصية تساوي <code lang=\"en\">{ selector }</code>.</td></tr><tr><td><code lang=\"en\">select</code></td><td>يحدد نص الحقل. المعدّل <code lang=\"en\">.select</code> يفعل الشيء نفسه.</td></tr><tr><td><code lang=\"en\">preventScroll</code></td><td>لا يتم تمرير الصفحة إلى العنصر.</td></tr><tr><td><code lang=\"en\">delay</code></td><td>التأخير بالمللي ثانية (الافتراضي <code lang=\"en\">0</code>).</td></tr></tbody></table>",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "التركيز عند إظهار العنصر",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_SELECT_": "تحديد النص",
+  "_A_FOCUS_DIRECTIVE_SHOW_": "إظهار الحقل"
+}

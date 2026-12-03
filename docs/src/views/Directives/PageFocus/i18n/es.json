@@ -1,0 +1,8 @@
+{
+  "_A_FOCUS_DIRECTIVE_NAME_": "Establecer el foco",
+  "_A_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AFocus</strong> pone el foco en un elemento cuando se muestra. Úsalo para campos de ventanas modales y formularios. Si el propio elemento no puede recibir el foco (por ejemplo, un contenedor), lo recibe el primer elemento enfocable de su interior.</p>",
+  "_A_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Valor</th><th scope=\"col\">Descripción</th></tr></thead><tbody><tr><td><code lang=\"en\">true</code> / <code lang=\"en\">false</code></td><td>Activa o desactiva el foco (por defecto <code lang=\"en\">true</code>). Cuando el valor pasa de <code lang=\"en\">false</code> a <code lang=\"en\">true</code>, el elemento recibe el foco de nuevo.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>Selector CSS del descendiente que recibe el foco. Un valor de texto equivale a <code lang=\"en\">{ selector }</code>.</td></tr><tr><td><code lang=\"en\">select</code></td><td>Selecciona el texto del campo. El modificador <code lang=\"en\">.select</code> hace lo mismo.</td></tr><tr><td><code lang=\"en\">preventScroll</code></td><td>La página no se desplaza hasta el elemento.</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Retraso en milisegundos (por defecto <code lang=\"en\">0</code>).</td></tr></tbody></table>",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Foco al mostrar el elemento",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_SELECT_": "Seleccionar el texto",
+  "_A_FOCUS_DIRECTIVE_SHOW_": "Mostrar el campo"
+}

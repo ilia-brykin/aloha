@@ -1,0 +1,8 @@
+{
+  "_A_RESIZE_DIRECTIVE_NAME_": "Observation de la taille",
+  "_A_RESIZE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AResize</strong> appelle une fonction lorsque la taille de l’élément change. Elle utilise <strong lang=\"en\">ResizeObserver</strong> et observe l’élément lui-même, pas la fenêtre. La fonction est appelée une fois au démarrage, puis après chaque changement.</p>",
+  "_A_RESIZE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Valeur</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>La fonction appelée avec la taille de l’élément.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>La même fonction dans un objet.</td></tr><tr><td><code lang=\"en\">box</code></td><td>La boîte mesurée : <code lang=\"en\">content-box</code> (par défaut), <code lang=\"en\">border-box</code> ou <code lang=\"en\">device-pixel-content-box</code>.</td></tr><tr><td><code lang=\"en\">immediate</code></td><td><code lang=\"en\">false</code> ignore le premier appel au démarrage (<code lang=\"en\">true</code> par défaut).</td></tr></tbody></table>",
+  "_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_": "Utilisation de base",
+  "_A_RESIZE_DIRECTIVE_HINT_": "Faites glisser le coin du cadre pour changer sa taille.",
+  "_A_RESIZE_DIRECTIVE_SIZE_": "Taille"
+}

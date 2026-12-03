@@ -1,0 +1,19 @@
+div
+  aloha-example(
+    :code-html="codeHtmlBasic"
+    :code-js="codeJsBasic"
+    header="_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_"
+  )
+    a-translation.a_mb_2(
+      tag="p"
+      text="_A_RESIZE_DIRECTIVE_HINT_"
+    )
+    .a_p_3(
+      v-a-resize="onResize"
+      style="resize: both; overflow: auto; width: 16rem; min-height: 6rem; max-width: 100%; border: 1px solid var(--a_border_color); border-radius: .5rem;"
+    )
+      a-translation(
+        tag="span"
+        text="_A_RESIZE_DIRECTIVE_SIZE_"
+      )
+      span : {{ width }} × {{ height }}

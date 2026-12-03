@@ -1,0 +1,8 @@
+{
+  "_A_FOCUS_DIRECTIVE_NAME_": "Fokus setzen",
+  "_A_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AFocus</strong> setzt den Fokus auf ein Element, sobald es angezeigt wird. Verwenden Sie es für Felder in modalen Fenstern und Formularen. Kann das Element selbst keinen Fokus erhalten (zum Beispiel ein Wrapper), erhält das erste fokussierbare Element darin den Fokus.</p>",
+  "_A_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Wert</th><th scope=\"col\">Beschreibung</th></tr></thead><tbody><tr><td><code lang=\"en\">true</code> / <code lang=\"en\">false</code></td><td>Schaltet den Fokus ein oder aus (Standard <code lang=\"en\">true</code>). Wechselt der Wert von <code lang=\"en\">false</code> auf <code lang=\"en\">true</code>, erhält das Element den Fokus erneut.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>CSS-Selektor des Nachfahren, der den Fokus erhält. Ein String entspricht <code lang=\"en\">{ selector }</code>.</td></tr><tr><td><code lang=\"en\">select</code></td><td>Markiert den Text des Feldes. Der Modifikator <code lang=\"en\">.select</code> bewirkt dasselbe.</td></tr><tr><td><code lang=\"en\">preventScroll</code></td><td>Die Seite wird nicht zum Element gescrollt.</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Verzögerung in Millisekunden (Standard <code lang=\"en\">0</code>).</td></tr></tbody></table>",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Fokus beim Anzeigen des Elements",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_SELECT_": "Text markieren",
+  "_A_FOCUS_DIRECTIVE_SHOW_": "Feld anzeigen"
+}

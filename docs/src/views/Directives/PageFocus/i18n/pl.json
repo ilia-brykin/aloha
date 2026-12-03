@@ -1,0 +1,8 @@
+{
+  "_A_FOCUS_DIRECTIVE_NAME_": "Ustawianie fokusa",
+  "_A_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AFocus</strong> ustawia fokus na elemencie, gdy jest wyświetlany. Używaj go dla pól w oknach modalnych i formularzach. Jeśli sam element nie może otrzymać fokusa (na przykład kontener), fokus dostaje pierwszy element wewnątrz niego, który może go otrzymać.</p>",
+  "_A_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Wartość</th><th scope=\"col\">Opis</th></tr></thead><tbody><tr><td><code lang=\"en\">true</code> / <code lang=\"en\">false</code></td><td>Włącza lub wyłącza fokus (domyślnie <code lang=\"en\">true</code>). Gdy wartość zmienia się z <code lang=\"en\">false</code> na <code lang=\"en\">true</code>, element ponownie dostaje fokus.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>Selektor CSS potomka, który dostaje fokus. Tekst oznacza to samo co <code lang=\"en\">{ selector }</code>.</td></tr><tr><td><code lang=\"en\">select</code></td><td>Zaznacza tekst pola. Modyfikator <code lang=\"en\">.select</code> robi to samo.</td></tr><tr><td><code lang=\"en\">preventScroll</code></td><td>Strona nie przewija się do elementu.</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Opóźnienie w milisekundach (domyślnie <code lang=\"en\">0</code>).</td></tr></tbody></table>",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Fokus przy wyświetleniu elementu",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_SELECT_": "Zaznaczanie tekstu",
+  "_A_FOCUS_DIRECTIVE_SHOW_": "Pokaż pole"
+}

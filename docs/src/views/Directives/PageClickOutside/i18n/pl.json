@@ -1,0 +1,8 @@
+{
+  "_A_CLICK_OUTSIDE_DIRECTIVE_NAME_": "Kliknięcie poza elementem",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AClickOutside</strong> wywołuje funkcję, gdy użytkownik kliknie lub dotknie poza elementem. Nasłuchiwanie startuje po bieżącym zdarzeniu, więc kliknięcie, które pokazuje element, go nie zamyka. Działa z myszą i dotykiem.</p>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Wartość</th><th scope=\"col\">Opis</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Funkcja wywoływana ze zdarzeniem i elementem.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Ta sama funkcja wewnątrz obiektu.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td><code lang=\"en\">false</code> wyłącza dyrektywę (domyślnie <code lang=\"en\">true</code>).</td></tr><tr><td><code lang=\"en\">exclude</code></td><td>Elementy, refs, instancje komponentów lub selektory CSS. Kliknięcie w nich jest kliknięciem wewnątrz.</td></tr></tbody></table>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_EXAMPLE_BASIC_": "Podstawowe użycie",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPEN_": "Otwórz panel",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_PANEL_": "Kliknij poza tym panelem, aby go zamknąć."
+}

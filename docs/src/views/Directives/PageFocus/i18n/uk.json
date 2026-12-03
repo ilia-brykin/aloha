@@ -1,0 +1,8 @@
+{
+  "_A_FOCUS_DIRECTIVE_NAME_": "Встановлення фокуса",
+  "_A_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AFocus</strong> встановлює фокус на елемент під час його показу. Використовуйте для полів у модальних вікнах і формах. Якщо сам елемент не може отримати фокус (наприклад, обгортка), фокус отримує перший елемент усередині нього, що може його отримати.</p>",
+  "_A_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Значення</th><th scope=\"col\">Опис</th></tr></thead><tbody><tr><td><code lang=\"en\">true</code> / <code lang=\"en\">false</code></td><td>Вмикає або вимикає фокус (за замовчуванням <code lang=\"en\">true</code>). Коли значення змінюється з <code lang=\"en\">false</code> на <code lang=\"en\">true</code>, елемент знову отримує фокус.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>CSS-селектор вкладеного елемента, який отримає фокус. Рядок замість об’єкта дорівнює <code lang=\"en\">{ selector }</code>.</td></tr><tr><td><code lang=\"en\">select</code></td><td>Виділяє текст поля. Модифікатор <code lang=\"en\">.select</code> робить те саме.</td></tr><tr><td><code lang=\"en\">preventScroll</code></td><td>Сторінка не прокручується до елемента.</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Затримка в мілісекундах (за замовчуванням <code lang=\"en\">0</code>).</td></tr></tbody></table>",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Фокус під час показу елемента",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_SELECT_": "Виділення тексту",
+  "_A_FOCUS_DIRECTIVE_SHOW_": "Показати поле"
+}

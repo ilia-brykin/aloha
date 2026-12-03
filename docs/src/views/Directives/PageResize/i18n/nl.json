@@ -1,0 +1,8 @@
+{
+  "_A_RESIZE_DIRECTIVE_NAME_": "Groottebewaking",
+  "_A_RESIZE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AResize</strong> roept een functie aan wanneer de grootte van het element verandert. Het gebruikt <strong lang=\"en\">ResizeObserver</strong> en bewaakt het element zelf, niet het venster. De functie wordt eenmaal bij het starten en na elke wijziging aangeroepen.</p>",
+  "_A_RESIZE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Waarde</th><th scope=\"col\">Beschrijving</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>De functie die wordt aangeroepen met de grootte van het element.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Dezelfde functie binnen een object.</td></tr><tr><td><code lang=\"en\">box</code></td><td>Welke box wordt gemeten: <code lang=\"en\">content-box</code> (standaard), <code lang=\"en\">border-box</code> of <code lang=\"en\">device-pixel-content-box</code>.</td></tr><tr><td><code lang=\"en\">immediate</code></td><td><code lang=\"en\">false</code> slaat de eerste aanroep bij het starten over (standaard <code lang=\"en\">true</code>).</td></tr></tbody></table>",
+  "_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_": "Basisgebruik",
+  "_A_RESIZE_DIRECTIVE_HINT_": "Sleep aan de hoek van het vak om de grootte te wijzigen.",
+  "_A_RESIZE_DIRECTIVE_SIZE_": "Grootte"
+}

@@ -21,6 +21,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Features
 
+- directives **AFocus** (focus on show, `selector`, `select`, `delay`), **AResize** (size of an element via `ResizeObserver`) and **AClickOutside** (`exclude`, `enabled`, mouse and touch), with docs pages.
 - docs: new section **Skills** (about skills, `client-aloha-vue`, `client-aloha-vue-modal`); the start page links to the GitHub repository and shows the current NPM version.
 - `loadI18n(languages, { i18n })`: loads the dictionaries of the library lazily, one file per language (code splitting in Vite and webpack), merges own dictionaries (an object or `() => import("./i18n/de.json")`, they overwrite the library) and updates `ATranslation`.
 - `aloha-vue/i18n/<language>` and `aloha-vue/i18n/all` with types. The files are generated from `src/<Component>/i18n/<language>.json` by `npm run build-i18n` (part of `npm run build`), a test checks that they are up to date.

@@ -1,0 +1,8 @@
+{
+  "_A_CLICK_OUTSIDE_DIRECTIVE_NAME_": "النقر في الخارج",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_DESCRIPTION_": "<p>تستدعي التوجيهة <strong lang=\"en\">AClickOutside</strong> دالة عندما ينقر المستخدم أو يلمس خارج العنصر. يبدأ المستمع بعد الحدث الحالي، لذلك لا تغلق النقرة التي تُظهر العنصر العنصر نفسه. تعمل مع الفأرة واللمس.</p>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">القيمة</th><th scope=\"col\">الوصف</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>الدالة التي تُستدعى مع الحدث والعنصر.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>الدالة نفسها داخل كائن.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td><code lang=\"en\">false</code> يوقف التوجيهة (الافتراضي <code lang=\"en\">true</code>).</td></tr><tr><td><code lang=\"en\">exclude</code></td><td>عناصر أو refs أو نسخ مكوّنات أو محدّدات CSS. النقر فيها يُعدّ نقرًا في الداخل.</td></tr></tbody></table>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_EXAMPLE_BASIC_": "الاستخدام الأساسي",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPEN_": "فتح اللوحة",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_PANEL_": "انقر خارج هذه اللوحة لإغلاقها."
+}

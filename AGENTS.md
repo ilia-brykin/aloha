@@ -254,7 +254,10 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 
 ### Directives
 
+- [AClickOutside](llms/directives/click-outside.md) — **AClickOutside** calls a function when the user clicks or taps outside of the element.
+- [AFocus](llms/directives/focus.md) — **AFocus** sets the focus on an element when it is shown.
 - [OnHooks](llms/directives/on-hooks.md) — AOnHooks is a powerful Vue.js directive allowing for binding of the specific functions executions when different lifecycle stages of a Vue.js component or HTML tag are reached.
+- [AResize](llms/directives/resize.md) — **AResize** calls a function when the size of the element changes.
 
 ### Functions
 

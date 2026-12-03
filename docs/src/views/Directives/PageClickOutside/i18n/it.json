@@ -1,0 +1,8 @@
+{
+  "_A_CLICK_OUTSIDE_DIRECTIVE_NAME_": "Clic all’esterno",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AClickOutside</strong> chiama una funzione quando l’utente fa clic o tocca fuori dall’elemento. L’ascoltatore parte dopo l’evento corrente, quindi il clic che mostra l’elemento non lo chiude. Funziona con mouse e touch.</p>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Valore</th><th scope=\"col\">Descrizione</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>La funzione chiamata con l’evento e l’elemento.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>La stessa funzione dentro un oggetto.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td><code lang=\"en\">false</code> disattiva la direttiva (predefinito <code lang=\"en\">true</code>).</td></tr><tr><td><code lang=\"en\">exclude</code></td><td>Elementi, ref, istanze di componenti o selettori CSS. Un clic al loro interno conta come clic interno.</td></tr></tbody></table>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_EXAMPLE_BASIC_": "Utilizzo di base",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPEN_": "Apri il pannello",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_PANEL_": "Fai clic fuori da questo pannello per chiuderlo."
+}

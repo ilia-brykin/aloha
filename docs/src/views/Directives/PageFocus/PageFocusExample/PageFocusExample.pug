@@ -1,0 +1,35 @@
+div
+  aloha-example(
+    :code-html="codeHtmlBasic"
+    :code-js="codeJsBasic"
+    header="_A_FOCUS_DIRECTIVE_EXAMPLE_BASIC_"
+  )
+    a-translation.a_btn.a_btn_primary(
+      tag="button"
+      type="button"
+      text="_A_FOCUS_DIRECTIVE_SHOW_"
+      @click="show = !show"
+    )
+    input.a_form_control.a_mt_3(
+      v-if="show"
+      v-a-focus
+      value="Aloha"
+      aria-label="Aloha"
+    )
+
+  aloha-example.a_mt_3(
+    :code-html="codeHtmlSelect"
+    header="_A_FOCUS_DIRECTIVE_EXAMPLE_SELECT_"
+  )
+    a-translation.a_btn.a_btn_primary(
+      tag="button"
+      type="button"
+      text="_A_FOCUS_DIRECTIVE_SHOW_"
+      @click="showSelect = !showSelect"
+    )
+    input.a_form_control.a_mt_3(
+      v-if="showSelect"
+      v-a-focus.select
+      value="Aloha"
+      aria-label="Aloha"
+    )

@@ -1,0 +1,8 @@
+{
+  "_A_FOCUS_DIRECTIVE_NAME_": "Postavljanje fokusa",
+  "_A_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AFocus</strong> postavlja fokus na element kada se prikaže. Koristite ga za polja u modalnim prozorima i obrascima. Ako sam element ne može dobiti fokus (npr. omotač), fokus dobiva prvi element unutar njega koji ga može dobiti.</p>",
+  "_A_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Vrijednost</th><th scope=\"col\">Opis</th></tr></thead><tbody><tr><td><code lang=\"en\">true</code> / <code lang=\"en\">false</code></td><td>Uključuje ili isključuje fokus (zadano <code lang=\"en\">true</code>). Kada se vrijednost promijeni iz <code lang=\"en\">false</code> u <code lang=\"en\">true</code>, element ponovno dobiva fokus.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>CSS selektor potomka koji dobiva fokus. Tekst je isto što i <code lang=\"en\">{ selector }</code>.</td></tr><tr><td><code lang=\"en\">select</code></td><td>Označava tekst polja. Modifikator <code lang=\"en\">.select</code> radi isto.</td></tr><tr><td><code lang=\"en\">preventScroll</code></td><td>Stranica se ne pomiče do elementa.</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Odgoda u milisekundama (zadano <code lang=\"en\">0</code>).</td></tr></tbody></table>",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Fokus pri prikazu elementa",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_SELECT_": "Označavanje teksta",
+  "_A_FOCUS_DIRECTIVE_SHOW_": "Prikaži polje"
+}

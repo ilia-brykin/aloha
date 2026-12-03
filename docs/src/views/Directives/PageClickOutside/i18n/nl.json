@@ -1,0 +1,8 @@
+{
+  "_A_CLICK_OUTSIDE_DIRECTIVE_NAME_": "Klik buiten",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AClickOutside</strong> roept een functie aan wanneer de gebruiker buiten het element klikt of tikt. De listener start na het huidige event, dus de klik die het element toont, sluit het niet. Werkt met muis en touch.</p>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Waarde</th><th scope=\"col\">Beschrijving</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>De functie die wordt aangeroepen met het event en het element.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Dezelfde functie binnen een object.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td><code lang=\"en\">false</code> schakelt de directive uit (standaard <code lang=\"en\">true</code>).</td></tr><tr><td><code lang=\"en\">exclude</code></td><td>Elementen, refs, componentinstanties of CSS-selectors. Een klik daarin telt als klik binnen.</td></tr></tbody></table>",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_EXAMPLE_BASIC_": "Basisgebruik",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_OPEN_": "Paneel openen",
+  "_A_CLICK_OUTSIDE_DIRECTIVE_PANEL_": "Klik buiten dit paneel om het te sluiten."
+}

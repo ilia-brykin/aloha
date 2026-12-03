@@ -1,0 +1,8 @@
+{
+  "_A_RESIZE_DIRECTIVE_NAME_": "Praćenje veličine",
+  "_A_RESIZE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AResize</strong> poziva funkciju kada se promijeni veličina elementa. Koristi <strong lang=\"en\">ResizeObserver</strong> i prati sam element, a ne prozor. Funkcija se poziva jednom na početku i nakon svake promjene.</p>",
+  "_A_RESIZE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Vrijednost</th><th scope=\"col\">Opis</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Funkcija koja se poziva s veličinom elementa.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Ista funkcija unutar objekta.</td></tr><tr><td><code lang=\"en\">box</code></td><td>Koji se okvir mjeri: <code lang=\"en\">content-box</code> (zadano), <code lang=\"en\">border-box</code> ili <code lang=\"en\">device-pixel-content-box</code>.</td></tr><tr><td><code lang=\"en\">immediate</code></td><td><code lang=\"en\">false</code> preskače prvi poziv na početku (zadano <code lang=\"en\">true</code>).</td></tr></tbody></table>",
+  "_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_": "Osnovna uporaba",
+  "_A_RESIZE_DIRECTIVE_HINT_": "Povucite kut okvira da promijenite njegovu veličinu.",
+  "_A_RESIZE_DIRECTIVE_SIZE_": "Veličina"
+}

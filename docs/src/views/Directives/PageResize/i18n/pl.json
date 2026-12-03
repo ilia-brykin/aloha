@@ -1,0 +1,8 @@
+{
+  "_A_RESIZE_DIRECTIVE_NAME_": "Obserwacja rozmiaru",
+  "_A_RESIZE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AResize</strong> wywołuje funkcję, gdy zmienia się rozmiar elementu. Używa <strong lang=\"en\">ResizeObserver</strong> i obserwuje sam element, a nie okno. Funkcja jest wywoływana raz na starcie i po każdej zmianie.</p>",
+  "_A_RESIZE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Wartość</th><th scope=\"col\">Opis</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Funkcja wywoływana z rozmiarem elementu.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Ta sama funkcja wewnątrz obiektu.</td></tr><tr><td><code lang=\"en\">box</code></td><td>Który obszar jest mierzony: <code lang=\"en\">content-box</code> (domyślnie), <code lang=\"en\">border-box</code> lub <code lang=\"en\">device-pixel-content-box</code>.</td></tr><tr><td><code lang=\"en\">immediate</code></td><td><code lang=\"en\">false</code> pomija pierwsze wywołanie na starcie (domyślnie <code lang=\"en\">true</code>).</td></tr></tbody></table>",
+  "_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_": "Podstawowe użycie",
+  "_A_RESIZE_DIRECTIVE_HINT_": "Przeciągnij róg pola, aby zmienić jego rozmiar.",
+  "_A_RESIZE_DIRECTIVE_SIZE_": "Rozmiar"
+}

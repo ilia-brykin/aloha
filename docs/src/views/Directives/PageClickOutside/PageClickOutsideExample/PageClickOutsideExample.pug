@@ -1,0 +1,21 @@
+div
+  aloha-example(
+    :code-html="codeHtmlBasic"
+    :code-js="codeJsBasic"
+    header="_A_CLICK_OUTSIDE_DIRECTIVE_EXAMPLE_BASIC_"
+  )
+    a-translation.a_btn.a_btn_primary.docs_click_outside_toggle(
+      tag="button"
+      type="button"
+      text="_A_CLICK_OUTSIDE_DIRECTIVE_OPEN_"
+      @click="isOpen = !isOpen"
+    )
+    .a_p_3.a_mt_3(
+      v-if="isOpen"
+      v-a-click-outside="{ handler: close, exclude: ['.docs_click_outside_toggle'] }"
+      style="border: 1px solid var(--a_border_color); border-radius: .5rem;"
+    )
+      a-translation(
+        tag="span"
+        text="_A_CLICK_OUTSIDE_DIRECTIVE_PANEL_"
+      )

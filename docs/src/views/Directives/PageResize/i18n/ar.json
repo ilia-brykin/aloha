@@ -1,0 +1,8 @@
+{
+  "_A_RESIZE_DIRECTIVE_NAME_": "مراقبة الحجم",
+  "_A_RESIZE_DIRECTIVE_DESCRIPTION_": "<p>تستدعي التوجيهة <strong lang=\"en\">AResize</strong> دالة عندما يتغير حجم العنصر. تستخدم <strong lang=\"en\">ResizeObserver</strong> وتراقب العنصر نفسه لا النافذة. تُستدعى الدالة مرة عند البدء وبعد كل تغيير.</p>",
+  "_A_RESIZE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">القيمة</th><th scope=\"col\">الوصف</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>الدالة التي تُستدعى مع حجم العنصر.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>الدالة نفسها داخل كائن.</td></tr><tr><td><code lang=\"en\">box</code></td><td>أي صندوق يتم قياسه: <code lang=\"en\">content-box</code> (الافتراضي) أو <code lang=\"en\">border-box</code> أو <code lang=\"en\">device-pixel-content-box</code>.</td></tr><tr><td><code lang=\"en\">immediate</code></td><td><code lang=\"en\">false</code> يتخطى الاستدعاء الأول عند البدء (الافتراضي <code lang=\"en\">true</code>).</td></tr></tbody></table>",
+  "_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_": "الاستخدام الأساسي",
+  "_A_RESIZE_DIRECTIVE_HINT_": "اسحب زاوية الصندوق لتغيير حجمه.",
+  "_A_RESIZE_DIRECTIVE_SIZE_": "الحجم"
+}

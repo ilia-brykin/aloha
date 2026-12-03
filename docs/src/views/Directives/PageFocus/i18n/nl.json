@@ -1,0 +1,8 @@
+{
+  "_A_FOCUS_DIRECTIVE_NAME_": "Focus instellen",
+  "_A_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AFocus</strong> zet de focus op een element zodra het wordt getoond. Gebruik het voor velden in modale vensters en formulieren. Kan het element zelf geen focus krijgen (bijvoorbeeld een wrapper), dan krijgt het eerste focusbare element erin de focus.</p>",
+  "_A_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Waarde</th><th scope=\"col\">Beschrijving</th></tr></thead><tbody><tr><td><code lang=\"en\">true</code> / <code lang=\"en\">false</code></td><td>Schakelt de focus in of uit (standaard <code lang=\"en\">true</code>). Wanneer de waarde van <code lang=\"en\">false</code> naar <code lang=\"en\">true</code> verandert, krijgt het element opnieuw de focus.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>CSS-selector van het onderliggende element dat de focus krijgt. Een string is gelijk aan <code lang=\"en\">{ selector }</code>.</td></tr><tr><td><code lang=\"en\">select</code></td><td>Selecteert de tekst van het veld. De modifier <code lang=\"en\">.select</code> doet hetzelfde.</td></tr><tr><td><code lang=\"en\">preventScroll</code></td><td>De pagina scrolt niet naar het element.</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Vertraging in milliseconden (standaard <code lang=\"en\">0</code>).</td></tr></tbody></table>",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Focus wanneer het element wordt getoond",
+  "_A_FOCUS_DIRECTIVE_EXAMPLE_SELECT_": "Tekst selecteren",
+  "_A_FOCUS_DIRECTIVE_SHOW_": "Veld tonen"
+}

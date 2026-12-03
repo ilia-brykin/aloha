@@ -1,0 +1,8 @@
+{
+  "_A_RESIZE_DIRECTIVE_NAME_": "Größenbeobachtung",
+  "_A_RESIZE_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AResize</strong> ruft eine Funktion auf, wenn sich die Größe des Elements ändert. Es nutzt <strong lang=\"en\">ResizeObserver</strong> und beobachtet das Element selbst, nicht das Fenster. Die Funktion wird einmal beim Start und nach jeder Änderung aufgerufen.</p>",
+  "_A_RESIZE_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Wert</th><th scope=\"col\">Beschreibung</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Die Funktion, die mit der Größe des Elements aufgerufen wird.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Dieselbe Funktion innerhalb eines Objekts.</td></tr><tr><td><code lang=\"en\">box</code></td><td>Welche Box gemessen wird: <code lang=\"en\">content-box</code> (Standard), <code lang=\"en\">border-box</code> oder <code lang=\"en\">device-pixel-content-box</code>.</td></tr><tr><td><code lang=\"en\">immediate</code></td><td><code lang=\"en\">false</code> überspringt den ersten Aufruf beim Start (Standard <code lang=\"en\">true</code>).</td></tr></tbody></table>",
+  "_A_RESIZE_DIRECTIVE_EXAMPLE_BASIC_": "Grundlegende Verwendung",
+  "_A_RESIZE_DIRECTIVE_HINT_": "Ziehen Sie an der Ecke der Box, um ihre Größe zu ändern.",
+  "_A_RESIZE_DIRECTIVE_SIZE_": "Größe"
+}
