@@ -254,7 +254,10 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 
 ### Directives
 
+- [AClickOutside](https://ilia-brykin.github.io/aloha/llms/directives/click-outside.md) — **AClickOutside** calls a function when the user clicks or taps outside of the element.
+- [AFocus](https://ilia-brykin.github.io/aloha/llms/directives/focus.md) — **AFocus** sets the focus on an element when it is shown.
 - [OnHooks](https://ilia-brykin.github.io/aloha/llms/directives/on-hooks.md) — AOnHooks is a powerful Vue.js directive allowing for binding of the specific functions executions when different lifecycle stages of a Vue.js component or HTML tag are reached.
+- [AResize](https://ilia-brykin.github.io/aloha/llms/directives/resize.md) — **AResize** calls a function when the size of the element changes.
 
 ### Functions
 
@@ -60687,6 +60690,144 @@ Global layers use the `--a_z_index_*` tokens, so own overlays stay in the right 
 
 ---
 
+<!-- https://ilia-brykin.github.io/aloha/llms/directives/click-outside.md -->
+
+# AClickOutside (Click outside)
+
+**AClickOutside** calls a function when the user clicks or taps outside of the element. The listener starts after the current event, so the click that shows the element does not close it. It works with a mouse and with touch.
+
+Value  Description
+
+ `function`  The function that is called with the event and the element.
+
+ `handler`  The same function inside an object.
+
+ `enabled`  `false` switches the directive off (default `true`).
+
+ `exclude`  Elements, refs, component instances or CSS selectors. A click in them is a click inside.
+
+## Basic usage
+
+```html
+<button
+  class="a_btn a_btn_primary toggle"
+  type="button"
+  @click="isOpen = !isOpen"
+>Open</button>
+<div
+  v-if="isOpen"
+  v-a-click-outside="{ handler: close, exclude: ['.toggle'] }"
+>
+  Click outside of this panel to close it.
+</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+import {
+  AClickOutside,
+} from "aloha-vue";
+
+export default {
+  directives: {
+    AClickOutside,
+  },
+  setup() {
+    const isOpen = ref(false);
+
+    const close = () => {
+      isOpen.value = false;
+    };
+
+    return {
+      close,
+      isOpen,
+    };
+  },
+};
+```
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/directives/focus.md -->
+
+# AFocus (Set focus)
+
+**AFocus** sets the focus on an element when it is shown. Use it for fields in modal windows and forms. If the element itself cannot get the focus (for example a wrapper), the first focusable element inside it gets the focus.
+
+Value  Description
+
+ `true` / `false`  Switches the focus on or off (default `true`). When the value changes from `false` to `true`, the element gets the focus again.
+
+ `selector`  CSS selector of the descendant that gets the focus. A string value is the same as `{ selector }`.
+
+ `select`  Selects the text of the field. The modifier `.select` does the same.
+
+ `preventScroll`  The page is not scrolled to the element.
+
+ `delay`  Delay in milliseconds (default `0`).
+
+## Focus when the element is shown
+
+```html
+<button
+  class="a_btn a_btn_primary"
+  type="button"
+  @click="show = !show"
+>Show the field</button>
+<input
+  v-if="show"
+  v-a-focus
+  class="a_form_control a_mt_3"
+  value="Aloha"
+  aria-label="Aloha"
+>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+import {
+  AFocus,
+} from "aloha-vue";
+
+export default {
+  directives: {
+    AFocus,
+  },
+  setup() {
+    const show = ref(false);
+
+    return {
+      show,
+    };
+  },
+};
+```
+
+## Select the text
+
+```html
+<input
+  v-if="show"
+  v-a-focus.select
+  class="a_form_control a_mt_3"
+  value="Aloha"
+  aria-label="Aloha"
+>
+<!-- the same with options -->
+<div v-a-focus="{ selector: 'input', select: true, delay: 100 }">
+  <input class="a_form_control" value="Aloha" aria-label="Aloha">
+</div>
+```
+
+
+---
+
 <!-- https://ilia-brykin.github.io/aloha/llms/directives/on-hooks.md -->
 
 # AOnHooks (Function calls at different lifecycle stages)
@@ -60746,6 +60887,66 @@ export default {
       onCreated,
       onMounted,
       onUnmounted,
+    };
+  },
+};
+```
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/directives/resize.md -->
+
+# AResize (Size observer)
+
+**AResize** calls a function when the size of the element changes. It uses **ResizeObserver** and observes the element itself, not the window. The function is called once at the start and after each change.
+
+Value  Description
+
+ `function`  The function that is called with the size of the element.
+
+ `handler`  The same function inside an object.
+
+ `box`  Which box is measured: `content-box` (default), `border-box` or `device-pixel-content-box`.
+
+ `immediate`  `false` skips the first call at the start (default `true`).
+
+## Basic usage
+
+```html
+<div
+  v-a-resize="onResize"
+  class="resizable_box"
+>
+  Size: {{ width }} × {{ height }}
+</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+import {
+  AResize,
+} from "aloha-vue";
+
+export default {
+  directives: {
+    AResize,
+  },
+  setup() {
+    const width = ref(0);
+    const height = ref(0);
+
+    const onResize = info => {
+      width.value = Math.round(info.width);
+      height.value = Math.round(info.height);
+    };
+
+    return {
+      height,
+      onResize,
+      width,
     };
   },
 };
