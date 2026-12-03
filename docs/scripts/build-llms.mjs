@@ -387,15 +387,15 @@ function collect(items, section, group) {
   for (const item of items || []) {
     const NAME = item.to?.name;
     if (NAME && ROUTES[NAME]) {
-      PAGES.push({ name: NAME, label: item.label, section, group, ...ROUTES[NAME] });
+      PAGES.push({ name: NAME, label: item.documentationLabel ?? item.label, section, group, ...ROUTES[NAME] });
     }
-    collect(item.children, section, item.to ? group : item.label);
+    collect(item.children, section, item.to ? group : item.documentationLabel ?? item.label);
   }
 }
 for (const top of MENU) {
   // Installation is a direct top-level link; the landing page is not an API page.
   if (top.to?.name !== "PageStart") {
-    collect(top.children ?? [top], top.label, undefined);
+    collect(top.children ?? [top], top.documentationLabel ?? top.label, undefined);
   }
 }
 

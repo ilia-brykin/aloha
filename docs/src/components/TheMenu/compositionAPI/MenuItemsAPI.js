@@ -7,6 +7,10 @@ import MigrationItemsAPI from "./MigrationItemsAPI";
 import PluginsItemsAPI from "./PluginsItemsAPI";
 import RestItemsAPI from "./RestItemsAPI";
 
+import {
+  localizeMenuItems,
+} from "../../../documentation/menuLabels";
+
 export default function MenuItemsAPI() {
   const {
     installationItems,
@@ -60,6 +64,6 @@ export default function MenuItemsAPI() {
   ];
 
   return {
-    menuItems,
+    menuItems: localizeMenuItems(menuItems),
   };
 }

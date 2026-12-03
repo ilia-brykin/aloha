@@ -1,0 +1,568 @@
+{
+  "PageAccordion": {
+    "label": "AAccordion",
+    "searchKeys": [
+      "_A_ACCORDION_COMPONENT_NAME_",
+      "_A_ACCORDION_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageAlert": {
+    "label": "AAlert",
+    "searchKeys": [
+      "_A_ALERT_COMPONENT_NAME_",
+      "_A_ALERT_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageAvatar": {
+    "label": "AAvatar",
+    "searchKeys": [
+      "_A_AVATAR_COMPONENT_NAME_",
+      "_A_AVATAR_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageBreadcrumb": {
+    "label": "ABreadcrumb",
+    "searchKeys": [
+      "_A_BREADCRUMB_COMPONENT_NAME_",
+      "_A_BREADCRUMB_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageButton": {
+    "label": "AButton",
+    "searchKeys": [
+      "_A_BUTTON_COMPONENT_NAME_",
+      "_A_BUTTON_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageCalendar": {
+    "label": "ACalendar",
+    "searchKeys": [
+      "_A_CALENDAR_COMPONENT_NAME_",
+      "_A_CALENDAR_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageCarousel": {
+    "label": "ACarousel",
+    "searchKeys": [
+      "_A_CAROUSEL_COMPONENT_NAME_",
+      "_A_CAROUSEL_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageCloak": {
+    "label": "ACloak",
+    "searchKeys": [
+      "_A_CLOAK_COMPONENT_NAME_",
+      "_A_CLOAK_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageConfirm": {
+    "label": "AConfirmAPI",
+    "searchKeys": [
+      "_A_CONFIRM_COMPONENT_NAME_",
+      "_A_CONFIRM_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageDisclosure": {
+    "label": "ADisclosure",
+    "searchKeys": [
+      "_A_DISCLOSURE_COMPONENT_NAME_",
+      "_A_DISCLOSURE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageFilters": {
+    "label": "AFilters",
+    "searchKeys": [
+      "_A_FILTERS_COMPONENT_NAME_",
+      "_A_FILTERS_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageFiltersRight": {
+    "label": "_DOCS_MENU_FILTERS_RIGHT_",
+    "searchKeys": [
+      "_A_FILTERS_RIGHT_COMPONENT_NAME_",
+      "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageDrawer": {
+    "label": "ADrawer",
+    "searchKeys": [
+      "_A_DRAWER_COMPONENT_NAME_",
+      "_A_DRAWER_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageDropdown": {
+    "label": "ADropdown",
+    "searchKeys": [
+      "_A_DROPDOWN_COMPONENT_NAME_",
+      "_A_DROPDOWN_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageElement": {
+    "label": "AElement",
+    "searchKeys": [
+      "_A_ELEMENT_COMPONENT_NAME_",
+      "_A_ELEMENT_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageEmptyState": {
+    "label": "AEmptyState",
+    "searchKeys": [
+      "_A_EMPTY_STATE_COMPONENT_NAME_",
+      "_A_EMPTY_STATE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageCheckbox": {
+    "label": "ACheckbox",
+    "searchKeys": [
+      "_A_CHECKBOX_COMPONENT_NAME_",
+      "_A_CHECKBOX_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageColorPicker": {
+    "label": "AColorPicker",
+    "searchKeys": [
+      "_A_COLOR_PICKER_COMPONENT_NAME_",
+      "_A_COLOR_PICKER_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageCombobox": {
+    "label": "ACombobox",
+    "searchKeys": [
+      "_A_COMBOBOX_COMPONENT_NAME_",
+      "_A_COMBOBOX_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageDateInput": {
+    "label": "ADateInput",
+    "searchKeys": [
+      "_A_DATE_INPUT_COMPONENT_NAME_",
+      "_A_DATE_INPUT_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageDatepicker": {
+    "label": "ADatepicker",
+    "searchKeys": [
+      "_A_DATEPICKER_COMPONENT_NAME_",
+      "_A_DATEPICKER_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageDatepickerRange": {
+    "label": "ADatepickerRange",
+    "searchKeys": [
+      "_A_DATEPICKER_RANGE_COMPONENT_NAME_"
+    ]
+  },
+  "PageFieldset": {
+    "label": "AFieldset",
+    "searchKeys": [
+      "_A_FIELDSET_COMPONENT_NAME_",
+      "_A_FIELDSET_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageFieldsetChildren": {
+    "label": "_DOCS_MENU_FIELDSET_CHILDREN_",
+    "searchKeys": [
+      "_A_FIELDSET_CHILDREN_COMPONENT_NAME_",
+      "_A_FIELDSET_CHILDREN_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageForm": {
+    "label": "AForm",
+    "searchKeys": [
+      "_A_FORM_COMPONENT_NAME_",
+      "_A_FORM_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageFormElement": {
+    "label": "AFormElement",
+    "searchKeys": [
+      "_A_FORM_ELEMENT_COMPONENT_NAME_",
+      "_A_FORM_ELEMENT_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageGroup": {
+    "label": "AGroup",
+    "searchKeys": [
+      "_A_GROUP_COMPONENT_NAME_",
+      "_A_GROUP_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageInput": {
+    "label": "AInput",
+    "searchKeys": [
+      "_A_INPUT_COMPONENT_NAME_",
+      "_A_INPUT_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageInputCurrency": {
+    "label": "AInputCurrency",
+    "searchKeys": [
+      "_A_INPUT_CURRENCY_COMPONENT_NAME_",
+      "_A_INPUT_CURRENCY_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageInputNumber": {
+    "label": "AInputNumber",
+    "searchKeys": [
+      "_A_INPUT_COMPONENT_NAME_",
+      "_A_INPUT_NUMBER_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageInputNumberRange": {
+    "label": "AInputNumberRange",
+    "searchKeys": [
+      "_A_INPUT_NUMBER_RANGE_COMPONENT_NAME_",
+      "_A_INPUT_NUMBER_RANGE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageInputFile": {
+    "label": "AInputFile",
+    "searchKeys": [
+      "_A_INPUT_FILE_COMPONENT_NAME_",
+      "_A_INPUT_FILE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageInputOtp": {
+    "label": "AInputOtp",
+    "searchKeys": [
+      "_A_INPUT_OTP_COMPONENT_NAME_",
+      "_A_INPUT_OTP_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageInputTags": {
+    "label": "AInputTags",
+    "searchKeys": [
+      "_A_INPUT_TAGS_COMPONENT_NAME_",
+      "_A_INPUT_TAGS_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageJson": {
+    "label": "AJson",
+    "searchKeys": [
+      "_A_JSON_COMPONENT_NAME_",
+      "_A_JSON_COMPONENT_NAME_H1_",
+      "_A_JSON_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageJsonEditor": {
+    "label": "AJsonEditor",
+    "searchKeys": [
+      "_A_JSON_EDITOR_COMPONENT_NAME_",
+      "_A_JSON_EDITOR_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageMultiselectOrdered": {
+    "label": "AMultiselectOrdered",
+    "searchKeys": [
+      "_A_MULTISELECT_ORDERED_COMPONENT_NAME_"
+    ]
+  },
+  "PageOneCheckbox": {
+    "label": "AOneCheckbox",
+    "searchKeys": [
+      "_A_ONE_CHECKBOX_COMPONENT_NAME_",
+      "_A_ONE_CHECKBOX_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageRadio": {
+    "label": "ARadio",
+    "searchKeys": [
+      "_A_RADIO_COMPONENT_NAME_",
+      "_A_RADIO_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageRate": {
+    "label": "ARate",
+    "searchKeys": [
+      "_A_RATE_COMPONENT_NAME_",
+      "_A_RATE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageRouterLinkConfig": {
+    "label": "ARouterLinkConfig",
+    "searchKeys": [
+      "_A_ROUTER_LINK_CONFIG_COMPONENT_NAME_",
+      "_A_ROUTER_LINK_CONFIG_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageSelect": {
+    "label": "ASelect",
+    "searchKeys": [
+      "_A_SELECT_COMPONENT_NAME_",
+      "_A_SELECT_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageSelectIcon": {
+    "label": "ASelectIcon",
+    "searchKeys": [
+      "_A_SELECT_ICON_COMPONENT_NAME_",
+      "_A_SELECT_ICON_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageSelectStyle": {
+    "label": "ASelectStyle",
+    "searchKeys": [
+      "_A_SELECT_STYLE_COMPONENT_NAME_",
+      "_A_SELECT_STYLE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageSlider": {
+    "label": "ASlider",
+    "searchKeys": [
+      "_A_SLIDER_COMPONENT_NAME_",
+      "_A_SLIDER_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageSwitch": {
+    "label": "ASwitch",
+    "searchKeys": [
+      "_A_SWITCH_COMPONENT_NAME_",
+      "_A_SWITCH_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageTemplate": {
+    "label": "ATemplate",
+    "searchKeys": [
+      "_A_TEMPLATE_COMPONENT_NAME_",
+      "_A_TEMPLATE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageTextarea": {
+    "label": "ATextarea",
+    "searchKeys": [
+      "_A_TEXTAREA_COMPONENT_NAME_",
+      "_A_TEXTAREA_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageValidatedJson": {
+    "label": "AValidatedJson",
+    "searchKeys": [
+      "_A_VALIDATED_JSON_COMPONENT_NAME_",
+      "_A_VALIDATED_JSON_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageGroupButtonDropdown": {
+    "label": "AGroupButtonDropdown",
+    "searchKeys": [
+      "_A_BUTTON_DROPDOWN_COMPONENT_COMPONENT_NAME_",
+      "_A_GROUP_BUTTON_DROPDOWN_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageLink": {
+    "label": "ALink",
+    "searchKeys": [
+      "_A_LINK_COMPONENT_NAME_",
+      "_A_LINK_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageLinkCopy": {
+    "label": "ALinkCopy",
+    "searchKeys": [
+      "_A_LINK_COPY_COMPONENT_NAME_",
+      "_A_LINK_COPY_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageList": {
+    "label": "AList",
+    "searchKeys": [
+      "_A_LIST_COMPONENT_NAME_",
+      "_A_LIST_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageLoading": {
+    "label": "ALoading",
+    "searchKeys": [
+      "_A_LOADING_COMPONENT_NAME_",
+      "_A_LOADING_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageMenuBasic": {
+    "label": "AMenu",
+    "searchKeys": [
+      "_A_PAGE_MENU_BASIC_HEADER_",
+      "_A_PAGE_MENU_BASIC_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageModal": {
+    "label": "AModal",
+    "searchKeys": [
+      "_A_MODAL_COMPONENT_NAME_",
+      "_A_MODAL_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageModalForm": {
+    "label": "AModalForm",
+    "searchKeys": [
+      "_A_MODAL_FORM_COMPONENT_NAME_",
+      "_A_MODAL_FORM_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageNavbar": {
+    "label": "ANavbar",
+    "searchKeys": [
+      "_A_NAVBAR_COMPONENT_NAME_",
+      "_A_NAVBAR_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageNotification": {
+    "label": "ANotification",
+    "searchKeys": [
+      "_A_NOTIFICATION_COMPONENT_NAME_",
+      "_A_NOTIFICATION_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageProgress": {
+    "label": "AProgress",
+    "searchKeys": [
+      "_A_PROGRESS_COMPONENT_NAME_",
+      "_A_PROGRESS_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageProgressCircle": {
+    "label": "AProgressCircle",
+    "searchKeys": [
+      "_A_PROGRESS_CIRCLE_COMPONENT_NAME_",
+      "_A_PROGRESS_CIRCLE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageShowMore": {
+    "label": "AShowMore",
+    "searchKeys": [
+      "_A_SHOW_MORE_COMPONENT_NAME_",
+      "_A_SHOW_MORE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageSkeleton": {
+    "label": "ASkeleton",
+    "searchKeys": [
+      "_A_SKELETON_COMPONENT_NAME_",
+      "_A_SKELETON_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageSkipLink": {
+    "label": "ASkipLink",
+    "searchKeys": [
+      "_A_SKIP_LINK_COMPONENT_NAME_",
+      "_A_SKIP_LINK_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageSpinner": {
+    "label": "ASpinner",
+    "searchKeys": [
+      "_A_SPINNER_COMPONENT_NAME_",
+      "_A_SPINNER_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PagePagination": {
+    "label": "APagination",
+    "searchKeys": [
+      "_A_PAGINATION_COMPONENT_NAME_",
+      "_A_PAGINATION_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PagePaginationPages": {
+    "label": "APaginationPages",
+    "searchKeys": [
+      "_A_PAGINATION_PAGES_COMPONENT_NAME_",
+      "_A_PAGINATION_PAGES_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PagePopover": {
+    "label": "APopover",
+    "searchKeys": [
+      "_A_POPOVER_COMPONENT_NAME_",
+      "_A_POPOVER_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageTableComplex": {
+    "label": "_DOCS_MENU_TABLE_COMPLEX_",
+    "searchKeys": [
+      "_A_TABLE_COMPONENT_NAME_",
+      "_A_TABLE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageTablePagination": {
+    "label": "_DOCS_MENU_TABLE_PAGINATION_",
+    "searchKeys": [
+      "_A_TABLE_PAGINATION_"
+    ]
+  },
+  "PageTableSimple": {
+    "label": "_DOCS_MENU_TABLE_SIMPLE_",
+    "searchKeys": [
+      "_A_TABLE_SIMPLE_"
+    ]
+  },
+  "PageTableSort": {
+    "label": "_DOCS_MENU_TABLE_SORT_",
+    "searchKeys": [
+      "_A_TABLE_SORT_"
+    ]
+  },
+  "PageTablePreview": {
+    "label": "_DOCS_MENU_TABLE_PREVIEW_",
+    "searchKeys": [
+      "_A_TABLE_SIMPLE_"
+    ]
+  },
+  "PageTablePreviewDown": {
+    "label": "_DOCS_MENU_TABLE_PREVIEW_DOWN_",
+    "searchKeys": [
+      "_A_TABLE_PREVIEW_DOWN_PAGE_TITLE_"
+    ]
+  },
+  "PageTableTree": {
+    "label": "_DOCS_MENU_TABLE_TREE_",
+    "searchKeys": [
+      "_A_TABLE_TREE_COMPONENT_NAME_"
+    ]
+  },
+  "PageTableForm": {
+    "label": "ATableForm",
+    "searchKeys": [
+      "_A_TABLE_FORM_PAGE_TITLE_"
+    ]
+  },
+  "PageTabs": {
+    "label": "ATabs",
+    "searchKeys": [
+      "_A_TABS_COMPONENT_NAME_",
+      "_A_TABS_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageTooltip": {
+    "label": "ATooltip",
+    "searchKeys": [
+      "_A_TOOLTIP_COMPONENT_NAME_",
+      "_A_TOOLTIP_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageTree": {
+    "label": "ATree",
+    "searchKeys": [
+      "_A_TREE_COMPONENT_NAME_",
+      "_A_TREE_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageTranslation": {
+    "label": "ATranslation",
+    "searchKeys": [
+      "_A_TRANSLATION_COMPONENT_NAME_",
+      "_A_TRANSLATION_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageWizard": {
+    "label": "AWizard",
+    "searchKeys": [
+      "_A_WIZARD_COMPONENT_NAME_",
+      "_A_WIZARD_COMPONENT_DESCRIPTION_"
+    ]
+  },
+  "PageModalWizard": {
+    "label": "AModalWizard",
+    "searchKeys": [
+      "_A_MODAL_WIZARD_COMPONENT_NAME_",
+      "_A_MODAL_WIZARD_COMPONENT_DESCRIPTION_"
+    ]
+  }
+}

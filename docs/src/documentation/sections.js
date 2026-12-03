@@ -25,6 +25,7 @@ export function getDocumentationSections() {
     });
     return {
       ...section,
+      label: item.label,
       description: `_DOCS_${ section.id.toUpperCase() }_DESCRIPTION_`,
       to: { name: section.routeName },
       groups,

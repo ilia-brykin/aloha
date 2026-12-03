@@ -97,7 +97,7 @@ article.docs_home
         :to="section.to"
       )
         .docs_section_link__heading
-          h3 {{ section.label }}
+          a-translation(tag="h3" :text="section.label")
           a-translation.docs_section_link__count(
             text="_DOCS_PAGE_COUNT_"
             :extra="{ count: section.count }"

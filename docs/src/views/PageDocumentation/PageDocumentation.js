@@ -9,11 +9,15 @@ import {
   ALink,
   APageTabTitle,
   ATranslation,
+  getTranslatedText,
 } from "aloha-vue";
 
 import {
   getDocumentationSections,
 } from "../../documentation/sections";
+import {
+  getMenuSearchText,
+} from "../../documentation/menuLabels";
 
 export default {
   name: "PageDocumentation",
@@ -29,7 +33,7 @@ export default {
       const search = query.value.trim().toLocaleLowerCase();
       return section.value.groups.map(group => ({
         ...group,
-        items: group.items.filter(item => `${ group.label } ${ item.label } ${ item.to.name }`.toLocaleLowerCase().includes(search)),
+        items: group.items.filter(item => `${ getTranslatedText({ placeholder: group.label }) } ${ getMenuSearchText(item) }`.toLocaleLowerCase().includes(search)),
       })).filter(group => group.items.length);
     });
     const count = computed(() => groups.value.reduce((total, group) => total + group.items.length, 0));

@@ -5,7 +5,7 @@ article.docs_overview
       :to="{ name: 'PageStart' }"
       text="_DOCS_DOCUMENTATION_"
     )
-    h1 {{ section.label }}
+    a-translation(tag="h1" :text="section.label")
     a-translation.docs_lead(
       tag="p"
       :text="section.description"
