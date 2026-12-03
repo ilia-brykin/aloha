@@ -1,27 +1,113 @@
-div
-  a-page-tab-title(
-    title="_PAGE_START_PAGE_TITLE_"
-  )
-  a-translation.a_mb_3(
-    tag="h1"
-    safe-html="_PAGE_START_H1_"
-  )
-  a-translation(
-    tag="div"
-    safe-html="_PAGE_START_DESCRIPTION_"
-  )
-  hr.a_my_5
-  a-translation(
-    tag="div"
-    safe-html="_PAGE_START_MAIN_ADVANTAGES_"
-  )
-  hr.a_my_5
-  a-translation(
-    tag="div"
-    safe-html="_PAGE_START_STRUCTURE_"
-  )
-  hr.a_my_5
-  a-translation(
-    tag="div"
-    safe-html="_PAGE_START_SUPPORT_"
-  )
+article.docs_home
+  a-page-tab-title(title="_DOCS_DOCUMENTATION_")
+  section.docs_hero
+    .docs_hero__intro
+      .docs_hero__eyebrow
+        span.docs_version Vue 3
+        span aloha-vue
+      a-translation.docs_hero__title(
+        tag="h1"
+        text="_DOCS_HOME_TITLE_"
+      )
+      a-translation.docs_lead(
+        tag="p"
+        text="_DOCS_HOME_DESCRIPTION_"
+      )
+      .docs_hero__actions
+        a-link.a_btn.a_btn_primary(
+          :to="{ name: 'PageQuickStart' }"
+          text="_DOCS_GET_STARTED_"
+        )
+        a-link.a_btn.a_btn_outline_secondary(
+          :to="{ name: 'PageComponents' }"
+          text="_DOCS_BROWSE_COMPONENTS_"
+        )
+      .docs_install
+        span.docs_install__prompt(aria-hidden="true") $
+        code npm install aloha-vue aloha-svg
+    .docs_demo_frame
+      .docs_demo_frame__bar
+        a-translation(text="_DOCS_LIVE_PREVIEW_")
+        span.docs_demo_frame__tag AInput · ASwitch · AButton
+      .a_theme.docs_demo(:style="{ '--a_primary_h': hue, '--a_primary_s': '72%', '--a_primary_l': '36%' }")
+        .docs_demo__heading
+          span.docs_demo__avatar(aria-hidden="true") A
+          div
+            h2 {{ projectName || 'Aloha' }}
+            a-translation.docs_muted(
+              tag="p"
+              text="_DOCS_YOUR_WORKSPACE_"
+            )
+        form.docs_demo__form(@submit.prevent="savePreview")
+          a-input(
+            v-model="projectName"
+            label="_DOCS_PROJECT_NAME_"
+            label-position="top"
+          )
+          a-switch(
+            v-model="notifications"
+            label="_DOCS_NOTIFICATIONS_"
+          )
+          .docs_demo__submit
+            a-button.a_btn.a_btn_primary(
+              type="submit"
+              text="_DOCS_SAVE_"
+            )
+          .docs_demo__status(role="status" aria-live="polite")
+            a-translation(:text="saved ? '_DOCS_PREVIEW_SAVED_' : '_DOCS_PREVIEW_HINT_'")
+      .docs_demo_frame__themes
+        a-translation(text="_DOCS_TRY_THEME_")
+        .docs_demo_frame__swatches
+          a-button.docs_swatch(
+            v-for="theme in themes"
+            :key="theme.hue"
+            :is-switch="true"
+            :model-switch="hue === theme.hue"
+            :title="theme.label"
+            :aria-label="theme.label"
+            :style="{ '--docs_swatch': `hsl(${theme.hue} 72% 36%)` }"
+            @click="hue = theme.hue"
+          )
+  section.docs_home__section(aria-labelledby="docs_features_title")
+    .docs_section_heading
+      a-translation#docs_features_title(
+        tag="h2"
+        text="_DOCS_FEATURES_TITLE_"
+      )
+      span.docs_section_heading__note Vue 3 · CSS custom properties
+    .docs_features
+      a-link.docs_feature(
+        v-for="feature in features"
+        :key="feature.id"
+        :to="{ name: feature.route }"
+      )
+        code.docs_feature__code {{ feature.code }}
+        a-translation(tag="h3" :text="feature.title")
+        a-translation(tag="p" :text="feature.description")
+  section.docs_home__section(aria-labelledby="docs_explore_title")
+    .docs_section_heading
+      a-translation#docs_explore_title(
+        tag="h2"
+        text="_DOCS_EXPLORE_"
+      )
+    .docs_sections
+      a-link.docs_section_link(
+        v-for="section in sections"
+        :key="section.id"
+        :to="section.to"
+      )
+        .docs_section_link__heading
+          h3 {{ section.label }}
+          a-translation.docs_section_link__count(
+            text="_DOCS_PAGE_COUNT_"
+            :extra="{ count: section.count }"
+          )
+        a-translation(tag="p" :text="section.description")
+  footer.docs_home__footer
+    div
+      strong aloha-vue
+      a-translation.docs_muted(tag="p" text="_DOCS_FOOTER_")
+    .docs_home__footer_links
+      a-link(href="https://github.com/ilia-brykin/aloha" text="GitHub")
+      a-link(href="https://www.npmjs.com/package/aloha-vue" text="npm")
+      a-link(href="https://github.com/ilia-brykin/aloha/issues" text="_DOCS_SUPPORT_")

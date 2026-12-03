@@ -1,0 +1,60 @@
+article.docs_overview
+  a-page-tab-title(:title="section.label")
+  header.docs_overview__header
+    a-link.docs_eyebrow(
+      :to="{ name: 'PageStart' }"
+      text="_DOCS_DOCUMENTATION_"
+    )
+    h1 {{ section.label }}
+    a-translation.docs_lead(
+      tag="p"
+      :text="section.description"
+    )
+  .docs_catalog__toolbar
+    a-input.docs_catalog__search(
+      v-model="query"
+      label="_DOCS_SEARCH_"
+      label-position="top"
+      icon-prepend="Search"
+    )
+    a-translation.docs_catalog__count(
+      tag="p"
+      text="_DOCS_PAGE_COUNT_"
+      :extra="{ count }"
+      aria-live="polite"
+      role="status"
+    )
+  template(v-if="groups.length")
+    section.docs_catalog__group(
+      v-for="group in groups"
+      :key="group.id"
+      :aria-labelledby="`docs_group_${group.id}`"
+    )
+      a-translation.docs_catalog__heading(
+        :id="`docs_group_${group.id}`"
+        tag="h2"
+        :text="group.label === '_DOCS_GENERAL_' && section.groups.length === 1 ? section.label : group.label"
+      )
+      ul.docs_catalog__grid
+        li(
+          v-for="item in group.items"
+          :key="item.to.name"
+        )
+          a-link.docs_catalog__link(
+            :to="item.to"
+            :text="item.label"
+          )
+  a-translation.docs_catalog__empty(
+    v-else
+    tag="p"
+    text="_DOCS_NO_RESULTS_"
+  )
+  footer.docs_overview__footer
+    a-link(
+      :to="{ name: 'PageQuickStart' }"
+      text="_DOCS_GET_STARTED_"
+    )
+    a-link(
+      :to="{ name: 'PageStart' }"
+      text="_DOCS_DOCUMENTATION_"
+    )

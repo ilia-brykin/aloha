@@ -4,6 +4,9 @@ export default function CssItemsAPI() {
     label: "CSS",
     icon: "Palette",
     class: "test_menu_css",
+    to: {
+      name: "PageCss",
+    },
     children: [
       {
         id: "PageTheming",

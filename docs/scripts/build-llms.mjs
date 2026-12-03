@@ -393,7 +393,10 @@ function collect(items, section, group) {
   }
 }
 for (const top of MENU) {
-  collect(top.children, top.label, undefined);
+  // Installation is a direct top-level link; the landing page is not an API page.
+  if (top.to?.name !== "PageStart") {
+    collect(top.children ?? [top], top.label, undefined);
+  }
 }
 
 console.warn = () => {};

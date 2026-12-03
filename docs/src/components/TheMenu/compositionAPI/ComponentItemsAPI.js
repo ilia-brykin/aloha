@@ -4,6 +4,9 @@ export default function ComponentItemsAPI() {
     label: "Components",
     icon: "Puzzle",
     class: "test_menu_components",
+    to: {
+      name: "PageComponents",
+    },
     children: [
       {
         id: "accordion",

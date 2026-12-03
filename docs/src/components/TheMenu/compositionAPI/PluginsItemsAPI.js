@@ -4,6 +4,9 @@ export default function PluginsItemsAPI() {
     label: "Plugins",
     icon: "Plugin",
     class: "test_menu_plugins",
+    to: {
+      name: "PagePlugins",
+    },
     children: [
       {
         id: "PageComponentsPlugin",

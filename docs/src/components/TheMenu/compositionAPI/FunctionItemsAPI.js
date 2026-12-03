@@ -4,6 +4,9 @@ export default function FunctionItemsAPI() {
     label: "Functions",
     icon: "Code",
     class: "test_menu_functions",
+    to: {
+      name: "PageFunctionsOverview",
+    },
     children: [
       {
         id: "functions_filters",

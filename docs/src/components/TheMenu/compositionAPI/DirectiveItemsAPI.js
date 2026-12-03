@@ -4,6 +4,9 @@ export default function DirectiveItemsAPI() {
     label: "Directives",
     icon: "CodeSquare",
     class: "test_menu_directives",
+    to: {
+      name: "PageDirectives",
+    },
     children: [
       {
         id: "OnHooks",

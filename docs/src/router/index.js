@@ -3,7 +3,17 @@ import {
   createWebHistory,
 } from "vue-router";
 
+import {
+  DOCUMENTATION_SECTIONS,
+} from "../documentation/sections";
+
 const ROUTES = [
+  ...DOCUMENTATION_SECTIONS.map(section => ({
+    path: section.path,
+    name: section.routeName,
+    component: () => import("../views/PageDocumentation/PageDocumentation.vue"),
+    props: { sectionId: section.id },
+  })),
   {
     path: "/404",
     name: "NotFound",

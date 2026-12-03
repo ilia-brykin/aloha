@@ -12,6 +12,7 @@ import {
   i18nUK,
 } from "aloha-vue";
 
+import DocumentationI18n from "./documentation/i18n";
 import FormI18n from "./views/Components/Form/i18n/FormI18n";
 import PageAAlertI18n from "./views/Components/PageAlert/i18n/PageAAlertI18n";
 import PageAOnHooksI18n from "./views/Directives/PageOnHooks/i18n/PageAOnHooksI18n";
@@ -1798,3 +1799,7 @@ export const mainTranslation = {
     ...PageWizardI18n.uk,
   },
 };
+
+Object.keys(mainTranslation).forEach(language => {
+  Object.assign(mainTranslation[language], DocumentationI18n[language]);
+});

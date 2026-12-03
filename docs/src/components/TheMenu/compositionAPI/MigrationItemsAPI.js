@@ -4,6 +4,9 @@ export default function MigrationItemsAPI() {
     label: "Migrations",
     icon: "Shuffle",
     class: "test_menu_migrations",
+    to: {
+      name: "PageMigrations",
+    },
     children: [
       {
         id: "migration_2_x-3_0_x",
