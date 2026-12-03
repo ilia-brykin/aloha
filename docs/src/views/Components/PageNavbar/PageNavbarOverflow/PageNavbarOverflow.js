@@ -35,12 +35,14 @@ export default {
     const data = [
       { id: "home", label: "Home", href: "#navbar_home" },
       { id: "news", label: "News", href: "#navbar_news" },
-      { id: "products",
+      {
+        id: "products",
         label: "Products",
         children: [
           { id: "laptops", label: "Laptops", href: "#navbar_laptops" },
           { id: "phones", label: "Phones", href: "#navbar_phones" },
-        ] },
+        ],
+      },
       { id: "services", label: "Services", href: "#navbar_services" },
       { id: "support", label: "Support", href: "#navbar_support" },
       { id: "blog", label: "Blog", href: "#navbar_blog" },

@@ -22,12 +22,14 @@ export default {
 
     const data = [
       { id: "inbox", label: "Inbox", href: "#navbar_inbox", count: 12 },
-      { id: "tasks",
+      {
+        id: "tasks",
         label: "Tasks",
         children: [
           { id: "open", label: "Open", href: "#navbar_open", count: 3 },
           { id: "done", label: "Done", href: "#navbar_done" },
-        ] },
+        ],
+      },
       { id: "settings", label: "Settings", href: "#navbar_settings" },
     ];
 

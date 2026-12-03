@@ -28,6 +28,7 @@ export default defineConfig({
       },
     },
     eslintPlugin({
+      overrideConfigFile: path.resolve(docsRoot, "eslint.config.mjs"),
       cache: false,
       include: [
         "src/**/*.js",
