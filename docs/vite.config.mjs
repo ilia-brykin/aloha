@@ -64,7 +64,6 @@ export default defineConfig({
       "aloha-vue/i18n": path.resolve(docsRoot, "../src/i18n/languages"),
       "aloha-vue": path.resolve(docsRoot, "../src/index.js"),
       axios: path.resolve(docsRoot, "node_modules/axios"),
-      fecha: path.resolve(docsRoot, "node_modules/fecha"),
       "lodash-es": path.resolve(docsRoot, "node_modules/lodash-es"),
       vue: path.resolve(docsRoot, "node_modules/vue"),
       dompurify: path.resolve(docsRoot, "node_modules/dompurify"),
