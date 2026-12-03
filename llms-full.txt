@@ -298,6 +298,12 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
   - [isEven](https://ilia-brykin.github.io/aloha/llms/functions/utils-math-is-even.md) — Determines if a given number is even.
   - [isOdd](https://ilia-brykin.github.io/aloha/llms/functions/utils-math-is-odd.md) — Determines if a given number is odd.
 
+### Skills
+
+- [About skills](https://ilia-brykin.github.io/aloha/llms/skills/skills-about.md) — Skills are small folders with a **SKILL.md** file.
+- [client-aloha-vue](https://ilia-brykin.github.io/aloha/llms/skills/skill-client-aloha-vue.md) — The base skill for client projects: build and update Vue interfaces with **aloha-vue** components, plugins, translations, icons, HTTP helpers and styles.
+- [client-aloha-vue-modal](https://ilia-brykin.github.io/aloha/llms/skills/skill-client-aloha-vue-modal.md) — The structure for application modal forms and confirmations with **AModalForm**, **AModal** and **AConfirmAPI**.
+
 ### Rest
 
 - [Scale](https://ilia-brykin.github.io/aloha/llms/rest/scale.md)
@@ -6177,6 +6183,7 @@ export default function ImportAPI({ getSampleIcs = () => "" } = {}) {
 | disabledDates | Array \| Function | undefined |  | Days that cannot be chosen: an array of dates or a function that gets the day ("YYYY-MM-DD") and returns true. |
 | events | Array | [] |  | The events. An event without a valid start is ignored. |
 | firstDayOfWeek | Number | 1 |  | The first day of the week: 0 is Sunday, 1 is Monday. The default can be set with AComponentsPlugin (also for ADatepicker). |
+| locale | String | undefined |  | The language of the names of the months and of the days, e.g. "de". Default: the current language of the library. |
 | hourEnd | Number | 24 |  | Week and day view: the hour where the time grid ends (1 to 24). |
 | hourStart | Number | 0 |  | Week and day view: the hour where the time grid starts (0 to 23). |
 | id | String | uniqueId("a_calendar_") |  | The id of the component. The title has the id `{id}_title`. |
@@ -19339,6 +19346,7 @@ export default {
 | date-format | String |  |  | Format used for the date tooltip and time header inside the panel. |
 | dependencies | Array / Object |  |  | Specifies dependencies that may affect the visibility or behavior of the component based on the values of other elements. |
 | disabled | Boolean | false |  | Determines whether the component is disabled. If set to **true**, the component becomes inactive and the user cannot interact with it. |
+| locale | String |  |  | The language of the names of the months and of the days, e.g. "de". Default: the current language of the library. |
 | editable | Boolean | true |  | Allows typing directly into the input field. If disabled, the value can only be changed via the panel. |
 | errors | String / Array |  |  | Contains text or an array of errors that should be displayed to the user. If there are errors, they are displayed below the component. |
 | error-icon | String / Object |  |  | Specifies the icon displayed when the component has validation errors. If the component has an input field, the icon is shown inside it; otherwise, it is displayed next to the control. The icon is shown only when **errors** is present. |
@@ -61091,6 +61099,7 @@ filterDateRelative(value, { [now=new Date()], [numeric="auto"] })
 
 - **value** (String | Date): The date
 - **[now=new Date()]** (String | Date): The date the value is compared to
+- **[locale]** (String): The language of the names of the months and of the days, e.g. "de". Default: the current language of the library.
 - **[numeric="auto"]** (String): "auto" ("yesterday", "tomorrow") or "always" ("1 day ago", "in 1 day")
 
 ## Basic usage
@@ -63645,6 +63654,91 @@ isOdd(null);
 isOdd(undefined);
 // false
 ```
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/skills/skills-about.md -->
+
+# About skills
+
+Skills are small folders with a **SKILL.md** file. They teach a coding agent (Claude Code, Codex, Cursor and others) how to work with **aloha-vue** in your client project. The agent loads a skill only when the task matches its description.
+
+## Available skills
+
+- **client-aloha-vue**: The base skill for client projects: build and update Vue interfaces with **aloha-vue** components, plugins, translations, icons, HTTP helpers and styles.
+- **client-aloha-vue-modal**: The structure for application modal forms and confirmations with **AModalForm**, **AModal** and **AConfirmAPI**. Use it together with **client-aloha-vue**.
+
+## Installation
+
+The skills are part of the npm package. Copy them into the skills folder of your agent:
+
+```bash
+# Claude Code
+mkdir -p .claude/skills
+cp -r node_modules/aloha-vue/skills/* .claude/skills/
+
+# Codex, Cursor
+mkdir -p .agents/skills
+cp -r node_modules/aloha-vue/skills/* .agents/skills/
+```
+
+### Notes
+
+- Claude Code reads `.claude/skills`, Codex and Cursor read `.agents/skills`.
+- The skills use `AGENTS.md` and the `llms/` pages of the installed package, so keep the package up to date.
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/skills/skill-client-aloha-vue.md -->
+
+# Skill client-aloha-vue
+
+The base skill for client projects: build and update Vue interfaces with **aloha-vue** components, plugins, translations, icons, HTTP helpers and styles.
+
+## When to use
+
+- A client project uses aloha-vue.
+- You add or change pages, forms, tables or other parts of the interface.
+- You need to check props, events and CSS variables of the installed version.
+
+## What it covers
+
+- Ready-made components instead of own markup, registered locally.
+- Plugins: connect only what is needed, shared defaults via **AComponentsPlugin**.
+- Texts and icons: translation keys, **ATranslation**, **loadI18n**, **AIconPlugin**.
+- HTTP, notifications and confirmations via **AHttpAPI**, **ANotificationAPI** and **AConfirmAPI**.
+- Styles: `a_` classes and `--a_` variables before custom SCSS; accessibility.
+- Checks: imports, states, tests and a list of what was not verified.
+
+The full instructions are in the **SKILL.md** on GitHub: [skills/client-aloha-vue/SKILL.md](https://github.com/ilia-brykin/aloha/blob/master/skills/client-aloha-vue/SKILL.md)
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/skills/skill-client-aloha-vue-modal.md -->
+
+# Skill client-aloha-vue-modal
+
+The structure for application modal forms and confirmations with **AModalForm**, **AModal** and **AConfirmAPI**. Use it together with **client-aloha-vue**.
+
+## When to use
+
+- Create and update dialogs.
+- Form model, field definitions and validation errors.
+- A simple confirmation of an action instead of a form.
+
+## What it covers
+
+- The choice between **AModal**, **AModalForm** and **AConfirmAPI**.
+- Files of a modal form: `ModelAPI`, `DataFormAPI`, `SaveAPI`, `HeaderAPI`.
+- Create/update mode and a model that is not linked to the original record.
+- Saving: protection against double submit, errors in the AForm format, retry.
+- Focus return and nested windows.
+- Checks of create, update, cancel, error and reopening.
+
+The full instructions are in the **SKILL.md** on GitHub: [skills/client-aloha-vue-modal/SKILL.md](https://github.com/ilia-brykin/aloha/blob/master/skills/client-aloha-vue-modal/SKILL.md)
 
 
 ---
