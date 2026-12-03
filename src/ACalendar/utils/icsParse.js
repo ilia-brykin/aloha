@@ -1,7 +1,10 @@
-import moment from "moment";
 import {
   WINDOWS_TIME_ZONES,
 } from "./windowsTimeZones";
+import {
+  addToDate,
+  formatDate,
+} from "../../utils/utilsDate";
 import {
   normalizeStatus,
 } from "./utils";
@@ -177,7 +180,7 @@ function parseRrule(value, start, warn) {
   if (!FREQUENCY) {
     return { unsupported: true };
   }
-  const START = moment(start);
+  const START = start;
   const RECURRENCE = { frequency: FREQUENCY };
   const UNSUPPORTED = Object.keys(PARTS).some(key => {
     switch (key) {
@@ -191,7 +194,7 @@ function parseRrule(value, start, warn) {
         return false;
       case "UNTIL": {
         const UNTIL = parseDateValue({ value: PARTS.UNTIL, params: {} }, warn);
-        RECURRENCE.until = UNTIL ? moment(UNTIL.date).format("YYYY-MM-DD") : undefined;
+        RECURRENCE.until = UNTIL ? formatDate(UNTIL.date, "YYYY-MM-DD") : undefined;
         return false;
       }
       case "BYDAY": {
@@ -205,9 +208,9 @@ function parseRrule(value, start, warn) {
       }
       // The day of the start repeated: nothing to do
       case "BYMONTHDAY":
-        return !["monthly", "yearly"].includes(FREQUENCY) || PARTS.BYMONTHDAY !== String(START.date());
+        return !["monthly", "yearly"].includes(FREQUENCY) || PARTS.BYMONTHDAY !== String(START.getDate());
       case "BYMONTH":
-        return FREQUENCY !== "yearly" || PARTS.BYMONTH !== String(START.month() + 1);
+        return FREQUENCY !== "yearly" || PARTS.BYMONTH !== String(START.getMonth() + 1);
       default:
         return RRULE_IGNORED.indexOf(key) === -1;
     }
@@ -215,8 +218,8 @@ function parseRrule(value, start, warn) {
   return UNSUPPORTED ? { unsupported: true } : { recurrence: RECURRENCE };
 }
 
-const formatDay = date => moment(date).format("YYYY-MM-DD");
-const formatDateTime = date => moment(date).format("YYYY-MM-DD[T]HH:mm:ss");
+const formatDay = date => formatDate(date, "YYYY-MM-DD");
+const formatDateTime = date => formatDate(date, "YYYY-MM-DD[T]HH:mm:ss");
 
 function parseVevent(properties, warn) {
   const get = name => properties.find(property => property.name === name);
@@ -249,7 +252,7 @@ function parseVevent(properties, warn) {
   if (START.isDate) {
     // The end of an all-day event is the day after its last day: the calendar needs the last day
     EVENT.start = formatDay(START.date);
-    const LAST_DAY = end && end > START.date ? moment(end).subtract(1, "day") : moment(START.date);
+    const LAST_DAY = end && end > START.date ? addToDate(end, -1, "day") : START.date;
     EVENT.end = formatDay(LAST_DAY);
   } else {
     EVENT.start = formatDateTime(START.date);

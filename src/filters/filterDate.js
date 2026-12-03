@@ -1,10 +1,11 @@
-import moment from "moment";
+import {
+  formatDate,
+  toDate,
+} from "../utils/utilsDate";
 import {
   isFunction,
   isNil,
 } from "lodash-es";
-
-moment.suppressDeprecationWarnings = true;
 
 // TODO: Hier können wir die andere Formate für andere Sprachen definieren.
 const DATE_FORMAT = {
@@ -28,12 +29,12 @@ export default function(value, { format = "date" } = {}) {
   if (isNil(value) || value === "") {
     return "";
   }
-  const DATE = moment(String(value));
-  if (!DATE.isValid()) {
+  const DATE = toDate(value);
+  if (!DATE) {
     return value;
   }
   if (isFunction(DATE_FORMAT[format])) {
     format = DATE_FORMAT[format]();
   }
-  return DATE.format(format);
+  return formatDate(DATE, format);
 }

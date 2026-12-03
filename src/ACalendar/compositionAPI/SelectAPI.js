@@ -5,7 +5,10 @@ import {
   toRef,
 } from "vue";
 
-import moment from "moment";
+import {
+  addToDate,
+  formatDate,
+} from "../../utils/utilsDate";
 import {
   getDayAtPoint,
   preventNextClick,
@@ -43,7 +46,7 @@ export default function SelectAPI(props, {
     const CURRENT = getMinutes({ rect: selectState.element.getBoundingClientRect(), clientY: $event.clientY });
     const START = Math.min(selectState.anchorMinutes, CURRENT);
     const END = Math.max(selectState.anchorMinutes, CURRENT) + timeStepLocal.value;
-    const toDate = minutes => moment(selectState.dayKey).add(minutes, "minutes").toDate();
+    const toDate = minutes => addToDate(selectState.dayKey, minutes, "minutes");
     timeSelection.value = {
       dayKey: selectState.dayKey,
       start: toDate(START),
@@ -66,8 +69,8 @@ export default function SelectAPI(props, {
 
   // The days of the selection must all be free
   const hasDisabledDay = ({ start, end }) => {
-    for (const DAY = moment(start); DAY.format("YYYY-MM-DD") <= end; DAY.add(1, "day")) {
-      if (isDayDisabled(DAY.format("YYYY-MM-DD"))) {
+    for (let day = start; formatDate(day, "YYYY-MM-DD") <= end; day = addToDate(day, 1, "day")) {
+      if (isDayDisabled(formatDate(day, "YYYY-MM-DD"))) {
         return true;
       }
     }

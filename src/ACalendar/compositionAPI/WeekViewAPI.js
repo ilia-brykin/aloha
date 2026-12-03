@@ -14,7 +14,9 @@ import {
   getWeekSegments,
 } from "../utils/utils";
 
-import moment from "moment";
+import {
+  addToDate,
+} from "../../utils/utilsDate";
 
 export default function WeekViewAPI(props, {
   emit,
@@ -130,12 +132,12 @@ export default function WeekViewAPI(props, {
       return;
     }
     const MINUTES = getMinutesAtY({ rect: $event.currentTarget.getBoundingClientRect(), clientY: $event.clientY });
-    const START = moment(day.key).add(MINUTES, "minutes");
+    const START = addToDate(day.key, MINUTES, "minutes");
     const STEP = timeStepLocal.value;
     emit("time-click", {
       date: day.key,
-      start: START.toDate(),
-      end: START.clone().add(STEP, "minutes").toDate(),
+      start: START,
+      end: addToDate(START, STEP, "minutes"),
       $event,
     });
   };

@@ -5,7 +5,9 @@ import {
 } from "vue";
 
 import AKeysCode from "../../../../../const/AKeysCode";
-import moment from "moment";
+import {
+  getDaysInMonth,
+} from "../../../../../utils/utilsDate";
 import {
   setFocusToElement,
 } from "../../../../../utils/utilsDOM";
@@ -28,7 +30,7 @@ export default function FocusAPI(props, { emit }, {
   });
 
   const daysInMonth = computed(() => {
-    return moment(`${ calendarYear.value }_${ calendarMonth.value + 1 }`, "YYYY-MM").daysInMonth();
+    return getDaysInMonth(calendarYear.value, calendarMonth.value);
   });
 
   const setFocusToElementWithTimeout = idForFocusElement => {

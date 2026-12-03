@@ -30,7 +30,9 @@ import {
   ref,
 } from "vue";
 
-import moment from "moment";
+import {
+  filterDate,
+} from "aloha-vue";
 
 export default function LoadingAPI() {
   const events = ref([]);
@@ -41,8 +43,9 @@ export default function LoadingAPI() {
     isLoading.value = true;
     setTimeout(() => {
       const EVENTS = [];
-      for (const DAY = moment(start); DAY.format("YYYY-MM-DD") <= end; DAY.add(3, "days")) {
-        EVENTS.push({ id: DAY.format("YYYY-MM-DD"), label: \`Loaded \${ DAY.format("DD.MM.") }\`, start: DAY.format("YYYY-MM-DD[T]10:00:00") });
+      for (const DAY = new Date(\`\${ start }T00:00\`); filterDate(DAY, { format: "YYYY-MM-DD" }) <= end; DAY.setDate(DAY.getDate() + 3)) {
+        const KEY = filterDate(DAY, { format: "YYYY-MM-DD" });
+        EVENTS.push({ id: KEY, label: \`Loaded \${ filterDate(DAY, { format: "DD.MM." }) }\`, start: \`\${ KEY }T10:00:00\` });
       }
       events.value = EVENTS;
       isLoading.value = false;

@@ -4,10 +4,12 @@ import {
   it,
 } from "vitest";
 
-import moment from "moment";
 import {
   WINDOWS_TIME_ZONES,
 } from "../utils/windowsTimeZones";
+import {
+  formatDate,
+} from "../../utils/utilsDate";
 import {
   getCalendarIcs,
 } from "../utils/ics";
@@ -23,7 +25,7 @@ const calendar = (...vevents) => [
   "END:VCALENDAR",
 ].join("\r\n");
 // A moment in UTC as the local time of the test, like the parser writes it
-const localFromUtc = (...args) => moment(new Date(Date.UTC(...args))).format("YYYY-MM-DD[T]HH:mm:ss");
+const localFromUtc = (...args) => formatDate(new Date(Date.UTC(...args)), "YYYY-MM-DD[T]HH:mm:ss");
 
 describe("parseCalendarIcs", () => {
   it("an event in UTC becomes the local time", () => {

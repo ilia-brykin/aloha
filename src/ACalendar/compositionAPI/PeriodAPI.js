@@ -13,10 +13,14 @@ import {
 
 import ATranslationAPI from "../../ATranslation/compositionAPI/ATranslationAPI";
 
-import moment from "moment";
 import {
   CALENDAR_DAY_FORMAT,
 } from "../const";
+import {
+  addToDate,
+  formatDate,
+  toDate,
+} from "../../utils/utilsDate";
 
 export default function PeriodAPI(props, { emit }) {
   const firstDayOfWeek = toRef(props, "firstDayOfWeek");
@@ -37,7 +41,7 @@ export default function PeriodAPI(props, { emit }) {
   const isAgendaView = computed(() => viewLocal.value === "agenda");
 
   // A day of the shown period: the month or the week that contains it is shown
-  const viewDate = ref(modelValueKey.value || moment().format(CALENDAR_DAY_FORMAT));
+  const viewDate = ref(modelValueKey.value || formatDate(new Date(), CALENDAR_DAY_FORMAT));
 
   const goToDate = date => {
     const KEY = toDayKey(date);
@@ -55,11 +59,11 @@ export default function PeriodAPI(props, { emit }) {
   });
 
   const goToPrevious = () => {
-    viewDate.value = moment(viewDate.value).subtract(1, unit.value).format(CALENDAR_DAY_FORMAT);
+    viewDate.value = formatDate(addToDate(viewDate.value, -1, unit.value), CALENDAR_DAY_FORMAT);
   };
 
   const goToNext = () => {
-    viewDate.value = moment(viewDate.value).add(1, unit.value).format(CALENDAR_DAY_FORMAT);
+    viewDate.value = formatDate(addToDate(viewDate.value, 1, unit.value), CALENDAR_DAY_FORMAT);
   };
 
   const goToToday = () => {
@@ -85,7 +89,7 @@ export default function PeriodAPI(props, { emit }) {
 
   // The work week has only the days of workWeekDays (0 is Sunday)
   const isDayVisible = key => {
-    return viewLocal.value !== "workweek" || workWeekDays.value.indexOf(moment(key).day()) !== -1;
+    return viewLocal.value !== "workweek" || workWeekDays.value.indexOf(toDate(key).getDay()) !== -1;
   };
 
   // The columns of the time grid: the 7 days of the week, the days of the work week or one day
@@ -119,7 +123,7 @@ export default function PeriodAPI(props, { emit }) {
     // To the week or the day: the selected day or today, if it is shown, otherwise the first shown day
     if (viewNew !== "month" && viewNew !== "agenda") {
       const KEYS = focusableDayKeys.value;
-      viewDate.value = [modelValueKey.value, moment().format(CALENDAR_DAY_FORMAT)].find(key => KEYS.indexOf(key) !== -1) || KEYS[0];
+      viewDate.value = [modelValueKey.value, formatDate(new Date(), CALENDAR_DAY_FORMAT)].find(key => KEYS.indexOf(key) !== -1) || KEYS[0];
     }
     viewLocal.value = viewNew;
     emit("update:view", viewNew);
@@ -136,7 +140,7 @@ export default function PeriodAPI(props, { emit }) {
       return FORMAT.formatRange(DAYS[0].date, DAYS[DAYS.length - 1].date);
     }
     return new Intl.DateTimeFormat(language.value || undefined, { month: "long", year: "numeric" })
-      .format(moment(viewDate.value).toDate());
+      .format(toDate(viewDate.value));
   });
 
   const weekdays = computed(() => {

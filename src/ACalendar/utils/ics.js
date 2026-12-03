@@ -1,4 +1,9 @@
-import moment from "moment";
+import {
+  addToDate,
+  endOfDate,
+  formatDate,
+  setTimeOfDate,
+} from "../../utils/utilsDate";
 import {
   normalizeEventItem,
 } from "./utils";
@@ -42,14 +47,14 @@ function foldLine(line) {
   return LINES.join("\r\n ");
 }
 
-const toUtc = date => moment(date).utc().format(ICS_DATETIME_UTC);
+const toUtc = date => formatDate(date, ICS_DATETIME_UTC, { utc: true });
 
 /**
  * A single event is written in UTC (an exact moment). A series is written in the local time without a time zone
  * ("floating" time, RFC 5545, 3.3.5): its occurrences stay at the same hour after the change to summer time,
  * like in the calendar. A series in UTC would move by one hour.
  */
-const toEventTime = (event, date) => event.recurrence ? moment(date).format(ICS_DATETIME_LOCAL) : toUtc(date);
+const toEventTime = (event, date) => event.recurrence ? formatDate(date, ICS_DATETIME_LOCAL) : toUtc(date);
 
 function getRrule(event) {
   const RECURRENCE = event.recurrence;
@@ -65,7 +70,7 @@ function getRrule(event) {
   }
   if (RECURRENCE.until) {
     // until is the last day: with a time the end of this day (in the time of DTSTART), all day the date
-    PARTS.push(`UNTIL=${ event.isAllDay ? moment(RECURRENCE.until).format(ICS_DATE) : toEventTime(event, moment(RECURRENCE.until).endOf("day")) }`);
+    PARTS.push(`UNTIL=${ event.isAllDay ? formatDate(RECURRENCE.until, ICS_DATE) : toEventTime(event, endOfDate(RECURRENCE.until, "day")) }`);
   }
   return `RRULE:${ PARTS.join(";") }`;
 }
@@ -74,10 +79,10 @@ function getRrule(event) {
 function getExdates(event) {
   return [...event.recurrence.exceptions].sort().map(day => {
     if (event.isAllDay) {
-      return `EXDATE;VALUE=DATE:${ moment(day).format(ICS_DATE) }`;
+      return `EXDATE;VALUE=DATE:${ formatDate(day, ICS_DATE) }`;
     }
-    const START = moment(event.start);
-    return `EXDATE:${ toEventTime(event, moment(day).hours(START.hours()).minutes(START.minutes()).seconds(START.seconds())) }`;
+    const START = event.start;
+    return `EXDATE:${ toEventTime(event, setTimeOfDate(day, { hours: START.getHours(), minutes: START.getMinutes(), seconds: START.getSeconds() })) }`;
   });
 }
 
@@ -89,8 +94,8 @@ function getEventLines({ event, uidDomain, stamp }) {
   ];
   if (event.isAllDay) {
     // All day: the end is the day after the last day
-    LINES.push(`DTSTART;VALUE=DATE:${ moment(event.startDay).format(ICS_DATE) }`);
-    LINES.push(`DTEND;VALUE=DATE:${ moment(event.endDay).add(1, "day").format(ICS_DATE) }`);
+    LINES.push(`DTSTART;VALUE=DATE:${ formatDate(event.startDay, ICS_DATE) }`);
+    LINES.push(`DTEND;VALUE=DATE:${ formatDate(addToDate(event.endDay, 1, "day"), ICS_DATE) }`);
   } else {
     LINES.push(`DTSTART:${ toEventTime(event, event.start) }`);
     if (event.end > event.start) {

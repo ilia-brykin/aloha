@@ -262,7 +262,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
   - [filterBoolean](https://ilia-brykin.github.io/aloha/llms/functions/filter-boolean.md) — The function **filterBoolean** is used to convert a **boolean value** into translated text.
   - [filterCapitalize](https://ilia-brykin.github.io/aloha/llms/functions/filter-capitalize.md) — Converts the first character of string to upper case and the remaining to lower case.
   - [filterCurrency](https://ilia-brykin.github.io/aloha/llms/functions/filter-currency.md) — The function **filterCurrency** is a specialized extension of the [**filterFloat**](https://ilia-brykin.github.io/aloha/llms/functions/filter-float.md) function and serves to format numeric values as currency.
-  - [filterDate](https://ilia-brykin.github.io/aloha/llms/functions/filter-date.md) — The function **filterDate** uses the [moment.js](https://momentjs.com/docs/#/displaying/format/) library to format dates and times.
+  - [filterDate](https://ilia-brykin.github.io/aloha/llms/functions/filter-date.md) — The function **filterDate** formats dates and times without an external library.
   - [filterDateRelative](https://ilia-brykin.github.io/aloha/llms/functions/filter-date-relative.md) — The function **filterDateRelative** formats a date relative to now, e.g.
   - [filterDefaultForEmpty](https://ilia-brykin.github.io/aloha/llms/functions/filter-default-for-empty.md) — The function **filterDefaultForEmpty** is used to check a value and return a default value if the checked value is considered empty.
   - [filterDuration](https://ilia-brykin.github.io/aloha/llms/functions/filter-duration.md) — The function **filterDuration** formats a duration, e.g.
@@ -745,6 +745,14 @@ setLanguage("en");
 // 3.x: all languages like i18nAll in 2.x (all languages are in the bundle)
 import i18nAll from "aloha-vue/i18n/all";
 ```
+
+## 11. Dates without moment.js
+
+aloha-vue no longer needs `moment`: it is no longer in the `dependencies` and no longer an external of the build. If you installed it only for aloha-vue, you can remove it from your project.
+
+- `filterDate` and `filterDateRelative` accept a `Date`, a timestamp or an ISO 8601 string. A string without an offset is the local time, also a date like `2025-03-05`. An invalid value is returned unchanged.
+- The format tokens are the same as before (`YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, `dddd`, `MMMM`, text in square brackets). The names of the months and of the days are English. A global `moment.locale()` no longer changes the output of aloha-vue.
+- `ADatepicker` and `ACalendar` work as before, their formats (`format`, `format-save`) use the same tokens. An invalid date is now an empty text instead of "Invalid date".
 
 
 ---
@@ -5419,11 +5427,10 @@ import {
 
 import {
   AConfirmAPI,
+  filterDate,
   filterEscapeHtml,
   setFocusToElement,
 } from "aloha-vue";
-
-import moment from "moment";
 
 const DATETIME_FORMAT = "YYYY-MM-DD[T]HH:mm:ss.SSSZ";
 const BTN_DELETE_ID = "page_calendar_create_btn_delete";
@@ -5469,8 +5476,8 @@ export default function CreateAPI() {
     editedId.value = undefined;
     model.value = {
       label: "",
-      start: moment(start).format(DATETIME_FORMAT),
-      end: moment(end).format(DATETIME_FORMAT),
+      start: filterDate(start, { format: DATETIME_FORMAT }),
+      end: filterDate(end, { format: DATETIME_FORMAT }),
       color: "primary",
       isAllDay: false,
       repeat: "",
@@ -5479,8 +5486,9 @@ export default function CreateAPI() {
   };
 
   const openModalForDate = date => {
-    const START = moment(date).hours(9).minutes(0);
-    openModalNew({ start: START, end: START.clone().add(1, "hour") });
+    const START = new Date(date);
+    START.setHours(9, 0, 0, 0);
+    openModalNew({ start: START, end: new Date(START.getTime() + 3600000) });
   };
 
   // Month view and the heads of the days in the week view
@@ -5500,7 +5508,7 @@ export default function CreateAPI() {
 
   // Week view: a click on a time (the event lasts one hour, not one timeStep)
   const onTimeClick = ({ start }) => {
-    openModalNew({ start, end: moment(start).add(1, "hour") });
+    openModalNew({ start, end: new Date(start.getTime() + 3600000) });
   };
 
   const openModalToday = () => {
@@ -5689,10 +5697,9 @@ import {
 
 import {
   detachCalendarOccurrence,
+  filterDate,
   moveCalendarSeries,
 } from "aloha-vue";
-
-import moment from "moment";
 
 const DATETIME_FORMAT = "YYYY-MM-DD[T]HH:mm:ss.SSSZ";
 
@@ -5713,8 +5720,8 @@ export default function DragDropAPI({ events: eventsStart = [], date }) {
 
   const saveEvent = ({ event, start, end }) => {
     const FORMAT = event.isAllDay ? "YYYY-MM-DD" : DATETIME_FORMAT;
-    replaceEvents(event.id, [{ ...event, start: moment(start).format(FORMAT), end: moment(end).format(FORMAT) }]);
-    lastDrop.value = `${ event.label }: ${ moment(start).format("DD.MM.YYYY HH:mm") } – ${ moment(end).format("DD.MM.YYYY HH:mm") }`;
+    replaceEvents(event.id, [{ ...event, start: filterDate(start, { format: FORMAT }), end: filterDate(end, { format: FORMAT }) }]);
+    lastDrop.value = `${ event.label }: ${ filterDate(start, { format: "DD.MM.YYYY HH:mm" }) } – ${ filterDate(end, { format: "DD.MM.YYYY HH:mm" }) }`;
   };
 
   // event-drop and event-resize (also with the keyboard): the calendar does not change the events
@@ -5805,7 +5812,9 @@ import {
   ref,
 } from "vue";
 
-import moment from "moment";
+import {
+  filterDate,
+} from "aloha-vue";
 
 export default function LoadingAPI() {
   const events = ref([]);
@@ -5816,8 +5825,9 @@ export default function LoadingAPI() {
     isLoading.value = true;
     setTimeout(() => {
       const EVENTS = [];
-      for (const DAY = moment(start); DAY.format("YYYY-MM-DD") <= end; DAY.add(3, "days")) {
-        EVENTS.push({ id: DAY.format("YYYY-MM-DD"), label: `Loaded ${ DAY.format("DD.MM.") }`, start: DAY.format("YYYY-MM-DD[T]10:00:00") });
+      for (const DAY = new Date(`${ start }T00:00`); filterDate(DAY, { format: "YYYY-MM-DD" }) <= end; DAY.setDate(DAY.getDate() + 3)) {
+        const KEY = filterDate(DAY, { format: "YYYY-MM-DD" });
+        EVENTS.push({ id: KEY, label: `Loaded ${ filterDate(DAY, { format: "DD.MM." }) }`, start: `${ KEY }T10:00:00` });
       }
       events.value = EVENTS;
       isLoading.value = false;
@@ -60980,7 +60990,7 @@ filterCurrency(1000222.55, { digitGrouping: true });
 
 # filterDate
 
-The function **filterDate** uses the [moment.js](https://momentjs.com/docs/#/displaying/format/) library to format dates and times. It takes a date or time value and returns it in the specified format. Note that moment.js is considered a deprecated library and is planned to be replaced by another solution in the future. There are also plans to expand the function to support various languages.
+The function **filterDate** formats dates and times without an external library. It takes a `Date`, a timestamp or an ISO 8601 string (a string without an offset is the local time, also for a date like `2025-03-05`) and returns it in the specified format. An invalid value is returned unchanged. The names of the months and of the days are in English.
 
 ## Import as Function
 
@@ -61009,7 +61019,7 @@ filterDate(value, { [format="date"] })
 ```
 
 - **value** (Any): The date or time to be formatted
-- **[format="date"]** (String): The display format for the date. Possible values: "date" (date), "datetime" (date and time), "fullDate" (full date and time), "time" (time), "timeWithSeconds" (time with seconds) or a valid format from [moment.js](https://momentjs.com/docs/#/displaying/format/)
+- **[format="date"]** (String): The display format for the date. Possible values: "date" (date), "datetime" (date and time), "fullDate" (full date and time), "time" (time), "timeWithSeconds" (time with seconds) or a format with the tokens `YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`, `dddd`, `MMMM` and so on, e.g. `DD.MM.YYYY`. A text in square brackets stays as it is: `YYYY-MM-DD[T]HH:mm`
 
 ## Basic usage
 
@@ -61089,7 +61099,7 @@ filterDateRelative(new Date(Date.now() - 5 * 60 * 1000));
 // 5 minutes ago
 
 filterDateRelative(new Date(Date.now() + 2 * 24 * 60 * 60 * 1000));
-// tomorrow
+// in 2 days
 
 filterDateRelative("Aloha");
 // Aloha

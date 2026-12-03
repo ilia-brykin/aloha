@@ -9,7 +9,10 @@ import {
   getOccurrenceInfo,
 } from "../utils/utils";
 
-import moment from "moment";
+import {
+  addToDate,
+  diffDates,
+} from "../../utils/utilsDate";
 import {
   getDayAtPoint,
   preventNextClick,
@@ -52,8 +55,8 @@ export default function DragAPI(props, {
   const getDuration = event => event.end.getTime() - event.start.getTime();
 
   const getStartForDay = dayKey => {
-    const DAYS = moment(dayKey).diff(moment(dragState.grabDayKey), "days");
-    return moment(dragState.event.start).add(DAYS, "days").toDate();
+    const DAYS = diffDates(dayKey, dragState.grabDayKey, "days");
+    return addToDate(dragState.event.start, DAYS, "days");
   };
 
   // A time column: an event with a time gets the day and the time of the place, the other events only the day
@@ -66,7 +69,7 @@ export default function DragAPI(props, {
       clientY: clientY - dragState.grabOffsetY,
       duration: Math.round(getDuration(dragState.event) / 60000),
     });
-    return moment(dayKey).add(MINUTES, "minutes").toDate();
+    return addToDate(dayKey, MINUTES, "minutes");
   };
 
   const updateTarget = ({ clientX, clientY }) => {

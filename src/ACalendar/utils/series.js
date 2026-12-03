@@ -1,4 +1,10 @@
-import moment from "moment";
+import {
+  addToDate,
+  diffDates,
+  formatDate as formatDateByTokens,
+  startOfDate,
+  toDate,
+} from "../../utils/utilsDate";
 import {
   countOccurrencesBefore,
   normalizeRecurrence,
@@ -23,7 +29,7 @@ const KEYS_DEFAULT = {
   keyStart: "start",
 };
 
-const formatDate = (date, isAllDay) => moment(date).format(isAllDay ? "YYYY-MM-DD" : "YYYY-MM-DD[T]HH:mm:ss");
+const formatDate = (date, isAllDay) => formatDateByTokens(date, isAllDay ? "YYYY-MM-DD" : "YYYY-MM-DD[T]HH:mm:ss");
 
 // The rule without empty parts (no "until: undefined")
 const cleanRecurrence = recurrence => omitBy(recurrence, value => isNil(value) || (Array.isArray(value) && !value.length));
@@ -107,7 +113,7 @@ export function splitCalendarSeries({ item, occurrence, start = occurrence.start
       [KEYS.keyRecurrence]: cleanRecurrence({
         ...RECURRENCE,
         count: RECURRENCE.count ? COUNT_BEFORE : undefined,
-        until: RECURRENCE.count ? undefined : moment(occurrence.date).subtract(1, "day").format("YYYY-MM-DD"),
+        until: RECURRENCE.count ? undefined : formatDate(addToDate(occurrence.date, -1, "day"), true),
         exceptions: EXCEPTIONS.filter(day => toDayKey(day) < occurrence.date),
       }),
     },
@@ -123,10 +129,10 @@ export function moveCalendarSeries({ item, occurrence, start = occurrence.start,
   const KEYS = { ...KEYS_DEFAULT, ...keys };
   const IS_ALL_DAY = !!item[KEYS.keyIsAllDay];
   const RECURRENCE = item[KEYS.keyRecurrence] || {};
-  const SHIFT_MS = moment(start).diff(moment(occurrence.start));
-  const SHIFT_DAYS = moment(start).startOf("day").diff(moment(occurrence.start).startOf("day"), "days");
-  const NEW_START = moment(item[KEYS.keyStart]).add(SHIFT_MS, "ms");
-  const NEW_END = NEW_START.clone().add(moment(end).diff(moment(start)), "ms");
+  const SHIFT_MS = diffDates(start, occurrence.start);
+  const SHIFT_DAYS = diffDates(startOfDate(start, "day"), startOfDate(occurrence.start, "day"), "days");
+  const NEW_START = addToDate(toDate(item[KEYS.keyStart]), SHIFT_MS, "ms");
+  const NEW_END = addToDate(NEW_START, diffDates(end, start), "ms");
   return {
     ...item,
     [KEYS.keyStart]: formatDate(NEW_START, IS_ALL_DAY),
@@ -134,7 +140,7 @@ export function moveCalendarSeries({ item, occurrence, start = occurrence.start,
     [KEYS.keyRecurrence]: cleanRecurrence({
       ...RECURRENCE,
       weekdays: RECURRENCE.weekdays?.map(day => ((day + SHIFT_DAYS) % 7 + 7) % 7).sort(),
-      exceptions: RECURRENCE.exceptions?.map(day => moment(day).add(SHIFT_DAYS, "days").format("YYYY-MM-DD")),
+      exceptions: RECURRENCE.exceptions?.map(day => formatDate(addToDate(day, SHIFT_DAYS, "days"), true)),
     }),
   };
 }

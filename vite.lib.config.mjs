@@ -15,12 +15,10 @@ export default defineConfig({
     rolldownOptions: {
       external: [
         "vue",
-        "moment",
       ],
       output: {
         globals: {
           vue: "Vue",
-          moment: "moment",
         },
       },
     },

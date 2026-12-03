@@ -13,6 +13,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Breaking
 
+- build!: **moment is no longer a dependency**. aloha-vue formats and parses dates itself (`Date` + `Intl`, the same format tokens). `filterDate`, `filterDateRelative`, `ADatepicker` and `ACalendar` work as before, with these differences: the names of the months and of the days are English (a global `moment.locale()` no longer changes the output), an invalid date in `ADatepicker` is an empty text instead of "Invalid date". You can remove `moment` from your project if only aloha-vue needed it.
 - build!: the dictionaries of the library are no longer part of the main bundle (before, `i18nAll` and `i18nDE` & co put all 11 languages into every build). Removed from `aloha-vue`: `i18nAll`, `i18nAR` … `i18nUK` and the exports of single components (`AAlertI18n`, `ATableI18n`, `Filters18n` …). Instead: `import de from "aloha-vue/i18n/de"` (one language, all components), `import i18nAll from "aloha-vue/i18n/all"` (all languages, as before) or `loadI18n`.
 
 ### Features

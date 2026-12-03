@@ -9,7 +9,10 @@ import {
   getOccurrenceInfo,
 } from "../utils/utils";
 
-import moment from "moment";
+import {
+  addToDate,
+  diffDates,
+} from "../../utils/utilsDate";
 import {
   preventNextClick,
 } from "../utils/dom";
@@ -43,7 +46,7 @@ export default function ResizeAPI(props, {
   const isResizing = () => !!resizeState;
 
   // Minutes from the start of the day of the event: 24:00 is 1440, not 0 of the next day
-  const getMinutesFromDay = date => moment(date).diff(moment(resizeState.event.startDay), "minutes");
+  const getMinutesFromDay = date => diffDates(date, resizeState.event.startDay, "minutes");
 
   // The time grid: the time at the pointer, rounded to timeStep. Start and end stay at least one step apart.
   const getPreviewForTime = $event => {
@@ -52,7 +55,7 @@ export default function ResizeAPI(props, {
     const STEP = timeStepLocal.value;
     const EVENT = resizeState.event;
     const MINUTES = Math.round((minuteStart.value + RATIO * minutesCount.value) / STEP) * STEP;
-    const toDate = minutes => moment(EVENT.startDay).add(minutes, "minutes").toDate();
+    const toDate = minutes => addToDate(EVENT.startDay, minutes, "minutes");
     if (resizeState.edge === "start") {
       return {
         start: toDate(Math.max(Math.min(MINUTES, getMinutesFromDay(EVENT.end) - STEP), minuteStart.value)),
@@ -83,7 +86,7 @@ export default function ResizeAPI(props, {
     if (resizeState.edge === "start") {
       const DAY_KEY = KEY > EVENT.endDay ? EVENT.endDay : KEY;
       return {
-        start: moment(EVENT.start).add(moment(DAY_KEY).diff(moment(EVENT.startDay), "days"), "days").toDate(),
+        start: addToDate(EVENT.start, diffDates(DAY_KEY, EVENT.startDay, "days"), "days"),
         end: EVENT.end,
         dayKey: DAY_KEY,
       };
@@ -91,7 +94,7 @@ export default function ResizeAPI(props, {
     const DAY_KEY = KEY < EVENT.startDay ? EVENT.startDay : KEY;
     return {
       start: EVENT.start,
-      end: moment(EVENT.end).add(moment(DAY_KEY).diff(moment(EVENT.endDay), "days"), "days").toDate(),
+      end: addToDate(EVENT.end, diffDates(DAY_KEY, EVENT.endDay, "days"), "days"),
       dayKey: DAY_KEY,
     };
   };
@@ -172,12 +175,12 @@ export default function ResizeAPI(props, {
       return item;
     }
     const { start, end } = resizePreview.value;
-    const START_OF_DAY = moment(item.event.startDay);
-    const START = Math.max(moment(start).diff(START_OF_DAY, "minutes"), minuteStart.value);
+    const START_OF_DAY = item.event.startDay;
+    const START = Math.max(diffDates(start, START_OF_DAY, "minutes"), minuteStart.value);
     return {
       ...item,
       start: START,
-      end: Math.max(START, Math.min(moment(end).diff(START_OF_DAY, "minutes"), minuteEnd.value)),
+      end: Math.max(START, Math.min(diffDates(end, START_OF_DAY, "minutes"), minuteEnd.value)),
       event: {
         ...item.event,
         start,

@@ -5,7 +5,6 @@ import {
 } from "vitest";
 
 import filterDate from "../filterDate";
-import moment from "moment";
 
 describe("filterDate function", () => {
   it("returns empty string when input is null, undefined or an empty string", () => {
@@ -32,7 +31,7 @@ describe("filterDate function", () => {
       {
         input: "2023-03-01",
         format: "date",
-        expected: moment("2023-03-01").format("DD.MM.YYYY"),
+        expected: "01.03.2023",
       },
     ];
     testCases.forEach(tc => {

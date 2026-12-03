@@ -1,5 +1,7 @@
-// import fecha from "fecha";
-import moment from "moment";
+import {
+  formatDate as formatDateByTokens,
+  parseDateByFormat,
+} from "../../../utils/utilsDate";
 
 export function isPlainObject(obj) {
   return Object.prototype.toString.call(obj) === "[object Object]";
@@ -60,8 +62,7 @@ export function formatDate(date, format) {
     return "";
   }
   try {
-    return moment(date).format(format);
-    // return fecha.format(new Date(date), format);
+    return formatDateByTokens(date, format);
   } catch(e) {
     return "";
   }
@@ -69,7 +70,8 @@ export function formatDate(date, format) {
 
 export function parseDate(value, format, formatSave) {
   try {
-    return moment(value, formatSave).format(format) || null;
+    const DATE = parseDateByFormat(value, formatSave);
+    return DATE ? formatDateByTokens(DATE, format) : null;
   } catch(e) {
     return null;
   }

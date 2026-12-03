@@ -66,11 +66,10 @@ import {
 
 import {
   AConfirmAPI,
+  filterDate,
   filterEscapeHtml,
   setFocusToElement,
 } from "aloha-vue";
-
-import moment from "moment";
 
 const DATETIME_FORMAT = "YYYY-MM-DD[T]HH:mm:ss.SSSZ";
 const BTN_DELETE_ID = "page_calendar_create_btn_delete";
@@ -116,8 +115,8 @@ export default function CreateAPI() {
     editedId.value = undefined;
     model.value = {
       label: "",
-      start: moment(start).format(DATETIME_FORMAT),
-      end: moment(end).format(DATETIME_FORMAT),
+      start: filterDate(start, { format: DATETIME_FORMAT }),
+      end: filterDate(end, { format: DATETIME_FORMAT }),
       color: "primary",
       isAllDay: false,
       repeat: "",
@@ -126,8 +125,9 @@ export default function CreateAPI() {
   };
 
   const openModalForDate = date => {
-    const START = moment(date).hours(9).minutes(0);
-    openModalNew({ start: START, end: START.clone().add(1, "hour") });
+    const START = new Date(date);
+    START.setHours(9, 0, 0, 0);
+    openModalNew({ start: START, end: new Date(START.getTime() + 3600000) });
   };
 
   // Month view and the heads of the days in the week view
@@ -147,7 +147,7 @@ export default function CreateAPI() {
 
   // Week view: a click on a time (the event lasts one hour, not one timeStep)
   const onTimeClick = ({ start }) => {
-    openModalNew({ start, end: moment(start).add(1, "hour") });
+    openModalNew({ start, end: new Date(start.getTime() + 3600000) });
   };
 
   const openModalToday = () => {

@@ -1,26 +1,34 @@
-import moment from "moment";
+import {
+  filterDate,
+} from "aloha-vue";
 
 const DATETIME_FORMAT = "YYYY-MM-DD[T]HH:mm:ss.SSSZ";
+
+// A day of the current month, a number after the last day goes on in the next month
+function getDayOfMonth(dayOfMonth) {
+  const NOW = new Date();
+  return new Date(NOW.getFullYear(), NOW.getMonth(), dayOfMonth);
+}
 
 /**
  * A day of the current month as "YYYY-MM-DD", e.g. to show the week of the demo events.
  */
 export function getDemoDay(dayOfMonth) {
-  return moment().startOf("month").add(dayOfMonth - 1, "days").format("YYYY-MM-DD");
+  return filterDate(getDayOfMonth(dayOfMonth), { format: "YYYY-MM-DD" });
 }
 
 /**
  * Events in the current month, so the examples are never empty.
  */
 export function getDemoEvents() {
-  const MONTH = moment().startOf("month");
   const day = (dayOfMonth, time) => {
-    const DATE = MONTH.clone().add(dayOfMonth - 1, "days");
+    const DATE = getDayOfMonth(dayOfMonth);
     if (!time) {
-      return DATE.format("YYYY-MM-DD");
+      return filterDate(DATE, { format: "YYYY-MM-DD" });
     }
     const [HOURS, MINUTES] = time.split(":");
-    return DATE.hours(+HOURS).minutes(+MINUTES).format(DATETIME_FORMAT);
+    DATE.setHours(+HOURS, +MINUTES);
+    return filterDate(DATE, { format: DATETIME_FORMAT });
   };
 
   return [

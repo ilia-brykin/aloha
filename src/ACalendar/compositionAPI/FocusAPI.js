@@ -5,10 +5,13 @@ import {
   toRef,
 } from "vue";
 
-import moment from "moment";
 import {
   CALENDAR_DAY_FORMAT,
 } from "../const";
+import {
+  addToDate,
+  formatDate,
+} from "../../utils/utilsDate";
 
 export default function FocusAPI(props, {
   goToDate = () => {},
@@ -32,7 +35,7 @@ export default function FocusAPI(props, {
 
   // Only one day is in the tab order (roving tabindex), the arrow keys move between the days
   const tabbableKey = computed(() => {
-    const CANDIDATES = [focusedKey.value, modelValueKey.value, moment().format(CALENDAR_DAY_FORMAT)];
+    const CANDIDATES = [focusedKey.value, modelValueKey.value, formatDate(new Date(), CALENDAR_DAY_FORMAT)];
     return CANDIDATES.find(key => focusableDayKeys.value.indexOf(key) !== -1) || focusableDayKeys.value[0];
   });
 
@@ -50,26 +53,25 @@ export default function FocusAPI(props, {
   };
 
   const getKeyForKeydown = ({ key, date }) => {
-    const DATE = moment(date);
-    const WEEKDAY_INDEX = (DATE.day() - firstDayOfWeek.value + 7) % 7;
+    const WEEKDAY_INDEX = (date.getDay() - firstDayOfWeek.value + 7) % 7;
     switch (key) {
       case "ArrowLeft":
-        return DATE.subtract(1, "day");
+        return addToDate(date, -1, "day");
       case "ArrowRight":
-        return DATE.add(1, "day");
+        return addToDate(date, 1, "day");
       case "ArrowUp":
-        return DATE.subtract(1, "week");
+        return addToDate(date, -1, "week");
       case "ArrowDown":
-        return DATE.add(1, "week");
+        return addToDate(date, 1, "week");
       case "Home":
-        return DATE.subtract(WEEKDAY_INDEX, "days");
+        return addToDate(date, -WEEKDAY_INDEX, "days");
       case "End":
-        return DATE.add(6 - WEEKDAY_INDEX, "days");
+        return addToDate(date, 6 - WEEKDAY_INDEX, "days");
       // A month in the month view, a week in the week and the day view
       case "PageUp":
-        return DATE.subtract(1, isTimeGridView.value ? "week" : "month");
+        return addToDate(date, -1, isTimeGridView.value ? "week" : "month");
       case "PageDown":
-        return DATE.add(1, isTimeGridView.value ? "week" : "month");
+        return addToDate(date, 1, isTimeGridView.value ? "week" : "month");
       default:
         return undefined;
     }
@@ -84,15 +86,15 @@ export default function FocusAPI(props, {
   };
 
   const onKeydownDay = ({ day, $event }) => {
-    const DATE = getKeyForKeydown({ key: $event.key, date: day.date });
-    if (!DATE) {
+    let date = getKeyForKeydown({ key: $event.key, date: day.date });
+    if (!date) {
       return;
     }
     $event.preventDefault();
-    for (let step = 0; step < 7 && !isDayVisible(DATE.format(CALENDAR_DAY_FORMAT)); step++) {
-      DATE.add(SKIP_DIRECTIONS[$event.key] || 1, "day");
+    for (let step = 0; step < 7 && !isDayVisible(formatDate(date, CALENDAR_DAY_FORMAT)); step++) {
+      date = addToDate(date, SKIP_DIRECTIONS[$event.key] || 1, "day");
     }
-    focusDay(DATE.format(CALENDAR_DAY_FORMAT));
+    focusDay(formatDate(date, CALENDAR_DAY_FORMAT));
   };
 
   return {

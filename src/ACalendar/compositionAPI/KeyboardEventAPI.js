@@ -16,7 +16,10 @@ import {
   getTranslatedText,
 } from "../../ATranslation/compositionAPI/UtilsAPI";
 
-import moment from "moment";
+import {
+  addToDate,
+  diffDates,
+} from "../../utils/utilsDate";
 
 const ARROWS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
 
@@ -50,8 +53,8 @@ export default function KeyboardEventAPI(props, {
     const IS_HORIZONTAL = key === "ArrowLeft" || key === "ArrowRight";
     const [AMOUNT, UNIT] = IS_HORIZONTAL ? [1, "days"] : (isTimed ? [timeStepLocal.value, "minutes"] : [7, "days"]);
     return {
-      start: moment(event.start).add(DIRECTION * AMOUNT, UNIT).toDate(),
-      end: moment(event.end).add(DIRECTION * AMOUNT, UNIT).toDate(),
+      start: addToDate(event.start, DIRECTION * AMOUNT, UNIT),
+      end: addToDate(event.end, DIRECTION * AMOUNT, UNIT),
     };
   };
 
@@ -63,15 +66,15 @@ export default function KeyboardEventAPI(props, {
       return undefined;
     }
     const END = isTimed ?
-      moment(event.end).add(DIRECTION * timeStepLocal.value, "minutes") :
-      moment(event.end).add(DIRECTION, "days");
+      addToDate(event.end, DIRECTION * timeStepLocal.value, "minutes") :
+      addToDate(event.end, DIRECTION, "days");
     // At least one step long, not before the first day
-    if (isTimed ? END.diff(moment(event.start), "minutes") < timeStepLocal.value : toDayKey(END) < event.startDay) {
+    if (isTimed ? diffDates(END, event.start, "minutes") < timeStepLocal.value : toDayKey(END) < event.startDay) {
       return undefined;
     }
     return {
       start: event.start,
-      end: END.toDate(),
+      end: END,
     };
   };
 

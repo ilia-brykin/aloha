@@ -4,10 +4,9 @@ import {
 
 import {
   detachCalendarOccurrence,
+  filterDate,
   moveCalendarSeries,
 } from "aloha-vue";
-
-import moment from "moment";
 
 const DATETIME_FORMAT = "YYYY-MM-DD[T]HH:mm:ss.SSSZ";
 
@@ -28,8 +27,8 @@ export default function DragDropAPI({ events: eventsStart = [], date }) {
 
   const saveEvent = ({ event, start, end }) => {
     const FORMAT = event.isAllDay ? "YYYY-MM-DD" : DATETIME_FORMAT;
-    replaceEvents(event.id, [{ ...event, start: moment(start).format(FORMAT), end: moment(end).format(FORMAT) }]);
-    lastDrop.value = `${ event.label }: ${ moment(start).format("DD.MM.YYYY HH:mm") } – ${ moment(end).format("DD.MM.YYYY HH:mm") }`;
+    replaceEvents(event.id, [{ ...event, start: filterDate(start, { format: FORMAT }), end: filterDate(end, { format: FORMAT }) }]);
+    lastDrop.value = `${ event.label }: ${ filterDate(start, { format: "DD.MM.YYYY HH:mm" }) } – ${ filterDate(end, { format: "DD.MM.YYYY HH:mm" }) }`;
   };
 
   // event-drop and event-resize (also with the keyboard): the calendar does not change the events

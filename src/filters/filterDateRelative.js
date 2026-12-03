@@ -1,11 +1,12 @@
 import ATranslationAPI from "../ATranslation/compositionAPI/ATranslationAPI";
 
-import moment from "moment";
+import {
+  diffDates,
+  toDate,
+} from "../utils/utilsDate";
 import {
   isNil,
 } from "lodash-es";
-
-moment.suppressDeprecationWarnings = true;
 
 const UNITS = [
   { unit: "year", seconds: 31536000 },
@@ -31,12 +32,12 @@ export default function(value, { now = new Date(), numeric = "auto" } = {}) {
   if (isNil(value) || value === "") {
     return "";
   }
-  const DATE = moment(String(value));
-  if (!DATE.isValid()) {
+  const DATE = toDate(value);
+  if (!DATE) {
     return value;
   }
 
-  const SECONDS = DATE.diff(moment(now), "seconds");
+  const SECONDS = diffDates(DATE, toDate(now) || new Date(), "seconds");
   const { unit, seconds } = UNITS.find(item => Math.abs(SECONDS) >= item.seconds) || UNITS[UNITS.length - 1];
   const { language } = ATranslationAPI();
 

@@ -5,7 +5,10 @@ import {
   toRef,
 } from "vue";
 
-import moment from "moment";
+import {
+  formatDate as formatDateByTokens,
+  parseDateByFormat,
+} from "../../../utils/utilsDate";
 import {
   formatDate,
   isDateObject,
@@ -47,10 +50,8 @@ export default function EventsAPI(props, { emit }, {
 
   const valueToText = value => {
     try {
-      if (moment(value, formatSaveLocal.value).isValid()) {
-        return moment(value, formatSaveLocal.value).format(formatLocal.value) || "";
-      }
-      return "";
+      const DATE = parseDateByFormat(value, formatSaveLocal.value);
+      return DATE ? formatDateByTokens(DATE, formatLocal.value) : "";
     } catch(e) {
       return "";
     }
@@ -58,10 +59,7 @@ export default function EventsAPI(props, { emit }, {
 
   const isValidModelValue = value => {
     try {
-      if (moment(value, formatSaveLocal.value).isValid()) {
-        return true;
-      }
-      return false;
+      return !!parseDateByFormat(value, formatSaveLocal.value);
     } catch(e) {
       return false;
     }
@@ -177,10 +175,8 @@ export default function EventsAPI(props, { emit }, {
 
   const fromValueToDate = value => {
     try {
-      if (moment(value, formatLocal.value).isValid()) {
-        return moment(value, formatLocal.value).format() || null;
-      }
-      return null;
+      const DATE = parseDateByFormat(value, formatLocal.value);
+      return DATE ? formatDateByTokens(DATE) : null;
     } catch(e) {
       return null;
     }
@@ -188,10 +184,8 @@ export default function EventsAPI(props, { emit }, {
 
   const fromModalValueToDate = value => {
     try {
-      if (moment(value, formatSaveLocal.value).isValid()) {
-        return moment(value, formatSaveLocal.value).format() || null;
-      }
-      return null;
+      const DATE = parseDateByFormat(value, formatSaveLocal.value);
+      return DATE ? formatDateByTokens(DATE) : null;
     } catch(e) {
       return null;
     }
@@ -245,7 +239,7 @@ export default function EventsAPI(props, { emit }, {
         return;
       }
       if (type.value === "time") {
-        value = `${ moment().format("DD.MM.YYYY") } ${ value }`;
+        value = `${ formatDateByTokens(new Date(), "DD.MM.YYYY") } ${ value }`;
       }
       const date = fromValueToDate(value);
       if (date && !checkDate(date, null, null)) {

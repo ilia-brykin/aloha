@@ -66,7 +66,6 @@ export default defineConfig({
       axios: path.resolve(docsRoot, "node_modules/axios"),
       fecha: path.resolve(docsRoot, "node_modules/fecha"),
       "lodash-es": path.resolve(docsRoot, "node_modules/lodash-es"),
-      moment: path.resolve(docsRoot, "node_modules/moment"),
       vue: path.resolve(docsRoot, "node_modules/vue"),
       dompurify: path.resolve(docsRoot, "node_modules/dompurify"),
       "@floating-ui/vue": path.resolve(docsRoot, "node_modules/@floating-ui/vue"),

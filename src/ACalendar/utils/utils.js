@@ -1,8 +1,16 @@
-import moment from "moment";
 import {
   CALENDAR_DAY_FORMAT,
   CALENDAR_WEEKS_COUNT,
 } from "../const";
+import {
+  addToDate,
+  diffDates,
+  formatDate,
+  getIsoWeek,
+  setTimeOfDate,
+  startOfDate,
+  toDate,
+} from "../../utils/utilsDate";
 import {
   get,
   isArray,
@@ -11,38 +19,35 @@ import {
   isPlainObject,
 } from "lodash-es";
 
-moment.suppressDeprecationWarnings = true;
-
 /**
  * Parses a date (Date, ISO string, "YYYY-MM-DD", timestamp). Returns null for an empty or invalid value.
  */
-export function toMoment(value) {
+export function toCalendarDate(value) {
   if (isNil(value) || value === "") {
     return null;
   }
-  const DATE = moment(value instanceof Date || typeof value === "number" ? value : String(value));
-  return DATE.isValid() ? DATE : null;
+  return toDate(value instanceof Date || typeof value === "number" ? value : String(value));
 }
 
 export function toDayKey(value) {
-  const DATE = toMoment(value);
-  return DATE ? DATE.format(CALENDAR_DAY_FORMAT) : undefined;
+  const DATE = toCalendarDate(value);
+  return DATE ? formatDate(DATE, CALENDAR_DAY_FORMAT) : undefined;
 }
 
 function getWeekStart({ date, firstDayOfWeek }) {
-  const DATE = moment(date).startOf("day");
-  return DATE.subtract((DATE.day() - firstDayOfWeek + 7) % 7, "days");
+  const DATE = startOfDate(date, "day");
+  return addToDate(DATE, -((DATE.getDay() - firstDayOfWeek + 7) % 7), "days");
 }
 
 function getDay({ date, month, today }) {
-  const KEY = date.format(CALENDAR_DAY_FORMAT);
+  const KEY = formatDate(date, CALENDAR_DAY_FORMAT);
   return {
     key: KEY,
-    date: date.toDate(),
-    day: date.date(),
-    isCurrentMonth: month === undefined || date.month() === month,
+    date: new Date(date.getTime()),
+    day: date.getDate(),
+    isCurrentMonth: month === undefined || date.getMonth() === month,
     isToday: KEY === today,
-    isWeekend: date.day() === 0 || date.day() === 6,
+    isWeekend: date.getDay() === 0 || date.getDay() === 6,
   };
 }
 
@@ -50,15 +55,15 @@ function getDay({ date, month, today }) {
  * The days shown for a month: always 6 full weeks, so the height does not jump between months.
  */
 export function getWeeks({ month, firstDayOfWeek = 1 }) {
-  const MONTH = moment(month).month();
-  const DAY = getWeekStart({ date: moment(month).startOf("month"), firstDayOfWeek });
-  const TODAY = moment().format(CALENDAR_DAY_FORMAT);
+  const MONTH = toDate(month).getMonth();
+  let day = getWeekStart({ date: startOfDate(month, "month"), firstDayOfWeek });
+  const TODAY = formatDate(new Date(), CALENDAR_DAY_FORMAT);
   const WEEKS = [];
   for (let week = 0; week < CALENDAR_WEEKS_COUNT; week++) {
     const DAYS = [];
     for (let weekday = 0; weekday < 7; weekday++) {
-      DAYS.push(getDay({ date: DAY, month: MONTH, today: TODAY }));
-      DAY.add(1, "day");
+      DAYS.push(getDay({ date: day, month: MONTH, today: TODAY }));
+      day = addToDate(day, 1, "day");
     }
     WEEKS.push(DAYS);
   }
@@ -69,12 +74,12 @@ export function getWeeks({ month, firstDayOfWeek = 1 }) {
  * The 7 days of the week that contains the date.
  */
 export function getWeekDays({ date, firstDayOfWeek = 1 }) {
-  const DAY = getWeekStart({ date, firstDayOfWeek });
-  const TODAY = moment().format(CALENDAR_DAY_FORMAT);
+  let day = getWeekStart({ date, firstDayOfWeek });
+  const TODAY = formatDate(new Date(), CALENDAR_DAY_FORMAT);
   const DAYS = [];
   for (let weekday = 0; weekday < 7; weekday++) {
-    DAYS.push(getDay({ date: DAY, today: TODAY }));
-    DAY.add(1, "day");
+    DAYS.push(getDay({ date: day, today: TODAY }));
+    day = addToDate(day, 1, "day");
   }
   return DAYS;
 }
@@ -224,22 +229,24 @@ export function normalizeRecurrence(recurrence) {
 /**
  * The starts of a series in order: every interval days, weeks, months or years after the first start.
  * Weekly with weekdays: these weekdays of every interval-th week (the week of the first start counts from its first day).
- * Monthly on the 31st: moment uses the last day of shorter months.
+ * Monthly on the 31st: the last day of shorter months is used.
  */
 function *getRecurrenceStarts({ start, recurrence }) {
   const UNIT = RECURRENCE_UNITS[recurrence.frequency];
   if (!recurrence.weekdays.length) {
     for (let step = 0; step < RECURRENCE_MAX_STEPS; step++) {
-      yield start.clone().add(step * recurrence.interval, UNIT);
+      yield addToDate(start, step * recurrence.interval, UNIT);
     }
     return;
   }
-  const WEEK_START = start.clone().startOf("day").subtract(start.day(), "days");
+  const WEEK_START = addToDate(startOfDate(start, "day"), -start.getDay(), "days");
   for (let week = 0; week < RECURRENCE_MAX_STEPS; week++) {
     for (const WEEKDAY of recurrence.weekdays) {
-      const DATE = WEEK_START.clone().add(week * recurrence.interval, "weeks").add(WEEKDAY, "days")
-        .hours(start.hours()).minutes(start.minutes()).seconds(start.seconds());
-      if (!DATE.isBefore(start)) {
+      const DATE = setTimeOfDate(
+        addToDate(addToDate(WEEK_START, week * recurrence.interval, "weeks"), WEEKDAY, "days"),
+        { hours: start.getHours(), minutes: start.getMinutes(), seconds: start.getSeconds() },
+      );
+      if (DATE.getTime() >= start.getTime()) {
         yield DATE;
       }
     }
@@ -253,21 +260,21 @@ function *getRecurrenceStarts({ start, recurrence }) {
  * @returns {Array<{ start: Date, end: Date, date: string }>} - date: the day of the start of the occurrence
  */
 export function getOccurrences({ start, end, recurrence, rangeStart, rangeEnd }) {
-  const START = moment(start);
-  const DURATION = moment(end).diff(START);
+  const START = toDate(start);
+  const DURATION = diffDates(end, START);
   const OCCURRENCES = [];
   let number = 0;
   for (const DATE of getRecurrenceStarts({ start: START, recurrence })) {
-    const DAY_KEY = DATE.format(CALENDAR_DAY_FORMAT);
+    const DAY_KEY = formatDate(DATE, CALENDAR_DAY_FORMAT);
     number++;
     if (DAY_KEY > rangeEnd || (recurrence.until && DAY_KEY > recurrence.until) || (recurrence.count && number > recurrence.count)) {
       break;
     }
-    const END = DATE.clone().add(DURATION, "ms");
-    if (END.format(CALENDAR_DAY_FORMAT) >= rangeStart && !recurrence.exceptions.has(DAY_KEY)) {
+    const END = addToDate(DATE, DURATION, "ms");
+    if (formatDate(END, CALENDAR_DAY_FORMAT) >= rangeStart && !recurrence.exceptions.has(DAY_KEY)) {
       OCCURRENCES.push({
-        start: DATE.toDate(),
-        end: END.toDate(),
+        start: DATE,
+        end: END,
         date: DAY_KEY,
       });
     }
@@ -280,8 +287,8 @@ export function getOccurrences({ start, end, recurrence, rangeStart, rangeEnd })
  */
 export function countOccurrencesBefore({ start, recurrence, dayKey }) {
   let count = 0;
-  for (const DATE of getRecurrenceStarts({ start: moment(start), recurrence })) {
-    if (DATE.format(CALENDAR_DAY_FORMAT) >= dayKey || (recurrence.count && count >= recurrence.count)) {
+  for (const DATE of getRecurrenceStarts({ start: toDate(start), recurrence })) {
+    if (formatDate(DATE, CALENDAR_DAY_FORMAT) >= dayKey || (recurrence.count && count >= recurrence.count)) {
       break;
     }
     count++;
@@ -311,12 +318,12 @@ export function getOccurrenceInfo(event) {
  * @returns {Object} - the event with start and end (Date), the days ("YYYY-MM-DD") and the rule of a series (recurrence)
  */
 export function normalizeEventItem({ item, index, keys, colorDefault }) {
-  const START = toMoment(getItemValue(item, keys.keyStart));
+  const START = toCalendarDate(getItemValue(item, keys.keyStart));
   if (!START) {
     return undefined;
   }
-  let end = toMoment(getItemValue(item, keys.keyEnd));
-  if (!end || end.isBefore(START)) {
+  let end = toCalendarDate(getItemValue(item, keys.keyEnd));
+  if (!end || end.getTime() < START.getTime()) {
     end = START;
   }
   return {
@@ -324,11 +331,11 @@ export function normalizeEventItem({ item, index, keys, colorDefault }) {
     label: getItemValue(item, keys.keyLabel),
     color: getItemValue(item, keys.keyColor) || colorDefault,
     isAllDay: !!getItemValue(item, keys.keyIsAllDay),
-    start: START.toDate(),
-    end: end.toDate(),
+    start: new Date(START.getTime()),
+    end: new Date(end.getTime()),
     startDay: toDayKey(START),
     endDay: toDayKey(end),
-    startTime: START.valueOf(),
+    startTime: START.getTime(),
     recurrence: normalizeRecurrence(getItemValue(item, keys.keyRecurrence)),
     status: normalizeStatus(getItemValue(item, keys.keyStatus)),
     location: getItemValue(item, keys.keyLocation),
@@ -351,5 +358,5 @@ export function normalizeStatus(status) {
  */
 export function getWeekNumber(days) {
   const THURSDAY = days.find(day => day.date.getDay() === 4) || days[0];
-  return THURSDAY ? moment(THURSDAY.date).isoWeek() : undefined;
+  return THURSDAY ? getIsoWeek(THURSDAY.date) : undefined;
 }

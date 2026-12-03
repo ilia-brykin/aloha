@@ -815,11 +815,10 @@ import {
 
 import {
   AConfirmAPI,
+  filterDate,
   filterEscapeHtml,
   setFocusToElement,
 } from "aloha-vue";
-
-import moment from "moment";
 
 const DATETIME_FORMAT = "YYYY-MM-DD[T]HH:mm:ss.SSSZ";
 const BTN_DELETE_ID = "page_calendar_create_btn_delete";
@@ -865,8 +864,8 @@ export default function CreateAPI() {
     editedId.value = undefined;
     model.value = {
       label: "",
-      start: moment(start).format(DATETIME_FORMAT),
-      end: moment(end).format(DATETIME_FORMAT),
+      start: filterDate(start, { format: DATETIME_FORMAT }),
+      end: filterDate(end, { format: DATETIME_FORMAT }),
       color: "primary",
       isAllDay: false,
       repeat: "",
@@ -875,8 +874,9 @@ export default function CreateAPI() {
   };
 
   const openModalForDate = date => {
-    const START = moment(date).hours(9).minutes(0);
-    openModalNew({ start: START, end: START.clone().add(1, "hour") });
+    const START = new Date(date);
+    START.setHours(9, 0, 0, 0);
+    openModalNew({ start: START, end: new Date(START.getTime() + 3600000) });
   };
 
   // Month view and the heads of the days in the week view
@@ -896,7 +896,7 @@ export default function CreateAPI() {
 
   // Week view: a click on a time (the event lasts one hour, not one timeStep)
   const onTimeClick = ({ start }) => {
-    openModalNew({ start, end: moment(start).add(1, "hour") });
+    openModalNew({ start, end: new Date(start.getTime() + 3600000) });
   };
 
   const openModalToday = () => {
@@ -1085,10 +1085,9 @@ import {
 
 import {
   detachCalendarOccurrence,
+  filterDate,
   moveCalendarSeries,
 } from "aloha-vue";
-
-import moment from "moment";
 
 const DATETIME_FORMAT = "YYYY-MM-DD[T]HH:mm:ss.SSSZ";
 
@@ -1109,8 +1108,8 @@ export default function DragDropAPI({ events: eventsStart = [], date }) {
 
   const saveEvent = ({ event, start, end }) => {
     const FORMAT = event.isAllDay ? "YYYY-MM-DD" : DATETIME_FORMAT;
-    replaceEvents(event.id, [{ ...event, start: moment(start).format(FORMAT), end: moment(end).format(FORMAT) }]);
-    lastDrop.value = `${ event.label }: ${ moment(start).format("DD.MM.YYYY HH:mm") } – ${ moment(end).format("DD.MM.YYYY HH:mm") }`;
+    replaceEvents(event.id, [{ ...event, start: filterDate(start, { format: FORMAT }), end: filterDate(end, { format: FORMAT }) }]);
+    lastDrop.value = `${ event.label }: ${ filterDate(start, { format: "DD.MM.YYYY HH:mm" }) } – ${ filterDate(end, { format: "DD.MM.YYYY HH:mm" }) }`;
   };
 
   // event-drop and event-resize (also with the keyboard): the calendar does not change the events
@@ -1201,7 +1200,9 @@ import {
   ref,
 } from "vue";
 
-import moment from "moment";
+import {
+  filterDate,
+} from "aloha-vue";
 
 export default function LoadingAPI() {
   const events = ref([]);
@@ -1212,8 +1213,9 @@ export default function LoadingAPI() {
     isLoading.value = true;
     setTimeout(() => {
       const EVENTS = [];
-      for (const DAY = moment(start); DAY.format("YYYY-MM-DD") <= end; DAY.add(3, "days")) {
-        EVENTS.push({ id: DAY.format("YYYY-MM-DD"), label: `Loaded ${ DAY.format("DD.MM.") }`, start: DAY.format("YYYY-MM-DD[T]10:00:00") });
+      for (const DAY = new Date(`${ start }T00:00`); filterDate(DAY, { format: "YYYY-MM-DD" }) <= end; DAY.setDate(DAY.getDate() + 3)) {
+        const KEY = filterDate(DAY, { format: "YYYY-MM-DD" });
+        EVENTS.push({ id: KEY, label: `Loaded ${ filterDate(DAY, { format: "DD.MM." }) }`, start: `${ KEY }T10:00:00` });
       }
       events.value = EVENTS;
       isLoading.value = false;
