@@ -108,6 +108,9 @@ import PageSelectIconI18n from "./views/Components/Form/PageSelectIcon/i18n/Page
 import PageSelectStyleI18n from "./views/Components/Form/PageSelectStyle/i18n/PageSelectStyleI18n";
 import PageShowMoreI18n from "./views/Components/PageShowMore/i18n/PageShowMoreI18n";
 import PageSkeletonI18n from "./views/Components/PageSkeleton/i18n/PageSkeletonI18n";
+import PageSkillClientAlohaVueI18n from "./views/Skills/PageSkillClientAlohaVue/i18n/PageSkillClientAlohaVueI18n";
+import PageSkillClientAlohaVueModalI18n from "./views/Skills/PageSkillClientAlohaVueModal/i18n/PageSkillClientAlohaVueModalI18n";
+import PageSkillsAboutI18n from "./views/Skills/PageSkillsAbout/i18n/PageSkillsAboutI18n";
 import PageSkipLinkI18n from "./views/Components/PageSkipLink/i18n/PageSkipLinkI18n";
 import PageSliderI18n from "./views/Components/Form/PageSlider/i18n/PageSliderI18n";
 import PageSpacingI18n from "./views/CSS/PageSpacing/i18n/PageSpacingI18n";
@@ -316,6 +319,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.ar,
     ...PageValidatedJsonI18n.ar,
     ...PageWizardI18n.ar,
+    ...PageSkillClientAlohaVueI18n.ar,
+    ...PageSkillClientAlohaVueModalI18n.ar,
+    ...PageSkillsAboutI18n.ar,
   },
   de: {
     ...i18nDE,
@@ -464,6 +470,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.de,
     ...PageValidatedJsonI18n.de,
     ...PageWizardI18n.de,
+    ...PageSkillClientAlohaVueI18n.de,
+    ...PageSkillClientAlohaVueModalI18n.de,
+    ...PageSkillsAboutI18n.de,
   },
   en: {
     ...i18nEN,
@@ -612,6 +621,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.en,
     ...PageValidatedJsonI18n.en,
     ...PageWizardI18n.en,
+    ...PageSkillClientAlohaVueI18n.en,
+    ...PageSkillClientAlohaVueModalI18n.en,
+    ...PageSkillsAboutI18n.en,
   },
   es: {
     ...i18nES,
@@ -760,6 +772,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.es,
     ...PageValidatedJsonI18n.es,
     ...PageWizardI18n.es,
+    ...PageSkillClientAlohaVueI18n.es,
+    ...PageSkillClientAlohaVueModalI18n.es,
+    ...PageSkillsAboutI18n.es,
   },
   fr: {
     ...i18nFR,
@@ -908,6 +923,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.fr,
     ...PageValidatedJsonI18n.fr,
     ...PageWizardI18n.fr,
+    ...PageSkillClientAlohaVueI18n.fr,
+    ...PageSkillClientAlohaVueModalI18n.fr,
+    ...PageSkillsAboutI18n.fr,
   },
   hr: {
     ...i18nHR,
@@ -1056,6 +1074,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.hr,
     ...PageValidatedJsonI18n.hr,
     ...PageWizardI18n.hr,
+    ...PageSkillClientAlohaVueI18n.hr,
+    ...PageSkillClientAlohaVueModalI18n.hr,
+    ...PageSkillsAboutI18n.hr,
   },
   it: {
     ...i18nIT,
@@ -1204,6 +1225,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.it,
     ...PageValidatedJsonI18n.it,
     ...PageWizardI18n.it,
+    ...PageSkillClientAlohaVueI18n.it,
+    ...PageSkillClientAlohaVueModalI18n.it,
+    ...PageSkillsAboutI18n.it,
   },
   nl: {
     ...i18nNL,
@@ -1352,6 +1376,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.nl,
     ...PageValidatedJsonI18n.nl,
     ...PageWizardI18n.nl,
+    ...PageSkillClientAlohaVueI18n.nl,
+    ...PageSkillClientAlohaVueModalI18n.nl,
+    ...PageSkillsAboutI18n.nl,
   },
   pl: {
     ...i18nPL,
@@ -1500,6 +1527,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.pl,
     ...PageValidatedJsonI18n.pl,
     ...PageWizardI18n.pl,
+    ...PageSkillClientAlohaVueI18n.pl,
+    ...PageSkillClientAlohaVueModalI18n.pl,
+    ...PageSkillsAboutI18n.pl,
   },
   ru: {
     ...i18nRU,
@@ -1648,6 +1678,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.ru,
     ...PageValidatedJsonI18n.ru,
     ...PageWizardI18n.ru,
+    ...PageSkillClientAlohaVueI18n.ru,
+    ...PageSkillClientAlohaVueModalI18n.ru,
+    ...PageSkillsAboutI18n.ru,
   },
   uk: {
     ...i18nUK,
@@ -1796,6 +1829,9 @@ export const mainTranslation = {
     ...PageUtilsMathIsOddI18n.uk,
     ...PageValidatedJsonI18n.uk,
     ...PageWizardI18n.uk,
+    ...PageSkillClientAlohaVueI18n.uk,
+    ...PageSkillClientAlohaVueModalI18n.uk,
+    ...PageSkillsAboutI18n.uk,
   },
 };
 

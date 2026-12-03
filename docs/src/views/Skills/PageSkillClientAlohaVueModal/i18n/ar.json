@@ -1,0 +1,8 @@
+{
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_PAGE_TITLE_": "client-aloha-vue-modal",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_H1_": "Skill <span lang=\"en\">client-aloha-vue-modal</span>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_INTRODUCTION_": "<p>بنية النماذج المنبثقة وعمليات التأكيد باستخدام <strong lang=\"en\">AModalForm</strong> و<strong lang=\"en\">AModal</strong> و<strong lang=\"en\">AConfirmAPI</strong>. استخدمها مع <strong lang=\"en\">client-aloha-vue</strong>.</p>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_WHEN_": "<h2 class=\"a_mb_3\">متى تستخدمها</h2><ul><li>نوافذ الإنشاء والتعديل.</li><li>نموذج النموذج وتعريف الحقول وأخطاء التحقق.</li><li>تأكيد بسيط لإجراء بدلًا من نموذج.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_COVERS_": "<h2 class=\"a_mb_3\">ما الذي تغطيه</h2><ul><li>الاختيار بين <strong lang=\"en\">AModal</strong> و<strong lang=\"en\">AModalForm</strong> و<strong lang=\"en\">AConfirmAPI</strong>.</li><li>ملفات النموذج المنبثق: <code>ModelAPI</code> و<code>DataFormAPI</code> و<code>SaveAPI</code> و<code>HeaderAPI</code>.</li><li>وضع الإنشاء/التعديل ونموذج غير مرتبط بالسجل الأصلي.</li><li>الحفظ: الحماية من الإرسال المزدوج وأخطاء بصيغة AForm وإعادة المحاولة.</li><li>إعادة التركيز والنوافذ المتداخلة.</li><li>فحص الإنشاء والتعديل والإلغاء والخطأ وإعادة الفتح.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_SOURCE_": "<p>التعليمات الكاملة موجودة في <strong lang=\"en\">SKILL.md</strong> على GitHub: <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/ilia-brykin/aloha/blob/master/skills/client-aloha-vue-modal/SKILL.md\">skills/client-aloha-vue-modal/SKILL.md</a></p>"
+}

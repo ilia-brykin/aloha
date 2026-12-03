@@ -1,0 +1,8 @@
+{
+  "_PAGE_SKILLS_ABOUT_PAGE_TITLE_": "О skills",
+  "_PAGE_SKILLS_ABOUT_H1_": "О skills",
+  "_PAGE_SKILLS_ABOUT_INTRODUCTION_": "<p>Skills — небольшие папки с файлом <strong lang=\"en\">SKILL.md</strong>. Они учат coding-агента (Claude Code, Codex, Cursor и других) работать с <strong lang=\"en\">aloha-vue</strong> в вашем клиентском проекте. Агент загружает skill, только если задача соответствует его описанию.</p>",
+  "_PAGE_SKILLS_ABOUT_LIST_": "<h2 class=\"a_mb_3\">Доступные skills</h2><ul><li><strong lang=\"en\">client-aloha-vue</strong>: Базовый skill для клиентских проектов: создание и изменение Vue-интерфейсов с компонентами, плагинами, переводами, иконками, HTTP-помощниками и стилями <strong lang=\"en\">aloha-vue</strong>.</li><li><strong lang=\"en\">client-aloha-vue-modal</strong>: Структура прикладных модальных форм и подтверждений на <strong lang=\"en\">AModalForm</strong>, <strong lang=\"en\">AModal</strong> и <strong lang=\"en\">AConfirmAPI</strong>. Используйте вместе с <strong lang=\"en\">client-aloha-vue</strong>.</li></ul>",
+  "_PAGE_SKILLS_ABOUT_INSTALL_": "<h2 class=\"a_mb_3\">Установка</h2><p>Skills входят в npm-пакет. Скопируйте их в папку skills вашего агента:</p>",
+  "_PAGE_SKILLS_ABOUT_NOTES_": "<h3 class=\"a_mb_3\">Примечания</h3><ul><li>Claude Code читает <code>.claude/skills</code>, Codex и Cursor — <code>.agents/skills</code>.</li><li>Skills используют <code>AGENTS.md</code> и страницы <code>llms/</code> установленного пакета, поэтому обновляйте пакет.</li></ul>"
+}

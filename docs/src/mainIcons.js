@@ -32,6 +32,7 @@ import FiletypeJs from "aloha-svg/dist/js/bootstrap/FiletypeJs";
 import FiletypeSvg from "aloha-svg/dist/js/bootstrap/FiletypeSvg";
 import FilterCircleFill from "aloha-svg/dist/js/bootstrap/FilterCircleFill";
 import Gear from "aloha-svg/dist/js/bootstrap/Gear";
+import Github from "aloha-svg/dist/js/bootstrap/Github";
 import GlobeEuropeAfrica from "aloha-svg/dist/js/bootstrap/GlobeEuropeAfrica";
 import HourglassSplit from "aloha-svg/dist/js/bootstrap/HourglassSplit";
 import House from "aloha-svg/dist/js/bootstrap/House";
@@ -51,6 +52,7 @@ import SegmentedNav from "aloha-svg/dist/js/bootstrap/SegmentedNav";
 import Shuffle from "aloha-svg/dist/js/bootstrap/Shuffle";
 import Star from "aloha-svg/dist/js/bootstrap3/StarEmpty";
 import StarFill from "aloha-svg/dist/js/bootstrap/StarFill";
+import Stars from "aloha-svg/dist/js/bootstrap/Stars";
 import Table from "aloha-svg/dist/js/bootstrap/Table";
 import ThreeDotsVertical from "aloha-svg/dist/js/bootstrap/ThreeDotsVertical";
 import Translate from "aloha-svg/dist/js/bootstrap/Translate";
@@ -93,6 +95,7 @@ export default {
   FiletypeSvg,
   FilterCircleFill,
   Gear,
+  Github,
   GlobeEuropeAfrica,
   HourglassSplit,
   House,
@@ -112,6 +115,7 @@ export default {
   Shuffle,
   Star,
   StarFill,
+  Stars,
   Table,
   ThreeDotsVertical,
   Translate,

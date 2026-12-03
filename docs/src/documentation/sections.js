@@ -7,6 +7,7 @@ export const DOCUMENTATION_SECTIONS = [
   { id: "css", routeName: "PageCss", path: "/css", label: "CSS", icon: "Palette" },
   { id: "directives", routeName: "PageDirectives", path: "/directives", label: "Directives", icon: "CodeSquare" },
   { id: "functions", routeName: "PageFunctionsOverview", path: "/functions", label: "Functions", icon: "Code" },
+  { id: "skills", routeName: "PageSkills", path: "/skills", label: "Skills", icon: "Stars" },
 ];
 
 // Both navigation and overview pages use the menu as their source of links.

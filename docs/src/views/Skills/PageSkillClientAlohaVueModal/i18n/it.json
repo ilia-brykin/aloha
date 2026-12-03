@@ -1,0 +1,8 @@
+{
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_PAGE_TITLE_": "client-aloha-vue-modal",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_H1_": "Skill <span lang=\"en\">client-aloha-vue-modal</span>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_INTRODUCTION_": "<p>La struttura di form modali e conferme con <strong lang=\"en\">AModalForm</strong>, <strong lang=\"en\">AModal</strong> e <strong lang=\"en\">AConfirmAPI</strong>. Usalo insieme a <strong lang=\"en\">client-aloha-vue</strong>.</p>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_WHEN_": "<h2 class=\"a_mb_3\">Quando usarlo</h2><ul><li>Finestre di creazione e modifica.</li><li>Modello del form, definizione dei campi ed errori di validazione.</li><li>Una semplice conferma di un’azione al posto di un form.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_COVERS_": "<h2 class=\"a_mb_3\">Cosa copre</h2><ul><li>La scelta tra <strong lang=\"en\">AModal</strong>, <strong lang=\"en\">AModalForm</strong> e <strong lang=\"en\">AConfirmAPI</strong>.</li><li>File di un form modale: <code>ModelAPI</code>, <code>DataFormAPI</code>, <code>SaveAPI</code>, <code>HeaderAPI</code>.</li><li>Modalità crea/modifica e un modello non collegato al record originale.</li><li>Salvataggio: protezione dal doppio invio, errori nel formato AForm, nuovo tentativo.</li><li>Ritorno del focus e finestre annidate.</li><li>Verifica di creazione, modifica, annullamento, errore e riapertura.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_SOURCE_": "<p>Le istruzioni complete sono nello <strong lang=\"en\">SKILL.md</strong> su GitHub: <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/ilia-brykin/aloha/blob/master/skills/client-aloha-vue-modal/SKILL.md\">skills/client-aloha-vue-modal/SKILL.md</a></p>"
+}

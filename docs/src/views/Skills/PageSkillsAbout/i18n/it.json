@@ -1,0 +1,8 @@
+{
+  "_PAGE_SKILLS_ABOUT_PAGE_TITLE_": "Informazioni sugli skill",
+  "_PAGE_SKILLS_ABOUT_H1_": "Informazioni sugli skill",
+  "_PAGE_SKILLS_ABOUT_INTRODUCTION_": "<p>Gli skill sono piccole cartelle con un file <strong lang=\"en\">SKILL.md</strong>. Insegnano a un agente di programmazione (Claude Code, Codex, Cursor e altri) a lavorare con <strong lang=\"en\">aloha-vue</strong> nel tuo progetto client. L’agente carica uno skill solo quando l’attività corrisponde alla sua descrizione.</p>",
+  "_PAGE_SKILLS_ABOUT_LIST_": "<h2 class=\"a_mb_3\">Skill disponibili</h2><ul><li><strong lang=\"en\">client-aloha-vue</strong>: Lo skill di base per i progetti client: creare e modificare interfacce Vue con componenti, plugin, traduzioni, icone, utilità HTTP e stili di <strong lang=\"en\">aloha-vue</strong>.</li><li><strong lang=\"en\">client-aloha-vue-modal</strong>: La struttura di form modali e conferme con <strong lang=\"en\">AModalForm</strong>, <strong lang=\"en\">AModal</strong> e <strong lang=\"en\">AConfirmAPI</strong>. Usalo insieme a <strong lang=\"en\">client-aloha-vue</strong>.</li></ul>",
+  "_PAGE_SKILLS_ABOUT_INSTALL_": "<h2 class=\"a_mb_3\">Installazione</h2><p>Gli skill fanno parte del pacchetto npm. Copiali nella cartella degli skill del tuo agente:</p>",
+  "_PAGE_SKILLS_ABOUT_NOTES_": "<h3 class=\"a_mb_3\">Note</h3><ul><li>Claude Code legge <code>.claude/skills</code>; Codex e Cursor leggono <code>.agents/skills</code>.</li><li>Gli skill usano <code>AGENTS.md</code> e le pagine <code>llms/</code> del pacchetto installato, quindi mantieni il pacchetto aggiornato.</li></ul>"
+}

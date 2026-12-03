@@ -1,0 +1,8 @@
+{
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_PAGE_TITLE_": "client-aloha-vue-modal",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_H1_": "Skill <span lang=\"en\">client-aloha-vue-modal</span>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_INTRODUCTION_": "<p>Struktura modalnih obrazaca i potvrda s <strong lang=\"en\">AModalForm</strong>, <strong lang=\"en\">AModal</strong> i <strong lang=\"en\">AConfirmAPI</strong>. Koristite ga zajedno s <strong lang=\"en\">client-aloha-vue</strong>.</p>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_WHEN_": "<h2 class=\"a_mb_3\">Kada koristiti</h2><ul><li>Prozori za izradu i uređivanje.</li><li>Model obrasca, definicije polja i pogreške validacije.</li><li>Jednostavna potvrda radnje umjesto obrasca.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_COVERS_": "<h2 class=\"a_mb_3\">Što obuhvaća</h2><ul><li>Odabir između <strong lang=\"en\">AModal</strong>, <strong lang=\"en\">AModalForm</strong> i <strong lang=\"en\">AConfirmAPI</strong>.</li><li>Datoteke modalnog obrasca: <code>ModelAPI</code>, <code>DataFormAPI</code>, <code>SaveAPI</code>, <code>HeaderAPI</code>.</li><li>Način create/update i model koji nije povezan s izvornim zapisom.</li><li>Spremanje: zaštita od dvostrukog slanja, pogreške u AForm formatu, ponovni pokušaj.</li><li>Povratak fokusa i ugniježđeni prozori.</li><li>Provjera izrade, uređivanja, odustajanja, pogreške i ponovnog otvaranja.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_SOURCE_": "<p>Potpune upute nalaze se u <strong lang=\"en\">SKILL.md</strong> na GitHubu: <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/ilia-brykin/aloha/blob/master/skills/client-aloha-vue-modal/SKILL.md\">skills/client-aloha-vue-modal/SKILL.md</a></p>"
+}

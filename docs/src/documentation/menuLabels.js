@@ -11,6 +11,8 @@ const LABELS = {
   "Migration 2.x -> 3.0.x": "MIGRATION_2_TO_3",
   "Migration 1.2.x -> 2.0.x": "MIGRATION_1_TO_2",
   Plugins: "PLUGINS",
+  Skills: "SKILLS",
+  "About skills": "SKILLS_ABOUT",
   "Components plugin": "COMPONENTS_PLUGIN",
   "Icons plugin": "ICONS_PLUGIN",
   "Mobile plugin": "MOBILE_PLUGIN",

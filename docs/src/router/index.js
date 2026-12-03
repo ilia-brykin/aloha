@@ -46,6 +46,22 @@ const ROUTES = [
     name: "PageMigrationsVersion2To3",
     component: () => import("../views/Migrations/PageMigrationsVersion2To3/PageMigrationsVersion2To3.vue"),
   },
+  // Skills
+  {
+    path: "/skills/about",
+    name: "PageSkillsAbout",
+    component: () => import("../views/Skills/PageSkillsAbout/PageSkillsAbout.vue"),
+  },
+  {
+    path: "/skills/client-aloha-vue",
+    name: "PageSkillClientAlohaVue",
+    component: () => import("../views/Skills/PageSkillClientAlohaVue/PageSkillClientAlohaVue.vue"),
+  },
+  {
+    path: "/skills/client-aloha-vue-modal",
+    name: "PageSkillClientAlohaVueModal",
+    component: () => import("../views/Skills/PageSkillClientAlohaVueModal/PageSkillClientAlohaVueModal.vue"),
+  },
   // Plugins
   {
     path: "/icon-plugin",

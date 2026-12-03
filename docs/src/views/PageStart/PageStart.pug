@@ -25,6 +25,23 @@ article.docs_home
       .docs_install
         span.docs_install__prompt(aria-hidden="true") $
         code npm install aloha-vue aloha-svg
+      .docs_hero__links
+        a-link.docs_github(
+          href="https://github.com/ilia-brykin/aloha"
+          icon-left="Github"
+          target="_blank"
+          text="GitHub"
+        )
+        a.docs_badge(
+          href="https://www.npmjs.com/package/aloha-vue"
+          target="_blank"
+          rel="noopener"
+        )
+          img(
+            src="https://img.shields.io/npm/v/aloha-vue?label=NPM"
+            alt="aloha-vue NPM version"
+            height="20"
+          )
     .docs_demo_frame
       .docs_demo_frame__bar
         a-translation(text="_DOCS_LIVE_PREVIEW_")

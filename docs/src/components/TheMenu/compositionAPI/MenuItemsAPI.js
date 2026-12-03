@@ -6,6 +6,7 @@ import InstallationItemsAPI from "./InstallationItemsAPI";
 import MigrationItemsAPI from "./MigrationItemsAPI";
 import PluginsItemsAPI from "./PluginsItemsAPI";
 import RestItemsAPI from "./RestItemsAPI";
+import SkillsItemsAPI from "./SkillsItemsAPI";
 
 import {
   localizeMenuItems,
@@ -44,6 +45,10 @@ export default function MenuItemsAPI() {
     restItems,
   } = RestItemsAPI();
 
+  const {
+    skillsItems,
+  } = SkillsItemsAPI();
+
   const menuItems = [
     {
       id: "PageStart",
@@ -60,6 +65,7 @@ export default function MenuItemsAPI() {
     cssItems,
     directiveItems,
     functionItems,
+    skillsItems,
     restItems,
   ];
 

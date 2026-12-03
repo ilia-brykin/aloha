@@ -1,0 +1,8 @@
+{
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_PAGE_TITLE_": "client-aloha-vue-modal",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_H1_": "Skill <span lang=\"en\">client-aloha-vue-modal</span>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_INTRODUCTION_": "<p>Структура прикладных модальных форм и подтверждений на <strong lang=\"en\">AModalForm</strong>, <strong lang=\"en\">AModal</strong> и <strong lang=\"en\">AConfirmAPI</strong>. Используйте вместе с <strong lang=\"en\">client-aloha-vue</strong>.</p>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_WHEN_": "<h2 class=\"a_mb_3\">Когда использовать</h2><ul><li>Окна создания и редактирования.</li><li>Модель формы, описание полей и ошибки валидации.</li><li>Простое подтверждение действия вместо формы.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_COVERS_": "<h2 class=\"a_mb_3\">Что описано</h2><ul><li>Выбор между <strong lang=\"en\">AModal</strong>, <strong lang=\"en\">AModalForm</strong> и <strong lang=\"en\">AConfirmAPI</strong>.</li><li>Файлы модальной формы: <code>ModelAPI</code>, <code>DataFormAPI</code>, <code>SaveAPI</code>, <code>HeaderAPI</code>.</li><li>Режим create/update и модель, не связанная с исходной записью.</li><li>Сохранение: защита от повторной отправки, ошибки в формате AForm, повторная попытка.</li><li>Возврат фокуса и вложенные окна.</li><li>Проверка создания, редактирования, отмены, ошибки и повторного открытия.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_SOURCE_": "<p>Полные инструкции — в <strong lang=\"en\">SKILL.md</strong> на GitHub: <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/ilia-brykin/aloha/blob/master/skills/client-aloha-vue-modal/SKILL.md\">skills/client-aloha-vue-modal/SKILL.md</a></p>"
+}

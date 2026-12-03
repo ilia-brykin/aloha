@@ -1,0 +1,8 @@
+{
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_PAGE_TITLE_": "client-aloha-vue",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_H1_": "Skill <span lang=\"en\">client-aloha-vue</span>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_INTRODUCTION_": "<p>المهارة الأساسية لمشاريع العميل: إنشاء واجهات Vue وتعديلها باستخدام مكوّنات <strong lang=\"en\">aloha-vue</strong> وإضافاتها وترجماتها وأيقوناتها وأدوات HTTP والأنماط.</p>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_WHEN_": "<h2 class=\"a_mb_3\">متى تستخدمها</h2><ul><li>مشروع عميل يستخدم aloha-vue.</li><li>تضيف أو تغيّر صفحات أو نماذج أو جداول أو أجزاء أخرى من الواجهة.</li><li>تحتاج إلى التحقق من props والأحداث ومتغيرات CSS في النسخة المثبّتة.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_COVERS_": "<h2 class=\"a_mb_3\">ما الذي تغطيه</h2><ul><li>مكوّنات جاهزة بدل ترميز خاص، تُسجَّل محليًا.</li><li>الإضافات: اربط ما يلزم فقط، والإعدادات المشتركة عبر <strong lang=\"en\">AComponentsPlugin</strong>.</li><li>النصوص والأيقونات: مفاتيح الترجمة و<strong lang=\"en\">ATranslation</strong> و<strong lang=\"en\">loadI18n</strong> و<strong lang=\"en\">AIconPlugin</strong>.</li><li>HTTP والإشعارات والتأكيدات عبر <strong lang=\"en\">AHttpAPI</strong> و<strong lang=\"en\">ANotificationAPI</strong> و<strong lang=\"en\">AConfirmAPI</strong>.</li><li>الأنماط: فئات <code>a_</code> ومتغيرات <code>--a_</code> قبل SCSS مخصص؛ وإمكانية الوصول.</li><li>الفحوصات: الاستيرادات والحالات والاختبارات وقائمة بما لم يُتحقق منه.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_SOURCE_": "<p>التعليمات الكاملة موجودة في <strong lang=\"en\">SKILL.md</strong> على GitHub: <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/ilia-brykin/aloha/blob/master/skills/client-aloha-vue/SKILL.md\">skills/client-aloha-vue/SKILL.md</a></p>"
+}

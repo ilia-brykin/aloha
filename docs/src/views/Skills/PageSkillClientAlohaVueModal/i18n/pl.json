@@ -1,0 +1,8 @@
+{
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_PAGE_TITLE_": "client-aloha-vue-modal",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_H1_": "Skill <span lang=\"en\">client-aloha-vue-modal</span>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_INTRODUCTION_": "<p>Struktura modalnych formularzy i potwierdzeń z <strong lang=\"en\">AModalForm</strong>, <strong lang=\"en\">AModal</strong> i <strong lang=\"en\">AConfirmAPI</strong>. Używaj go razem z <strong lang=\"en\">client-aloha-vue</strong>.</p>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_WHEN_": "<h2 class=\"a_mb_3\">Kiedy używać</h2><ul><li>Okna tworzenia i edycji.</li><li>Model formularza, definicje pól i błędy walidacji.</li><li>Proste potwierdzenie akcji zamiast formularza.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_COVERS_": "<h2 class=\"a_mb_3\">Co obejmuje</h2><ul><li>Wybór między <strong lang=\"en\">AModal</strong>, <strong lang=\"en\">AModalForm</strong> i <strong lang=\"en\">AConfirmAPI</strong>.</li><li>Pliki formularza modalnego: <code>ModelAPI</code>, <code>DataFormAPI</code>, <code>SaveAPI</code>, <code>HeaderAPI</code>.</li><li>Tryb create/update i model niepowiązany z oryginalnym rekordem.</li><li>Zapis: ochrona przed podwójnym wysłaniem, błędy w formacie AForm, ponowna próba.</li><li>Powrót fokusu i zagnieżdżone okna.</li><li>Sprawdzenie tworzenia, edycji, anulowania, błędu i ponownego otwarcia.</li></ul>",
+  "_PAGE_SKILL_CLIENT_ALOHA_VUE_MODAL_SOURCE_": "<p>Pełne instrukcje znajdują się w <strong lang=\"en\">SKILL.md</strong> na GitHubie: <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/ilia-brykin/aloha/blob/master/skills/client-aloha-vue-modal/SKILL.md\">skills/client-aloha-vue-modal/SKILL.md</a></p>"
+}
