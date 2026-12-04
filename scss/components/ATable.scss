@@ -400,8 +400,13 @@
   display: inline-block;
   font-size: 1.5rem;
 }
+.a_table__top_panel__label__text {
+  unicode-bidi: isolate;
+}
 .a_table__top_panel__label__count {
+  direction: ltr;
   padding-left: var(--a_table_between_actions_margin);
+  unicode-bidi: isolate;
 }
 .a_table__top_panel__actions {
   margin-left: auto;
