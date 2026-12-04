@@ -4,7 +4,7 @@
   "_PAGE_FILTER_LIST_ARGUMENTS_IS_SIMPLE_ARRAY_": "Вказує, чи використовується лише простий масив без об'єктів",
   "_PAGE_FILTER_LIST_ARGUMENTS_KEY_CHILDREN_": "Ключ для дочірніх елементів (лише якщо <strong>isSimpleArray=false</strong>)",
   "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_": "Ключ для підпису, що відображається (лише якщо <strong>isSimpleArray=false</strong>)",
-  "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_CALLBACK_": "Функція для генерування підписів із двома параметрами (<strong>item</strong>, <strong>itemIndex</strong>)",
+  "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_CALLBACK_": "Функція для формування підписів. Отримує один об'єкт із властивостями <strong>item</strong> та <strong>itemIndex</strong>",
   "_PAGE_FILTER_LIST_ARGUMENTS_LAST_SEPARATOR_": "Задає роздільник, який використовується перед останнім елементом списку.",
   "_PAGE_FILTER_LIST_ARGUMENTS_SEPARATOR_": "Роздільник між елементами (лише якщо <strong>isHtml=false</strong>)",
   "_PAGE_FILTER_LIST_ARGUMENTS_TAG_": "HTML-тег для всього списку",

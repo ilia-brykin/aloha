@@ -3,7 +3,7 @@ import {
 } from "lodash-es";
 
 /**
- * Returns the provided value if it is not null or an empty string,
+ * Returns the provided value if it is not null, undefined or an empty string,
  * otherwise returns the specified emptyValue.
  *
  * @param {*} value - The value to be checked

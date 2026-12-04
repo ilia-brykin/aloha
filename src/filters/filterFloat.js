@@ -12,6 +12,7 @@ import {
 
 /**
  * Converts a given value to a string representing formatted floating-point number according to specified formatting options.
+ * Returns an empty string for null or undefined.
  *
  * @param {number|string} value - The value to be formatted
  * @param {Object} [options] - Optional parameters

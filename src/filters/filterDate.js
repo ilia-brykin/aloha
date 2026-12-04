@@ -17,11 +17,11 @@ const DATE_FORMAT = {
 };
 
 /**
- * Converts a value to a given date format.
+ * Converts a value to a given date format. An invalid value is returned unchanged, an empty value gives an empty string.
  *
- * @param {*} value - The value to convert
+ * @param {Date|number|string} value - A Date, a timestamp or an ISO 8601 string (a string without an offset is the local time)
  * @param {Object} [options] - Optional parameters
- * @param {string} [options.format="date"] - The format to convert the value to
+ * @param {string} [options.format="date"] - "date", "datetime", "fullDate", "time", "timeWithSeconds" or a format with the tokens YYYY, MM, DD, HH, mm, ss, dddd, MMMM and so on, e.g. "DD.MM.YYYY". A text in square brackets stays as it is: "YYYY-MM-DD[T]HH:mm"
  * @param {string} [options.locale] - The language of the names of the months and of the days (default: the current language of the library)
  *
  * @returns {string} - The converted value in the specified format.

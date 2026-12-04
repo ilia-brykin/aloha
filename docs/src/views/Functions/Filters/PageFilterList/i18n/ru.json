@@ -4,7 +4,7 @@
   "_PAGE_FILTER_LIST_ARGUMENTS_IS_SIMPLE_ARRAY_": "Указывает, используется ли только простой массив без объектов",
   "_PAGE_FILTER_LIST_ARGUMENTS_KEY_CHILDREN_": " Ключ для дочерних элементов (только если <strong>isSimpleArray=false</strong>)",
   "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_": "Ключ для отображаемого текста (только если <strong>isSimpleArray=false</strong>)",
-  "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_CALLBACK_": "Функция для генерации текста с двумя параметрами (<strong>item</strong>, <strong>itemIndex</strong>)",
+  "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_CALLBACK_": "Функция для формирования подписей. Получает один объект со свойствами <strong>item</strong> и <strong>itemIndex</strong>",
   "_PAGE_FILTER_LIST_ARGUMENTS_LAST_SEPARATOR_": "Указывает разделитель, который будет использоваться перед последним элементом в списке.",
   "_PAGE_FILTER_LIST_ARGUMENTS_SEPARATOR_": "Разделитель между элементами (только если <strong>isHtml=false</strong>)",
   "_PAGE_FILTER_LIST_ARGUMENTS_TAG_": "HTML-тег для всего списка",

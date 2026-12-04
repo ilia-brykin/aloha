@@ -4,7 +4,7 @@
   "_PAGE_FILTER_LIST_ARGUMENTS_IS_SIMPLE_ARRAY_": "Indica se viene utilizzato solo un array semplice senza oggetti",
   "_PAGE_FILTER_LIST_ARGUMENTS_KEY_CHILDREN_": "Chiave per gli elementi figli (solo se <strong>isSimpleArray=false</strong>)",
   "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_": "Chiave per l'etichetta da visualizzare (solo se <strong>isSimpleArray=false</strong>)",
-  "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_CALLBACK_": "Funzione per generare etichette con due parametri (<strong>item</strong>, <strong>itemIndex</strong>)",
+  "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_CALLBACK_": "Funzione per generare le etichette. Riceve un oggetto con le proprietà <strong>item</strong> e <strong>itemIndex</strong>",
   "_PAGE_FILTER_LIST_ARGUMENTS_LAST_SEPARATOR_": "Specifica il separatore da utilizzare prima dell'ultimo elemento nell'elenco.",
   "_PAGE_FILTER_LIST_ARGUMENTS_SEPARATOR_": "Separatore tra gli elementi (solo se <strong>isHtml=false</strong>)",
   "_PAGE_FILTER_LIST_ARGUMENTS_TAG_": "Tag HTML per l'intera lista",

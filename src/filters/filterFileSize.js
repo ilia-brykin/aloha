@@ -15,8 +15,8 @@ import {
  *
  * @param {number|string} value - The value to be converted
  * @param {Object} [options] - Optional parameters
- * @param {string} [options.units="kb"] - The desired units for the converted value
- * @param {string} [options.sourceUnits="b"] - The source units of the value
+ * @param {string} [options.units="kb"] - The desired units for the converted value: "b", "kb", "mb", "gb", "tb", "pb", "eb", "zb" or "yb"
+ * @param {string} [options.sourceUnits="b"] - The source units of the value (the same values as for `units`)
  * @param {number} [options.digits=2] - The number of decimal places to round the converted value
  *
  * @returns {string} - The converted value, formatted as a string.

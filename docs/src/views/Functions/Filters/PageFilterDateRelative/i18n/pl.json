@@ -3,5 +3,5 @@
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_VALUE_": "Data",
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_NOW_": "Data, z którą porównywana jest wartość",
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_NUMERIC_": "\"auto\" („wczoraj”, „jutro”) lub \"always\" („1 dzień temu”, „za 1 dzień”)",
-  "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_LOCALE_": "Język nazw miesięcy i dni, np. \"de\". Domyślnie: bieżący język biblioteki."
+  "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_LOCALE_": "Język tekstu, np. <code lang=\"en\">\"de\"</code>. Domyślnie: bieżący język biblioteki."
 }

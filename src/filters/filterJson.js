@@ -7,8 +7,9 @@ import {
  *
  * @param {*} value - The value to be converted to JSON.
  * @param {Object} [options] - Optional parameters.
- * @param {Function} [options.replacer] - A function that alters the behavior of the stringification process.
- * @param {number} [options.space=2] - The number of spaces used for indentation in the resulting string.
+ * @param {Function|Array<string|number>} [options.replacer] - A function that alters the behavior of the stringification process,
+ *                                                          or an array of property names to be included in the output.
+ * @param {number|string} [options.space=2] - The number of spaces (maximum 10) or the string used for indentation in the resulting string.
  * @param {boolean} [options.isHtml=false] - Determines if the output should be formatted as HTML.
  *                                          When set to false, the output is returned as a plain text string.
  * @param {string} [options.jsonClass="a_code_content"] - The CSS class to be applied when `isHtml` is true.

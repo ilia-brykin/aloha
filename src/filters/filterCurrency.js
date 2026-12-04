@@ -1,7 +1,8 @@
 import filterFloat from "./filterFloat";
 
 /**
- * Converts a value to a formatted string with optional suffix, digits, and digit grouping.
+ * Converts a value to a formatted string with optional suffix, digits, and digit grouping (uses filterFloat).
+ * Returns an empty string for null or undefined.
  *
  * @param {number|string} value - The value to be converted
  * @param {Object} [options] - Optional parameters

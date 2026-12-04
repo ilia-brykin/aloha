@@ -4,7 +4,7 @@
   "_PAGE_FILTER_LIST_ARGUMENTS_IS_SIMPLE_ARRAY_": "Wskazuje, czy używana jest tylko prosta tablica bez obiektów",
   "_PAGE_FILTER_LIST_ARGUMENTS_KEY_CHILDREN_": "Klucz elementów podrzędnych (tylko jeśli <strong>isSimpleArray=false</strong>)",
   "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_": "Klucz etykiety do wyświetlenia (tylko jeśli <strong>isSimpleArray=false</strong>)",
-  "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_CALLBACK_": "Funkcja generująca etykiety z dwoma parametrami (<strong>item</strong>, <strong>itemIndex</strong>)",
+  "_PAGE_FILTER_LIST_ARGUMENTS_KEY_LABEL_CALLBACK_": "Funkcja generująca etykiety. Otrzymuje jeden obiekt z właściwościami <strong>item</strong> i <strong>itemIndex</strong>",
   "_PAGE_FILTER_LIST_ARGUMENTS_LAST_SEPARATOR_": "Określa separator używany przed ostatnim elementem listy.",
   "_PAGE_FILTER_LIST_ARGUMENTS_SEPARATOR_": "Separator między elementami (tylko jeśli <strong>isHtml=false</strong>)",
   "_PAGE_FILTER_LIST_ARGUMENTS_TAG_": "Znacznik HTML dla całej listy",

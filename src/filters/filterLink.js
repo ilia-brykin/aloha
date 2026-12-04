@@ -5,11 +5,12 @@ import {
 
 /**
  * Returns an HTML link element based on the given URL and options.
+ * Returns an empty string if the URL is not a string.
  *
  * @param {string} url - The URL to be used as the href attribute of the link
  * @param {Object} [options] - Optional parameters
- * @param {string} [options.linkText=""] - The text to be displayed as the link's text
- * @param {string} [options.protocol="https://"] - The protocol to be prefixed to the URL
+ * @param {string} [options.linkText=""] - The text to be displayed as the link's text (if empty, the URL is used)
+ * @param {string} [options.protocol="https://"] - The protocol to be prefixed to the URL (not added if the URL already starts with "http://" or "https://")
  * @param {string} [options.target=""] - The value to be used as the target attribute of the link
  * @param {string} [options.linkClass=""] - The CSS class to be added to the link
  *

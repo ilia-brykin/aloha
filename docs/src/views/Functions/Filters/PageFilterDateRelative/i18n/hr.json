@@ -3,5 +3,5 @@
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_VALUE_": "Datum",
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_NOW_": "Datum s kojim se vrijednost uspoređuje",
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_NUMERIC_": "\"auto\" (\"jučer\", \"sutra\") ili \"always\" (\"prije 1 dan\", \"za 1 dan\")",
-  "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_LOCALE_": "Jezik naziva mjeseci i dana, npr. \"de\". Zadano: trenutni jezik biblioteke."
+  "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_LOCALE_": "Jezik teksta, npr. <code lang=\"en\">\"de\"</code>. Zadano: trenutni jezik biblioteke."
 }

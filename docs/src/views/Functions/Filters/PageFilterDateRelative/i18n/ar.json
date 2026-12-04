@@ -3,5 +3,5 @@
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_VALUE_": "التاريخ",
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_NOW_": "التاريخ الذي تتم مقارنة القيمة به",
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_NUMERIC_": "\"auto\" (\"أمس\"، \"غدًا\") أو \"always\" (\"قبل يوم واحد\"، \"خلال يوم واحد\")",
-  "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_LOCALE_": "لغة أسماء الأشهر والأيام، مثل \"de\". الافتراضي: لغة المكتبة الحالية."
+  "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_LOCALE_": "لغة النص، مثل <code lang=\"en\">\"de\"</code>. الافتراضي: اللغة الحالية للمكتبة."
 }

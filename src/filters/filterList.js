@@ -31,9 +31,11 @@ export default filterList;
  *                                         item object. Ignored if `isSimpleArray` is true.
  * @param {Function} [options.keyLabelCallback] - A callback function to generate the label for each item,
  *                                                providing custom label logic. The function is passed an object
- *                                                containing `item` and its `index` in the array.
+ *                                                containing `item` and its index `itemIndex` in the array.
  * @param {string} [options.listClass=""] - The class attribute for the HTML list element. Only applicable
  *                                          when `isHtml` is true.
+ * @param {string} [options.lastSeparator] - The separator used before the last item in a plain text list (e.g. " and ").
+ *                                           Only applicable when `isHtml` is false.
  * @param {string} [options.separator] - The separator string to use between items in a plain text list.
  *                                       Default is a comma followed by a space if undefined.
  * @param {string} [options.separatorHtml=""] - The HTML string to use as a separator between items in an

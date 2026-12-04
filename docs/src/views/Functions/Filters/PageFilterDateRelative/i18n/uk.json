@@ -3,5 +3,5 @@
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_VALUE_": "Дата",
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_NOW_": "Дата, з якою порівнюється значення",
   "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_NUMERIC_": "\"auto\" («учора», «завтра») або \"always\" («1 день тому», «через 1 день»)",
-  "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_LOCALE_": "Мова назв місяців і днів, наприклад \"de\". За замовчуванням: поточна мова бібліотеки."
+  "_PAGE_FILTER_DATE_RELATIVE_ARGUMENTS_LOCALE_": "Мова тексту, наприклад <code lang=\"en\">\"de\"</code>. За замовчуванням: поточна мова бібліотеки."
 }
