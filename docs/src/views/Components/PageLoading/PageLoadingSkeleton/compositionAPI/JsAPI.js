@@ -4,12 +4,14 @@ export default function JsAPI() {
   ref,
 } from "vue";
 import {
+  AButton,
   ALoading,
 } from "aloha-vue";
 
 export default {
   name: "PageLoadingSkeleton",
   components: {
+    AButton,
     ALoading,
   },
   setup() {

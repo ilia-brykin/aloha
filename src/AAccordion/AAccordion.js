@@ -235,7 +235,7 @@ export default {
       return h("div", {
         class: "a_accordion",
       }, [
-        renderSkeleton(this.skeleton),
+        renderSkeleton(this.skeleton, { title: false, rows: 3 }),
       ]);
     }
 

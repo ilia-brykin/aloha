@@ -4,12 +4,14 @@ export default function JsAPI() {
   ref,
 } from "vue";
 import {
+  AButton,
   AAccordion,
 } from "aloha-vue";
 
 export default {
   name: "PageAccordionSkeleton",
   components: {
+    AButton,
     AAccordion,
   },
   setup() {

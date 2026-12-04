@@ -4,12 +4,14 @@ export default function JsAPI() {
   ref,
 } from "vue";
 import {
+  AButton,
   AList,
 } from "aloha-vue";
 
 export default {
   name: "PageListSkeleton",
   components: {
+    AButton,
     AList,
   },
   setup() {

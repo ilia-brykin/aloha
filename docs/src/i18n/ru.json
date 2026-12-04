@@ -4,7 +4,7 @@
   "_A_SKELETON_EXAMPLE_HEADER_": "Skeleton при загрузке",
   "_A_SKELETON_EXAMPLE_DESCRIPTION_": "Нажмите на кнопку: 5 секунд компонент показывает skeleton (<code>skeleton</code>) вместо спиннера.",
   "_A_SKELETON_EXAMPLE_CLOAK_HEADER_": "Skeleton без состояния загрузки",
-  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "Cloak всё время показывает skeleton: <code>true</code> для skeleton по умолчанию или объект с пропсами ASkeleton.",
+  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "Cloak всё время показывает skeleton: <code>true</code> — одна строка, объект задаёт пропсы ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
   "_A_SKELETON_EXAMPLE_BTN_LOAD_": "Загружать 5 секунд",
   "_A_BASIC_USAGE_": "Основное использование",
   "_A_GLOBAL_ADD_": "Добавить",

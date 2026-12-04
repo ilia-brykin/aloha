@@ -4,12 +4,14 @@ export default function JsAPI() {
   ref,
 } from "vue";
 import {
+  AButton,
   ATable,
 } from "aloha-vue";
 
 export default {
   name: "PageTableSimpleSkeleton",
   components: {
+    AButton,
     ATable,
   },
   setup() {

@@ -506,7 +506,7 @@ export default {
       h("div", {
         class: "a_wizard__tab_content",
       }, (this.loading && isSkeleton(this.skeleton))
-? [renderSkeleton(this.skeleton)]
+? [renderSkeleton(this.skeleton, { title: false, rows: 4 })]
 : [
   this.steps.map((step, stepIndex) => {
     return h(AWizardTab, {

@@ -4,12 +4,14 @@ export default function JsAPI() {
   ref,
 } from "vue";
 import {
+  AButton,
   ACalendar,
 } from "aloha-vue";
 
 export default {
   name: "PageCalendarSkeleton",
   components: {
+    AButton,
     ACalendar,
   },
   setup() {

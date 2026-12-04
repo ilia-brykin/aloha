@@ -49,6 +49,9 @@ import {
   getPropDefault,
 } from "../plugins/AComponentsPlugin";
 import {
+  mergeSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
+import {
   isInteger,
   uniqueId,
 } from "lodash-es";
@@ -1042,7 +1045,7 @@ export default {
           }, [
             h(ALoading, {
               isLoading: this.isLoadingTable,
-              skeleton: this.skeleton,
+              skeleton: mergeSkeleton(this.skeleton, { title: false, rows: 1 }),
             }, () => [
               h("div", {
                 class: "a_table__body",

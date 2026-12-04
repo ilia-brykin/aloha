@@ -182,7 +182,7 @@ export default {
         id: this.id,
         class: "a_tabs",
       }, [
-        renderSkeleton(this.skeleton),
+        renderSkeleton(this.skeleton, { title: false, rows: 4 }),
       ]);
     }
 

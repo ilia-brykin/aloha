@@ -547,7 +547,7 @@ export default {
                   ref: "modal_body_content",
                   class: "a_modal_body__content",
                 }, (this.isLoadingContent && isSkeleton(this.skeleton))
-? [renderSkeleton(this.skeleton)]
+? [renderSkeleton(this.skeleton, { title: false, rows: 4 })]
 : [
   this.bodyHtml && h(ATranslation, {
     id: this.bodyHtmlId,

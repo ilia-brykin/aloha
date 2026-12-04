@@ -38,6 +38,9 @@ import {
   getPropDefault,
 } from "../../plugins/AComponentsPlugin";
 import {
+  mergeSkeleton,
+} from "../../ASkeleton/utils/renderSkeleton";
+import {
   uniqueId,
 } from "lodash-es";
 
@@ -867,7 +870,7 @@ export default {
                 "",
               this.loadingLocal ?
                 h(ACloak, {
-                  skeleton: this.skeleton,
+                  skeleton: mergeSkeleton(this.skeleton, { title: false, rows: 3 }),
                 }) :
                 "",
               this.hasDataExtra ?

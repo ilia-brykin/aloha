@@ -6,6 +6,7 @@ import {
 import AlohaExample from "../../../../global/components/AlohaExample/AlohaExample.vue";
 import {
   AAccordion,
+  AButton,
 } from "aloha-vue";
 
 import HtmlAPI from "./compositionAPI/HtmlAPI";
@@ -15,6 +16,7 @@ export default {
   name: "PageAccordionSkeleton",
   components: {
     AAccordion,
+    AButton,
     AlohaExample,
   },
   setup() {

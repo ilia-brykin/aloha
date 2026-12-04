@@ -91,7 +91,7 @@ export default {
   },
   render() {
     if (isSkeleton(this.skeleton)) {
-      return renderSkeleton(this.skeleton, { text: this.text, extra: this.extra });
+      return renderSkeleton(this.skeleton, { title: false, rows: 1, text: this.text, extra: this.extra });
     }
 
     const IS_TEXT_LEFT = this.textAlign === "left";

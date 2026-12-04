@@ -4,12 +4,14 @@ export default function JsAPI() {
   ref,
 } from "vue";
 import {
+  AButton,
   ATree,
 } from "aloha-vue";
 
 export default {
   name: "PageTreeSkeleton",
   components: {
+    AButton,
     ATree,
   },
   setup() {

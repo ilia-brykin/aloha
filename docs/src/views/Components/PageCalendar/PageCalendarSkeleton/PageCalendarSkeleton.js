@@ -5,6 +5,7 @@ import {
 
 import AlohaExample from "../../../../global/components/AlohaExample/AlohaExample.vue";
 import {
+  AButton,
   ACalendar,
 } from "aloha-vue";
 
@@ -14,6 +15,7 @@ import JsAPI from "./compositionAPI/JsAPI";
 export default {
   name: "PageCalendarSkeleton",
   components: {
+    AButton,
     ACalendar,
     AlohaExample,
   },

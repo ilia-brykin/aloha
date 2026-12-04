@@ -6,6 +6,7 @@ import AButton from "../AButton/AButton";
 import ACalendarPopover from "./ACalendarPopover/ACalendarPopover";
 import AIcon from "../AIcon/AIcon";
 import ALoading from "../ALoading/ALoading";
+import ASkeletonItem from "../ASkeleton/ASkeletonItem/ASkeletonItem";
 import {
   getWeekNumber,
 } from "./utils/utils";
@@ -37,6 +38,10 @@ import {
 import {
   getPropDefault,
 } from "../plugins/AComponentsPlugin";
+import {
+  getSkeletonProps,
+  isSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
 import {
   uniqueId,
 } from "lodash-es";
@@ -1000,6 +1005,45 @@ export default {
         ]),
       ]);
     },
+    // The skeleton has the form of the current view: a grid of days (month, week), columns (day) or lines (agenda).
+    renderSkeleton() {
+      const OPTIONS = getSkeletonProps(this.skeleton);
+      const IS_TIME_GRID = this.isTimeGridView;
+      let columns = 7;
+      if (this.viewLocal === "day") {
+        columns = 1;
+      } else if (this.viewLocal === "workweek") {
+        columns = 5;
+      } else if (this.isAgendaView) {
+        columns = 1;
+      }
+      const ROWS = OPTIONS.rows || (this.isAgendaView ? 6 : (IS_TIME_GRID ? 1 : 5));
+      const HEIGHT = this.isAgendaView ? 40 : (IS_TIME_GRID ? 320 : 84);
+      const CELLS = [];
+      for (let i = 0; i < columns * ROWS; i += 1) {
+        CELLS.push(h(ASkeletonItem, {
+          key: i,
+          variant: "rect",
+          height: HEIGHT,
+        }));
+      }
+      return h("div", {
+        class: ["a_skeleton", {
+          a_skeleton_animated: OPTIONS.animated !== false,
+        }],
+        style: {
+          display: "grid",
+          gridTemplateColumns: `repeat(${ columns }, minmax(0, 1fr))`,
+          gap: "4px",
+        },
+      }, [
+        ...CELLS,
+        h("span", {
+          class: "a_sr_only",
+          role: "status",
+        }, this.getText("_A_CALENDAR_LOADING_")),
+      ]);
+    },
   },
   render() {
     let body;
@@ -1025,11 +1069,12 @@ export default {
       h("div", {
         class: "a_calendar__body",
       }, [
-        h(ALoading, {
-          isLoading: this.isLoading,
-          skeleton: this.skeleton,
-          text: "_A_CALENDAR_LOADING_",
-        }, () => body),
+        (this.isLoading && isSkeleton(this.skeleton)) ?
+          this.renderSkeleton() :
+          h(ALoading, {
+            isLoading: this.isLoading,
+            text: "_A_CALENDAR_LOADING_",
+          }, () => body),
       ]),
       this.renderPopover(),
       (this.isDraggable || this.isResizable) && h("span", {

@@ -98,7 +98,7 @@ export default {
   render() {
     // The skeleton replaces the content while it is loading
     if (this.isLoading && isSkeleton(this.skeleton)) {
-      return renderSkeleton(this.skeleton, { text: this.text, extra: this.extra });
+      return renderSkeleton(this.skeleton, { title: false, rows: 3, text: this.text, extra: this.extra });
     }
 
     const IS_TEXT_LEFT = this.textAlign === "left";

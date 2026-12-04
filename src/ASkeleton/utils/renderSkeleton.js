@@ -19,6 +19,20 @@ export function getSkeletonProps(skeleton) {
   return isPlainObject(skeleton) ? skeleton : {};
 }
 
+/**
+ * Defaults of ASkeleton for a place where the component uses the skeleton.
+ * The props of the user (object in `skeleton`) win. Without skeleton: false.
+ */
+export function mergeSkeleton(skeleton, defaults = {}) {
+  if (!skeleton) {
+    return false;
+  }
+  return {
+    ...defaults,
+    ...getSkeletonProps(skeleton),
+  };
+}
+
 export function renderSkeleton(skeleton, props = {}) {
   return h(ASkeleton, {
     ...props,

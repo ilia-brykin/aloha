@@ -5,6 +5,7 @@ import {
 
 import AlohaExample from "../../../../global/components/AlohaExample/AlohaExample.vue";
 import {
+  AButton,
   AList,
 } from "aloha-vue";
 
@@ -14,6 +15,7 @@ import JsAPI from "./compositionAPI/JsAPI";
 export default {
   name: "PageListSkeleton",
   components: {
+    AButton,
     AList,
     AlohaExample,
   },

@@ -4,12 +4,14 @@ export default function JsAPI() {
   ref,
 } from "vue";
 import {
+  AButton,
   AWizard,
 } from "aloha-vue";
 
 export default {
   name: "PageWizardSkeleton",
   components: {
+    AButton,
     AWizard,
   },
   setup() {

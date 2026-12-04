@@ -4,7 +4,7 @@
   "_A_SKELETON_EXAMPLE_HEADER_": "Skeleton beim Laden",
   "_A_SKELETON_EXAMPLE_DESCRIPTION_": "Klick auf den Button: 5 Sekunden zeigt die Komponente ein Skeleton (<code>skeleton</code>) statt des Spinners.",
   "_A_SKELETON_EXAMPLE_CLOAK_HEADER_": "Skeleton ohne Ladezustand",
-  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "Der Cloak zeigt dauerhaft ein Skeleton: <code>true</code> für das Standard-Skeleton oder ein Objekt mit den Props von ASkeleton.",
+  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "Der Cloak zeigt dauerhaft ein Skeleton: <code>true</code> ist eine Zeile, ein Objekt setzt die Props von ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
   "_A_SKELETON_EXAMPLE_BTN_LOAD_": "5 Sekunden laden",
   "_A_BASIC_USAGE_": "Grundlegende Verwendung",
   "_A_GLOBAL_ADD_": "Hinzufügen",
