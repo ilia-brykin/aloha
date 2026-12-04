@@ -32,6 +32,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Fixes
 
+- docs(AButton): the German texts reviewed (neutral tone, "Sie können …" instead of "Die AButton-Komponente ermöglicht …", Ladevorgang, missing dots); the header and the description of the example with the HTML title and parameters were swapped (all languages); the example titles are "Lorem ipsum"; the example with `text-before`/`text-after` does not use `_A_SHOW_MORE_MORE_` anymore; the description of the basic example removed
 - fix(AMenu): with `searchInDom` the text only for screen readers (`.a_sr_only`) is not searched anymore, so every found item has a visible highlight. Docs menu: the hidden search keywords are removed
 - docs(filters): JSDoc of the filters corrected against the code and the documentation (filterDate formats, filterFileSize units, filterJson `replacer`/`space`, filterLimitTo `maxThreeDots`, filterLink, filterEmail, filterList `lastSeparator`/`itemIndex`, filterPropertyByValue, filterDefaultForEmpty). Docs texts: `locale` of filterDateRelative, `keyLabelCallback` of filterList, `<code>` instead of backticks in filterJson
 - fix(ATable): the count in the title (`Translations (9)`) switched to `)9(` after changing the language (bidi, e.g. after Arabic). The label and the count are isolated now (`unicode-bidi: isolate`, count `direction: ltr`)
