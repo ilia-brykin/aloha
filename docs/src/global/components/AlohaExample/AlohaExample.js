@@ -1,3 +1,7 @@
+import {
+  computed,
+} from "vue";
+
 import AlohaHighlightjs from "../AlohaHighlightjs/AlohaHighlightjs";
 import {
   AButton,
@@ -46,6 +50,11 @@ export default {
       required: false,
       default: undefined,
     },
+    headerId: {
+      type: String,
+      required: false,
+      default: undefined,
+    },
     header: {
       type: String,
       required: false,
@@ -73,6 +82,13 @@ export default {
     },
   },
   setup(props) {
+    const headerId = computed(() => {
+      if (props.headerId) {
+        return props.headerId;
+      }
+      return props.header ? props.header.replace(/^_|_$/g, "").toLowerCase().replace(/_/g, "-") : undefined;
+    });
+
     const {
       btnToggleCodeTitle,
       initIsCodeVisible,
@@ -100,6 +116,7 @@ export default {
     initIsCodeVisible();
 
     return {
+      headerId,
       btnToggleCodeTitle,
       copyHtmlToClipboard,
       copyJsToClipboard,

@@ -106,6 +106,7 @@ import PageRadioI18n from "./views/Components/Form/PageRadio/i18n/PageRadioI18n"
 import PageRateI18n from "./views/Components/Form/PageRate/i18n/PageRateI18n";
 import PageRouterLinkConfigI18n from "./views/Components/Form/PageRouterLinkConfig/i18n/PageRouterLinkConfigI18n";
 import PageScreenreaderI18n from "./views/CSS/PageScreenreader/i18n/PageScreenreaderI18n";
+import PageScrollMenuI18n from "./views/Components/PageScrollMenu/i18n/PageScrollMenuI18n";
 import PageSelectI18n from "./views/Components/Form/PageSelect/i18n/PageSelectI18n";
 import PageSelectIconI18n from "./views/Components/Form/PageSelectIcon/i18n/PageSelectIconI18n";
 import PageSelectStyleI18n from "./views/Components/Form/PageSelectStyle/i18n/PageSelectStyleI18n";
@@ -205,6 +206,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.ar,
     ...PageCheckboxI18n.ar,
     ...PageCloakI18n.ar,
+    ...PageScrollMenuI18n.ar,
     ...PageConfirmI18n.ar,
     ...PageDatepickerI18n.ar,
     ...PageDatepickerRangeI18n.ar,
@@ -359,6 +361,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.de,
     ...PageCheckboxI18n.de,
     ...PageCloakI18n.de,
+    ...PageScrollMenuI18n.de,
     ...PageConfirmI18n.de,
     ...PageDatepickerI18n.de,
     ...PageDatepickerRangeI18n.de,
@@ -513,6 +516,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.en,
     ...PageCheckboxI18n.en,
     ...PageCloakI18n.en,
+    ...PageScrollMenuI18n.en,
     ...PageConfirmI18n.en,
     ...PageDatepickerI18n.en,
     ...PageDatepickerRangeI18n.en,
@@ -667,6 +671,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.es,
     ...PageCheckboxI18n.es,
     ...PageCloakI18n.es,
+    ...PageScrollMenuI18n.es,
     ...PageConfirmI18n.es,
     ...PageDatepickerI18n.es,
     ...PageDatepickerRangeI18n.es,
@@ -821,6 +826,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.fr,
     ...PageCheckboxI18n.fr,
     ...PageCloakI18n.fr,
+    ...PageScrollMenuI18n.fr,
     ...PageConfirmI18n.fr,
     ...PageDatepickerI18n.fr,
     ...PageDatepickerRangeI18n.fr,
@@ -975,6 +981,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.hr,
     ...PageCheckboxI18n.hr,
     ...PageCloakI18n.hr,
+    ...PageScrollMenuI18n.hr,
     ...PageConfirmI18n.hr,
     ...PageDatepickerI18n.hr,
     ...PageDatepickerRangeI18n.hr,
@@ -1129,6 +1136,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.it,
     ...PageCheckboxI18n.it,
     ...PageCloakI18n.it,
+    ...PageScrollMenuI18n.it,
     ...PageConfirmI18n.it,
     ...PageDatepickerI18n.it,
     ...PageDatepickerRangeI18n.it,
@@ -1283,6 +1291,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.nl,
     ...PageCheckboxI18n.nl,
     ...PageCloakI18n.nl,
+    ...PageScrollMenuI18n.nl,
     ...PageConfirmI18n.nl,
     ...PageDatepickerI18n.nl,
     ...PageDatepickerRangeI18n.nl,
@@ -1437,6 +1446,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.pl,
     ...PageCheckboxI18n.pl,
     ...PageCloakI18n.pl,
+    ...PageScrollMenuI18n.pl,
     ...PageConfirmI18n.pl,
     ...PageDatepickerI18n.pl,
     ...PageDatepickerRangeI18n.pl,
@@ -1591,6 +1601,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.ru,
     ...PageCheckboxI18n.ru,
     ...PageCloakI18n.ru,
+    ...PageScrollMenuI18n.ru,
     ...PageConfirmI18n.ru,
     ...PageDatepickerI18n.ru,
     ...PageDatepickerRangeI18n.ru,
@@ -1745,6 +1756,7 @@ export const mainTranslation = {
     ...PageCarouselI18n.uk,
     ...PageCheckboxI18n.uk,
     ...PageCloakI18n.uk,
+    ...PageScrollMenuI18n.uk,
     ...PageConfirmI18n.uk,
     ...PageDatepickerI18n.uk,
     ...PageDatepickerRangeI18n.uk,

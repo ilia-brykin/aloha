@@ -3584,6 +3584,33 @@ export interface AScaleProps {
 }
 export declare const AScale: DefineComponent<AScaleProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (never)[]>;
 
+export interface AScrollMenuProps {
+  /** @default "_A_SCROLL_MENU_ARIA_LABEL_" */
+  ariaLabel?: string;
+  /** @default "#main" */
+  container?: string | Record<string, any>;
+  /** @default 100 */
+  debounce?: number;
+  /** @default true */
+  isFocusAfterClick?: boolean;
+  /** @default true */
+  isHashUpdate?: boolean;
+  items?: any[];
+  /** @default 2 */
+  minItems?: number;
+  modelValue?: string;
+  /** @default 0 */
+  offset?: number;
+  /** @default "smooth" */
+  scrollBehavior?: string;
+  scrollContainer?: string | Record<string, any>;
+  /** @default "h2, h3" */
+  selector?: string;
+  /** @default "_A_SCROLL_MENU_TITLE_" */
+  title?: string;
+}
+export declare const AScrollMenu: DefineComponent<AScrollMenuProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("click" | "itemsChange" | "update:modelValue")[]>;
+
 export interface ASelectProps {
   alwaysTranslate?: boolean;
   apiSaveId?: string;
@@ -5067,6 +5094,7 @@ declare module "vue" {
     AResizer: typeof AResizer;
     ARouterLinkConfig: typeof ARouterLinkConfig;
     AScale: typeof AScale;
+    AScrollMenu: typeof AScrollMenu;
     ASelect: typeof ASelect;
     ASelectIcon: typeof ASelectIcon;
     ASelectStyle: typeof ASelectStyle;

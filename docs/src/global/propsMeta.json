@@ -1235,6 +1235,45 @@
       "values": "left, right"
     }
   },
+  "AScrollMenu": {
+    "aria-label": {
+      "plugin": true
+    },
+    "container": {
+      "plugin": true
+    },
+    "debounce": {
+      "plugin": true
+    },
+    "is-focus-after-click": {
+      "plugin": true
+    },
+    "is-hash-update": {
+      "plugin": true
+    },
+    "items": {
+      "plugin": true
+    },
+    "min-items": {
+      "plugin": true
+    },
+    "offset": {
+      "plugin": true
+    },
+    "scroll-behavior": {
+      "plugin": true,
+      "values": "smooth, auto"
+    },
+    "scroll-container": {
+      "plugin": true
+    },
+    "selector": {
+      "plugin": true
+    },
+    "title": {
+      "plugin": true
+    }
+  },
   "ASelect": {
     "button-class": {
       "plugin": true

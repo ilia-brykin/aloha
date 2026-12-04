@@ -1,0 +1,60 @@
+.a_scroll_menu {
+  position: sticky;
+  top: var(--a_scroll_menu_top);
+  inline-size: var(--a_scroll_menu_width);
+  max-block-size: calc(100vh - var(--a_scroll_menu_top) - 1rem);
+  overflow-y: auto;
+  font-size: var(--a_scroll_menu_font_size);
+}
+.a_scroll_menu__title {
+  margin: 0 0 var(--a_space_sm);
+  font-weight: 600;
+}
+.a_scroll_menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.a_scroll_menu__item_level_3 {
+  padding-inline-start: var(--a_scroll_menu_indent);
+}
+.a_scroll_menu__item_level_4,
+.a_scroll_menu__item_level_5,
+.a_scroll_menu__item_level_6 {
+  padding-inline-start: calc(var(--a_scroll_menu_indent) * 2);
+}
+.a_scroll_menu__link {
+  display: block;
+  padding: var(--a_scroll_menu_link_padding);
+  border-inline-start: 2px solid transparent;
+  color: var(--a_scroll_menu_link_color);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.a_scroll_menu__link:hover {
+  color: var(--a_scroll_menu_link_active_color);
+}
+.a_scroll_menu__link_active {
+  border-inline-start-color: var(--a_scroll_menu_link_active_border_color);
+  color: var(--a_scroll_menu_link_active_color);
+  font-weight: 600;
+}
+
+// ---------------------------------------------------------------------------
+// Component tokens
+// ---------------------------------------------------------------------------
+:where(.a_scroll_menu) {
+  --a_scroll_menu_width: 16rem; // Width of the menu.
+  --a_scroll_menu_top: 1rem; // Distance from the top while the menu sticks (e.g. the height of a fixed navbar).
+  --a_scroll_menu_indent: 1rem; // Indent of the nested levels.
+  --a_scroll_menu_font_size: 0.875rem; // Font size of the links.
+  --a_scroll_menu_link_padding: 0.25rem 0.5rem; // Padding of a link.
+  --a_scroll_menu_link_color: inherit; // Color of a link.
+  --a_scroll_menu_link_active_color: var(--a_color_primary, currentcolor); // Color of the active link and of a link on hover.
+  --a_scroll_menu_link_active_border_color: var(--a_color_primary, currentcolor); // Line at the start of the active link.
+}
+@media (prefers-reduced-motion: reduce) {
+  .a_scroll_menu {
+    scroll-behavior: auto;
+  }
+}

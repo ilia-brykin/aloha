@@ -154,6 +154,11 @@ const ROUTES = [
     component: () => import("../views/Components/PageCollapse/PageCollapse.vue"),
   },
   {
+    path: "/scroll-menu",
+    name: "PageScrollMenu",
+    component: () => import("../views/Components/PageScrollMenu/PageScrollMenu.vue"),
+  },
+  {
     path: "/cloak",
     name: "PageCloak",
     component: () => import("../views/Components/PageCloak/PageCloak.vue"),

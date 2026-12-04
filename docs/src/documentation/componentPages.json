@@ -48,6 +48,13 @@
       "_A_CAROUSEL_COMPONENT_DESCRIPTION_"
     ]
   },
+  "PageScrollMenu": {
+    "label": "AScrollMenu",
+    "searchKeys": [
+      "_A_SCROLL_MENU_COMPONENT_NAME_",
+      "_A_SCROLL_MENU_COMPONENT_DESCRIPTION_"
+    ]
+  },
   "PageCloak": {
     "label": "ACloak",
     "searchKeys": [

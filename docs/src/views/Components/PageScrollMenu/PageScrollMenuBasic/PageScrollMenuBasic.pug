@@ -1,0 +1,21 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_BASIC_USAGE_"
+)
+  .a_d_flex.a_gap_3
+    div(
+      id="scroll_menu_basic"
+      style="height: 14rem; overflow: auto; flex: 1 1 auto; position: relative;"
+    )
+      h4 Section 1
+      p(v-for="n in 6" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      h4 Section 2
+      p(v-for="n in 6" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      h4 Section 3
+      p(v-for="n in 6" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    a-scroll-menu(
+      container="#scroll_menu_basic"
+      scroll-container="#scroll_menu_basic"
+      selector="h4"
+    )

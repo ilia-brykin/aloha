@@ -89,6 +89,7 @@ export { default as ASelectIcon } from "./ui/ASelectIcon/ASelectIcon";
 export { default as ASelectStyle } from "./ui/ASelectStyle/ASelectStyle";
 export { default as ASlider } from "./ui/ASlider/ASlider";
 export { default as AColorPicker } from "./ui/AColorPicker/AColorPicker";
+export { default as AScrollMenu } from "./AScrollMenu/AScrollMenu";
 export { default as AShowMore } from "./AShowMore/AShowMore";
 export { default as ASkeleton } from "./ASkeleton/ASkeleton";
 export { default as ASkeletonItem } from "./ASkeleton/ASkeletonItem/ASkeletonItem";

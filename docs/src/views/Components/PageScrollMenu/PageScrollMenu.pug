@@ -1,0 +1,45 @@
+aloha-page(
+  :page-title="pageTitle"
+  :is-scroll-menu="false"
+)
+  template(
+    v-slot:body
+  )
+    a-translation(
+      tag="p"
+      html="_A_SCROLL_MENU_COMPONENT_DESCRIPTION_"
+    )
+
+    page-scroll-menu-basic
+
+    page-scroll-menu-items
+
+    page-scroll-menu-model-value
+
+    page-scroll-menu-slot-item
+
+    aloha-table-props(
+      :data="dataProps"
+    )
+
+    aloha-table-props(
+      table-label="Events"
+      :data="dataEvents"
+      :columns="['name', 'type', 'description']"
+    )
+
+    aloha-table-props(
+      table-label="Slots"
+      :data="dataSlots"
+      :columns="['name', 'description']"
+    )
+
+    aloha-table-props(
+      table-label="Exposes"
+      :data="dataExposes"
+      :columns="['name', 'type', 'description']"
+    )
+
+    aloha-table-translate(
+      :data="dataTranslate"
+    )

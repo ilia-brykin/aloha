@@ -17,6 +17,7 @@ import ANavbar from "../../ANavbar/i18n/hr.json";
 import APagination from "../../APagination/i18n/hr.json";
 import APopover from "../../APopover/i18n/hr.json";
 import AProgress from "../../AProgress/i18n/hr.json";
+import AScrollMenu from "../../AScrollMenu/i18n/hr.json";
 import AShowMore from "../../AShowMore/i18n/hr.json";
 import ASkeleton from "../../ASkeleton/i18n/hr.json";
 import ASkipLink from "../../ASkipLink/i18n/hr.json";
@@ -75,6 +76,7 @@ export default {
   ...APagination,
   ...APopover,
   ...AProgress,
+  ...AScrollMenu,
   ...AShowMore,
   ...ASkeleton,
   ...ASkipLink,

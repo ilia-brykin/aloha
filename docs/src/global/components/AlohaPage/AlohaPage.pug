@@ -1,18 +1,29 @@
-#aloha_page
-  a-page-tab-title(
-    v-if="pageTitle"
-    :title="pageTitle"
-  )
-  a-translation(
-    v-if="pageTitleH1"
-    :html="pageTitleH1"
-    tag="h1"
-  )
-  h1(
-    v-else-if="pageTitle"
-    v-html="pageTitle"
-  )
+#aloha_page.aloha_page(
+  :class="{ aloha_page_with_menu: isScrollMenu }"
+)
+  .aloha_page__content
+    a-page-tab-title(
+      v-if="pageTitle"
+      :title="pageTitle"
+    )
+    a-translation(
+      v-if="pageTitleH1"
+      :html="pageTitleH1"
+      tag="h1"
+    )
+    h1(
+      v-else-if="pageTitle"
+      v-html="pageTitle"
+    )
 
-  slot(
-    name="body"
+    slot(
+      name="body"
+    )
+
+  aside.aloha_page__aside(
+    v-if="isScrollMenu"
   )
+    a-scroll-menu(
+      container="#main"
+      :offset="16"
+    )

@@ -29,6 +29,7 @@ Start with [AGENTS.md](https://ilia-brykin.github.io/aloha/AGENTS.md): setup in 
 - [Button](https://ilia-brykin.github.io/aloha/llms/components/button.md): The **AButton** component is a versatile button with extensive customization options via props.
 - [Calendar](https://ilia-brykin.github.io/aloha/llms/components/calendar.md): The **ACalendar** component shows a month, a week or a day with events, like Outlook.
 - [Carousel](https://ilia-brykin.github.io/aloha/llms/components/carousel.md): A carousel is a component for cyclically displaying elements (images, text, etc.) in a limited space.
+- [ScrollMenu](https://ilia-brykin.github.io/aloha/llms/components/scroll-menu.md): The **AScrollMenu** component builds a table of contents from the headings of a page and highlights the section that is currently visible.
 - [Cloak](https://ilia-brykin.github.io/aloha/llms/components/cloak.md): The **ACloak** component displays a loading indicator with text indicating the current loading of the page or a large component.
 - [Confirm](https://ilia-brykin.github.io/aloha/llms/components/confirm.md): AConfirm is a confirmation dialog API built on top of the modal system.
 - [Disclosure](https://ilia-brykin.github.io/aloha/llms/components/disclosure.md): The component allows users to show or hide text content by clicking on a button.

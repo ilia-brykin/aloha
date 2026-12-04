@@ -1,0 +1,22 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_SCROLL_MENU_GROUP_MODEL_VALUE_"
+)
+  .a_d_flex.a_gap_3
+    div(
+      id="scroll_menu_model"
+      style="height: 14rem; overflow: auto; flex: 1 1 auto; position: relative;"
+    )
+      h4 Section 1
+      p(v-for="n in 6" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      h4 Section 2
+      p(v-for="n in 6" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      h4 Section 3
+      p(v-for="n in 6" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    a-scroll-menu(
+      container="#scroll_menu_model"
+      scroll-container="#scroll_menu_model"
+      v-model="activeId"
+      selector="h4"
+    )

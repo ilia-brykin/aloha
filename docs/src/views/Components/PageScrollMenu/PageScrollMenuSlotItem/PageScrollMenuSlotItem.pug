@@ -1,0 +1,29 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_SCROLL_MENU_GROUP_SLOT_ITEM_"
+)
+  .a_d_flex.a_gap_3
+    div(
+      id="scroll_menu_slot"
+      style="height: 14rem; overflow: auto; flex: 1 1 auto; position: relative;"
+    )
+      h4 Section 1
+      p(v-for="n in 6" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      h4 Section 2
+      p(v-for="n in 6" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      h4 Section 3
+      p(v-for="n in 6" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    a-scroll-menu(
+      container="#scroll_menu_slot"
+      scroll-container="#scroll_menu_slot"
+      selector="h4"
+    )
+      template(
+        v-slot:item="{ item, isActive, onClick }"
+      )
+        a(
+          :href="`#${ item.id }`"
+          :class="isActive ? 'a_fw_bold' : ''"
+          @click="onClick"
+        ) {{ isActive ? "→ " : "" }}{{ item.label }}

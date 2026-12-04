@@ -1,0 +1,65 @@
+import {
+  isBrowser,
+} from "../../utils/isBrowser";
+
+/**
+ * The element from a selector or the element itself.
+ */
+export function resolveElement(value, fallback) {
+  if (!isBrowser()) {
+    return undefined;
+  }
+  if (!value) {
+    return fallback;
+  }
+  if (typeof value === "string") {
+    return document.querySelector(value) || fallback;
+  }
+  return value;
+}
+
+export function slugify(text) {
+  return `${ text }`
+    .toLocaleLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "_")
+    .replace(/^_+|_+$/g, "");
+}
+
+/**
+ * The heading is hidden (display: none or the attribute hidden) itself or in one of its parents up to the container.
+ */
+export function isElementHidden(element, container) {
+  let current = element;
+  while (current && current !== container?.parentElement) {
+    if (current.hidden || globalThis.getComputedStyle(current).display === "none") {
+      return true;
+    }
+    current = current.parentElement;
+  }
+  return false;
+}
+
+export function getLabel(element) {
+  return `${ element.textContent }`.replace(/\s+/g, " ").trim();
+}
+
+export function getLevel(element) {
+  const MATCH = /^h([1-6])$/i.exec(element.tagName);
+  return MATCH ? Number(MATCH[1]) : 2;
+}
+
+export function getElementById(id, container) {
+  if (!isBrowser() || !id) {
+    return undefined;
+  }
+  return (container || document).querySelector(`[id="${ `${ id }`.replace(/["\\]/g, "\\$&") }"]`) ||
+    document.getElementById(id);
+}
+
+export function isReducedMotion() {
+  return isBrowser() &&
+    typeof globalThis.matchMedia === "function" &&
+    globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}

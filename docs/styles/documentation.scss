@@ -315,3 +315,31 @@
 @media (prefers-reduced-motion: reduce) {
   .docs_feature, .docs_section_link { transition: none; }
 }
+
+.aloha_page_with_menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: 2rem;
+  align-items: start;
+}
+.aloha_page__content {
+  min-width: 0;
+}
+.aloha_page__aside {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+#aloha_page h2,
+#aloha_page h3 {
+  scroll-margin-top: 1rem;
+}
+@media (max-width: 1200px) {
+  .aloha_page_with_menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aloha_page__aside {
+    display: none;
+  }
+}

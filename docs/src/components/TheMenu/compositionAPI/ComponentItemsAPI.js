@@ -65,6 +65,14 @@ export default function ComponentItemsAPI() {
         },
       },
       {
+        id: "scroll-menu",
+        label: "ScrollMenu",
+        class: "test_menu_scroll_menu",
+        to: {
+          name: "PageScrollMenu",
+        },
+      },
+      {
         id: "cloak",
         label: "Cloak",
         class: "test_menu_cloak",
