@@ -1,3 +1,5 @@
 {
-
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_ARRAY_": "Le tableau initial parcouru pour le comptage",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_KEY_CHILDREN_": "La clé permettant d'identifier les éléments enfants dans chaque objet du tableau",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_DESCRIPTION_": "Calcule le nombre total d'éléments d'une structure imbriquée, y compris tous les enfants et leurs descendants, à partir de la clé d'enfants indiquée."
 }

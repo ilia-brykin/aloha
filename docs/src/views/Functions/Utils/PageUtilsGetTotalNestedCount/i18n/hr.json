@@ -1,3 +1,5 @@
 {
-
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_ARRAY_": "Početni niz koji se prolazi radi brojanja",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_KEY_CHILDREN_": "Ključ kojim se prepoznaju podređeni elementi unutar svakog objekta u nizu",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_DESCRIPTION_": "Izračunava ukupan broj elemenata u ugniježđenoj strukturi, uključujući sve podređene elemente i njihove potomke, na temelju navedenog ključa podređenih elemenata."
 }

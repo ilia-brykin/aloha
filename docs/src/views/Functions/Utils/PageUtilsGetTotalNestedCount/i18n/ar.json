@@ -1,3 +1,5 @@
 {
-
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_ARRAY_": "المصفوفة الأولية التي يتم اجتيازها للعد",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_KEY_CHILDREN_": "المفتاح المستخدم لتحديد العناصر الفرعية داخل كل كائن في المصفوفة",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_DESCRIPTION_": "يحسب العدد الإجمالي للعناصر داخل بنية متداخلة، بما في ذلك جميع العناصر الفرعية وفروعها، بالاعتماد على مفتاح العناصر الفرعية المحدد."
 }

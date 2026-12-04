@@ -1,3 +1,5 @@
 {
-
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_ARRAY_": "Das Ausgangs-Array, das zum Zählen durchlaufen wird",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_KEY_CHILDREN_": "Der Schlüssel, mit dem untergeordnete Elemente in jedem Objekt des Arrays erkannt werden",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_DESCRIPTION_": "Berechnet die Gesamtzahl der Elemente in einer verschachtelten Struktur, einschließlich aller untergeordneten Elemente und deren Unterelemente, anhand des angegebenen Schlüssels für untergeordnete Elemente."
 }

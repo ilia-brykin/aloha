@@ -1,3 +1,5 @@
 {
-
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_ARRAY_": "La matriz inicial que se recorre para contar",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_KEY_CHILDREN_": "La clave que identifica los elementos secundarios dentro de cada objeto de la matriz",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_DESCRIPTION_": "Calcula el número total de elementos de una estructura anidada, incluidos todos los elementos secundarios y sus descendientes, según la clave de elementos secundarios indicada."
 }

@@ -1,3 +1,5 @@
 {
-
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_ARRAY_": "L'array iniziale da attraversare per il conteggio",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_ARGUMENTS_KEY_CHILDREN_": "La chiave usata per identificare gli elementi figli all'interno di ogni oggetto dell'array",
+  "_PAGE_UTILS_GET_TOTAL_NESTED_COUNT_DESCRIPTION_": "Calcola il numero totale di elementi in una struttura annidata, inclusi tutti i figli e i loro discendenti, in base alla chiave dei figli specificata."
 }
