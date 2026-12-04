@@ -1,4 +1,7 @@
 import {
+  isDev,
+} from "../../utils/isDev";
+import {
   get,
   isFunction,
   isNil,
@@ -97,6 +100,19 @@ export function getRowIdOrIndex({ row, rowIndex, keyId }) {
   }
 
   return rowIndex;
+}
+
+let isPreviewSlotWarned = false;
+
+/**
+ * The prop `preview` is set, but the slot `preview` is missing: a mistake of the developer, a hint only in the console.
+ */
+export function warnPreviewSlotMissing() {
+  if (isPreviewSlotWarned || !isDev()) {
+    return;
+  }
+  isPreviewSlotWarned = true;
+  console.warn("ATable: the prop `preview` is set, but the slot `preview` is missing.");
 }
 
 export function isRowActionVisible({ rowAction, row, rowIndex }) {

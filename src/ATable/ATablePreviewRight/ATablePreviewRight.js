@@ -10,6 +10,9 @@ import ACloak from "../../ACloak/ACloak";
 import AModal from "../../AModal/AModal";
 import AResizer from "../../AResizer/AResizer";
 import ATranslation from "../../ATranslation/ATranslation";
+import {
+  warnPreviewSlotMissing,
+} from "../utils/utils";
 
 import ArrowsAPI from "./compositionAPI/ArrowsAPI";
 import IdAPI from "./compositionAPI/IdAPI";
@@ -222,20 +225,21 @@ export default {
 : "",
     ];
 
-    const BODY = [
-      this.isLoadingTable
-? h(ACloak, {
-  skeleton: this.skeleton,
-}) :
-        this.$slots.preview ?
-          this.$slots.preview({
-            row: this.currentRow,
-            rowIndex: this.rowIndex,
-          }) :
-          h(ATranslation, {
-            text: "_A_TABLE_PREVIEW_RIGHT_HAS_NOT_SLOT_",
-          }),
-    ];
+    let body;
+    if (this.isLoadingTable) {
+      body = h(ACloak, {
+        skeleton: mergeSkeleton(this.skeleton, { title: false, rows: 6 }),
+      });
+    } else if (this.$slots.preview) {
+      body = this.$slots.preview({
+        row: this.currentRow,
+        rowIndex: this.rowIndex,
+      });
+    } else {
+      // The slot is missing: a mistake of the developer, only a hint in the console, nothing for the user.
+      warnPreviewSlotMissing();
+    }
+    const BODY = [body];
 
     if (this.isMobile) {
       return h(AModal, {

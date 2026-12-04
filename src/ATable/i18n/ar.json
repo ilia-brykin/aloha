@@ -26,7 +26,6 @@
   "_A_TABLE_OPTIONS_BTN_LOCK_TITLE_": "العمود مقفل",
   "_A_TABLE_PREVIEW_DOWN_ARIA_LABEL_": "معاينة الصف",
   "_A_TABLE_PREVIEW_DOWN_CLOSE_": "إغلاق المعاينة",
-  "_A_TABLE_PREVIEW_HAS_NOT_SLOT_": "الرجاء استخدام الفتحة: 'معاينة'",
   "_A_TABLE_PREVIEW_RIGHT_ARIA_LABEL_": "معاينة الصف",
   "_A_TABLE_PREVIEW_RIGHT_CLOSE_": "إغلاق المعاينة",
   "_A_TABLE_PREVIEW_RIGHT_HEADER_{{rowNumber}}_{{rowNumberFormatted}}_{{countAllRows}}_{{countAllRowsFormatted}}_": "{{ rowNumberFormatted }} من {{ countAllRowsFormatted }}",

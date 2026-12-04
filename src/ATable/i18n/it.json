@@ -28,7 +28,6 @@
   "_A_TABLE_PREVIEW_DOWN_CLOSE_": "Chiudi anteprima",
   "_A_TABLE_PREVIEW_RIGHT_ARIA_LABEL_": "Anteprima riga",
   "_A_TABLE_PREVIEW_RIGHT_CLOSE_": "Chiudi anteprima",
-  "_A_TABLE_PREVIEW_HAS_NOT_SLOT_": "Si prega di utilizzare lo slot: 'preview'",
   "_A_TABLE_PREVIEW_RIGHT_HEADER_{{rowNumber}}_{{rowNumberFormatted}}_{{countAllRows}}_{{countAllRowsFormatted}}_": "{{ rowNumberFormatted }} di {{ countAllRowsFormatted }}",
   "_A_TABLE_PREVIEW_RIGHT_NEXT_ROW_": "Alla riga successiva",
   "_A_TABLE_PREVIEW_RIGHT_PREVIOUS_ROW_": "Alla riga precedente",

@@ -5,6 +5,9 @@ import {
 
 import AButton from "../../AButton/AButton";
 import ATranslation from "../../ATranslation/ATranslation";
+import {
+  warnPreviewSlotMissing,
+} from "../utils/utils";
 
 import FocusAPI from "./compositionAPI/FocusAPI";
 
@@ -41,6 +44,11 @@ export default {
     };
   },
   render() {
+    if (!this.$slots.preview) {
+      // The slot is missing: a mistake of the developer, only a hint in the console.
+      warnPreviewSlotMissing();
+    }
+
     return h("div", {
       ref: "componentRef",
       class: "a_table__preview_down",

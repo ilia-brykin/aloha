@@ -28,7 +28,6 @@
   "_A_TABLE_PREVIEW_DOWN_CLOSE_": "Close preview",
   "_A_TABLE_PREVIEW_RIGHT_ARIA_LABEL_": "Row preview",
   "_A_TABLE_PREVIEW_RIGHT_CLOSE_": "Close preview",
-  "_A_TABLE_PREVIEW_HAS_NOT_SLOT_": "Please use slot: 'preview'",
   "_A_TABLE_PREVIEW_RIGHT_HEADER_{{rowNumber}}_{{rowNumberFormatted}}_{{countAllRows}}_{{countAllRowsFormatted}}_": "{{ rowNumberFormatted }} of {{ countAllRowsFormatted }}",
   "_A_TABLE_PREVIEW_RIGHT_NEXT_ROW_": "To the next row",
   "_A_TABLE_PREVIEW_RIGHT_PREVIOUS_ROW_": "To the previous row",

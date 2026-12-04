@@ -28,7 +28,6 @@
   "_A_TABLE_PREVIEW_DOWN_CLOSE_": "Закрити попередній перегляд",
   "_A_TABLE_PREVIEW_RIGHT_ARIA_LABEL_": "Попередній перегляд рядка",
   "_A_TABLE_PREVIEW_RIGHT_CLOSE_": "Закрити попередній перегляд",
-  "_A_TABLE_PREVIEW_HAS_NOT_SLOT_": "Будь ласка, використовуйте слот: 'preview'",
   "_A_TABLE_PREVIEW_RIGHT_HEADER_{{rowNumber}}_{{rowNumberFormatted}}_{{countAllRows}}_{{countAllRowsFormatted}}_": "{{ rowNumberFormatted }} з {{ countAllRowsFormatted }}",
   "_A_TABLE_PREVIEW_RIGHT_NEXT_ROW_": "До наступного рядка",
   "_A_TABLE_PREVIEW_RIGHT_PREVIOUS_ROW_": "До попереднього рядка",
