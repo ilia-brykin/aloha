@@ -71,7 +71,10 @@ export default function SearchAPI(props, {
     if (!LINK?.closest(".a_menu__panels__main:not(.a_menu__panel_search)")) {
       return undefined;
     }
-    return (LINK.querySelector(".a_menu__link__text") || LINK).textContent;
+    // The text only for screen readers (.a_sr_only) is not searched: it can't be highlighted in the results.
+    const TEXT_ELEMENT = (LINK.querySelector(".a_menu__link__text") || LINK).cloneNode(true);
+    TEXT_ELEMENT.querySelectorAll(".a_sr_only").forEach(element => element.remove());
+    return TEXT_ELEMENT.textContent;
   };
 
   // shortcut: DOM translations refresh on query changes; observe mutations if live updates are needed.

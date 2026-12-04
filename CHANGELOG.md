@@ -32,6 +32,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Fixes
 
+- fix(AMenu): with `searchInDom` the text only for screen readers (`.a_sr_only`) is not searched anymore, so every found item has a visible highlight. Docs menu: the hidden search keywords are removed
 - docs(filters): JSDoc of the filters corrected against the code and the documentation (filterDate formats, filterFileSize units, filterJson `replacer`/`space`, filterLimitTo `maxThreeDots`, filterLink, filterEmail, filterList `lastSeparator`/`itemIndex`, filterPropertyByValue, filterDefaultForEmpty). Docs texts: `locale` of filterDateRelative, `keyLabelCallback` of filterList, `<code>` instead of backticks in filterJson
 - fix(ATable): the count in the title (`Translations (9)`) switched to `)9(` after changing the language (bidi, e.g. after Arabic). The label and the count are isolated now (`unicode-bidi: isolate`, count `direction: ltr`)
 - fix(ATable): drag and drop of the columns threw `Cannot read properties of undefined (reading 'remove')` in `dragend` if the target of the event was not an element (e.g. a text node). `dragstart` and `dragend` use the element of the column then.

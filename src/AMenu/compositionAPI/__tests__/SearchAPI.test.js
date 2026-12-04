@@ -92,6 +92,17 @@ describe("AMenu search", () => {
     expect(search.itemsWithSearch.value).toEqual([]);
   });
 
+  it("does not search in the text only for screen readers (.a_sr_only)", () => {
+    document.querySelector("#test_menu_forms_link .a_menu__link__text").insertAdjacentHTML("beforeend", "<span class=\"a_sr_only\"> hiddenkeyword</span>");
+    const search = SearchAPI(reactive({ menuId: "test_menu", searchInDom: true }), {
+      dataKeyById: computed(() => ITEMS),
+    });
+    search.updateModelSearch("hiddenkeyword");
+    expect(search.itemsWithSearch.value).toEqual([]);
+    search.updateModelSearch("Formulare");
+    expect(search.itemsWithSearch.value[0][AKeyLabel]).toBe("Formulare");
+  });
+
   it("treats regular expression characters literally and rereads DOM for the next query", () => {
     const search = SearchAPI(reactive({ menuId: "test_menu", searchInDom: true }), {
       dataKeyById: computed(() => ITEMS),

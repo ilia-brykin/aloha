@@ -6,10 +6,6 @@ import {
 
 import MenuItemsAPI from "./compositionAPI/MenuItemsAPI";
 
-import {
-  getMenuSearchText,
-} from "../../documentation/menuLabels";
-
 export default {
   name: "TheMenu",
   components: {
@@ -23,7 +19,6 @@ export default {
     } = MenuItemsAPI();
 
     return {
-      getMenuSearchText,
       menuItems,
     };
   },
