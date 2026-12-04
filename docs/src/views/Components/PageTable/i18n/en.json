@@ -1,4 +1,6 @@
 {
+  "_A_TABLE_ROW_EDIT_": "Edit row {{number}}",
+  "_A_TABLE_ROW_DELETE_": "Delete row {{number}}",
   "_A_TABLE_COLUMN_1_": "Column 1",
   "_A_TABLE_COLUMN_2_": "Column 2",
   "_A_TABLE_COLUMN_3_": "Column 3",

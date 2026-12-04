@@ -1,4 +1,6 @@
 {
+  "_A_TABLE_ROW_EDIT_": "Редактировать строку {{number}}",
+  "_A_TABLE_ROW_DELETE_": "Удалить строку {{number}}",
   "_A_TABLE_COLUMN_1_": "Столбец 1",
   "_A_TABLE_COLUMN_2_": "Столбец 2",
   "_A_TABLE_COLUMN_3_": "Столбец 3",

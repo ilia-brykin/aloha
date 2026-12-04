@@ -47,9 +47,15 @@ aloha-example(
         )
           a-button.a_btn.a_btn_primary(
             icon-left="Pencil"
+            text-screen-reader="_A_TABLE_ROW_EDIT_"
+            title="_A_TABLE_ROW_EDIT_"
+            :extra="{ number: row.number }"
           )
           a-button.a_btn.a_btn_secondary(
             icon-left="Trash"
+            text-screen-reader="_A_TABLE_ROW_DELETE_"
+            title="_A_TABLE_ROW_DELETE_"
+            :extra="{ number: row.number }"
           )
 
       template(
