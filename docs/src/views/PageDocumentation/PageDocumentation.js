@@ -9,6 +9,7 @@ import {
   ALink,
   APageTabTitle,
   ATranslation,
+  filterSearchHighlight,
   getTranslatedText,
 } from "aloha-vue";
 
@@ -30,10 +31,16 @@ export default {
     const query = ref("");
     const section = computed(() => sections.find(item => item.id === props.sectionId));
     const groups = computed(() => {
-      const search = query.value.trim().toLocaleLowerCase();
+      const searchModel = query.value.trim();
+      const search = searchModel.toLocaleLowerCase();
       return section.value.groups.map(group => ({
         ...group,
-        items: group.items.filter(item => `${ getTranslatedText({ placeholder: group.label }) } ${ getMenuSearchText(item) }`.toLocaleLowerCase().includes(search)),
+        items: group.items
+          .filter(item => `${ getTranslatedText({ placeholder: group.label }) } ${ getMenuSearchText(item) }`.toLocaleLowerCase().includes(search))
+          .map(item => ({
+            ...item,
+            labelHtml: filterSearchHighlight(getTranslatedText({ placeholder: item.label }) ?? item.label, { searchModel, isHtml: true }),
+          })),
       })).filter(group => group.items.length);
     });
     const count = computed(() => groups.value.reduce((total, group) => total + group.items.length, 0));

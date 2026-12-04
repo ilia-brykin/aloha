@@ -42,7 +42,7 @@ article.docs_overview
         )
           a-link.docs_catalog__link(
             :to="item.to"
-            :text="item.label"
+            :html="item.labelHtml"
           )
   a-translation.docs_catalog__empty(
     v-else
