@@ -27,21 +27,30 @@ export default function DragAndDropChildAPI(props, { emit }, {
     return `${ classOverString }_right`;
   });
 
+  // The target of the event is not always an element (e.g. a text node): then the element of the component.
+  const getElement = $event => {
+    return $event.target?.classList ? $event.target : root.value;
+  };
+
   const dragstart = $event => {
-    $event.target?.classList.add(CLASS_DRAG);
+    const ELEMENT = getElement($event);
+    ELEMENT?.classList?.add(CLASS_DRAG);
     if (inDropdown) {
-      const HEIGHT = $event.target?.offsetHeight || 30;
-      $event.target?.parentElement.style.setProperty("--a_table_draggable_li_height", `${ HEIGHT }px`);
+      const HEIGHT = ELEMENT?.offsetHeight || 30;
+      ELEMENT?.parentElement?.style.setProperty("--a_table_draggable_li_height", `${ HEIGHT }px`);
     }
-    $event.dataTransfer.effectAllowed = "move";
+    if ($event.dataTransfer) {
+      $event.dataTransfer.effectAllowed = "move";
+    }
     emit("dragstartParent", {
       columnIndex: columnIndex.value,
     });
   };
 
   const dragend = $event => {
-    $event.target?.classList.remove(classOver.value);
-    $event.target?.classList.remove(CLASS_DRAG);
+    const ELEMENT = getElement($event);
+    ELEMENT?.classList?.remove(classOver.value);
+    ELEMENT?.classList?.remove(CLASS_DRAG);
     emit("dragendParent");
   };
 

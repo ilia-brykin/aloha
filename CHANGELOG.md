@@ -32,6 +32,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Fixes
 
+- fix(ATable): drag and drop of the columns threw `Cannot read properties of undefined (reading 'remove')` in `dragend` if the target of the event was not an element (e.g. a text node). `dragstart` and `dragend` use the element of the column then.
 - fix(ATable): a missing slot `preview` (prop `preview` is set) no longer shows the key `_A_TABLE_PREVIEW_RIGHT_HAS_NOT_SLOT_` to the user. The preview is empty, the developer gets a hint in the console (only in development). The unused key `_A_TABLE_PREVIEW_HAS_NOT_SLOT_` is removed from the dictionaries. The skeleton in the preview on the right also has sensible defaults now.
 - fix(AFilters): Enter in a filter form with one text input reloaded the page in the view `right` (the native submit of the form was not handled). The form of `AFiltersRight` prevents it, in the dropdown of `AFiltersHorizontal` Enter starts the search.
 - fix(AColorPicker): a corrected HEX value was not saved by a mouse click on OK after a validation error (the blur of the field removed the error, the layout shifted and the click did not reach the button). The buttons OK, Clear and the format switch keep the focus in the field on mousedown.
