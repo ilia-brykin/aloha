@@ -40,7 +40,7 @@ export const TEXTS_DEFAULT = {
 const plugin = (type, name, defaultValue) => ({
   type,
   required: false,
-  default: () => getPropDefault("ANavbar", name, defaultValue),
+  default: () => getPropDefault({ componentName: "ANavbar", propName: name, defaultValue }),
 });
 
 export default {
@@ -60,7 +60,7 @@ export default {
     drawerPlacement: {
       type: String,
       required: false,
-      default: () => getPropDefault("ANavbar", "drawerPlacement", "left"),
+      default: () => getPropDefault({ componentName: "ANavbar", propName: "drawerPlacement", defaultValue: "left" }),
       validator: value => ["left", "right"].indexOf(value) !== -1,
     },
     extra: {
@@ -106,7 +106,7 @@ export default {
     overflow: {
       type: String,
       required: false,
-      default: () => getPropDefault("ANavbar", "overflow", "more"),
+      default: () => getPropDefault({ componentName: "ANavbar", propName: "overflow", defaultValue: "more" }),
       validator: value => ["more", "wrap", "scroll"].indexOf(value) !== -1,
     },
     texts: plugin(Object, "texts", {}),
@@ -114,7 +114,7 @@ export default {
     trigger: {
       type: String,
       required: false,
-      default: () => getPropDefault("ANavbar", "trigger", "click"),
+      default: () => getPropDefault({ componentName: "ANavbar", propName: "trigger", defaultValue: "click" }),
       validator: value => ["click", "hover"].indexOf(value) !== -1,
     },
   },

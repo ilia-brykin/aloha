@@ -22,7 +22,7 @@ export default {
     align: {
       type: String,
       required: false,
-      default: () => getPropDefault("ALoading", "align", "center"),
+      default: () => getPropDefault({ componentName: "ALoading", propName: "align", defaultValue: "center" }),
       validator: value => ["left", "center", "right"].indexOf(value) !== -1,
     },
     alwaysTranslate: {
@@ -32,7 +32,7 @@ export default {
     extra: {
       type: Object,
       required: false,
-      default: () => getPropDefault("ALoading", "extra"),
+      default: () => getPropDefault({ componentName: "ALoading", propName: "extra" }),
     },
     isLoading: {
       type: Boolean,
@@ -42,12 +42,12 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("ALoading", "skeleton", false),
+      default: () => getPropDefault({ componentName: "ALoading", propName: "skeleton", defaultValue: false }),
     },
     size: {
       type: [String, Number],
       required: false,
-      default: () => getPropDefault("ALoading", "size", 6),
+      default: () => getPropDefault({ componentName: "ALoading", propName: "size", defaultValue: 6 }),
       validator: size => ["1", "2", "3", "4", "5", "6", "7"].indexOf(`${ size }`) !== -1,
     },
     spinnerClass: {
@@ -58,27 +58,39 @@ export default {
     spinnerSafeHtml: {
       type: String,
       required: false,
-      default: () => getPropDefault("ALoading", "spinnerSafeHtml", getPropDefault("ASpinner", "safeHtml", "")),
+      default: () => getPropDefault({
+        componentName: "ALoading",
+        propName: "spinnerSafeHtml",
+        defaultValue: getPropDefault({ componentName: "ASpinner", propName: "safeHtml", defaultValue: "" }),
+      }),
     },
     spinnerTag: {
       type: String,
       required: false,
-      default: () => getPropDefault("ALoading", "spinnerTag", getPropDefault("ASpinner", "tag", "span")),
+      default: () => getPropDefault({
+        componentName: "ALoading",
+        propName: "spinnerTag",
+        defaultValue: getPropDefault({ componentName: "ASpinner", propName: "tag", defaultValue: "span" }),
+      }),
     },
     tag: {
       type: String,
       required: false,
-      default: () => getPropDefault("ALoading", "tag", "div"),
+      default: () => getPropDefault({ componentName: "ALoading", propName: "tag", defaultValue: "div" }),
     },
     text: {
       type: String,
       required: false,
-      default: () => getPropDefault("ALoading", "text", "_A_LOADING_LOADING_"),
+      default: () => getPropDefault({
+        componentName: "ALoading",
+        propName: "text",
+        defaultValue: "_A_LOADING_LOADING_",
+      }),
     },
     textAlign: {
       type: String,
       required: false,
-      default: () => getPropDefault("ALoading", "textAlign", "right"),
+      default: () => getPropDefault({ componentName: "ALoading", propName: "textAlign", defaultValue: "right" }),
       validator: value => ["left", "right"].indexOf(value) !== -1,
     },
   },

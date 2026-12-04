@@ -20,7 +20,7 @@ export default {
     animated: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ASkeleton", "animated", true),
+      default: () => getPropDefault({ componentName: "ASkeleton", propName: "animated", defaultValue: true }),
     },
     avatar: {
       type: Boolean,
@@ -44,22 +44,26 @@ export default {
     rows: {
       type: Number,
       required: false,
-      default: () => getPropDefault("ASkeleton", "rows", 3),
+      default: () => getPropDefault({ componentName: "ASkeleton", propName: "rows", defaultValue: 3 }),
     },
     tag: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASkeleton", "tag", "div"),
+      default: () => getPropDefault({ componentName: "ASkeleton", propName: "tag", defaultValue: "div" }),
     },
     text: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASkeleton", "text", "_A_SKELETON_LOADING_"),
+      default: () => getPropDefault({
+        componentName: "ASkeleton",
+        propName: "text",
+        defaultValue: "_A_SKELETON_LOADING_",
+      }),
     },
     throttle: {
       type: Number,
       required: false,
-      default: () => getPropDefault("ASkeleton", "throttle", 0),
+      default: () => getPropDefault({ componentName: "ASkeleton", propName: "throttle", defaultValue: 0 }),
     },
     title: {
       type: Boolean,

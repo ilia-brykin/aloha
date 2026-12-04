@@ -63,7 +63,11 @@ export default {
     closeButtonClass: {
       type: [String, Array, Object],
       required: false,
-      default: () => getPropDefault("AModalForm", "closeButtonClass", "a_btn a_btn_secondary"),
+      default: () => getPropDefault({
+        componentName: "AModalForm",
+        propName: "closeButtonClass",
+        defaultValue: "a_btn a_btn_secondary",
+      }),
     },
     closeButtonId: {
       type: String,
@@ -73,17 +77,25 @@ export default {
     closeButtonText: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalForm", "closeButtonText", "_A_MODAL_BTN_CANCEL_"),
+      default: () => getPropDefault({
+        componentName: "AModalForm",
+        propName: "closeButtonText",
+        defaultValue: "_A_MODAL_BTN_CANCEL_",
+      }),
     },
     closeButtonTextScreenReaderFooter: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalForm", "closeButtonTextScreenReaderFooter"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "closeButtonTextScreenReaderFooter" }),
     },
     closeButtonTextScreenReaderHeader: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalForm", "closeButtonTextScreenReaderHeader", "_A_MODAL_BTN_TEXT_SCREEN_READER_CLOSE_HEADER_"),
+      default: () => getPropDefault({
+        componentName: "AModalForm",
+        propName: "closeButtonTextScreenReaderHeader",
+        defaultValue: "_A_MODAL_BTN_TEXT_SCREEN_READER_CLOSE_HEADER_",
+      }),
     },
     dataForm: {
       type: Array,
@@ -118,7 +130,7 @@ export default {
     headerTag: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalForm", "headerTag", "h2"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "headerTag", defaultValue: "h2" }),
     },
     headerText: {
       type: String,
@@ -141,12 +153,16 @@ export default {
     idPrefix: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalForm", "idPrefix"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "idPrefix" }),
     },
     isCloseButtonHide: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalForm", "isCloseButtonHide", false),
+      default: () => getPropDefault({
+        componentName: "AModalForm",
+        propName: "isCloseButtonHide",
+        defaultValue: false,
+      }),
     },
     isConfirm: {
       type: Boolean,
@@ -155,17 +171,17 @@ export default {
     isDataFormHide: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalForm", "isDataFormHide", false),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "isDataFormHide", defaultValue: false }),
     },
     isDataFormRender: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalForm", "isDataFormRender", true),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "isDataFormRender", defaultValue: true }),
     },
     isFooterSticky: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalForm", "isFooterSticky", false),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "isFooterSticky", defaultValue: false }),
     },
     isModalHidden: {
       type: Boolean,
@@ -175,12 +191,12 @@ export default {
     isRequired: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalForm", "isRequired", false),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "isRequired", defaultValue: false }),
     },
     isSaveButtonHide: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalForm", "isSaveButtonHide", false),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "isSaveButtonHide", defaultValue: false }),
     },
     isLoadingContent: {
       type: Boolean,
@@ -193,12 +209,12 @@ export default {
     modalClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AModalForm", "modalClass"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "modalClass" }),
     },
     modalStyle: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AModalForm", "modalStyle"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "modalStyle" }),
     },
     modelValue: {
       type: Object,
@@ -213,7 +229,11 @@ export default {
     saveButtonClass: {
       type: [String, Array, Object],
       required: false,
-      default: () => getPropDefault("AModalForm", "saveButtonClass", "a_btn a_btn_primary"),
+      default: () => getPropDefault({
+        componentName: "AModalForm",
+        propName: "saveButtonClass",
+        defaultValue: "a_btn a_btn_primary",
+      }),
     },
     saveButtonId: {
       type: String,
@@ -223,32 +243,36 @@ export default {
     saveButtonText: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalForm", "saveButtonText", "_A_MODAL_BTN_SAVE_"),
+      default: () => getPropDefault({
+        componentName: "AModalForm",
+        propName: "saveButtonText",
+        defaultValue: "_A_MODAL_BTN_SAVE_",
+      }),
     },
     saveButtonTextScreenReader: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalForm", "saveButtonTextScreenReader"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "saveButtonTextScreenReader" }),
     },
     selectorClose: {
       type: [String, Array],
       required: false,
-      default: () => getPropDefault("AModalForm", "selectorClose"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "selectorClose" }),
     },
     selectorCloseIds: {
       type: [String, Array],
       required: false,
-      default: () => getPropDefault("AModalForm", "selectorCloseIds"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "selectorCloseIds" }),
     },
     size: {
       type: String,
       validator: value => ["small", "large", "xl", "xxl", "fullscreen"].indexOf(value) !== -1,
-      default: () => getPropDefault("AModalForm", "size"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "size" }),
     },
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("AModalForm", "skeleton", false),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "skeleton", defaultValue: false }),
     },
     stop: {
       type: Boolean,
@@ -257,7 +281,11 @@ export default {
     teleportSelector: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalForm", "teleportSelector", "body"),
+      default: () => getPropDefault({
+        componentName: "AModalForm",
+        propName: "teleportSelector",
+        defaultValue: "body",
+      }),
     },
     textErrorHeader: {
       type: String,
@@ -267,12 +295,12 @@ export default {
     textRequired: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalForm", "textRequired"),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "textRequired" }),
     },
     useEscape: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalForm", "useEscape", true),
+      default: () => getPropDefault({ componentName: "AModalForm", propName: "useEscape", defaultValue: true }),
     },
     useFlatErrors: {
       type: Boolean,

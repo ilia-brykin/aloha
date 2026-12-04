@@ -89,7 +89,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("AFilterCenter", "skeleton", false),
+      default: () => getPropDefault({ componentName: "AFilterCenter", propName: "skeleton", defaultValue: false }),
     },
   },
   setup(props) {

@@ -61,7 +61,11 @@ export default {
     closeButtonClass: {
       type: [String, Array, Object],
       required: false,
-      default: () => getPropDefault("AModalWizard", "closeButtonClass", "a_btn a_btn_secondary"),
+      default: () => getPropDefault({
+        componentName: "AModalWizard",
+        propName: "closeButtonClass",
+        defaultValue: "a_btn a_btn_secondary",
+      }),
     },
     closeButtonId: {
       type: String,
@@ -71,17 +75,25 @@ export default {
     closeButtonText: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalWizard", "closeButtonText", "_A_MODAL_BTN_CANCEL_"),
+      default: () => getPropDefault({
+        componentName: "AModalWizard",
+        propName: "closeButtonText",
+        defaultValue: "_A_MODAL_BTN_CANCEL_",
+      }),
     },
     closeButtonTextScreenReaderFooter: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalWizard", "closeButtonTextScreenReaderFooter"),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "closeButtonTextScreenReaderFooter" }),
     },
     closeButtonTextScreenReaderHeader: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalWizard", "closeButtonTextScreenReaderHeader", "_A_MODAL_BTN_TEXT_SCREEN_READER_CLOSE_HEADER_"),
+      default: () => getPropDefault({
+        componentName: "AModalWizard",
+        propName: "closeButtonTextScreenReaderHeader",
+        defaultValue: "_A_MODAL_BTN_TEXT_SCREEN_READER_CLOSE_HEADER_",
+      }),
     },
     disabled: {
       type: Boolean,
@@ -106,7 +118,7 @@ export default {
     headerTag: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalWizard", "headerTag", "h2"),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "headerTag", defaultValue: "h2" }),
     },
     headerText: {
       type: String,
@@ -120,23 +132,35 @@ export default {
     isCloseButtonHide: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalWizard", "isCloseButtonHide", false),
+      default: () => getPropDefault({
+        componentName: "AModalWizard",
+        propName: "isCloseButtonHide",
+        defaultValue: false,
+      }),
     },
     isFooterSticky: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalWizard", "isFooterSticky", false),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "isFooterSticky", defaultValue: false }),
     },
     // the save button only on the last step of the wizard
     isSaveButtonLastStepOnly: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalWizard", "isSaveButtonLastStepOnly", false),
+      default: () => getPropDefault({
+        componentName: "AModalWizard",
+        propName: "isSaveButtonLastStepOnly",
+        defaultValue: false,
+      }),
     },
     isSaveButtonHide: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalWizard", "isSaveButtonHide", false),
+      default: () => getPropDefault({
+        componentName: "AModalWizard",
+        propName: "isSaveButtonHide",
+        defaultValue: false,
+      }),
     },
     isLoadingContent: {
       type: Boolean,
@@ -149,12 +173,12 @@ export default {
     modalClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AModalWizard", "modalClass"),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "modalClass" }),
     },
     modalStyle: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AModalWizard", "modalStyle"),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "modalStyle" }),
     },
     save: {
       type: Function,
@@ -169,7 +193,11 @@ export default {
     saveButtonClass: {
       type: [String, Array, Object],
       required: false,
-      default: () => getPropDefault("AModalWizard", "saveButtonClass", "a_btn a_btn_primary"),
+      default: () => getPropDefault({
+        componentName: "AModalWizard",
+        propName: "saveButtonClass",
+        defaultValue: "a_btn a_btn_primary",
+      }),
     },
     saveButtonId: {
       type: String,
@@ -179,22 +207,26 @@ export default {
     saveButtonText: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalWizard", "saveButtonText", "_A_MODAL_BTN_SAVE_"),
+      default: () => getPropDefault({
+        componentName: "AModalWizard",
+        propName: "saveButtonText",
+        defaultValue: "_A_MODAL_BTN_SAVE_",
+      }),
     },
     saveButtonTextScreenReader: {
       type: String,
       required: false,
-      default: () => getPropDefault("AModalWizard", "saveButtonTextScreenReader"),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "saveButtonTextScreenReader" }),
     },
     selectorClose: {
       type: [String, Array],
       required: false,
-      default: () => getPropDefault("AModalWizard", "selectorClose"),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "selectorClose" }),
     },
     selectorCloseIds: {
       type: [String, Array],
       required: false,
-      default: () => getPropDefault("AModalWizard", "selectorCloseIds"),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "selectorCloseIds" }),
     },
     showCloseButtonHeader: {
       type: Boolean,
@@ -204,12 +236,12 @@ export default {
     size: {
       type: String,
       validator: value => ["small", "large", "xl", "xxl", "fullscreen"].indexOf(value) !== -1,
-      default: () => getPropDefault("AModalWizard", "size"),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "size" }),
     },
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("AModalWizard", "skeleton", false),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "skeleton", defaultValue: false }),
     },
     stop: {
       type: Boolean,
@@ -218,7 +250,7 @@ export default {
     useEscape: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AModalWizard", "useEscape", true),
+      default: () => getPropDefault({ componentName: "AModalWizard", propName: "useEscape", defaultValue: true }),
     },
     useFocusOnStart: {
       type: Boolean,

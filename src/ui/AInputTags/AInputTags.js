@@ -76,7 +76,7 @@ export const TEXTS_DEFAULT = {
 const plugin = (type, name, defaultValue) => ({
   type,
   required: false,
-  default: () => getPropDefault("AInputTags", name, defaultValue),
+  default: () => getPropDefault({ componentName: "AInputTags", propName: name, defaultValue }),
 });
 
 export default {
@@ -146,7 +146,7 @@ export default {
     filterMode: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputTags", "filterMode", "contains"),
+      default: () => getPropDefault({ componentName: "AInputTags", propName: "filterMode", defaultValue: "contains" }),
       validator: value => ["contains", "startsWith"].indexOf(value) !== -1,
     },
     hideHelpTextWithoutTranslation: {
@@ -357,7 +357,7 @@ export default {
     size: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputTags", "size", "medium"),
+      default: () => getPropDefault({ componentName: "AInputTags", propName: "size", defaultValue: "medium" }),
       validator: value => ["small", "medium", "large"].indexOf(value) !== -1,
     },
     // a class of every tag, or ({ tag, label, index }) => class

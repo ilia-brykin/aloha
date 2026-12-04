@@ -49,22 +49,38 @@ export default {
     filterCenterBtnCloseAllClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AFilters", "filterCenterBtnCloseAllClass", "a_btn a_btn_link a_btn_small"),
+      default: () => getPropDefault({
+        componentName: "AFilters",
+        propName: "filterCenterBtnCloseAllClass",
+        defaultValue: "a_btn a_btn_link a_btn_small",
+      }),
     },
     filterCenterBtnCloseClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AFilters", "filterCenterBtnCloseClass", "a_btn a_btn_secondary"),
+      default: () => getPropDefault({
+        componentName: "AFilters",
+        propName: "filterCenterBtnCloseClass",
+        defaultValue: "a_btn a_btn_secondary",
+      }),
     },
     filterCenterBtnGoToClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AFilters", "filterCenterBtnGoToClass", "a_btn a_btn_secondary"),
+      default: () => getPropDefault({
+        componentName: "AFilters",
+        propName: "filterCenterBtnGoToClass",
+        defaultValue: "a_btn a_btn_secondary",
+      }),
     },
     filterCenterBtnNotCloseClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AFilters", "filterCenterBtnNotCloseClass", "a_btn a_btn_secondary"),
+      default: () => getPropDefault({
+        componentName: "AFilters",
+        propName: "filterCenterBtnNotCloseClass",
+        defaultValue: "a_btn a_btn_secondary",
+      }),
     },
     filterMain: {
       type: Object,
@@ -92,7 +108,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("AFilters", "skeleton", false),
+      default: () => getPropDefault({ componentName: "AFilters", propName: "skeleton", defaultValue: false }),
     },
     showAddFilterButtonWhenEmpty: {
       type: Boolean,

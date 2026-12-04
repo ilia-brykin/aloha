@@ -68,7 +68,7 @@ export default {
     size: {
       type: String,
       required: false,
-      default: () => getPropDefault("MyDialog", "size", "medium"),
+      default: () => getPropDefault({ componentName: "MyDialog", propName: "size", defaultValue: "medium" }),
     },
   },
   computed: {

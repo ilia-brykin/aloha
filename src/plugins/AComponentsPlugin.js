@@ -34,11 +34,12 @@ function getParent(componentName) {
  * The default of the prop: the component, then its parents, then the default of the component.
  * An own key counts, so `undefined` can be set as default too.
  *
- * @param {string} componentName e.g. "AModalForm"
- * @param {string} propName e.g. "closeButtonClass"
- * @param {*} defaultValue the default of the component
+ * @param {Object} options
+ * @param {string} options.componentName e.g. "AModalForm"
+ * @param {string} options.propName e.g. "closeButtonClass"
+ * @param {*} options.defaultValue the default of the component
  */
-export function getPropDefault(componentName, propName, defaultValue) {
+export function getPropDefault({ componentName, propName, defaultValue }) {
   const VISITED = [];
   let name = componentName;
   while (name && VISITED.indexOf(name) === -1) {

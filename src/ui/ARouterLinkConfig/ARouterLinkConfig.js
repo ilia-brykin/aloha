@@ -37,7 +37,11 @@ export default {
     attributesFieldset: {
       type: Object,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "attributesFieldset", {}),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "attributesFieldset",
+        defaultValue: {},
+      }),
     },
     attributesRoute: {
       type: Object,
@@ -52,17 +56,25 @@ export default {
     classColumn: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "classColumn", "a_column a_column_12"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "classColumn",
+        defaultValue: "a_column a_column_12",
+      }),
     },
     classColumns: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "classColumns", "a_columns a_columns_count_12 a_columns_gap_y_1"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "classColumns",
+        defaultValue: "a_columns a_columns_count_12 a_columns_gap_y_1",
+      }),
     },
     classFieldset: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "classFieldset"),
+      default: () => getPropDefault({ componentName: "ARouterLinkConfig", propName: "classFieldset" }),
     },
     disabled: {
       type: Boolean,
@@ -76,12 +88,16 @@ export default {
     excludeRenderAttributes: {
       type: Array,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "excludeRenderAttributes", []),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "excludeRenderAttributes",
+        defaultValue: [],
+      }),
     },
     extra: {
       type: Object,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "extra"),
+      default: () => getPropDefault({ componentName: "ARouterLinkConfig", propName: "extra" }),
     },
     filterRoutes: {
       type: Function,
@@ -91,7 +107,7 @@ export default {
     hasBorder: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "hasBorder", true),
+      default: () => getPropDefault({ componentName: "ARouterLinkConfig", propName: "hasBorder", defaultValue: true }),
     },
     hideHelpTextWithoutTranslation: {
       type: Boolean,
@@ -106,22 +122,38 @@ export default {
     helpTextParam: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "helpTextParam", "_A_ROUTER_LINK_CONFIG_HELP_TEXT_PARAM_"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "helpTextParam",
+        defaultValue: "_A_ROUTER_LINK_CONFIG_HELP_TEXT_PARAM_",
+      }),
     },
     helpTextQuery: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "helpTextQuery", "_A_ROUTER_LINK_CONFIG_HELP_TEXT_QUERY_"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "helpTextQuery",
+        defaultValue: "_A_ROUTER_LINK_CONFIG_HELP_TEXT_QUERY_",
+      }),
     },
     helpTextRoute: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "helpTextRoute", "_A_ROUTER_LINK_CONFIG_HELP_TEXT_ROUTE_"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "helpTextRoute",
+        defaultValue: "_A_ROUTER_LINK_CONFIG_HELP_TEXT_ROUTE_",
+      }),
     },
     helpTextTarget: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "helpTextTarget", "_A_ROUTER_LINK_CONFIG_HELP_TEXT_TARGET_"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "helpTextTarget",
+        defaultValue: "_A_ROUTER_LINK_CONFIG_HELP_TEXT_TARGET_",
+      }),
     },
     htmlId: {
       type: String,
@@ -150,7 +182,11 @@ export default {
     keyIdRoute: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "keyIdRoute", "name"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "keyIdRoute",
+        defaultValue: "name",
+      }),
     },
     keyLabelCallbackRoute: {
       type: Function,
@@ -160,7 +196,11 @@ export default {
     keyLabelRoute: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "keyLabelRoute", "path"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "keyLabelRoute",
+        defaultValue: "path",
+      }),
     },
     label: {
       type: [String, Number],
@@ -170,7 +210,7 @@ export default {
     labelClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "labelClass"),
+      default: () => getPropDefault({ componentName: "ARouterLinkConfig", propName: "labelClass" }),
     },
     hideLabelDescriptionWithoutTranslation: {
       type: Boolean,
@@ -185,17 +225,29 @@ export default {
     labelParam: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "labelParam", "_A_ROUTER_LINK_CONFIG_LABEL_PARAM_"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "labelParam",
+        defaultValue: "_A_ROUTER_LINK_CONFIG_LABEL_PARAM_",
+      }),
     },
     labelQuery: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "labelQuery", "_A_ROUTER_LINK_CONFIG_LABEL_QUERY_"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "labelQuery",
+        defaultValue: "_A_ROUTER_LINK_CONFIG_LABEL_QUERY_",
+      }),
     },
     labelRoute: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "labelRoute", "_A_ROUTER_LINK_CONFIG_LABEL_ROUTE_"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "labelRoute",
+        defaultValue: "_A_ROUTER_LINK_CONFIG_LABEL_ROUTE_",
+      }),
     },
     labelScreenReader: {
       type: [String, Number],
@@ -205,7 +257,11 @@ export default {
     labelTarget: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "labelTarget", "_A_ROUTER_LINK_CONFIG_LABEL_TARGET_"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "labelTarget",
+        defaultValue: "_A_ROUTER_LINK_CONFIG_LABEL_TARGET_",
+      }),
     },
     modelUndefined: {
       type: [String, Number, Object, Array, Boolean],
@@ -229,27 +285,31 @@ export default {
     readonlyDefault: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "readonlyDefault", ""),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "readonlyDefault",
+        defaultValue: "",
+      }),
     },
     readonlyDefaultParam: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "readonlyDefaultParam"),
+      default: () => getPropDefault({ componentName: "ARouterLinkConfig", propName: "readonlyDefaultParam" }),
     },
     readonlyDefaultQuery: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "readonlyDefaultQuery"),
+      default: () => getPropDefault({ componentName: "ARouterLinkConfig", propName: "readonlyDefaultQuery" }),
     },
     readonlyDefaultRoute: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "readonlyDefaultRoute"),
+      default: () => getPropDefault({ componentName: "ARouterLinkConfig", propName: "readonlyDefaultRoute" }),
     },
     readonlyDefaultTarget: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "readonlyDefaultTarget"),
+      default: () => getPropDefault({ componentName: "ARouterLinkConfig", propName: "readonlyDefaultTarget" }),
     },
     required: {
       type: Boolean,
@@ -259,10 +319,14 @@ export default {
     routes: {
       type: Array,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "routes", getRoutesFromRouter({
-        routes: getComponentOption("ARouterLinkConfig", "routes"),
-        excludedPathRoutes: getComponentOption("ARouterLinkConfig", "excludedPathRoutes"),
-      })),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "routes",
+        defaultValue: getRoutesFromRouter({
+          routes: getComponentOption("ARouterLinkConfig", "routes"),
+          excludedPathRoutes: getComponentOption("ARouterLinkConfig", "excludedPathRoutes"),
+        }),
+      }),
     },
     slotName: {
       type: String,
@@ -272,30 +336,38 @@ export default {
     sortOrderRoute: {
       type: String,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "sortOrderRoute", "asc"),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "sortOrderRoute",
+        defaultValue: "asc",
+      }),
       validator: value => ["asc", "desc"].indexOf(value) !== -1,
     },
     targets: {
       type: Array,
       required: false,
-      default: () => getPropDefault("ARouterLinkConfig", "targets", [
-        {
-          id: "_blank",
-          label: "_A_TARGET_BLANK_",
-        },
-        {
-          id: "_self",
-          label: "_A_TARGET_SELF_",
-        },
-        {
-          id: "_parent",
-          label: "_A_TARGET_PARENT_",
-        },
-        {
-          id: "_top",
-          label: "_A_TARGET_TOP_",
-        },
-      ]),
+      default: () => getPropDefault({
+        componentName: "ARouterLinkConfig",
+        propName: "targets",
+        defaultValue: [
+          {
+            id: "_blank",
+            label: "_A_TARGET_BLANK_",
+          },
+          {
+            id: "_self",
+            label: "_A_TARGET_SELF_",
+          },
+          {
+            id: "_parent",
+            label: "_A_TARGET_PARENT_",
+          },
+          {
+            id: "_top",
+            label: "_A_TARGET_TOP_",
+          },
+        ],
+      }),
     },
     type: {
       type: String,

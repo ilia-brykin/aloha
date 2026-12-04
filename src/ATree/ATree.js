@@ -168,7 +168,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("ATree", "skeleton", false),
+      default: () => getPropDefault({ componentName: "ATree", propName: "skeleton", defaultValue: false }),
     },
     selected: {
       type: [String, Number],

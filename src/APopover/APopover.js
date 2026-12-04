@@ -38,7 +38,7 @@ import {
 const plugin = (type, name, defaultValue) => ({
   type,
   required: false,
-  default: () => getPropDefault("APopover", name, defaultValue),
+  default: () => getPropDefault({ componentName: "APopover", propName: name, defaultValue }),
 });
 
 export default {
@@ -95,7 +95,7 @@ export default {
     focusOnOpen: {
       type: String,
       required: false,
-      default: () => getPropDefault("APopover", "focusOnOpen", "first"),
+      default: () => getPropDefault({ componentName: "APopover", propName: "focusOnOpen", defaultValue: "first" }),
       validator: value => ["first", "popover", "none"].indexOf(value) !== -1,
     },
     hasArrow: plugin(Boolean, "hasArrow", true),
@@ -125,7 +125,7 @@ export default {
     placement: {
       type: String,
       required: false,
-      default: () => getPropDefault("APopover", "placement", "bottom"),
+      default: () => getPropDefault({ componentName: "APopover", propName: "placement", defaultValue: "bottom" }),
       validator: value => placements.indexOf(value) !== -1,
     },
     popoverAttributes: {
@@ -146,7 +146,7 @@ export default {
     trigger: {
       type: String,
       required: false,
-      default: () => getPropDefault("APopover", "trigger", "click"),
+      default: () => getPropDefault({ componentName: "APopover", propName: "trigger", defaultValue: "click" }),
       validator: value => ["click", "hover"].indexOf(value) !== -1,
     },
     useEscape: plugin(Boolean, "useEscape", true),

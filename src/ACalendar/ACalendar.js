@@ -73,7 +73,11 @@ export default {
     firstDayOfWeek: {
       type: Number,
       required: false,
-      default: () => getPropDefault("ACalendar", "firstDayOfWeek", getPropDefault("ADatepicker", "firstDayOfWeek", 1)),
+      default: () => getPropDefault({
+        componentName: "ACalendar",
+        propName: "firstDayOfWeek",
+        defaultValue: getPropDefault({ componentName: "ADatepicker", propName: "firstDayOfWeek", defaultValue: 1 }),
+      }),
       validator: value => value >= 0 && value <= 6,
     },
     hourEnd: {
@@ -197,7 +201,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("ACalendar", "skeleton", false),
+      default: () => getPropDefault({ componentName: "ACalendar", propName: "skeleton", defaultValue: false }),
     },
     timeStep: {
       type: Number,

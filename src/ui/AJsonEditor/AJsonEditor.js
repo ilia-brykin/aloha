@@ -68,7 +68,11 @@ const any = (type, defaultValue = undefined) => ({ type, required: false, defaul
 const plugin = (type, name, defaultValue) => ({
   type,
   required: false,
-  default: () => getPropDefault("AJsonEditor", name, typeof defaultValue === "function" ? defaultValue() : defaultValue),
+  default: () => getPropDefault({
+    componentName: "AJsonEditor",
+    propName: name,
+    defaultValue: typeof defaultValue === "function" ? defaultValue() : defaultValue,
+  }),
 });
 
 export default {

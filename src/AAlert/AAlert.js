@@ -25,12 +25,12 @@ export default {
     alertClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AAlert", "alertClass"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "alertClass" }),
     },
     alertContentClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AAlert", "alertContentClass"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "alertContentClass" }),
     },
     alwaysTranslate: {
       type: Boolean,
@@ -39,7 +39,7 @@ export default {
     announce: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAlert", "announce", "alert"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "announce", defaultValue: "alert" }),
       validator: value => ["alert", "alert-changes", "status", "status-changes", "none"].includes(value),
     },
     ariaAtomic: {
@@ -50,22 +50,22 @@ export default {
     btnCloseAttributes: {
       type: Object,
       required: false,
-      default: () => getPropDefault("AAlert", "btnCloseAttributes", {}),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "btnCloseAttributes", defaultValue: {} }),
     },
     btnCloseIcon: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAlert", "btnCloseIcon", Close),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "btnCloseIcon", defaultValue: Close }),
     },
     closable: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AAlert", "closable", false),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "closable", defaultValue: false }),
     },
     extra: {
       type: Object,
       required: false,
-      default: () => getPropDefault("AAlert", "extra"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "extra" }),
     },
     hideWithoutTranslation: {
       type: Boolean,
@@ -75,27 +75,27 @@ export default {
     html: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAlert", "html"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "html" }),
     },
     icon: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAlert", "icon"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "icon" }),
     },
     iconClass: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAlert", "iconClass"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "iconClass" }),
     },
     isVisible: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AAlert", "isVisible", false),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "isVisible", defaultValue: false }),
     },
     removeAlertOnClose: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AAlert", "removeAlertOnClose", false),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "removeAlertOnClose", defaultValue: false }),
     },
     role: {
       type: String,
@@ -105,27 +105,31 @@ export default {
     safeHtml: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAlert", "safeHtml"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "safeHtml" }),
     },
     showIcon: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AAlert", "showIcon", false),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "showIcon", defaultValue: false }),
     },
     text: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAlert", "text"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "text" }),
     },
     textClose: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAlert", "textClose", "_A_ALERT_CLOSE_"),
+      default: () => getPropDefault({
+        componentName: "AAlert",
+        propName: "textClose",
+        defaultValue: "_A_ALERT_CLOSE_",
+      }),
     },
     type: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAlert", "type", "danger"),
+      default: () => getPropDefault({ componentName: "AAlert", propName: "type", defaultValue: "danger" }),
     },
   },
   emits: [

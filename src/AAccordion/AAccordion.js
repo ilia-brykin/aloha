@@ -183,7 +183,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("AAccordion", "skeleton", false),
+      default: () => getPropDefault({ componentName: "AAccordion", propName: "skeleton", defaultValue: false }),
     },
     stop: {
       type: Boolean,

@@ -132,7 +132,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("ATabs", "skeleton", false),
+      default: () => getPropDefault({ componentName: "ATabs", propName: "skeleton", defaultValue: false }),
     },
     titlePlacement: {
       type: String,

@@ -37,7 +37,7 @@ export default {
     hasProgress: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ANotification", "hasProgress", false),
+      default: () => getPropDefault({ componentName: "ANotification", propName: "hasProgress", defaultValue: false }),
     },
 
     /*
@@ -52,25 +52,29 @@ export default {
     max: {
       type: Number,
       required: false,
-      default: () => getPropDefault("ANotification", "max"),
+      default: () => getPropDefault({ componentName: "ANotification", propName: "max" }),
     },
     placement: {
       type: String,
       required: false,
       validator: value => PLACEMENTS.indexOf(value) !== -1,
-      default: () => getPropDefault("ANotification", "placement", "top-center"),
+      default: () => getPropDefault({
+        componentName: "ANotification",
+        propName: "placement",
+        defaultValue: "top-center",
+      }),
     },
     size: {
       type: String,
       required: false,
       validator: value => SIZES.indexOf(value) !== -1,
-      default: () => getPropDefault("ANotification", "size"),
+      default: () => getPropDefault({ componentName: "ANotification", propName: "size" }),
     },
     // a number is in px
     width: {
       type: [Number, String],
       required: false,
-      default: () => getPropDefault("ANotification", "width"),
+      default: () => getPropDefault({ componentName: "ANotification", propName: "width" }),
     },
   },
   setup(props) {

@@ -22,7 +22,11 @@ export default {
     actionsClasses: {
       type: Array,
       required: false,
-      default: () => getPropDefault("AGroupButtonDropdown", "actionsClasses", ["a_btn a_btn_primary", "a_btn a_btn_secondary"]),
+      default: () => getPropDefault({
+        componentName: "AGroupButtonDropdown",
+        propName: "actionsClasses",
+        defaultValue: ["a_btn a_btn_primary", "a_btn a_btn_secondary"],
+      }),
     },
     actionsIds: {
       type: Array,
@@ -41,29 +45,49 @@ export default {
     dropdownAttributes: {
       type: Object,
       required: false,
-      default: () => getPropDefault("AGroupButtonDropdown", "dropdownAttributes", {}),
+      default: () => getPropDefault({
+        componentName: "AGroupButtonDropdown",
+        propName: "dropdownAttributes",
+        defaultValue: {},
+      }),
     },
     hasDividerBeforeDropdown: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AGroupButtonDropdown", "hasDividerBeforeDropdown", true),
+      default: () => getPropDefault({
+        componentName: "AGroupButtonDropdown",
+        propName: "hasDividerBeforeDropdown",
+        defaultValue: true,
+      }),
     },
     indexFirstDropdownAction: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AGroupButtonDropdown", "indexFirstDropdownAction", 1),
+      default: () => getPropDefault({
+        componentName: "AGroupButtonDropdown",
+        propName: "indexFirstDropdownAction",
+        defaultValue: 1,
+      }),
       validator: value => value >= -1,
     },
     indexFirstDropdownActionMobile: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AGroupButtonDropdown", "indexFirstDropdownActionMobile", 0),
+      default: () => getPropDefault({
+        componentName: "AGroupButtonDropdown",
+        propName: "indexFirstDropdownActionMobile",
+        defaultValue: 0,
+      }),
       validator: value => value >= -1,
     },
     minDropdownActions: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AGroupButtonDropdown", "minDropdownActions", 2),
+      default: () => getPropDefault({
+        componentName: "AGroupButtonDropdown",
+        propName: "minDropdownActions",
+        defaultValue: 2,
+      }),
     },
     innerFlagHasActions: {
       type: Boolean,

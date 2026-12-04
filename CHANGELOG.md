@@ -13,6 +13,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Breaking
 
+- refactor(plugins)!: `getPropDefault` takes one object: `getPropDefault({ componentName, propName, defaultValue })` instead of three arguments. Own components that call it must change the call, e.g. `getPropDefault({ componentName: "MyDialog", propName: "size", defaultValue: "medium" })`.
 - build: **smaller bundle for your project.** The ES build is one file per source module and `package.json` has `"sideEffects": false`, so your bundler (Vite, webpack) takes only what you import: `import { AButton, AHttpAPI } from "aloha-vue"` works as before, but a project with only `AButton` gets about 44 KB instead of about 250 KB (gzip). `lodash-es`, `axios`, `dompurify` and `@floating-ui/vue` are no longer inside the bundle, they are normal dependencies of your project (one copy, no duplicates). The UMD build (`dist/aloha-vue.umd.js`) stays self-contained.
 - perf: **axios is loaded at the first request** (`AHttpAPI`, `AHttpPlugin`, and so `ASelect` with `url`, `ACombobox`, `AInputTags`), not when the library is imported. The `client` in `errorCallbacks` is the axios instance as before (it exists after the first request). `axiosCreateOptions` works as before.
 - refactor: the components import each other directly, not over `index.js` (no circular imports through the barrel). `AUiComponents` and `AUiContainerComponents` return the components when they are read.

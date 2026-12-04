@@ -39,7 +39,7 @@ export default {
     color: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAvatar", "color", "auto"),
+      default: () => getPropDefault({ componentName: "AAvatar", propName: "color", defaultValue: "auto" }),
       validator: value => AVATAR_COLORS_ALL.indexOf(value) !== -1,
     },
     decorative: {
@@ -59,7 +59,7 @@ export default {
     initialsLimit: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AAvatar", "initialsLimit", 2),
+      default: () => getPropDefault({ componentName: "AAvatar", propName: "initialsLimit", defaultValue: 2 }),
     },
     name: {
       type: String,
@@ -97,7 +97,7 @@ export default {
     tag: {
       type: String,
       required: false,
-      default: () => getPropDefault("AAvatar", "tag", "span"),
+      default: () => getPropDefault({ componentName: "AAvatar", propName: "tag", defaultValue: "span" }),
     },
   },
   emits: [

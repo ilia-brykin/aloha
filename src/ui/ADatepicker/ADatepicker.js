@@ -61,28 +61,28 @@ export default {
     },
     appendToBody: {
       type: Boolean,
-      default: () => getPropDefault("ADatepicker", "appendToBody", false),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "appendToBody", defaultValue: false }),
     },
     class: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("ADatepicker", "class"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "class" }),
     },
     clearable: {
       type: Boolean,
-      default: () => getPropDefault("ADatepicker", "clearable", true),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "clearable", defaultValue: true }),
     },
     confirm: {
       type: Boolean,
-      default: () => getPropDefault("ADatepicker", "confirm", false),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "confirm", defaultValue: false }),
     },
     confirmText: {
       type: String,
-      default: () => getPropDefault("ADatepicker", "confirmText", "OK"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "confirmText", defaultValue: "OK" }),
     },
     dateFormat: {
       type: String, // format the time header and date tooltip
-      default: () => getPropDefault("ADatepicker", "dateFormat"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "dateFormat" }),
     },
     disabled: {
       type: Boolean,
@@ -96,7 +96,7 @@ export default {
     },
     editable: {
       type: Boolean,
-      default: () => getPropDefault("ADatepicker", "editable", true),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "editable", defaultValue: true }),
     },
     errorIcon: {
       type: [String, Object],
@@ -111,39 +111,43 @@ export default {
     firstDayOfWeek: {
       type: Number,
       required: false,
-      default: () => getPropDefault("ADatepicker", "firstDayOfWeek", 1),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "firstDayOfWeek", defaultValue: 1 }),
       validator: val => val >= 1 && val <= 7,
     },
     focusStartDate: {
       type: Boolean,
-      default: () => getPropDefault("ADatepicker", "focusStartDate", false),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "focusStartDate", defaultValue: false }),
     },
     format: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("ADatepicker", "format"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "format" }),
     },
     formatSave: {
       type: String,
       required: false,
-      default: () => getPropDefault("ADatepicker", "formatSave"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "formatSave" }),
     },
     iconDay: {
       type: [Number, String],
-      default: () => getPropDefault("ADatepicker", "iconDay"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "iconDay" }),
     },
     inputAttr: {
       type: Object,
       required: false,
-      default: () => getPropDefault("ADatepicker", "inputAttr", {}),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "inputAttr", defaultValue: {} }),
     },
     inputClass: {
       type: [String, Number, Boolean, Array, Object, Date, Function, Symbol],
-      default: () => getPropDefault("ADatepicker", "inputClass", "a_datepicker__input"),
+      default: () => getPropDefault({
+        componentName: "ADatepicker",
+        propName: "inputClass",
+        defaultValue: "a_datepicker__input",
+      }),
     },
     inputName: {
       type: String,
-      default: () => getPropDefault("ADatepicker", "inputName", "date"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "inputName", defaultValue: "date" }),
     },
     isLabelFloat: {
       type: Boolean,
@@ -164,23 +168,27 @@ export default {
     maxDate: {
       type: [String, Date],
       required: false,
-      default: () => getPropDefault("ADatepicker", "maxDate"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "maxDate" }),
     },
     minDate: {
       type: [String, Date],
       required: false,
-      default: () => getPropDefault("ADatepicker", "minDate"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "minDate" }),
     },
     minuteStep: {
       type: Number,
       required: false,
-      default: () => getPropDefault("ADatepicker", "minuteStep", 0),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "minuteStep", defaultValue: 0 }),
       validator: val => val >= 0 && val <= 60,
     },
     timePrecision: {
       type: String,
       required: false,
-      default: () => getPropDefault("ADatepicker", "timePrecision", "minute"),
+      default: () => getPropDefault({
+        componentName: "ADatepicker",
+        propName: "timePrecision",
+        defaultValue: "minute",
+      }),
       validator: value => ["hour", "minute", "second"].indexOf(value) !== -1,
     },
     modelValue: {
@@ -189,46 +197,58 @@ export default {
     },
     placeholder: {
       type: String,
-      default: () => getPropDefault("ADatepicker", "placeholder"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "placeholder" }),
     },
     placeholdersDefault: {
       type: Object,
       required: false,
-      default: () => getPropDefault("ADatepicker", "placeholdersDefault", {
-        date: "_A_DATEPICKER_PLACEHOLDER_DATE_",
-        dateRange: "_A_DATEPICKER_PLACEHOLDER_DATE_RANGE_",
-        timeHour: "_A_DATEPICKER_PLACEHOLDER_TIME_HOUR_",
-        timeMinute: "_A_DATEPICKER_PLACEHOLDER_TIME_MINUTE_",
-        timeSecond: "_A_DATEPICKER_PLACEHOLDER_TIME_SECOND_",
-        datetimeHour: "_A_DATEPICKER_PLACEHOLDER_DATETIME_HOUR_",
-        datetimeMinute: "_A_DATEPICKER_PLACEHOLDER_DATETIME_MINUTE_",
-        datetimeSecond: "_A_DATEPICKER_PLACEHOLDER_DATETIME_SECOND_",
+      default: () => getPropDefault({
+        componentName: "ADatepicker",
+        propName: "placeholdersDefault",
+        defaultValue: {
+          date: "_A_DATEPICKER_PLACEHOLDER_DATE_",
+          dateRange: "_A_DATEPICKER_PLACEHOLDER_DATE_RANGE_",
+          timeHour: "_A_DATEPICKER_PLACEHOLDER_TIME_HOUR_",
+          timeMinute: "_A_DATEPICKER_PLACEHOLDER_TIME_MINUTE_",
+          timeSecond: "_A_DATEPICKER_PLACEHOLDER_TIME_SECOND_",
+          datetimeHour: "_A_DATEPICKER_PLACEHOLDER_DATETIME_HOUR_",
+          datetimeMinute: "_A_DATEPICKER_PLACEHOLDER_DATETIME_MINUTE_",
+          datetimeSecond: "_A_DATEPICKER_PLACEHOLDER_DATETIME_SECOND_",
+        },
       }),
     },
     // the popup closes when the button / the field is scrolled out of the view
     isCloseByButtonInvisibleInViewport: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ADatepicker", "isCloseByButtonInvisibleInViewport", true),
+      default: () => getPropDefault({
+        componentName: "ADatepicker",
+        propName: "isCloseByButtonInvisibleInViewport",
+        defaultValue: true,
+      }),
     },
     placement: {
       type: String,
       required: false,
-      default: () => getPropDefault("ADatepicker", "placement", "bottom-start"),
+      default: () => getPropDefault({
+        componentName: "ADatepicker",
+        propName: "placement",
+        defaultValue: "bottom-start",
+      }),
       validator: placement => APlacements.indexOf(placement) !== -1,
     },
     popupStyle: {
       type: Object,
       required: false,
-      default: () => getPropDefault("ADatepicker", "popupStyle", {}),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "popupStyle", defaultValue: {} }),
     },
     range: {
       type: Boolean,
-      default: () => getPropDefault("ADatepicker", "range", false),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "range", defaultValue: false }),
     },
     rangeSeparator: {
       type: String,
-      default: () => getPropDefault("ADatepicker", "rangeSeparator", "~"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "rangeSeparator", defaultValue: "~" }),
     },
     readonly: {
       type: Boolean,
@@ -242,31 +262,35 @@ export default {
     readonlyDefault: {
       type: String,
       required: false,
-      default: () => getPropDefault("ADatepicker", "readonlyDefault", ""),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "readonlyDefault", defaultValue: "" }),
     },
     shortcuts: {
       type: [Boolean, Array],
-      default: () => getPropDefault("ADatepicker", "shortcuts", true),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "shortcuts", defaultValue: true }),
     },
     startDate: {
       type: [String, Date],
       required: false,
-      default: () => getPropDefault("ADatepicker", "startDate"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "startDate" }),
     },
     type: {
       type: String,
-      default: () => getPropDefault("ADatepicker", "type", "date"), // ["date", "datetime"] zendy added "month", "year", mxie added "time"
+      default: () => getPropDefault({
+        componentName: "ADatepicker",
+        propName: "type",
+        defaultValue: "date",
+      }), // ["date", "datetime"] zendy added "month", "year", mxie added "time"
       validator: value => ["date", "datetime", "month", "year", "time"].indexOf(value) !== -1,
     },
     valueType: {
-      default: () => getPropDefault("ADatepicker", "valueType", "format"),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "valueType", defaultValue: "format" }),
       validator: function(value) {
         return ["timestamp", "format", "date"].indexOf(value) !== -1 || isPlainObject(value);
       },
     },
     width: {
       type: [String, Number],
-      default: () => getPropDefault("ADatepicker", "width", null),
+      default: () => getPropDefault({ componentName: "ADatepicker", propName: "width", defaultValue: null }),
     },
   },
   emits: [

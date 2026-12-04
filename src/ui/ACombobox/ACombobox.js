@@ -37,7 +37,7 @@ import {
 const plugin = (type, name, defaultValue) => ({
   type,
   required: false,
-  default: () => getPropDefault("ACombobox", name, defaultValue),
+  default: () => getPropDefault({ componentName: "ACombobox", propName: name, defaultValue }),
 });
 
 // the texts of the screen reader, every key falls back to its default
@@ -103,7 +103,7 @@ export default {
     filterMode: {
       type: String,
       required: false,
-      default: () => getPropDefault("ACombobox", "filterMode", "contains"),
+      default: () => getPropDefault({ componentName: "ACombobox", propName: "filterMode", defaultValue: "contains" }),
       validator: value => ["contains", "startsWith"].indexOf(value) !== -1,
     },
     hideHelpTextWithoutTranslation: {

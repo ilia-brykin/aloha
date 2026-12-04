@@ -63,52 +63,92 @@ export default {
     attributesBtnDeselectAll: {
       type: Object,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "attributesBtnDeselectAll", {}),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "attributesBtnDeselectAll",
+        defaultValue: {},
+      }),
     },
     attributesBtnSelectAll: {
       type: Object,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "attributesBtnSelectAll", {}),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "attributesBtnSelectAll",
+        defaultValue: {},
+      }),
     },
     attributesFieldset: {
       type: Object,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "attributesFieldset", {}),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "attributesFieldset",
+        defaultValue: {},
+      }),
     },
     btnDeleteClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "btnDeleteClass", "a_btn a_btn_primary"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "btnDeleteClass",
+        defaultValue: "a_btn a_btn_primary",
+      }),
     },
     btnDeleteIcon: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "btnDeleteIcon", Trash),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "btnDeleteIcon",
+        defaultValue: Trash,
+      }),
     },
     btnDownClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "btnDownClass", "a_btn a_btn_outline_secondary"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "btnDownClass",
+        defaultValue: "a_btn a_btn_outline_secondary",
+      }),
     },
     btnDownIcon: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "btnDownIcon", ChevronDown),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "btnDownIcon",
+        defaultValue: ChevronDown,
+      }),
     },
     btnGroupClass: {
       type: [String, Object, Array],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "btnGroupClass", "a_btn_group"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "btnGroupClass",
+        defaultValue: "a_btn_group",
+      }),
     },
     btnUpClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "btnUpClass", "a_btn a_btn_outline_secondary"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "btnUpClass",
+        defaultValue: "a_btn a_btn_outline_secondary",
+      }),
     },
     btnUpIcon: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "btnUpIcon", ChevronUp),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "btnUpIcon",
+        defaultValue: ChevronUp,
+      }),
     },
     change: {
       type: Function,
@@ -118,7 +158,7 @@ export default {
     classFieldset: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "classFieldset"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "classFieldset" }),
     },
     data: {
       type: Array,
@@ -167,7 +207,11 @@ export default {
     hasBorder: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "hasBorder", true),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "hasBorder",
+        defaultValue: true,
+      }),
     },
     hideHelpTextWithoutTranslation: {
       type: Boolean,
@@ -201,7 +245,11 @@ export default {
     isDeselectAll: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "isDeselectAll", false),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "isDeselectAll",
+        defaultValue: false,
+      }),
     },
     isHide: {
       type: Boolean,
@@ -215,12 +263,16 @@ export default {
     isSelectAll: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "isSelectAll", false),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "isSelectAll",
+        defaultValue: false,
+      }),
     },
     keyDisabled: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "keyDisabled"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "keyDisabled" }),
     },
     keyDisabledCallback: {
       type: Function,
@@ -230,7 +282,7 @@ export default {
     keyGroup: {
       type: [String, Number, Array],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "keyGroup"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "keyGroup" }),
     },
     keyGroupLabelCallback: {
       type: Function,
@@ -240,12 +292,16 @@ export default {
     keyId: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "keyId", "value"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "keyId", defaultValue: "value" }),
     },
     keyLabel: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "keyLabel", "label"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "keyLabel",
+        defaultValue: "label",
+      }),
     },
     keyLabelCallback: {
       type: Function,
@@ -259,7 +315,7 @@ export default {
     },
     labelClass: {
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "labelClass"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "labelClass" }),
     },
     hideLabelDescriptionWithoutTranslation: {
       type: Boolean,
@@ -284,7 +340,11 @@ export default {
     listItemClass: {
       type: [String, Object, Array],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "listItemClass", "a_list_group__item"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "listItemClass",
+        defaultValue: "a_list_group__item",
+      }),
     },
     loading: {
       type: Boolean,
@@ -318,7 +378,11 @@ export default {
     readonlyDefault: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "readonlyDefault", ""),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "readonlyDefault",
+        defaultValue: "",
+      }),
     },
     required: {
       type: Boolean,
@@ -328,93 +392,145 @@ export default {
     search: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "search", false),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "search", defaultValue: false }),
     },
     searchApi: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "searchApi", false),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "searchApi",
+        defaultValue: false,
+      }),
     },
     searchApiKey: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "searchApiKey"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "searchApiKey" }),
     },
     searchInGroup: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "searchInGroup", false),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "searchInGroup",
+        defaultValue: false,
+      }),
     },
     searchOutside: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "searchOutside", false),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "searchOutside",
+        defaultValue: false,
+      }),
     },
     searchTextInHtml: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "searchTextInHtml", false),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "searchTextInHtml",
+        defaultValue: false,
+      }),
     },
     searchTimeout: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "searchTimeout", 0),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "searchTimeout",
+        defaultValue: 0,
+      }),
     },
     selectButtonClass: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectButtonClass"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "selectButtonClass" }),
     },
     selectButtonClassDefault: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectButtonClassDefault", "a_form_control a_select_toggle"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectButtonClassDefault",
+        defaultValue: "a_form_control a_select_toggle",
+      }),
     },
     selectCaretIcon: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectCaretIcon", ChevronDown),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectCaretIcon",
+        defaultValue: ChevronDown,
+      }),
     },
     selectHasCaret: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectHasCaret", true),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectHasCaret",
+        defaultValue: true,
+      }),
     },
     selectInBody: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectInBody", true),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectInBody",
+        defaultValue: true,
+      }),
     },
     selectIsCloseByClick: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectIsCloseByClick", false),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectIsCloseByClick",
+        defaultValue: false,
+      }),
     },
     selectIsLabelFloat: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectIsLabelFloat", true),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectIsLabelFloat",
+        defaultValue: true,
+      }),
     },
     selectLabelPosition: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectLabelPosition"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "selectLabelPosition" }),
       validator: value => ["float", "inset", "top"].indexOf(value) !== -1,
     },
     selectIsSelectionCloseable: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectIsSelectionCloseable", true),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectIsSelectionCloseable",
+        defaultValue: true,
+      }),
     },
     selectLabel: {
       type: [String, Number],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectLabel", "_A_MULTISELECT_ORDERED_LABEL_SELECT_"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectLabel",
+        defaultValue: "_A_MULTISELECT_ORDERED_LABEL_SELECT_",
+      }),
     },
     selectLabelClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectLabelClass"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "selectLabelClass" }),
     },
     selectLabelScreenReader: {
       type: String,
@@ -424,12 +540,16 @@ export default {
     selectMenuClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectMenuClass"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "selectMenuClass" }),
     },
     selectMenuWidthType: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectMenuWidthType", "as_button"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectMenuWidthType",
+        defaultValue: "as_button",
+      }),
       validator: value => ["as_button", "by_content"].indexOf(value) !== -1,
     },
     selectPlaceholder: {
@@ -440,47 +560,75 @@ export default {
     selectPlacement: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectPlacement", "bottom-end"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectPlacement",
+        defaultValue: "bottom-end",
+      }),
       validator: placement => APlacements.indexOf(placement) !== -1,
     },
     selectPopperContainerId: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "selectPopperContainerId", "a_select_container"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "selectPopperContainerId",
+        defaultValue: "a_select_container",
+      }),
     },
     slotName: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "slotName"),
+      default: () => getPropDefault({ componentName: "AMultiselectOrdered", propName: "slotName" }),
     },
     sortOrder: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "sortOrder", "asc"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "sortOrder",
+        defaultValue: "asc",
+      }),
       validator: value => ["asc", "desc"].indexOf(value) !== -1,
     },
     sortOrderGroup: {
       type: String,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "sortOrderGroup", "asc"),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "sortOrderGroup",
+        defaultValue: "asc",
+      }),
       validator: value => ["asc", "desc"].indexOf(value) !== -1,
     },
     texts: {
       type: Object,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "texts", {
-        ...AMultiselectOrderedTexts,
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "texts",
+        defaultValue: {
+          ...AMultiselectOrderedTexts,
+        },
       }),
     },
     translateData: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "translateData", false),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "translateData",
+        defaultValue: false,
+      }),
     },
     translateGroup: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AMultiselectOrdered", "translateGroup", false),
+      default: () => getPropDefault({
+        componentName: "AMultiselectOrdered",
+        propName: "translateGroup",
+        defaultValue: false,
+      }),
     },
     url: {
       type: String,

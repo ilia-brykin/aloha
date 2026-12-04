@@ -357,7 +357,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("ACheckbox", "skeleton", false),
+      default: () => getPropDefault({ componentName: "ACheckbox", propName: "skeleton", defaultValue: false }),
     },
     slotAppendName: {
       type: String,

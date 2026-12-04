@@ -79,7 +79,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("ATablePreviewRight", "skeleton", false),
+      default: () => getPropDefault({ componentName: "ATablePreviewRight", propName: "skeleton", defaultValue: false }),
     },
     usePagination: {
       type: Boolean,

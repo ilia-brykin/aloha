@@ -1,8 +1,12 @@
-// Generates src/global/propsMeta.json for the props tables of the docs:
-// per component and prop (kebab-case): plugin (default over AComponentsPlugin) and values (allowed values).
+/*
+ * Generates src/global/propsMeta.json for the props tables of the docs:
+ * per component and prop (kebab-case): plugin (default over AComponentsPlugin) and values (allowed values).
+ */
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
+import {
+  fileURLToPath,
+} from "url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SRC = path.join(ROOT, "src");
@@ -14,7 +18,9 @@ function walk(dir, files = []) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, f.name);
     if (f.isDirectory()) {
-      if (f.name === "node_modules" || f.name === "__tests__") continue;
+      if (f.name === "node_modules" || f.name === "__tests__") {
+        continue;
+      }
       walk(p, files);
     } else if (f.name.endsWith(".js")) {
       files.push(p);
@@ -67,10 +73,10 @@ function getValues(block) {
 const meta = {};
 const files = walk(SRC);
 
-// plugin defaults: getPropDefault("Component", "prop", ...)
+// plugin defaults: getPropDefault({ componentName: "Component", propName: "prop", ... })
 for (const file of files) {
   const text = fs.readFileSync(file, "utf8");
-  for (const m of text.matchAll(/getPropDefault\(\s*"([A-Za-z0-9]+)"\s*,\s*"([A-Za-z0-9]+)"/g)) {
+  for (const m of text.matchAll(/getPropDefault\(\{\s*componentName:\s*"([A-Za-z0-9]+)",\s*propName:\s*"([A-Za-z0-9]+)"/g)) {
     meta[m[1]] ||= {};
     meta[m[1]][kebab(m[2])] ||= {};
     meta[m[1]][kebab(m[2])].plugin = true;

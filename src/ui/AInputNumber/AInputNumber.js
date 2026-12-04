@@ -68,14 +68,18 @@ export default {
     controlsType: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputNumber", "controlsType", "plus-minus"),
+      default: () => getPropDefault({
+        componentName: "AInputNumber",
+        propName: "controlsType",
+        defaultValue: "plus-minus",
+      }),
       validator: value => ["plus-minus", "arrows", "none"].indexOf(value) !== -1,
       // TODO: "arrows",
     },
     eAllowed: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AInputNumber", "eAllowed", false),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "eAllowed", defaultValue: false }),
     },
     excludeRenderAttributes: {
       type: Array,
@@ -90,12 +94,12 @@ export default {
     iconPrepend: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputNumber", "iconPrepend"),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "iconPrepend" }),
     },
     inputWidth: {
       type: [String, Number],
       required: false,
-      default: () => getPropDefault("AInputNumber", "inputWidth", 200),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "inputWidth", defaultValue: 200 }),
     },
     isClearButton: {
       type: Boolean,
@@ -121,26 +125,26 @@ export default {
     max: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AInputNumber", "max"),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "max" }),
     },
     min: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AInputNumber", "min"),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "min" }),
     },
     modelUndefined: {
       required: false,
-      default: () => getPropDefault("AInputNumber", "modelUndefined"),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "modelUndefined" }),
     },
     placeholder: {
       type: [String, Number, Object],
       required: false,
-      default: () => getPropDefault("AInputNumber", "placeholder"),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "placeholder" }),
     },
     precision: {
       type: Number,
       validator: value => value >= 0 && value === Number.parseInt(`${ value }`, 10),
-      default: () => getPropDefault("AInputNumber", "precision"),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "precision" }),
     },
     readonly: {
       type: Boolean,
@@ -159,17 +163,17 @@ export default {
     step: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AInputNumber", "step", 1),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "step", defaultValue: 1 }),
     },
     stepStrictly: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("AInputNumber", "stepStrictly"),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "stepStrictly" }),
     },
     type: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputNumber", "type", "number"),
+      default: () => getPropDefault({ componentName: "AInputNumber", propName: "type", defaultValue: "number" }),
       validator: value => ["number", "integerNonNegative", "integerPositive", "integer"].indexOf(value) !== -1,
       // TODO: "float", "floatPositiv", "floatNonNegative"
     },

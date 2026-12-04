@@ -21,7 +21,7 @@ export default {
     align: {
       type: String,
       required: false,
-      default: () => getPropDefault("ACloak", "align", "center"),
+      default: () => getPropDefault({ componentName: "ACloak", propName: "align", defaultValue: "center" }),
       validator: value => ["left", "center", "right"].indexOf(value) !== -1,
     },
     alwaysTranslate: {
@@ -31,48 +31,56 @@ export default {
     extra: {
       type: Object,
       required: false,
-      default: () => getPropDefault("ACloak", "extra"),
+      default: () => getPropDefault({ componentName: "ACloak", propName: "extra" }),
     },
     size: {
       type: [String, Number],
       required: false,
-      default: () => getPropDefault("ACloak", "size", 6),
+      default: () => getPropDefault({ componentName: "ACloak", propName: "size", defaultValue: 6 }),
       validator: size => ["1", "2", "3", "4", "5", "6", "7"].indexOf(`${ size }`) !== -1,
     },
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("ACloak", "skeleton", false),
+      default: () => getPropDefault({ componentName: "ACloak", propName: "skeleton", defaultValue: false }),
     },
     spinnerClass: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("ACloak", "spinnerClass", "a_spinner"),
+      default: () => getPropDefault({ componentName: "ACloak", propName: "spinnerClass", defaultValue: "a_spinner" }),
     },
     spinnerSafeHtml: {
       type: String,
       required: false,
-      default: () => getPropDefault("ACloak", "spinnerSafeHtml", getPropDefault("ASpinner", "safeHtml", "")),
+      default: () => getPropDefault({
+        componentName: "ACloak",
+        propName: "spinnerSafeHtml",
+        defaultValue: getPropDefault({ componentName: "ASpinner", propName: "safeHtml", defaultValue: "" }),
+      }),
     },
     spinnerTag: {
       type: String,
       required: false,
-      default: () => getPropDefault("ACloak", "spinnerTag", getPropDefault("ASpinner", "tag", "span")),
+      default: () => getPropDefault({
+        componentName: "ACloak",
+        propName: "spinnerTag",
+        defaultValue: getPropDefault({ componentName: "ASpinner", propName: "tag", defaultValue: "span" }),
+      }),
     },
     tag: {
       type: String,
       required: false,
-      default: () => getPropDefault("ACloak", "tag", "div"),
+      default: () => getPropDefault({ componentName: "ACloak", propName: "tag", defaultValue: "div" }),
     },
     text: {
       type: String,
       required: false,
-      default: () => getPropDefault("ACloak", "text", "_A_CLOAK_LOADING_"),
+      default: () => getPropDefault({ componentName: "ACloak", propName: "text", defaultValue: "_A_CLOAK_LOADING_" }),
     },
     textAlign: {
       type: String,
       required: false,
-      default: () => getPropDefault("ACloak", "textAlign", "right"),
+      default: () => getPropDefault({ componentName: "ACloak", propName: "textAlign", defaultValue: "right" }),
       validator: value => ["left", "right"].indexOf(value) !== -1,
     },
   },

@@ -928,7 +928,7 @@ app.mount("#app");
 
 ## Own components
 
-Own components read their settings with `getPropDefault(componentName, propName, defaultValue)` and `getComponentOption(componentName, key, defaultValue)`:
+Own components read their settings with `getPropDefault({ componentName, propName, defaultValue })` and `getComponentOption(componentName, key, defaultValue)`:
 
 ```javascript
 import {
@@ -942,7 +942,7 @@ export default {
     size: {
       type: String,
       required: false,
-      default: () => getPropDefault("MyDialog", "size", "medium"),
+      default: () => getPropDefault({ componentName: "MyDialog", propName: "size", defaultValue: "medium" }),
     },
   },
   computed: {
@@ -1561,6 +1561,62 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-accordion :data="data" :loading="loading" :skeleton="true"></a-accordion>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AAccordion,
+} from "aloha-vue";
+
+export default {
+  name: "PageAccordionSkeleton",
+  components: {
+    AButton,
+    AAccordion,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const data = [
+      { label: "Aloha 1", content: "Lorem ipsum dolor sit amet." },
+      { label: "Aloha 2", content: "Consectetur adipiscing elit." },
+    ];
+
+    return {
+      data,
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -1587,10 +1643,12 @@ export default {
 | key-is-render | String | "isRender" |  | Key of an item: `false` hides the item. |
 | key-is-render-body-by-first-open | String | "isRenderBodyByFirstOpen" |  | Key of an item: `true` renders the content only when the item is opened for the first time, e.g. for heavy content. |
 | key-label | String | "label" |  | Key of the label of an item. Accepts a translation key and HTML, the HTML is sanitized. |
+| loading | Boolean | false |  | The content is loading: shows the skeleton instead of the content (needs `skeleton`). |
 | model-value | Array |  |  | Ids of the open items (`v-model`), e.g. `['0', '1_0']`. Every opening and closing updates it. |
 | one-item-always-open | Boolean | false |  | One item always stays open. Its button can not close it and has `aria-disabled="true"`. Has no effect with `always-open`. |
 | prevent | Boolean |  |  | Calls `preventDefault()` on the click of a header. |
 | readonly | Boolean |  |  | The headers are text, not buttons: the items can not be opened or closed. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | stop | Boolean |  |  | Calls `stopPropagation()` on the click of a header, e.g. inside a clickable element. |
 | with-gap | Boolean |  |  | Space between the items, every item gets rounded corners. |
 
@@ -6173,6 +6231,59 @@ export default function ImportAPI({ getSampleIcs = () => "" } = {}) {
 }
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `is-loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-calendar v-model="model" :is-loading="loading" :skeleton="true"></a-calendar>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  ACalendar,
+} from "aloha-vue";
+
+export default {
+  name: "PageCalendarSkeleton",
+  components: {
+    AButton,
+    ACalendar,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const model = ref(undefined);
+
+    return {
+      load,
+      loading,
+      model,
+    };
+  },
+};
+```
+
 ## ACalendar
 
 | name | type | default | required | description |
@@ -6206,6 +6317,7 @@ export default function ImportAPI({ getSampleIcs = () => "" } = {}) {
 | minDate | String \| Date \| Number | undefined |  | The first day that can be chosen. |
 | modelValue | String \| Date \| Number | undefined |  | The selected day. The calendar shows its month, week or day. |
 | scrollToHour | Number | 8 |  | Week and day view: the hour visible at the top of the time grid. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | timeStep | Number | 30 |  | Week and day view: the minutes to which the start of `time-click` is rounded. |
 | view | String | "month" |  | The view: **month**, **week**, **workweek**, **day** or **agenda**. Works with `v-model:view`. |
 | views | Array | ["month", "week", "day"] |  | The views of the switch in the header. With one view the switch is hidden. |
@@ -8322,6 +8434,36 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 ></a-cloak>
 ```
 
+## Skeleton without loading
+
+The cloak shows a skeleton all the time: `true` is one row, an object sets the props of ASkeleton (`rows`, `title`, `avatar` …).
+
+*props: `skeleton`*
+
+```html
+<a-cloak :skeleton="true"></a-cloak>
+<a-cloak class="a_mt_4" :skeleton="{ rows: 3 }"></a-cloak>
+<a-cloak class="a_mt_4" :skeleton="{ rows: 2, title: true, avatar: true }"></a-cloak>
+```
+
+```js
+import {
+  ACloak,
+} from "aloha-vue";
+
+export default {
+  name: "PageCloakSkeleton",
+  components: {
+    ACloak,
+  },
+  setup() {
+    return {
+
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -8330,6 +8472,7 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 | always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
 | extra | Object |  |  | An object that contains variables for substitution in the translation template. It is used for dynamically replacing values in translation strings. For example, if the translation string has placeholders like **"_WELCOME_{{foo}}_{{bar}}_"**, which is translated as **"Welcome {{ foo }}: {{ bar }}"**, you can pass an object like **{ foo: "abc", bar: "123" }**, and the result will be the translation **"Welcome abc: 123"**. |
 | size | String / Number | 6 |  | Defines the size of the text and loading indicator. Valid values range from **1** (largest) to **7** (smallest). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | spinner-class | String / Number |  |  | **CSS** class for customizing the appearance of the loading indicator. |
 | spinner-safe-html | String |  |  | Safe **HTML** content to be displayed inside the loading spinner. Used to customize the spinner's inner content. |
 | spinner-tag | String | span |  | The **HTML** tag used for rendering the loading spinner. By default, it is **span**, but it can be changed to any other appropriate tag. |
@@ -10152,6 +10295,7 @@ export default {
 | is-close-button-hide | Boolean | false |  | Determines whether the close button is visible. |
 | is-confirm | Boolean |  |  | Specifies whether the modal requires confirmation. (Only for [AConfirm](https://ilia-brykin.github.io/aloha/llms/components/confirm.md)) |
 | is-footer-sticky | Boolean | false |  | Determines if the footer is fixed to the bottom of the modal window. |
+| is-loading-content | Boolean | false |  | The content is loading: shows the skeleton in the body (needs `skeleton`). `loading` stays the state of saving. |
 | is-modal-hidden | Boolean | false |  | Determines whether the modal is hidden. (Only for [AConfirm](https://ilia-brykin.github.io/aloha/llms/components/confirm.md)) |
 | is-save-button-hide | Boolean | false |  | Determines whether the save button is visible. |
 | loading | Boolean |  |  | Specifies whether the modal is in a loading state. |
@@ -10168,6 +10312,7 @@ export default {
 | selector-close-ids | String / Array |  |  | ID or IDs for the focus after closing the modal. If no element is found, the focus goes back to the element that opened the modal. |
 | show-close-button-header | Boolean | true |  | Determines whether to display the close button ("x") in the header of the modal window. |
 | size | String |  |  | The size of the modal (small, large, xl, xxl, fullscreen). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | stop | Boolean |  |  | Adds a click event with stopPropagation to the modal window's parent element to prevent the event from propagating further. |
 | teleport-selector | String | body |  | CSS selector of the element the modal window is moved to (Vue `Teleport`). Default: `body`. |
 | use-escape | Boolean | true |  | Specifies whether the Escape key can close the modal. |
@@ -16389,6 +16534,7 @@ export default {
 | search-outside | Boolean |  |  | Determines whether the search will be performed outside the component, for example, via **API** or another external data source. |
 | search-text-in-html | Boolean |  |  | If set to `true`, the search will be performed on the text extracted from the rendered **HTML**. This allows searching only visible text shown to the user, ignoring tags and attributes. |
 | search-timeout | Number | 0 |  | Specifies the delay time in milliseconds before performing the search. Useful for preventing excessive requests during fast text input by the user. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | slot-append-name | String |  |  | The name of the slot that will be appended after the component's main content. This allows extending the functionality of the component by adding custom content. |
 | slot-name | String |  |  | The name of the main slot used to insert custom content into the component. |
 | sort-order | String |  |  | Specifies the sort order of items. Possible values: **asc** (ascending) or **desc** (descending). |
@@ -32465,6 +32611,7 @@ export default {
 | search-outside | Boolean |  |  | Determines whether the search will be performed outside the component, for example, via **API** or another external data source. |
 | search-text-in-html | Boolean |  |  | If set to `true`, the search will be performed on the text extracted from the rendered **HTML**. This allows searching only visible text shown to the user, ignoring tags and attributes. |
 | search-timeout | Number | 0 |  | Specifies the delay time in milliseconds before performing the search. Useful for preventing excessive requests during fast text input by the user. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | slot-append-name | String |  |  | The name of the slot that will be appended after the component's main content. This allows extending the functionality of the component by adding custom content. |
 | slot-name | String |  |  | The name of the main slot used to insert custom content into the component. |
 | sort-order | String |  |  | Specifies the sort order of items. Possible values: **asc** (ascending) or **desc** (descending). |
@@ -42005,6 +42152,63 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-list :data="data" :loading="loading" :skeleton="true" key-label="label"></a-list>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AList,
+} from "aloha-vue";
+
+export default {
+  name: "PageListSkeleton",
+  components: {
+    AButton,
+    AList,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const data = [
+      { label: "Aloha 1" },
+      { label: "Aloha 2" },
+      { label: "Aloha 3" },
+    ];
+
+    return {
+      data,
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -42020,8 +42224,10 @@ export default {
 | key-label-callback | Function |  |  | Function to generate labels with two parameters (**item** and **itemIndex**), if data is an array of objects |
 | label-tag | String | span |  | HTML tag for the labels |
 | list-item-tag | String | li |  | HTML tag for the items in the list |
+| loading | Boolean | false |  | The content is loading: shows the skeleton instead of the content (needs `skeleton`). |
 | separator | String |  |  | Separator between items in the list. |
 | separator-html | String |  |  | Separator between items in HTML format. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | tag | String | ul |  | HTML tag for the entire list |
 
 ## Slots
@@ -42317,6 +42523,65 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 </div>
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `is-loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<div class="a_position_relative">
+  <a-loading :is-loading="loading" :skeleton="{ rows: 4, avatar: true }">
+    <ul>
+      <li>aloha 1</li>
+      <li>aloha 2</li>
+      <li>aloha 3</li>
+    </ul>
+  </a-loading>
+</div>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  ALoading,
+} from "aloha-vue";
+
+export default {
+  name: "PageLoadingSkeleton",
+  components: {
+    AButton,
+    ALoading,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+
+    return {
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -42326,6 +42591,7 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 | extra | Object |  |  | An object that contains variables for substitution in the translation template. It is used for dynamically replacing values in translation strings. For example, if the translation string has placeholders like **"_WELCOME_{{foo}}_{{bar}}_"**, which is translated as **"Welcome {{ foo }}: {{ bar }}"**, you can pass an object like **{ foo: "abc", bar: "123" }**, and the result will be the translation **"Welcome abc: 123"**. |
 | is-loading | Boolean |  |  | Determines whether the loading indicator should be displayed. If set to **true**, the loading indicator will appear over the component's content. |
 | size | String / Number | 6 |  | Defines the size of the text and loading indicator. Valid values range from **1** (largest) to **7** (smallest). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | spinner-class | String / Number |  |  | **CSS** class for customizing the appearance of the loading indicator. |
 | spinner-safe-html | String |  |  | Safe **HTML** content to be displayed inside the loading spinner. Used to customize the spinner's inner content. |
 | spinner-tag | String | span |  | The **HTML** tag used for rendering the loading spinner. By default, it is **span**, but it can be changed to any other appropriate tag. |
@@ -43954,6 +44220,74 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `skeleton`, `is-loading-content`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" id="btn_skeleton_modal" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="open"></a-button>
+<a-modal v-if="isModalVisible" selector-close-ids="btn_skeleton_modal" header-text="Aloha" :close="close" :is-loading-content="loading" :skeleton="{ rows: 4 }">
+  <template v-slot:modalBody>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  </template>
+</a-modal>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AModal,
+} from "aloha-vue";
+
+export default {
+  name: "PageModalSkeleton",
+  components: {
+    AButton,
+    AModal,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const isModalVisible = ref(false);
+
+    const open = () => {
+      isModalVisible.value = true;
+      load();
+    };
+
+    const close = () => {
+      isModalVisible.value = false;
+    };
+
+    return {
+      close,
+      isModalVisible,
+      load,
+      loading,
+      open,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -43984,6 +44318,7 @@ export default {
 | is-close-button-hide | Boolean | false |  | Determines whether the close button is visible. |
 | is-confirm | Boolean |  |  | Specifies whether the modal requires confirmation. (Only for [AConfirm](https://ilia-brykin.github.io/aloha/llms/components/confirm.md)) |
 | is-footer-sticky | Boolean | false |  | Determines if the footer is fixed to the bottom of the modal window. |
+| is-loading-content | Boolean | false |  | The content is loading: shows the skeleton in the body (needs `skeleton`). `loading` stays the state of saving. |
 | is-modal-hidden | Boolean | false |  | Determines whether the modal is hidden. (Only for [AConfirm](https://ilia-brykin.github.io/aloha/llms/components/confirm.md)) |
 | is-save-button-hide | Boolean | false |  | Determines whether the save button is visible. |
 | loading | Boolean |  |  | Specifies whether the modal is in a loading state. |
@@ -43999,6 +44334,7 @@ export default {
 | selector-close-ids | String / Array |  |  | ID or IDs for the focus after closing the modal. If no element is found, the focus goes back to the element that opened the modal. |
 | show-close-button-header | Boolean | true |  | Determines whether to display the close button ("x") in the header of the modal window. |
 | size | String |  |  | The size of the modal (small, large, xl, xxl, fullscreen). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | stop | Boolean |  |  | Adds a click event with stopPropagation to the modal window's parent element to prevent the event from propagating further. |
 | teleport-selector | String | body |  | CSS selector of the element the modal window is moved to (Vue `Teleport`). Default: `body`. |
 | use-escape | Boolean | true |  | Specifies whether the Escape key can close the modal. |
@@ -44528,6 +44864,77 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `skeleton`, `is-loading-content`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" id="btn_skeleton_modal" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="open"></a-button>
+<a-modal-form v-if="isModalVisible" selector-close-ids="btn_skeleton_modal" header-text="Aloha" :close="close" :is-loading-content="loading" :skeleton="{ rows: 4 }" v-model="model" :data-form="dataForm" :is-save-button-hide="true"></a-modal-form>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AModalForm,
+} from "aloha-vue";
+
+export default {
+  name: "PageModalFormSkeleton",
+  components: {
+    AButton,
+    AModalForm,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const isModalVisible = ref(false);
+
+    const open = () => {
+      isModalVisible.value = true;
+      load();
+    };
+
+    const close = () => {
+      isModalVisible.value = false;
+    };
+    const model = ref({});
+    const dataForm = [
+      { type: "text", id: "name", label: "Name" },
+      { type: "email", id: "email", label: "E-Mail" },
+    ];
+
+    return {
+      close,
+      dataForm,
+      isModalVisible,
+      load,
+      loading,
+      model,
+      open,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -44564,6 +44971,7 @@ export default {
 | is-data-form-hide | Boolean |  |  | Determines whether the component should be hidden. If set to **true**, the component is not displayed on the page. |
 | is-data-form-render | Boolean | true |  | Indicates whether the component should be rendered. If set to **false**, the component will not be created in the **DOM**. |
 | is-footer-sticky | Boolean | false |  | Determines if the footer is fixed to the bottom of the modal window. |
+| is-loading-content | Boolean | false |  | The content is loading: shows the skeleton in the body (needs `skeleton`). `loading` stays the state of saving. |
 | is-modal-hidden | Boolean | false |  | Determines whether the modal is hidden. (Only for [AConfirm](https://ilia-brykin.github.io/aloha/llms/components/confirm.md)) |
 | is-required | Boolean |  |  | Explicitly controls whether the form displays required-field information. When omitted, the value is inferred from configured fields. |
 | is-save-button-hide | Boolean | false |  | Determines whether the save button is visible. |
@@ -44579,6 +44987,7 @@ export default {
 | selector-close | String / Array |  |  | Focus selector after closing the modal. If no element is found, the focus goes back to the element that opened the modal. |
 | selector-close-ids | String / Array |  |  | ID or IDs for the focus after closing the modal. If no element is found, the focus goes back to the element that opened the modal. |
 | size | String |  |  | The size of the modal (small, large, xl, xxl, fullscreen). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | stop | Boolean |  |  | Adds a click event with stopPropagation to the modal window's parent element to prevent the event from propagating further. |
 | teleport-selector | String | body |  | CSS selector of the element the modal window is moved to (Vue `Teleport`). Default: `body`. |
 | text-error-header | String |  |  | Custom heading for the form-level error summary. |
@@ -50810,6 +51219,68 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `is-loading-table`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-table :columns="columns" :data="data" :is-loading-table="loading" :skeleton="true" label="Aloha" key-id="id"></a-table>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  ATable,
+} from "aloha-vue";
+
+export default {
+  name: "PageTableSimpleSkeleton",
+  components: {
+    AButton,
+    ATable,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const columns = [
+      { id: "column1", keyLabel: "id", label: "ID" },
+      { id: "column2", keyLabel: "name", label: "Name" },
+    ];
+    const data = [
+      { id: 1, name: "Aloha 1" },
+      { id: 2, name: "Aloha 2" },
+      { id: 3, name: "Aloha 3" },
+    ];
+
+    return {
+      columns,
+      data,
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## CSS variables (`scss/components/ATable.scss`, `scss/components/AResizer.scss`)
 
 | name | value | description |
@@ -54272,6 +54743,62 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-tabs :data="data" :loading="loading" :skeleton="true"></a-tabs>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  ATabs,
+} from "aloha-vue";
+
+export default {
+  name: "PageTabsSkeleton",
+  components: {
+    AButton,
+    ATabs,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const data = [
+      { label: "Aloha 1", content: "Lorem ipsum dolor sit amet." },
+      { label: "Aloha 2", content: "Consectetur adipiscing elit." },
+    ];
+
+    return {
+      data,
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -54293,7 +54820,9 @@ export default {
 | key-id | String |  |  | Unique identifier for the tabs. If **key-id** is not specified, the tab index is used. |
 | key-label | String | label |  | Key for specifying the field that will be used for the tab labels. |
 | key-title | String | title |  | Allows specifying the key for the data that will be used for the tab titles. |
+| loading | Boolean | false |  | The content is loading: shows the skeleton instead of the content (needs `skeleton`). |
 | render-content | String | all |  | `all`: every content is rendered, the inactive ones are hidden. `active`: only the active content is rendered. `once`: a content is rendered when its tab is opened first and then kept. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | title-placement | String | top |  | Specifies the position of the tooltip relative to the element. Various positions are supported, such as **top**, **bottom**, **left**, **right**, and others. This property only works if **isTitleHtml** is set to **true**. |
 
 ## Slots
@@ -55679,6 +56208,62 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-tree :data="data" :loading="loading" :skeleton="true" aria-label="Aloha"></a-tree>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  ATree,
+} from "aloha-vue";
+
+export default {
+  name: "PageTreeSkeleton",
+  components: {
+    AButton,
+    ATree,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const data = [
+      { id: "it", label: "IT", children: [{ id: "dev", label: "Development" }] },
+      { id: "sales", label: "Sales" },
+    ];
+
+    return {
+      data,
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -55706,9 +56291,11 @@ export default {
 | key-is-leaf | String / Function | "isLeaf" |  | With load: key, path or function that marks a node without children. |
 | key-label | String / Function | "label" |  | Key, path or function of the label. |
 | load | Function |  |  | Loads children: ({ item, key, level }) => Promise. |
+| loading | Boolean | false |  | The content is loading: shows the skeleton instead of the content (needs `skeleton`). |
 | model-value | Array |  |  | Keys of the checked nodes (v-model). |
 | search-model | String | "" |  | Search text. |
 | selected | String / Number |  |  | Key of the selected node (v-model:selected). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 
 ## Events
 
@@ -59209,6 +59796,69 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-wizard :steps="steps" :loading="loading" :skeleton="true">
+  <template v-slot:step1>
+    <p>Lorem ipsum dolor sit amet.</p>
+  </template>
+  <template v-slot:step2>
+    <p>Consectetur adipiscing elit.</p>
+  </template>
+</a-wizard>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AWizard,
+} from "aloha-vue";
+
+export default {
+  name: "PageWizardSkeleton",
+  components: {
+    AButton,
+    AWizard,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const steps = [
+      { slot: "step1", label: "Step 1", title: "Step 1" },
+      { slot: "step2", label: "Step 2", title: "Step 2" },
+    ];
+
+    return {
+      load,
+      loading,
+      steps,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -59252,7 +59902,9 @@ export default {
 | is-toolbar-bottom | Boolean | true |  | Specifies weather the wizard navigation toolbar will be placed at the bottom, under the content of the currently active step. This is the default placement. |
 | is-toolbar-top | Boolean | false |  | Specifies weather the wizard navigation toolbar will be placed at the top, above the content of the currently active step. |
 | key-id | String |  |  | A unique identifier key for each step. Used for performance enhancement. |
+| loading | Boolean | false |  | The content is loading: shows the skeleton instead of the content (needs `skeleton`). |
 | show-only-active-step-mobile | Boolean | true |  | Show only the currently active step in a wizard. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | step-active | Number |  |  | Index of the currently active step in the wizard. |
 | step-heading-tag | String | h3 |  | Tag of the heading of the step, default `"h3"`. |
 | steps-icon-error | String | AlertDanger |  | Icon displayed in case of an error in the step |
@@ -59584,6 +60236,82 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `skeleton`, `is-loading-content`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" id="btn_skeleton_modal" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="open"></a-button>
+<a-modal-wizard v-if="isModalVisible" selector-close-ids="btn_skeleton_modal" header-text="Aloha" :close="close" :is-loading-content="loading" :skeleton="{ rows: 4 }" :steps="steps">
+  <template v-slot:step1>
+    <p>Lorem ipsum dolor sit amet.</p>
+  </template>
+  <template v-slot:step2>
+    <p>Consectetur adipiscing elit.</p>
+  </template>
+</a-modal-wizard>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AModalWizard,
+} from "aloha-vue";
+
+export default {
+  name: "PageModalWizardSkeleton",
+  components: {
+    AButton,
+    AModalWizard,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const isModalVisible = ref(false);
+
+    const open = () => {
+      isModalVisible.value = true;
+      load();
+    };
+
+    const close = () => {
+      isModalVisible.value = false;
+    };
+    const steps = [
+      { slot: "step1", label: "Step 1", title: "Step 1" },
+      { slot: "step2", label: "Step 2", title: "Step 2" },
+    ];
+
+    return {
+      close,
+      isModalVisible,
+      load,
+      loading,
+      open,
+      steps,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -59612,6 +60340,7 @@ export default {
 | hide-header | Boolean |  |  | Hides the header of the modal window. |
 | is-close-button-hide | Boolean | false |  | Determines whether the close button is visible. |
 | is-footer-sticky | Boolean | false |  | Determines if the footer is fixed to the bottom of the modal window. |
+| is-loading-content | Boolean | false |  | The content is loading: shows the skeleton in the body (needs `skeleton`). `loading` stays the state of saving. |
 | is-save-button-hide | Boolean | false |  | Determines whether the save button is visible. |
 | is-save-button-last-step-only | Boolean | false |  | The save button is only on the last step of the wizard. |
 | is-step-heading-visible | Boolean | false |  | The heading "Step 2 of 4: Address" of the step is visible. Without it the heading is only for screen readers. |
@@ -59628,6 +60357,7 @@ export default {
 | selector-close-ids | String / Array |  |  | ID or IDs for the focus after closing the modal. If no element is found, the focus goes back to the element that opened the modal. |
 | show-close-button-header | Boolean | true |  | Determines whether to display the close button ("x") in the header of the modal window. |
 | size | String |  |  | The size of the modal (small, large, xl, xxl, fullscreen). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | step-heading-tag | String | h3 |  | Tag of the heading of the step, default `"h3"`. |
 | stop | Boolean |  |  | Adds a click event with stopPropagation to the modal window's parent element to prevent the event from propagating further. |
 | use-escape | Boolean | true |  | Specifies whether the Escape key can close the modal. |

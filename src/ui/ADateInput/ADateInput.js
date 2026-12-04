@@ -154,13 +154,17 @@ export default {
     inBody: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ADateInput", "inBody", true),
+      default: () => getPropDefault({ componentName: "ADateInput", propName: "inBody", defaultValue: true }),
     },
     // in-body: the calendar and the time list close when the field is scrolled out of the view
     isCloseByButtonInvisibleInViewport: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ADateInput", "isCloseByButtonInvisibleInViewport", true),
+      default: () => getPropDefault({
+        componentName: "ADateInput",
+        propName: "isCloseByButtonInvisibleInViewport",
+        defaultValue: true,
+      }),
     },
     // the calendar is always visible under the fields
     inline: {
@@ -317,7 +321,11 @@ export default {
     popperContainerId: {
       type: String,
       required: false,
-      default: () => getPropDefault("ADateInput", "popperContainerId", "a_date_input_container"),
+      default: () => getPropDefault({
+        componentName: "ADateInput",
+        propName: "popperContainerId",
+        defaultValue: "a_date_input_container",
+      }),
     },
     range: {
       type: Boolean,

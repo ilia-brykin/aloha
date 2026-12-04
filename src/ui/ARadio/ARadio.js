@@ -354,7 +354,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("ARadio", "skeleton", false),
+      default: () => getPropDefault({ componentName: "ARadio", propName: "skeleton", defaultValue: false }),
     },
     slotAppendName: {
       type: String,

@@ -32,7 +32,7 @@ export default {
     buttonClass: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "buttonClass"),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "buttonClass" }),
     },
     buttonClassDefault: {
       type: [String, Object],
@@ -42,7 +42,11 @@ export default {
     caretIcon: {
       type: [String, Object],
       required: false,
-      default: () => getPropDefault("ASelectStyle", "caretIcon", ChevronDown),
+      default: () => getPropDefault({
+        componentName: "ASelectStyle",
+        propName: "caretIcon",
+        defaultValue: ChevronDown,
+      }),
     },
     change: {
       type: Function,
@@ -56,7 +60,7 @@ export default {
     countMultiselect: {
       type: Number,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "countMultiselect", 4),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "countMultiselect", defaultValue: 4 }),
     },
     data: {
       type: Array,
@@ -76,7 +80,7 @@ export default {
     deselectable: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "deselectable", true),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "deselectable", defaultValue: true }),
     },
     disabled: {
       type: Boolean,
@@ -95,7 +99,11 @@ export default {
     exceededItemsDeletable: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "exceededItemsDeletable", true),
+      default: () => getPropDefault({
+        componentName: "ASelectStyle",
+        propName: "exceededItemsDeletable",
+        defaultValue: true,
+      }),
     },
     excludeRenderAttributes: {
       type: Array,
@@ -144,17 +152,17 @@ export default {
     inBody: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "inBody", true),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "inBody", defaultValue: true }),
     },
     isCloseByClick: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "isCloseByClick"),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "isCloseByClick" }),
     },
     isDeselectAll: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "isDeselectAll", false),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "isDeselectAll", defaultValue: false }),
     },
     isHide: {
       type: Boolean,
@@ -179,17 +187,21 @@ export default {
     isSelectAll: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "isSelectAll", false),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "isSelectAll", defaultValue: false }),
     },
     isSelectionCloseable: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "isSelectionCloseable", true),
+      default: () => getPropDefault({
+        componentName: "ASelectStyle",
+        propName: "isSelectionCloseable",
+        defaultValue: true,
+      }),
     },
     keyDisabled: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "keyDisabled"),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "keyDisabled" }),
     },
     keyDisabledCallback: {
       type: Function,
@@ -256,13 +268,17 @@ export default {
     maxCountMultiselect: {
       type: Number,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "maxCountMultiselect"),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "maxCountMultiselect" }),
       validator: value => value > 0,
     },
     menuWidthType: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "menuWidthType", "as_button"),
+      default: () => getPropDefault({
+        componentName: "ASelectStyle",
+        propName: "menuWidthType",
+        defaultValue: "as_button",
+      }),
       validator: value => ["as_button", "by_content"].indexOf(value) !== -1,
     },
     modelDependencies: {
@@ -273,7 +289,7 @@ export default {
     modelValue: {
       type: [String, Array],
       required: false,
-      default: () => getPropDefault("ASelectStyle", "modelValue"),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "modelValue" }),
     },
     options: {
       type: Object,
@@ -288,13 +304,21 @@ export default {
     placement: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "placement", "bottom-end"),
+      default: () => getPropDefault({
+        componentName: "ASelectStyle",
+        propName: "placement",
+        defaultValue: "bottom-end",
+      }),
       validator: placement => APlacements.indexOf(placement) !== -1,
     },
     popperContainerId: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "popperContainerId", "a_select_container"),
+      default: () => getPropDefault({
+        componentName: "ASelectStyle",
+        propName: "popperContainerId",
+        defaultValue: "a_select_container",
+      }),
     },
     readonly: {
       type: Boolean,
@@ -308,7 +332,7 @@ export default {
     readonlyDefault: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "readonlyDefault", ""),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "readonlyDefault", defaultValue: "" }),
     },
     required: {
       type: Boolean,
@@ -323,7 +347,7 @@ export default {
     searchTimeout: {
       type: Number,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "searchTimeout", 0),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "searchTimeout", defaultValue: 0 }),
     },
     selectMenuClass: {
       type: [String, Object],
@@ -350,22 +374,30 @@ export default {
     textDeselectAll: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "textDeselectAll", "_A_SELECT_DESELECT_ALL_"),
+      default: () => getPropDefault({
+        componentName: "ASelectStyle",
+        propName: "textDeselectAll",
+        defaultValue: "_A_SELECT_DESELECT_ALL_",
+      }),
     },
     textSelectAll: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "textSelectAll", "_A_SELECT_SELECT_ALL_"),
+      default: () => getPropDefault({
+        componentName: "ASelectStyle",
+        propName: "textSelectAll",
+        defaultValue: "_A_SELECT_SELECT_ALL_",
+      }),
     },
     translateGroup: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "translateGroup", false),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "translateGroup", defaultValue: false }),
     },
     type: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASelectStyle", "type", "select"),
+      default: () => getPropDefault({ componentName: "ASelectStyle", propName: "type", defaultValue: "select" }),
       validator: value => ["select", "selectStyle", "multiselect", "multiselectStyle"].indexOf(value) !== -1,
     },
   },

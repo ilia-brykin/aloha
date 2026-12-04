@@ -68,25 +68,33 @@ export default {
     controlsType: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "controlsType", "none"),
+      default: () => getPropDefault({
+        componentName: "AInputCurrency",
+        propName: "controlsType",
+        defaultValue: "none",
+      }),
       validator: value => ["plus-minus", "arrows", "none"].indexOf(value) !== -1,
       // TODO: "arrows",
     },
     currencySymbol: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "currencySymbol", "€"),
+      default: () => getPropDefault({ componentName: "AInputCurrency", propName: "currencySymbol", defaultValue: "€" }),
     },
     currencySymbolPosition: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "currencySymbolPosition", "right"),
+      default: () => getPropDefault({
+        componentName: "AInputCurrency",
+        propName: "currencySymbolPosition",
+        defaultValue: "right",
+      }),
       validator: value => ["right", "left"].indexOf(value) !== -1,
     },
     decimalDivider: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "decimalDivider", ","),
+      default: () => getPropDefault({ componentName: "AInputCurrency", propName: "decimalDivider", defaultValue: "," }),
       validator: (value, props) => {
         const thousandDivider = props?.thousandDivider;
 
@@ -100,7 +108,11 @@ export default {
     decimalPartLength: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "decimalPartLength", 2),
+      default: () => getPropDefault({
+        componentName: "AInputCurrency",
+        propName: "decimalPartLength",
+        defaultValue: 2,
+      }),
       validator: value => value >= 0,
     },
     dependencies: {
@@ -155,7 +167,7 @@ export default {
     iconPrepend: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "iconPrepend"),
+      default: () => getPropDefault({ componentName: "AInputCurrency", propName: "iconPrepend" }),
     },
     id: {
       type: [String, Number],
@@ -180,12 +192,16 @@ export default {
     inputWidth: {
       type: [String, Number],
       required: false,
-      default: () => getPropDefault("AInputCurrency", "inputWidth", 200),
+      default: () => getPropDefault({ componentName: "AInputCurrency", propName: "inputWidth", defaultValue: 200 }),
     },
     integerPartMaxLength: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "integerPartMaxLength", 15),
+      default: () => getPropDefault({
+        componentName: "AInputCurrency",
+        propName: "integerPartMaxLength",
+        defaultValue: 15,
+      }),
       validator: value => value > 0 && value <= 15,
     },
     isClearButton: {
@@ -241,13 +257,17 @@ export default {
     max: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "max", 999999999999999),
+      default: () => getPropDefault({
+        componentName: "AInputCurrency",
+        propName: "max",
+        defaultValue: 999999999999999,
+      }),
       validator: value => value <= 999999999999999,
     },
     min: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "min"),
+      default: () => getPropDefault({ componentName: "AInputCurrency", propName: "min" }),
     },
     modelDependencies: {
       type: Object,
@@ -262,7 +282,7 @@ export default {
     },
     modelUndefined: {
       required: false,
-      default: () => getPropDefault("AInputCurrency", "modelUndefined"),
+      default: () => getPropDefault({ componentName: "AInputCurrency", propName: "modelUndefined" }),
     },
     skipRequiredModelInit: {
       type: Boolean,
@@ -275,7 +295,7 @@ export default {
     placeholder: {
       type: [String, Number, Object],
       required: false,
-      default: () => getPropDefault("AInputCurrency", "placeholder"),
+      default: () => getPropDefault({ componentName: "AInputCurrency", propName: "placeholder" }),
     },
     readonly: {
       type: Boolean,
@@ -299,13 +319,17 @@ export default {
     step: {
       type: Number,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "step", 1),
+      default: () => getPropDefault({ componentName: "AInputCurrency", propName: "step", defaultValue: 1 }),
       validator: value => value > 0,
     },
     thousandDivider: {
       type: String,
       required: false,
-      default: () => getPropDefault("AInputCurrency", "thousandDivider", "."),
+      default: () => getPropDefault({
+        componentName: "AInputCurrency",
+        propName: "thousandDivider",
+        defaultValue: ".",
+      }),
       validator: (value, props) => {
         if (value === "") {
           return true;

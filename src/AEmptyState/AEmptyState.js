@@ -26,7 +26,7 @@ export default {
     headerTag: {
       type: String,
       required: false,
-      default: () => getPropDefault("AEmptyState", "headerTag", "p"),
+      default: () => getPropDefault({ componentName: "AEmptyState", propName: "headerTag", defaultValue: "p" }),
     },
     headerText: {
       type: String,
@@ -36,7 +36,7 @@ export default {
     icon: {
       type: String,
       required: false,
-      default: () => getPropDefault("AEmptyState", "icon"),
+      default: () => getPropDefault({ componentName: "AEmptyState", propName: "icon" }),
     },
     text: {
       type: String,

@@ -22,11 +22,19 @@ export default function SizeAPI(props) {
 
   // Own prop > AAvatarGroup > AComponentsPlugin
   const sizeLocal = computed(() => {
-    return size.value ?? group?.size.value ?? getPropDefault("AAvatar", "size", "medium");
+    return size.value ?? group?.size.value ?? getPropDefault({
+      componentName: "AAvatar",
+      propName: "size",
+      defaultValue: "medium",
+    });
   });
 
   const shapeLocal = computed(() => {
-    return shape.value ?? group?.shape.value ?? getPropDefault("AAvatar", "shape", "circle");
+    return shape.value ?? group?.shape.value ?? getPropDefault({
+      componentName: "AAvatar",
+      propName: "shape",
+      defaultValue: "circle",
+    });
   });
 
   const sizeClass = computed(() => {

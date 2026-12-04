@@ -33,10 +33,14 @@ describe("AComponentsPlugin", () => {
 
   it("getPropDefault: the plugin value, an explicit undefined or the default of the component", () => {
     AComponentsPlugin.install(undefined, { AModal: { props: { useEscape: false, teleportSelector: undefined } } });
-    expect(getPropDefault("AModal", "useEscape", true)).toBe(false);
-    expect(getPropDefault("AModal", "teleportSelector", "body")).toBeUndefined();
-    expect(getPropDefault("AModal", "headerTag", "h2")).toBe("h2");
-    expect(getPropDefault("ASelect", "keyId", "value")).toBe("value");
+    expect(getPropDefault({ componentName: "AModal", propName: "useEscape", defaultValue: true })).toBe(false);
+    expect(getPropDefault({
+      componentName: "AModal",
+      propName: "teleportSelector",
+      defaultValue: "body",
+    })).toBeUndefined();
+    expect(getPropDefault({ componentName: "AModal", propName: "headerTag", defaultValue: "h2" })).toBe("h2");
+    expect(getPropDefault({ componentName: "ASelect", propName: "keyId", defaultValue: "value" })).toBe("value");
   });
 
   it("inherits prop defaults from the parent, the component wins", () => {
@@ -44,9 +48,17 @@ describe("AComponentsPlugin", () => {
       AModal: { props: { closeButtonClass: "parent", useEscape: false } },
       AModalForm: { props: { closeButtonClass: "own" } },
     });
-    expect(getPropDefault("AModalForm", "closeButtonClass", "default")).toBe("own");
-    expect(getPropDefault("AModalForm", "useEscape", true)).toBe(false);
-    expect(getPropDefault("AModalWizard", "closeButtonClass", "default")).toBe("parent");
+    expect(getPropDefault({
+      componentName: "AModalForm",
+      propName: "closeButtonClass",
+      defaultValue: "default",
+    })).toBe("own");
+    expect(getPropDefault({ componentName: "AModalForm", propName: "useEscape", defaultValue: true })).toBe(false);
+    expect(getPropDefault({
+      componentName: "AModalWizard",
+      propName: "closeButtonClass",
+      defaultValue: "default",
+    })).toBe("parent");
   });
 
   it("extends: own parents, null switches the inheritance off, cycles stop", () => {
@@ -58,9 +70,9 @@ describe("AComponentsPlugin", () => {
       CycleA: { extends: "CycleB" },
       CycleB: { extends: "CycleA" },
     });
-    expect(getPropDefault("MyComponent", "size", "small")).toBe("large");
-    expect(getPropDefault("AModalForm", "size", "default")).toBe("default");
-    expect(getPropDefault("CycleA", "size", "default")).toBe("default");
+    expect(getPropDefault({ componentName: "MyComponent", propName: "size", defaultValue: "small" })).toBe("large");
+    expect(getPropDefault({ componentName: "AModalForm", propName: "size", defaultValue: "default" })).toBe("default");
+    expect(getPropDefault({ componentName: "CycleA", propName: "size", defaultValue: "default" })).toBe("default");
   });
 
   it("getComponentOption is not inherited", () => {

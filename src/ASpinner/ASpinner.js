@@ -19,28 +19,32 @@ export default {
     ariaLabel: {
       type: [String, Number, Object],
       required: false,
-      default: () => getPropDefault("ASpinner", "ariaLabel", "_A_SPINNER_LOADING_"),
+      default: () => getPropDefault({
+        componentName: "ASpinner",
+        propName: "ariaLabel",
+        defaultValue: "_A_SPINNER_LOADING_",
+      }),
     },
     extra: {
       type: Object,
       required: false,
-      default: () => getPropDefault("ASpinner", "extra"),
+      default: () => getPropDefault({ componentName: "ASpinner", propName: "extra" }),
     },
     safeHtml: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASpinner", "safeHtml", ""),
+      default: () => getPropDefault({ componentName: "ASpinner", propName: "safeHtml", defaultValue: "" }),
     },
     size: {
       type: [String, Number],
       required: false,
-      default: () => getPropDefault("ASpinner", "size"),
+      default: () => getPropDefault({ componentName: "ASpinner", propName: "size" }),
       validator: size => ["1", "2", "3", "4", "5", "6", "7"].indexOf(`${ size }`) !== -1,
     },
     tag: {
       type: String,
       required: false,
-      default: () => getPropDefault("ASpinner", "tag", "span"),
+      default: () => getPropDefault({ componentName: "ASpinner", propName: "tag", defaultValue: "span" }),
     },
   },
   setup(props) {

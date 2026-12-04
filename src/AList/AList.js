@@ -93,7 +93,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("AList", "skeleton", false),
+      default: () => getPropDefault({ componentName: "AList", propName: "skeleton", defaultValue: false }),
     },
     tag: {
       type: String,

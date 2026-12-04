@@ -242,7 +242,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("AWizard", "skeleton", false),
+      default: () => getPropDefault({ componentName: "AWizard", propName: "skeleton", defaultValue: false }),
     },
     stepActive: {
       type: Number,

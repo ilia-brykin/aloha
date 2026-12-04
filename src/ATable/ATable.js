@@ -136,7 +136,7 @@ export default {
     borderType: {
       type: String,
       required: false,
-      default: () => getPropDefault("ATable", "borderType", "bordered"),
+      default: () => getPropDefault({ componentName: "ATable", propName: "borderType", defaultValue: "bordered" }),
       validator: value => ["bordered", "innerBordered"].indexOf(value) !== -1,
     },
     data: {
@@ -239,7 +239,7 @@ export default {
     isStriped: {
       type: Boolean,
       required: false,
-      default: () => getPropDefault("ATable", "isStriped", false),
+      default: () => getPropDefault({ componentName: "ATable", propName: "isStriped", defaultValue: false }),
     },
     resizeDebounce: {
       type: Number,
@@ -433,7 +433,7 @@ export default {
     skeleton: {
       type: [Boolean, Object],
       required: false,
-      default: () => getPropDefault("ATable", "skeleton", false),
+      default: () => getPropDefault({ componentName: "ATable", propName: "skeleton", defaultValue: false }),
     },
     sortingMultiColumnKey: {
       type: String,
