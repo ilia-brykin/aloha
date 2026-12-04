@@ -254,7 +254,10 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 
 ### Directives
 
+- [AClickOutside](llms/directives/click-outside.md) — **AClickOutside** calls a function when the user clicks or taps outside of the element.
+- [AFocus](llms/directives/focus.md) — **AFocus** sets the focus on an element when it is shown.
 - [OnHooks](llms/directives/on-hooks.md) — AOnHooks is a powerful Vue.js directive allowing for binding of the specific functions executions when different lifecycle stages of a Vue.js component or HTML tag are reached.
+- [AResize](llms/directives/resize.md) — **AResize** calls a function when the size of the element changes.
 
 ### Functions
 
@@ -298,7 +301,8 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
   - [isEven](llms/functions/utils-math-is-even.md) — Determines if a given number is even.
   - [isOdd](llms/functions/utils-math-is-odd.md) — Determines if a given number is odd.
 
-### Rest
+### Skills
 
-- [Scale](llms/rest/scale.md)
-- [Svg](llms/rest/svg.md)
+- [About skills](llms/skills/skills-about.md) — Skills are small folders with a **SKILL.md** file.
+- [client-aloha-vue](llms/skills/skill-client-aloha-vue.md) — The base skill for client projects: build and update Vue interfaces with **aloha-vue** components, plugins, translations, icons, HTTP helpers and styles.
+- [client-aloha-vue-modal](llms/skills/skill-client-aloha-vue-modal.md) — The structure for application modal forms and confirmations with **AModalForm**, **AModal** and **AConfirmAPI**.

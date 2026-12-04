@@ -1,0 +1,7 @@
+import{t as e}from"./chunk.AlohaHighlightjs.hWQVeICX.js";import{t}from"./chunk.APageTabTitle.BeeL-GIc.js";import{t as n}from"./chunk.ATranslation.CNjMTgJ7.js";import{Gt as r,Ht as i,Jt as a,on as o,un as s}from"./chunk.vendor.DbolJ89Z.js";import{t as c}from"./chunk._plugin-vue_export-helper.BDNMzG2s.js";function l(){return{installCode:`# Claude Code
+mkdir -p .claude/skills
+cp -r node_modules/aloha-vue/skills/* .claude/skills/
+
+# Codex, Cursor
+mkdir -p .agents/skills
+cp -r node_modules/aloha-vue/skills/* .agents/skills/`}}var u={name:`PageSkillsAbout`,components:{AlohaHighlightjs:e,APageTabTitle:t,ATranslation:n},setup(){let{installCode:e}=l();return{installCode:e}}};function d(e,t,n,c,l,u){let d=s(`a-page-tab-title`),f=s(`a-translation`),p=s(`aloha-highlightjs`);return o(),r(`div`,null,[a(d,{title:`_PAGE_SKILLS_ABOUT_PAGE_TITLE_`}),a(f,{class:`a_mb_3`,tag:`h1`,"safe-html":`_PAGE_SKILLS_ABOUT_H1_`}),a(f,{class:`a_mb_3`,tag:`div`,"safe-html":`_PAGE_SKILLS_ABOUT_INTRODUCTION_`}),t[0]||=i(`hr`,{class:`a_my_5`},null,-1),a(f,{tag:`div`,"safe-html":`_PAGE_SKILLS_ABOUT_LIST_`}),t[1]||=i(`hr`,{class:`a_my_5`},null,-1),a(f,{tag:`div`,"safe-html":`_PAGE_SKILLS_ABOUT_INSTALL_`}),a(p,{code:e.installCode,language:`markdown`},null,8,[`code`]),a(f,{class:`a_mt_3`,tag:`div`,"safe-html":`_PAGE_SKILLS_ABOUT_NOTES_`})])}var f=c(u,[[`render`,d]]);export{f as default};
