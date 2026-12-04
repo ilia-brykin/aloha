@@ -151,6 +151,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [Button](https://ilia-brykin.github.io/aloha/llms/components/button.md) — The **AButton** component is a versatile button with extensive customization options via props.
 - [Calendar](https://ilia-brykin.github.io/aloha/llms/components/calendar.md) — The **ACalendar** component shows a month, a week or a day with events, like Outlook.
 - [Carousel](https://ilia-brykin.github.io/aloha/llms/components/carousel.md) — A carousel is a component for cyclically displaying elements (images, text, etc.) in a limited space.
+- [ScrollMenu](https://ilia-brykin.github.io/aloha/llms/components/scroll-menu.md) — The **AScrollMenu** component builds a table of contents from the headings of a page and highlights the section that is currently visible.
 - [Cloak](https://ilia-brykin.github.io/aloha/llms/components/cloak.md) — The **ACloak** component displays a loading indicator with text indicating the current loading of the page or a large component.
 - [Confirm](https://ilia-brykin.github.io/aloha/llms/components/confirm.md) — AConfirm is a confirmation dialog API built on top of the modal system.
 - [Disclosure](https://ilia-brykin.github.io/aloha/llms/components/disclosure.md) — The component allows users to show or hide text content by clicking on a button.
@@ -2912,8 +2913,6 @@ updateI18nForLanguage({
 
 ## Basic usage
 
-There are many CSS classes that you can use with the button.
-
 *props: `class`*
 
 ```html
@@ -4118,9 +4117,9 @@ The AButton component allows you to display additional text inside the button. T
 ```html
 <a-button
   class="a_btn a_btn_primary"
-  text="_A_SHOW_MORE_MORE_"
-  text-after=" €"
-  text-before="$ "
+  text="Download"
+  text-after=" (PDF)"
+  text-before="↓ "
 ></a-button>
 ```
 
@@ -4333,9 +4332,9 @@ The AButton component allows you to display the title as HTML and control the ti
 </div>
 ```
 
-## In the example below, the title is displayed as translated text with a parameter. The number parameter is passed via the extra attribute.
+## Display of HTML titles with translation and parameters
 
-Display of HTML titles with translation and parameters
+In the example below, the title is displayed as translated text with a parameter. The number parameter is passed via the extra attribute.
 
 *props: `is-title-html`, `title`, `extra`*
 
@@ -8342,6 +8341,108 @@ export default {
 | `--a_carousel_motion_blur` |  | Strength of the blur in the middle of the change with motion-blur. |
 | `--a_carousel_card_width` |  | Width of a slide in the mode card (height with direction vertical). |
 | `--a_carousel_card_mask_bg` |  | Shadow over the previous and the next slide in the mode card. |
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/components/scroll-menu.md -->
+
+# AScrollMenu (Page contents)
+
+The **AScrollMenu** component builds a table of contents from the headings of a page and highlights the section that is currently visible. A click scrolls smoothly to the section and updates the URL hash. It is rendered automatically on the right side of every documentation page.
+
+## Basic usage
+
+```html
+<a-scroll-menu
+  container="#scroll_menu_basic"
+  scroll-container="#scroll_menu_basic"
+  selector="h4"
+></a-scroll-menu>
+```
+
+## Manual items
+
+```html
+<a-scroll-menu
+  container="#scroll_menu_items"
+  scroll-container="#scroll_menu_items"
+  :items="items"
+></a-scroll-menu>
+```
+
+## Active item with v-model
+
+```html
+<a-scroll-menu
+  v-model="activeId"
+  container="#scroll_menu_model"
+  scroll-container="#scroll_menu_model"
+  selector="h4"
+></a-scroll-menu>
+```
+
+## Custom item with the slot item
+
+```html
+<a-scroll-menu
+  container="#scroll_menu_slot"
+  scroll-container="#scroll_menu_slot"
+  selector="h4"
+>
+  <template v-slot:item="{ item, isActive, onClick }">
+    <a :href="`#${ item.id }`" @click="onClick">{{ item.label }}</a>
+  </template>
+</a-scroll-menu>
+```
+
+## Props
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| aria-label | String | _A_SCROLL_MENU_ARIA_LABEL_ |  | Accessible name of the **nav** element. Can be a translation placeholder. |
+| container | String / Object | #main |  | Selector or element whose headings are collected. |
+| debounce | Number | 100 |  | Delay in milliseconds before the headings are collected again after the DOM has changed. |
+| is-focus-after-click | Boolean | true |  | Moves the focus to the target heading after a click. |
+| is-hash-update | Boolean | true |  | Updates the URL hash after a click. It is skipped when a hash router is used. |
+| items | Array |  |  | Manual list of items **{ id, label, level }**. If set, headings are not collected. |
+| min-items | Number | 2 |  | Minimum number of items. With fewer items the menu is not rendered. |
+| model-value | String |  |  | The **id** of the active item. Use it with **v-model**. |
+| offset | Number | 0 |  | Distance in pixels from the top of the scroll area, for example the height of a fixed header. |
+| scroll-behavior | String | smooth |  | Scroll behavior after a click: **smooth** or **auto**. Reduced motion is respected. |
+| scroll-container | String / Object |  |  | Selector or element that scrolls. By default the window is used. |
+| selector | String | h2, h3 |  | CSS selector of the headings that become items. |
+| title | String | _A_SCROLL_MENU_TITLE_ |  | Title above the list. Can be a translation placeholder. |
+
+## Events
+
+| name | type | description |
+| --- | --- | --- |
+| click | Function | Is emitted after a click on an item. Call **preventDefault** to cancel the scrolling. |
+| itemsChange | Function | Is emitted when the list of items has changed. |
+| update:modelValue | Function | Is emitted when the active item has changed. |
+
+## Slots
+
+| name | description |
+| --- | --- |
+| item | Content of an item. Receives **item**, **isActive** and **onClick**. |
+| title | Replaces the title above the list. |
+
+## Exposes
+
+| name | type | description |
+| --- | --- | --- |
+| activeId | Object | Ref with the **id** of the active item. |
+| refresh | Function | Collects the headings again. |
+| scrollTo | Function | Scrolls to the item with the given **id**. |
+
+## Translations
+
+| key | en |
+| --- | --- |
+| `_A_SCROLL_MENU_ARIA_LABEL_` | On this page |
+| `_A_SCROLL_MENU_TITLE_` | On this page |
 
 
 ---
@@ -21295,6 +21396,7 @@ Pass field configurations through **data** and bind one object with **v-model**.
 
 ```html
 <a-form
+  id-prefix="form_basic"
   v-model="model"
   :data="data"
   :show-errors="false"
@@ -21362,6 +21464,7 @@ A field can declare one condition as a **dependencies** object or multiple requi
 
 ```html
 <a-form
+  id-prefix="form_dependencies"
   v-model="model"
   :data="data"
   :show-errors="false"
@@ -21430,6 +21533,7 @@ The `errors` object is keyed by field ID. The summary above the form shows the n
 <a-button :text="readonly ? 'Edit' : 'Read only'" @click="toggleReadonly"></a-button>
 
 <a-form
+  id-prefix="form_validation_readonly"
   v-model="model"
   :data="data"
   :errors="errors"
@@ -21489,6 +21593,7 @@ Type a text and press Enter: the form emits `submit` (with the event, `preventDe
 
 ```html
 <a-form
+  id-prefix="form_submit"
   v-model="model"
   :data="data"
   @submit="onSubmit"
@@ -21546,6 +21651,7 @@ Listen to **update:modelValue** for the complete model and **change** for detail
 
 ```html
 <a-form
+  id-prefix="form_events_slots"
   v-model="model"
   :data="data"
   :show-errors="false"
@@ -62080,7 +62186,7 @@ filterDateRelative(value, { [now=new Date()], [numeric="auto"] })
 
 - **value** (String | Date): The date
 - **[now=new Date()]** (String | Date): The date the value is compared to
-- **[locale]** (String): The language of the names of the months and of the days, e.g. "de". Default: the current language of the library.
+- **[locale]** (String): The language of the text, e.g. `"de"`. Default: the current language of the library.
 - **[numeric="auto"]** (String): "auto" ("yesterday", "tomorrow") or "always" ("1 day ago", "in 1 day")
 
 ## Basic usage
@@ -63137,7 +63243,7 @@ filterList(array, { [defaultValue=""], [isHtml=true], [isSimpleArray=false], [ke
 - **[isSimpleArray=false]** (Boolean): Indicates whether only a simple array without objects is used
 - **[keyChildren=""]** (String): Key for child elements (only if **isSimpleArray=false**)
 - **[keyLabel=""]** (String): Key for the label to be displayed (only if **isSimpleArray=false**)
-- **[keyLabelCallback]** (Function): Function for generating labels with two parameters (**item**, **itemIndex**)
+- **[keyLabelCallback]** (Function): A function for generating labels. It receives one object with the properties **item** and **itemIndex**
 - **[lastSeparator]** (String): Specifies the separator to be used before the final element in the list.
 - **[listClass=""]** (String): CSS class e.g.: (a_list_without_styles)
 - **[separator]** (String): Separator between elements (only if **isHtml=false**)
