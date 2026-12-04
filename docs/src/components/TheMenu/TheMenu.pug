@@ -7,7 +7,7 @@ a-menu(
   key-slot="slot"
   menu-id="a_menu"
 )
-  template(#component="{ id, item, clickLink, isLinkActive, isPanelMain, tabindex }")
+  template(#component="{ id, item, label, labelWithoutFilter, clickLink, isLinkActive, isPanelMain, tabindex }")
     a-link.a_menu__link.a_menu__link__text_truncated(
       :id="id"
       :class="[item.class, { a_menu__link_active: isLinkActive, a_menu__link_panel_main: isPanelMain }]"
@@ -17,4 +17,11 @@ a-menu(
       @click="clickLink"
     )
       span.a_menu__link__text.a_element__ml_0
-        a-translation(:text="item.label")
+        a-translation(
+          v-if="label !== labelWithoutFilter"
+          :html="label"
+        )
+        a-translation(
+          v-else
+          :text="item.label"
+        )
