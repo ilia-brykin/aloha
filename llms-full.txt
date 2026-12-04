@@ -8441,24 +8441,76 @@ The cloak shows a skeleton all the time: `true` is one row, an object sets the p
 *props: `skeleton`*
 
 ```html
-<a-cloak :skeleton="true"></a-cloak>
-<a-cloak class="a_mt_4" :skeleton="{ rows: 3 }"></a-cloak>
-<a-cloak class="a_mt_4" :skeleton="{ rows: 2, title: true, avatar: true }"></a-cloak>
+<a-radio
+  v-model="variant"
+  :data="dataVariant"
+  label="skeleton"
+  :inline="true"
+></a-radio>
+<a-radio
+  v-model="rows"
+  :data="dataRows"
+  label="rows"
+></a-radio>
+<a-switch v-model="title" label="title"></a-switch>
+<a-switch v-model="avatar" label="avatar"></a-switch>
+<a-switch v-model="animated" label="animated"></a-switch>
+
+<a-cloak :skeleton="skeleton"></a-cloak>
 ```
 
 ```js
 import {
   ACloak,
+  ARadio,
+  ASwitch,
 } from "aloha-vue";
+import {
+  computed,
+  ref,
+} from "vue";
 
 export default {
-  name: "PageCloakSkeleton",
   components: {
     ACloak,
+    ARadio,
+    ASwitch,
   },
   setup() {
-    return {
+    const variant = ref("true");
+    const rows = ref(1);
+    const title = ref(false);
+    const avatar = ref(false);
+    const animated = ref(true);
 
+    const dataVariant = [
+      { value: "true", label: "true" },
+      { value: "object", label: "{ ... }" },
+    ];
+    const dataRows = [1, 2, 3, 5].map(value => ({ value, label: `${ value }` }));
+
+    // true: one row. An object sets the props of ASkeleton.
+    const skeleton = computed(() => {
+      if (variant.value === "true") {
+        return true;
+      }
+      return {
+        rows: rows.value,
+        title: title.value,
+        avatar: avatar.value,
+        animated: animated.value,
+      };
+    });
+
+    return {
+      animated,
+      avatar,
+      dataRows,
+      dataVariant,
+      rows,
+      skeleton,
+      title,
+      variant,
     };
   },
 };
@@ -48050,6 +48102,7 @@ export default {
 | count | Number | 1 |  | How often the skeleton is repeated. |
 | extra | Object | undefined |  | Values for the placeholders of the loading text. |
 | loading | Boolean | true |  | Shows the skeleton. With false the default slot is shown. |
+| row-height | String / Number |  |  | Height of a row (number in px or a CSS size), e.g. for a skeleton in place of a table. |
 | rows | Number | 3 |  | Default layout: the number of text rows. |
 | tag | String | "div" |  | HTML tag of the skeleton. |
 | text | String | "_A_SKELETON_LOADING_" |  | Loading text for screen readers. |
