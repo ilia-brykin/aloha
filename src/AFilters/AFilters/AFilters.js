@@ -89,6 +89,11 @@ export default {
       type: Object,
       required: false,
     },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("AFilters", "skeleton", false),
+    },
     showAddFilterButtonWhenEmpty: {
       type: Boolean,
       required: false,
@@ -259,6 +264,7 @@ export default {
           filtersGroup: this.filtersGroup,
           filtersKeyById: this.filtersKeyById,
           filtersVisibleAll: this.filtersVisibleAll,
+          skeleton: this.skeleton,
         }, {
           filtersHorizontal: () => this.view === "top" ?
             h(AFiltersHorizontal, {

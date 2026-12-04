@@ -21,6 +21,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Features
 
+- prop **skeleton** (`true` or an object with the props of ASkeleton) in ATable, ACloak, ALoading, AModal / AModalForm / AModalWizard (shows while `isLoadingContent`), ACalendar, AFilters, ATree, AList, AAccordion, ATabs, AWizard (these five show it while `loading`) and, over ACloak, in ASelect, ARadio, ACheckbox, ATablePreviewRight. The default is `false` (old behavior) and can be set per component with AComponentsPlugin.
 - directives **AFocus** (focus on show, `selector`, `select`, `delay`), **AResize** (size of an element via `ResizeObserver`) and **AClickOutside** (`exclude`, `enabled`, mouse and touch), with docs pages.
 - docs: new section **Skills** (about skills, `client-aloha-vue`, `client-aloha-vue-modal`); the start page links to the GitHub repository and shows the current NPM version.
 - `loadI18n(languages, { i18n })`: loads the dictionaries of the library lazily, one file per language (code splitting in Vite and webpack), merges own dictionaries (an object or `() => import("./i18n/de.json")`, they overwrite the library) and updates `ATranslation`.

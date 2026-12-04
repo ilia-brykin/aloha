@@ -9,6 +9,7 @@ import PageTreeJson from "./PageTreeJson/PageTreeJson.vue";
 import PageTreeKeys from "./PageTreeKeys/PageTreeKeys.vue";
 import PageTreeLazy from "./PageTreeLazy/PageTreeLazy.vue";
 import PageTreeSearch from "./PageTreeSearch/PageTreeSearch.vue";
+import PageTreeSkeleton from "./PageTreeSkeleton/PageTreeSkeleton.vue";
 import PageTreeSlot from "./PageTreeSlot/PageTreeSlot.vue";
 import {
   ATranslation,
@@ -25,6 +26,8 @@ export default {
   name: "PageTree",
   components: {
     AlohaPage,
+
+    PageTreeSkeleton,
     AlohaTableProps,
     AlohaTableTranslate,
     ATranslation,

@@ -35,6 +35,10 @@ import {
   getPropDefault,
 } from "../plugins/AComponentsPlugin";
 import {
+  isSkeleton,
+  renderSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
+import {
   uniqueId,
 } from "lodash-es";
 
@@ -181,6 +185,10 @@ export default {
       required: false,
       default: () => getPropDefault("AModal", "isSaveButtonHide", false),
     },
+    isLoadingContent: {
+      type: Boolean,
+      required: false,
+    },
     loading: {
       type: Boolean,
       required: false,
@@ -244,6 +252,11 @@ export default {
       type: String,
       validator: value => ["small", "large", "xl", "xxl", "fullscreen"].indexOf(value) !== -1,
       default: () => getPropDefault("AModal", "size"),
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("AModal", "skeleton", false),
     },
     stop: {
       type: Boolean,
@@ -533,16 +546,18 @@ export default {
                 h("div", {
                   ref: "modal_body_content",
                   class: "a_modal_body__content",
-                }, [
-                  this.bodyHtml && h(ATranslation, {
-                    id: this.bodyHtmlId,
-                    alwaysTranslate: this.alwaysTranslate,
-                    class: this.bodyHtmlClass,
-                    html: this.bodyHtml,
-                    extra: this.extra,
-                  }),
-                  this.$slots.modalBody && this.$slots.modalBody(),
-                ]),
+                }, (this.isLoadingContent && isSkeleton(this.skeleton))
+? [renderSkeleton(this.skeleton)]
+: [
+  this.bodyHtml && h(ATranslation, {
+    id: this.bodyHtmlId,
+    alwaysTranslate: this.alwaysTranslate,
+    class: this.bodyHtmlClass,
+    html: this.bodyHtml,
+    extra: this.extra,
+  }),
+  this.$slots.modalBody && this.$slots.modalBody(),
+]),
                 this.isFooterSticky ?
                   FOOTER :
                   "",

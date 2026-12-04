@@ -2,6 +2,7 @@ import AlohaPage from "../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import PageModalWizardBasic from "./PageModalWizardBasic/PageModalWizardBasic.vue";
 import PageModalWizardLastStep from "./PageModalWizardLastStep/PageModalWizardLastStep.vue";
+import PageModalWizardSkeleton from "./PageModalWizardSkeleton/PageModalWizardSkeleton.vue";
 import {
   ATranslation,
 } from "aloha-vue";
@@ -16,6 +17,8 @@ export default {
   name: "PageModalWizard",
   components: {
     AlohaPage,
+
+    PageModalWizardSkeleton,
     AlohaTableProps,
     ATranslation,
     PageModalWizardBasic,

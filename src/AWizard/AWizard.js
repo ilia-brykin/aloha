@@ -24,6 +24,13 @@ import {
   XCircleFill,
 } from "./utils/icons";
 import {
+  getPropDefault,
+} from "../plugins/AComponentsPlugin";
+import {
+  isSkeleton,
+  renderSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
+import {
   isNil,
   uniqueId,
 } from "lodash-es";
@@ -227,6 +234,15 @@ export default {
       type: Boolean,
       required: false,
       default: true,
+    },
+    loading: {
+      type: Boolean,
+      required: false,
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("AWizard", "skeleton", false),
     },
     stepActive: {
       type: Number,
@@ -489,24 +505,26 @@ export default {
       this.isToolbarTop && TOOLBAR,
       h("div", {
         class: "a_wizard__tab_content",
-      }, [
-        this.steps.map((step, stepIndex) => {
-          return h(AWizardTab, {
-            key: this.keyId ? step[this.keyId] : stepIndex,
-            id: this.id,
-            extra: this.extra,
-            isStepHeadingVisible: this.isStepHeadingVisible,
-            step,
-            stepActiveComputed: this.stepActiveComputed,
-            stepHeadingTag: this.stepHeadingTag,
-            stepIconErrorText: this.stepIconErrorText,
-            stepIconWarningText: this.stepIconWarningText,
-            stepIndex,
-            stepsCount: this.stepsCount,
-            stepsVisitedComputed: this.stepsVisitedComputed,
-          }, this.$slots);
-        }),
-      ]),
+      }, (this.loading && isSkeleton(this.skeleton))
+? [renderSkeleton(this.skeleton)]
+: [
+  this.steps.map((step, stepIndex) => {
+    return h(AWizardTab, {
+      key: this.keyId ? step[this.keyId] : stepIndex,
+      id: this.id,
+      extra: this.extra,
+      isStepHeadingVisible: this.isStepHeadingVisible,
+      step,
+      stepActiveComputed: this.stepActiveComputed,
+      stepHeadingTag: this.stepHeadingTag,
+      stepIconErrorText: this.stepIconErrorText,
+      stepIconWarningText: this.stepIconWarningText,
+      stepIndex,
+      stepsCount: this.stepsCount,
+      stepsVisitedComputed: this.stepsVisitedComputed,
+    }, this.$slots);
+  }),
+]),
       this.isToolbarBottom && h(Teleport, {
         to: this.toolbarBottomTeleportSelector,
         disabled: !this.useTeleportToolbarBottom,

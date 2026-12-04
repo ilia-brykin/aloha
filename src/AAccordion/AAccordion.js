@@ -13,6 +13,13 @@ import {
   AKeyId,
 } from "../const/AKeys";
 import {
+  getPropDefault,
+} from "../plugins/AComponentsPlugin";
+import {
+  isSkeleton,
+  renderSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
+import {
   uniqueId,
 } from "lodash-es";
 
@@ -169,6 +176,15 @@ export default {
       type: Boolean,
       required: false,
     },
+    loading: {
+      type: Boolean,
+      required: false,
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("AAccordion", "skeleton", false),
+    },
     stop: {
       type: Boolean,
       required: false,
@@ -215,6 +231,14 @@ export default {
     };
   },
   render() {
+    if (this.loading && isSkeleton(this.skeleton)) {
+      return h("div", {
+        class: "a_accordion",
+      }, [
+        renderSkeleton(this.skeleton),
+      ]);
+    }
+
     return h("div", {
       class: ["a_accordion", { a_accordion_one_always_open: this.oneItemAlwaysOpen && !this.alwaysOpen }],
     }, [

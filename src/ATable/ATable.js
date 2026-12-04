@@ -427,6 +427,11 @@ export default {
       required: false,
       default: false,
     },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("ATable", "skeleton", false),
+    },
     sortingMultiColumnKey: {
       type: String,
       required: false,
@@ -1037,6 +1042,7 @@ export default {
           }, [
             h(ALoading, {
               isLoading: this.isLoadingTable,
+              skeleton: this.skeleton,
             }, () => [
               h("div", {
                 class: "a_table__body",
@@ -1174,6 +1180,7 @@ export default {
             rowIndex: this.previewRightRowIndex,
             rows: this.rowsLocalAll,
             disabledPreviewRowCallback: this.disabledPreviewRowCallback,
+            skeleton: this.skeleton,
             usePagination: !!this.usePaginationLocal,
             onClosePreview: this.closePreview,
             onMousedownResizePreviewRight: this.mousedownResizePreviewRight,

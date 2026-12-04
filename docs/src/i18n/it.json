@@ -1,6 +1,11 @@
 {
   "_PAGE_TITLE_BASE_": "Documentazione per aloha-vue",
   "_AND_": "e",
+  "_A_SKELETON_EXAMPLE_HEADER_": "Skeleton while loading",
+  "_A_SKELETON_EXAMPLE_DESCRIPTION_": "Click the button: for 5 seconds the component shows a skeleton (<code>skeleton</code>) instead of the spinner.",
+  "_A_SKELETON_EXAMPLE_CLOAK_HEADER_": "Skeleton without loading",
+  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "The cloak shows a skeleton all the time: <code>true</code> for the default skeleton or an object with the props of ASkeleton.",
+  "_A_SKELETON_EXAMPLE_BTN_LOAD_": "Load for 5 seconds",
   "_A_BASIC_USAGE_": "Utilizzo di base",
   "_A_GLOBAL_ADD_": "Aggiungi",
   "_A_GLOBAL_DELETE_": "Elimina",

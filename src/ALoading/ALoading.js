@@ -10,6 +10,10 @@ import ASpinner from "../ASpinner/ASpinner.js";
 import {
   getPropDefault,
 } from "../plugins/AComponentsPlugin";
+import {
+  isSkeleton,
+  renderSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
 
 export default {
   name: "ALoading",
@@ -34,6 +38,11 @@ export default {
       type: Boolean,
       required: false,
       default: undefined,
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("ALoading", "skeleton", false),
     },
     size: {
       type: [String, Number],
@@ -87,6 +96,11 @@ export default {
     };
   },
   render() {
+    // The skeleton replaces the content while it is loading
+    if (this.isLoading && isSkeleton(this.skeleton)) {
+      return renderSkeleton(this.skeleton, { text: this.text, extra: this.extra });
+    }
+
     const IS_TEXT_LEFT = this.textAlign === "left";
 
     const BOX_TEXT = h(ATranslation, {

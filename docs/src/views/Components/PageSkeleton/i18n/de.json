@@ -1,6 +1,7 @@
 {
   "_A_SKELETON_COMPONENT_NAME_": "Skeleton",
   "_A_SKELETON_COMPONENT_DESCRIPTION_": "Die Komponente <strong lang=\"en\">ASkeleton</strong> zeigt graue Platzhalter in der Form des Inhalts, während er geladen wird. Die Seite springt nicht, wenn der Inhalt erscheint. Screenreader lesen den Ladetext vor, die Formen sind für sie verborgen.",
+  "_A_SKELETON_IN_COMPONENTS_": "Andere Komponenten können statt des Spinners ein Skeleton zeigen: Die Prop <code>skeleton</code> (<code>true</code> oder ein Objekt mit den Props von ASkeleton, z. B. <code>{ rows: 5, avatar: true }</code>) gibt es bei ATable, ACloak, ALoading, AModal (mit <code>isLoadingContent</code>), AModalForm, AModalWizard, ACalendar, AFilters, ATree, AList, AAccordion, ATabs (mit <code>loading</code>), AWizard sowie bei ASelect, ARadio und ACheckbox. Der Standardwert ist <code>false</code> (altes Verhalten) und lässt sich pro Komponente über AComponentsPlugin ändern.",
   "_A_SKELETON_BASIC_DESCRIPTION_": "Ohne Props zeigt das Skeleton einen Titel und drei Zeilen.",
   "_A_SKELETON_ROWS_HEADER_": "Avatar, Titel und Zeilen",
   "_A_SKELETON_ROWS_DESCRIPTION_": "<code>avatar</code> fügt links einen Kreis hinzu, <code>title</code> schaltet den Titel aus und <code>rows</code> setzt die Anzahl der Zeilen. Die letzte Zeile ist kürzer, wie das Ende eines Absatzes.",

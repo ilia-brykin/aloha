@@ -10,6 +10,10 @@ import ClassAPI from "./compositionAPI/ClassAPI";
 import {
   getPropDefault,
 } from "../plugins/AComponentsPlugin";
+import {
+  isSkeleton,
+  renderSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
 
 export default {
   name: "ACloak",
@@ -34,6 +38,11 @@ export default {
       required: false,
       default: () => getPropDefault("ACloak", "size", 6),
       validator: size => ["1", "2", "3", "4", "5", "6", "7"].indexOf(`${ size }`) !== -1,
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("ACloak", "skeleton", false),
     },
     spinnerClass: {
       type: [String, Object],
@@ -81,6 +90,10 @@ export default {
     };
   },
   render() {
+    if (isSkeleton(this.skeleton)) {
+      return renderSkeleton(this.skeleton, { text: this.text, extra: this.extra });
+    }
+
     const IS_TEXT_LEFT = this.textAlign === "left";
 
     const BOX_TEXT = h(ATranslation, {

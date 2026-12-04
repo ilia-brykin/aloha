@@ -4,6 +4,7 @@ import PageTableSimpleExample from "./PageTableSimpleExample/PageTableSimpleExam
 import PageTableSimpleIsSimpleTableExample from "./PageTableSimpleIsSimpleTableExample/PageTableSimpleIsSimpleTableExample.vue";
 import PageTableSimpleIsStripedExample from "./PageTableSimpleIsStripedExample/PageTableSimpleIsStripedExample.vue";
 import PageTableSimpleMobileSlotsExample from "./PageTableSimpleMobileSlotsExample/PageTableSimpleMobileSlotsExample.vue";
+import PageTableSimpleSkeleton from "./PageTableSimpleSkeleton/PageTableSimpleSkeleton.vue";
 
 import PageTitleAPI from "./compositionAPI/PageTitleAPI";
 
@@ -11,6 +12,8 @@ export default {
   name: "PageTableSimple",
   components: {
     AlohaPage,
+
+    PageTableSimpleSkeleton,
     PageTableSimpleColumnsGroupedExample,
     PageTableSimpleExample,
     PageTableSimpleIsSimpleTableExample,

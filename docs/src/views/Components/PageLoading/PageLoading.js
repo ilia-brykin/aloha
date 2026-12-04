@@ -4,6 +4,7 @@ import AlohaTableTranslate from "../../../global/components/AlohaTableTranslate/
 import PageLoadingAlign from "./PageLoadingAlign/PageLoadingAlign.vue";
 import PageLoadingBasic from "./PageLoadingBasic/PageLoadingBasic.vue";
 import PageLoadingSizes from "./PageLoadingSizes/PageLoadingSizes.vue";
+import PageLoadingSkeleton from "./PageLoadingSkeleton/PageLoadingSkeleton.vue";
 import PageLoadingText from "./PageLoadingText/PageLoadingText.vue";
 import PageLoadingTextAlign from "./PageLoadingTextAlign/PageLoadingTextAlign.vue";
 import {
@@ -18,6 +19,8 @@ export default {
   name: "PageLoading",
   components: {
     AlohaPage,
+
+    PageLoadingSkeleton,
     AlohaTableProps,
     AlohaTableTranslate,
     ATranslation,

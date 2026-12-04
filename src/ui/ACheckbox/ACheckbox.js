@@ -34,6 +34,9 @@ import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import UiTextAfterLabelAPI from "../compositionApi/UiTextAfterLabelAPI";
 
 import {
+  getPropDefault,
+} from "../../plugins/AComponentsPlugin";
+import {
   uniqueId,
 } from "lodash-es";
 
@@ -347,6 +350,11 @@ export default {
       required: false,
       default: 0,
       validator: value => value >= 0,
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("ACheckbox", "skeleton", false),
     },
     slotAppendName: {
       type: String,
@@ -938,7 +946,9 @@ export default {
                 ]) :
                 "",
               this.loadingLocal ?
-                h(ACloak) :
+                h(ACloak, {
+                  skeleton: this.skeleton,
+                }) :
                 "",
               this.hasDataExtra ?
                 h("div", {

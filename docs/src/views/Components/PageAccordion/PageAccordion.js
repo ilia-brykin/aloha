@@ -5,6 +5,7 @@ import PageAccordionBasic from "./PageAccordionBasic/PageAccordionBasic.vue";
 import PageAccordionChildren from "./PageAccordionChildren/PageAccordionChildren.vue";
 import PageAccordionDisabled from "./PageAccordionDisabled/PageAccordionDisabled.vue";
 import PageAccordionOneItemAlwaysOpen from "./PageAccordionOneItemAlwaysOpen/PageAccordionOneItemAlwaysOpen.vue";
+import PageAccordionSkeleton from "./PageAccordionSkeleton/PageAccordionSkeleton.vue";
 import PageAccordionSlots from "./PageAccordionSlots/PageAccordionSlots.vue";
 import PageAccordionVModel from "./PageAccordionVModel/PageAccordionVModel.vue";
 import {
@@ -20,6 +21,8 @@ export default {
   name: "PageAccordion",
   components: {
     AlohaPage,
+
+    PageAccordionSkeleton,
     AlohaTableProps,
     ATranslation,
     PageAccordionBasic,

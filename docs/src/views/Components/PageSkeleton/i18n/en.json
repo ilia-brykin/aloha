@@ -1,6 +1,7 @@
 {
   "_A_SKELETON_COMPONENT_NAME_": "Skeleton",
   "_A_SKELETON_COMPONENT_DESCRIPTION_": "The <strong lang=\"en\">ASkeleton</strong> component shows gray placeholders in the shape of the content while it is loading. The page does not jump when the content appears. Screen readers announce the loading text, the shapes are hidden from them.",
+  "_A_SKELETON_IN_COMPONENTS_": "Other components can show a skeleton instead of the spinner: the prop <code>skeleton</code> (<code>true</code> or an object with the props of ASkeleton, e.g. <code>{ rows: 5, avatar: true }</code>) is available in ATable, ACloak, ALoading, AModal (with <code>isLoadingContent</code>), AModalForm, AModalWizard, ACalendar, AFilters, ATree, AList, AAccordion, ATabs (with <code>loading</code>), AWizard and in ASelect, ARadio, ACheckbox. The default of the prop is <code>false</code> (the old behavior) and can be changed for each component with AComponentsPlugin.",
   "_A_SKELETON_BASIC_DESCRIPTION_": "Without props the skeleton shows a title and three rows.",
   "_A_SKELETON_ROWS_HEADER_": "Avatar, title and rows",
   "_A_SKELETON_ROWS_DESCRIPTION_": "<code>avatar</code> adds a circle on the left, <code>title</code> turns the title off and <code>rows</code> sets the number of rows. The last row is shorter, like the end of a paragraph.",

@@ -4,6 +4,7 @@ import AlohaTableTranslate from "../../../global/components/AlohaTableTranslate/
 import PageCloakAlign from "./PageCloakAlign/PageCloakAlign.vue";
 import PageCloakBasic from "./PageCloakBasic/PageCloakBasic.vue";
 import PageCloakSizes from "./PageCloakSizes/PageCloakSizes.vue";
+import PageCloakSkeleton from "./PageCloakSkeleton/PageCloakSkeleton.vue";
 import PageCloakText from "./PageCloakText/PageCloakText.vue";
 import PageCloakTextAlign from "./PageCloakTextAlign/PageCloakTextAlign.vue";
 import {
@@ -18,6 +19,8 @@ export default {
   name: "PageCloak",
   components: {
     AlohaPage,
+
+    PageCloakSkeleton,
     AlohaTableProps,
     AlohaTableTranslate,
     ATranslation,

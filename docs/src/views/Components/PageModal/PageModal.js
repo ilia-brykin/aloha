@@ -14,6 +14,7 @@ import PageModalSaveButton from "./PageModalSaveButton/PageModalSaveButton.vue";
 import PageModalSelectorClose from "./PageModalSelectorClose/PageModalSelectorClose.vue";
 import PageModalSelectorCloseIds from "./PageModalSelectorCloseIds/PageModalSelectorCloseIds.vue";
 import PageModalSize from "./PageModalSize/PageModalSize.vue";
+import PageModalSkeleton from "./PageModalSkeleton/PageModalSkeleton.vue";
 import PageModalSlots from "./PageModalSlots/PageModalSlots.vue";
 import {
   ATranslation,
@@ -33,6 +34,8 @@ export default {
     PageModalCloseOnBackdrop,
     PageModalAriaLabel,
     AlohaPage,
+
+    PageModalSkeleton,
     AlohaTableProps,
     AlohaTableTranslate,
     ATranslation,

@@ -138,6 +138,10 @@ export default {
       required: false,
       default: () => getPropDefault("AModalWizard", "isSaveButtonHide", false),
     },
+    isLoadingContent: {
+      type: Boolean,
+      required: false,
+    },
     loading: {
       type: Boolean,
       required: false,
@@ -201,6 +205,11 @@ export default {
       type: String,
       validator: value => ["small", "large", "xl", "xxl", "fullscreen"].indexOf(value) !== -1,
       default: () => getPropDefault("AModalWizard", "size"),
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("AModalWizard", "skeleton", false),
     },
     stop: {
       type: Boolean,
@@ -564,7 +573,9 @@ export default {
       isCloseButtonHide: this.isCloseButtonHide,
       isFooterSticky: this.isFooterSticky,
       isSaveButtonHide: this.isSaveButtonHideLocal,
+      isLoadingContent: this.isLoadingContent,
       loading: this.loading,
+      skeleton: this.skeleton,
       modalClass: this.modalClass,
       modalStyle: this.modalStyle,
       save: this.save,

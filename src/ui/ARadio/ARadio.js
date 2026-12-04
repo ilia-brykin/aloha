@@ -35,6 +35,9 @@ import {
   AKeyId,
 } from "../../const/AKeys";
 import {
+  getPropDefault,
+} from "../../plugins/AComponentsPlugin";
+import {
   uniqueId,
 } from "lodash-es";
 
@@ -344,6 +347,11 @@ export default {
       required: false,
       default: 0,
       validator: value => value >= 0,
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("ARadio", "skeleton", false),
     },
     slotAppendName: {
       type: String,
@@ -858,7 +866,9 @@ export default {
                 }) :
                 "",
               this.loadingLocal ?
-                h(ACloak) :
+                h(ACloak, {
+                  skeleton: this.skeleton,
+                }) :
                 "",
               this.hasDataExtra ?
                 h("div", {

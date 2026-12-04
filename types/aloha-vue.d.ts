@@ -44,6 +44,9 @@ export interface AAccordionProps {
   modelValue?: any[];
   prevent?: boolean;
   readonly?: boolean;
+  loading?: boolean;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   stop?: boolean;
   withGap?: boolean;
   /** @default [] */
@@ -248,6 +251,8 @@ export interface ACalendarProps {
   modelValue?: string | Date | number;
   /** @default 8 */
   scrollToHour?: number;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   /** @default 30 */
   timeStep?: number;
   /** @default "month" */
@@ -402,6 +407,8 @@ export interface ACheckboxProps {
   searchTextInHtml?: boolean;
   /** @default 0 */
   searchTimeout?: number;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   slotAppendName?: string;
   slotName?: string;
   sortOrder?: string;
@@ -467,6 +474,8 @@ export interface ACloakProps {
   extra?: Record<string, any>;
   /** @default 6 */
   size?: string | number;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   /** @default "a_spinner" */
   spinnerClass?: string | Record<string, any>;
   /** @default "" */
@@ -961,6 +970,7 @@ export interface ADrawerProps {
   isModalHidden?: boolean;
   /** @default false */
   isSaveButtonHide?: boolean;
+  isLoadingContent?: boolean;
   loading?: boolean;
   modalClass?: string | Record<string, any>;
   modalStyle?: string | Record<string, any>;
@@ -978,6 +988,8 @@ export interface ADrawerProps {
   /** @default true */
   showCloseButtonHeader?: boolean;
   size?: string;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   stop?: boolean;
   /** @default "body" */
   teleportSelector?: string;
@@ -1282,6 +1294,8 @@ export interface AFilterCenterProps {
   filtersKeyById: Record<string, any>;
   filtersVisibleAll: any[];
   id: string;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
 }
 export declare const AFilterCenter: DefineComponent<AFilterCenterProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (never)[]>;
 
@@ -1308,6 +1322,8 @@ export interface AFiltersProps {
   /** @default "a_filters_15" */
   id?: string;
   mainModel?: Record<string, any>;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   /** @default true */
   showAddFilterButtonWhenEmpty?: boolean;
   /** @default {} */
@@ -2436,6 +2452,9 @@ export interface AListProps {
   listItemTag?: string;
   separator?: string;
   separatorHtml?: string;
+  loading?: boolean;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   /** @default "ul" */
   tag?: string;
 }
@@ -2447,6 +2466,8 @@ export interface ALoadingProps {
   alwaysTranslate?: boolean;
   extra?: Record<string, any>;
   isLoading?: boolean;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   /** @default 6 */
   size?: string | number;
   spinnerClass?: string | Record<string, any>;
@@ -2587,6 +2608,7 @@ export interface AModalProps {
   isModalHidden?: boolean;
   /** @default false */
   isSaveButtonHide?: boolean;
+  isLoadingContent?: boolean;
   loading?: boolean;
   modalClass?: string | Record<string, any>;
   modalStyle?: string | Record<string, any>;
@@ -2604,6 +2626,8 @@ export interface AModalProps {
   /** @default true */
   showCloseButtonHeader?: boolean;
   size?: string;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   stop?: boolean;
   /** @default "body" */
   teleportSelector?: string;
@@ -2673,6 +2697,7 @@ export interface AModalFormProps {
   isRequired?: boolean;
   /** @default false */
   isSaveButtonHide?: boolean;
+  isLoadingContent?: boolean;
   loading?: boolean;
   modalClass?: string | Record<string, any>;
   modalStyle?: string | Record<string, any>;
@@ -2687,6 +2712,8 @@ export interface AModalFormProps {
   selectorClose?: string | any[];
   selectorCloseIds?: string | any[];
   size?: string;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   stop?: boolean;
   /** @default "body" */
   teleportSelector?: string;
@@ -2742,6 +2769,7 @@ export interface AModalWizardProps {
   isSaveButtonLastStepOnly?: boolean;
   /** @default false */
   isSaveButtonHide?: boolean;
+  isLoadingContent?: boolean;
   loading?: boolean;
   modalClass?: string | Record<string, any>;
   modalStyle?: string | Record<string, any>;
@@ -2759,6 +2787,8 @@ export interface AModalWizardProps {
   /** @default true */
   showCloseButtonHeader?: boolean;
   size?: string;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   stop?: boolean;
   /** @default true */
   useEscape?: boolean;
@@ -3330,6 +3360,8 @@ export interface ARadioProps {
   searchTextInHtml?: boolean;
   /** @default 0 */
   searchTimeout?: number;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   slotAppendName?: string;
   slotName?: string;
   sortOrder?: string;
@@ -3680,6 +3712,8 @@ export interface ASelectProps {
   showNotFound?: boolean;
   /** @default false */
   showSelectedFirst?: boolean;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   slotName?: string;
   sortOrder?: string;
   sortOrderGroup?: string;
@@ -4249,6 +4283,8 @@ export interface ATableProps {
   showCount?: boolean;
   /** @default false */
   showFirstSortingSequenceNumber?: boolean;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   /** @default "shift" */
   sortingMultiColumnKey?: string;
   /** @default "a_badge" */
@@ -4361,6 +4397,9 @@ export interface ATabsProps {
   keyTitle?: string;
   /** @default "all" */
   renderContent?: string;
+  loading?: boolean;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   /** @default "top" */
   titlePlacement?: string;
 }
@@ -4540,6 +4579,9 @@ export interface ATreeProps {
   modelValue?: any[];
   /** @default "" */
   searchModel?: string;
+  loading?: boolean;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   selected?: string | number;
 }
 export declare const ATree: DefineComponent<ATreeProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("check" | "collapse" | "expand" | "load-error" | "node-click" | "update:expanded" | "update:modelValue" | "update:selected")[]>;
@@ -4691,6 +4733,9 @@ export interface AWizardProps {
   keyId?: string;
   /** @default true */
   showOnlyActiveStepMobile?: boolean;
+  loading?: boolean;
+  /** @default false */
+  skeleton?: boolean | Record<string, any>;
   stepActive?: number;
   /** @default "h3" */
   stepHeadingTag?: string;

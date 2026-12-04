@@ -496,6 +496,11 @@ export default {
       required: false,
       default: () => getPropDefault("ASelect", "showSelectedFirst", false),
     },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("ASelect", "skeleton", false),
+    },
     slotName: {
       type: String,
       required: false,
@@ -1557,7 +1562,9 @@ export default {
                       "aria-hidden": true,
                     }),
                       (this.loadingLocal || this.loadingSearchApi) ?
-                        h(ACloak) :
+                        h(ACloak, {
+                          skeleton: this.skeleton,
+                        }) :
                         "",
                     h("div", {
                       id: this.idForListbox,

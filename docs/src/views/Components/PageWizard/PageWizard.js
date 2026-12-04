@@ -15,6 +15,7 @@ import PageWizardIsStepsJustified from "./PageWizardIsStepsJustified/PageWizardI
 import PageWizardIsToolbar from "./PageWizardIsToolbar/PageWizardIsToolbar.vue";
 import PageWizardKeyId from "./PageWizardKeyId/PageWizardKeyId.vue";
 import PageWizardShowOnlyActiveStepMobile from "./PageWizardShowOnlyActiveStepMobile/PageWizardShowOnlyActiveStepMobile.vue";
+import PageWizardSkeleton from "./PageWizardSkeleton/PageWizardSkeleton.vue";
 import PageWizardSlot from "./PageWizardSlot/PageWizardSlot.vue";
 import PageWizardSlotLabel from "./PageWizardSlotLabel/PageWizardSlotLabel.vue";
 import PageWizardSlotToolbar from "./PageWizardSlotToolbar/PageWizardSlotToolbar.vue";
@@ -39,6 +40,8 @@ export default {
   name: "PageWizard",
   components: {
     AlohaPage,
+
+    PageWizardSkeleton,
     AlohaTableProps,
     AlohaTableTranslate,
     ATranslation,

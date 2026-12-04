@@ -1,0 +1,18 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_SKELETON_EXAMPLE_HEADER_"
+  description="_A_SKELETON_EXAMPLE_DESCRIPTION_"
+  :props="['is-loading', 'skeleton']"
+)
+  a-button(
+    class="a_btn a_btn_secondary a_mb_3"
+    text="_A_SKELETON_EXAMPLE_BTN_LOAD_"
+    :disabled="loading"
+    @click="load"
+  )
+  a-calendar(
+    v-model="model"
+    :is-loading="loading"
+    :skeleton="true"
+  )

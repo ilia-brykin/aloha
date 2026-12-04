@@ -8,6 +8,13 @@ import PlainTextAPI from "./compositionAPI/PlainTextAPI";
 import TagAPI from "./compositionAPI/TagAPI";
 
 import {
+  getPropDefault,
+} from "../plugins/AComponentsPlugin";
+import {
+  isSkeleton,
+  renderSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
+import {
   get,
 } from "lodash-es";
 
@@ -79,6 +86,15 @@ export default {
       required: false,
       default: undefined,
     },
+    loading: {
+      type: Boolean,
+      required: false,
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("AList", "skeleton", false),
+    },
     tag: {
       type: String,
       required: false,
@@ -100,6 +116,10 @@ export default {
     };
   },
   render() {
+    if (this.loading && isSkeleton(this.skeleton)) {
+      return renderSkeleton(this.skeleton, { title: false });
+    }
+
     if (this.isHtml) {
       return h(this.tag, {
         class: this.classMain,

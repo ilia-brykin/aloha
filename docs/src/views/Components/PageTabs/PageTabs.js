@@ -17,6 +17,7 @@ import PageTabsKeyId from "./PageTabsKeyId/PageTabsKeyId.vue";
 import PageTabsKeyLabel from "./PageTabsKeyLabel/PageTabsKeyLabel.vue";
 import PageTabsKeyTitle from "./PageTabsKeyTitle/PageTabsKeyTitle.vue";
 import PageTabsRenderContent from "./PageTabsRenderContent/PageTabsRenderContent.vue";
+import PageTabsSkeleton from "./PageTabsSkeleton/PageTabsSkeleton.vue";
 import PageTabsStaticSlots from "./PageTabsStaticSlots/PageTabsStaticSlots.vue";
 import PageTabsTitleHtml from "./PageTabsTitleHtml/PageTabsTitleHtml.vue";
 import PageTabsVModel from "./PageTabsVModel/PageTabsVModel.vue";
@@ -33,6 +34,8 @@ export default {
   name: "PageTabs",
   components: {
     AlohaPage,
+
+    PageTabsSkeleton,
     AlohaTableProps,
     ATranslation,
     PageTabsActivation,

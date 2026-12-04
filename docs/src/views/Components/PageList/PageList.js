@@ -9,6 +9,7 @@ import PageListKeyId from "./PageListKeyId/PageListKeyId.vue";
 import PageListKeyLabelCallback from "./PageListKeyLabelCallback/PageListKeyLabelCallback.vue";
 import PageListSeparator from "./PageListSeparator/PageListSeparator.vue";
 import PageListSeparatorHtml from "./PageListSeparatorHtml/PageListSeparatorHtml.vue";
+import PageListSkeleton from "./PageListSkeleton/PageListSkeleton.vue";
 import PageListTag from "./PageListTag/PageListTag.vue";
 import PageListWithSlot from "./PageListWithSlot/PageListWithSlot.vue";
 import {
@@ -23,6 +24,8 @@ export default {
   name: "PageList",
   components: {
     AlohaPage,
+
+    PageListSkeleton,
     AlohaTableProps,
     ATranslation,
     PageListBasic,

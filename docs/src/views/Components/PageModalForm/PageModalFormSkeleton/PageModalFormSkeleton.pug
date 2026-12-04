@@ -1,0 +1,25 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_SKELETON_EXAMPLE_HEADER_"
+  description="_A_SKELETON_EXAMPLE_DESCRIPTION_"
+  :props="['skeleton', 'is-loading-content']"
+)
+  a-button(
+    id="btn_skeleton_modal"
+    class="a_btn a_btn_secondary a_mb_3"
+    text="_A_SKELETON_EXAMPLE_BTN_LOAD_"
+    :disabled="loading"
+    @click="open"
+  )
+  a-modal-form(
+    v-if="isModalVisible"
+    selector-close-ids="btn_skeleton_modal"
+    header-text="Aloha"
+    :close="close"
+    :is-loading-content="loading"
+    :skeleton="{ rows: 4 }"
+    v-model="model"
+    :data-form="dataForm"
+    :is-save-button-hide="true"
+  )

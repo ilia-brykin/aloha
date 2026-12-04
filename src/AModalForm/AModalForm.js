@@ -182,6 +182,10 @@ export default {
       required: false,
       default: () => getPropDefault("AModalForm", "isSaveButtonHide", false),
     },
+    isLoadingContent: {
+      type: Boolean,
+      required: false,
+    },
     loading: {
       type: Boolean,
       required: false,
@@ -240,6 +244,11 @@ export default {
       type: String,
       validator: value => ["small", "large", "xl", "xxl", "fullscreen"].indexOf(value) !== -1,
       default: () => getPropDefault("AModalForm", "size"),
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("AModalForm", "skeleton", false),
     },
     stop: {
       type: Boolean,
@@ -341,7 +350,9 @@ export default {
       isFooterSticky: this.isFooterSticky,
       isModalHidden: this.isModalHidden,
       isSaveButtonHide: this.isSaveButtonHide,
+      isLoadingContent: this.isLoadingContent,
       loading: this.loading,
+      skeleton: this.skeleton,
       modalClass: this.modalClass,
       modalStyle: this.modalStyle,
       save: this.save,

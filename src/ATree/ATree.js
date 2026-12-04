@@ -28,6 +28,13 @@ import {
   ChevronRight,
 } from "./utils/icons";
 import {
+  getPropDefault,
+} from "../plugins/AComponentsPlugin";
+import {
+  isSkeleton,
+  renderSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
+import {
   isNumber,
   uniqueId,
 } from "lodash-es";
@@ -153,6 +160,15 @@ export default {
       type: String,
       required: false,
       default: "",
+    },
+    loading: {
+      type: Boolean,
+      required: false,
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("ATree", "skeleton", false),
     },
     selected: {
       type: [String, Number],
@@ -512,6 +528,19 @@ export default {
           class: "a_tree__group",
           role: "group",
         }, VISIBLE_CHILDREN.map(child => this.renderNode(child))),
+        // the children of a lazy node are loaded
+        (IS_LOADING && isSkeleton(this.skeleton)) && h("ul", {
+          class: "a_tree__group",
+          role: "none",
+        }, [
+          h("li", {
+            class: "a_tree__item",
+            role: "none",
+            style: { "--a_tree_level": node.level },
+          }, [
+            renderSkeleton(this.skeleton, { title: false, rows: 2 }),
+          ]),
+        ]),
       ]);
     },
   },
@@ -521,6 +550,8 @@ export default {
       class: "a_tree_wrapper",
       style: this.treeStyle,
     }, [
+      (this.loading && isSkeleton(this.skeleton)) ?
+        renderSkeleton(this.skeleton, { title: false, rows: 5 }) :
       HAS_NODES ?
         h("ul", {
           id: this.id,

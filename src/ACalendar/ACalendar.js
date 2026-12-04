@@ -189,6 +189,11 @@ export default {
       required: false,
       default: 8,
     },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("ACalendar", "skeleton", false),
+    },
     timeStep: {
       type: Number,
       required: false,
@@ -1022,6 +1027,7 @@ export default {
       }, [
         h(ALoading, {
           isLoading: this.isLoading,
+          skeleton: this.skeleton,
           text: "_A_CALENDAR_LOADING_",
         }, () => body),
       ]),

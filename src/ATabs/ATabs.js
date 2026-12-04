@@ -15,6 +15,13 @@ import {
 
 import placements from "../const/placements";
 import {
+  getPropDefault,
+} from "../plugins/AComponentsPlugin";
+import {
+  isSkeleton,
+  renderSkeleton,
+} from "../ASkeleton/utils/renderSkeleton";
+import {
   uniqueId,
 } from "lodash-es";
 
@@ -118,6 +125,15 @@ export default {
       default: "all",
       validator: value => ["all", "active", "once"].indexOf(value) !== -1,
     },
+    loading: {
+      type: Boolean,
+      required: false,
+    },
+    skeleton: {
+      type: [Boolean, Object],
+      required: false,
+      default: () => getPropDefault("ATabs", "skeleton", false),
+    },
     titlePlacement: {
       type: String,
       required: false,
@@ -161,6 +177,15 @@ export default {
     };
   },
   render() {
+    if (this.loading && isSkeleton(this.skeleton)) {
+      return h("div", {
+        id: this.id,
+        class: "a_tabs",
+      }, [
+        renderSkeleton(this.skeleton),
+      ]);
+    }
+
     return h("div", {
       id: this.id,
       class: ["a_tabs", {

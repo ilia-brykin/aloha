@@ -14,6 +14,7 @@ import PageCalendarMaxEvents from "./PageCalendarMaxEvents/PageCalendarMaxEvents
 import PageCalendarMultiDay from "./PageCalendarMultiDay/PageCalendarMultiDay.vue";
 import PageCalendarPopover from "./PageCalendarPopover/PageCalendarPopover.vue";
 import PageCalendarRecurring from "./PageCalendarRecurring/PageCalendarRecurring.vue";
+import PageCalendarSkeleton from "./PageCalendarSkeleton/PageCalendarSkeleton.vue";
 import PageCalendarSlots from "./PageCalendarSlots/PageCalendarSlots.vue";
 import PageCalendarSmall from "./PageCalendarSmall/PageCalendarSmall.vue";
 import PageCalendarStatus from "./PageCalendarStatus/PageCalendarStatus.vue";
@@ -34,6 +35,8 @@ export default {
   name: "PageCalendar",
   components: {
     AlohaPage,
+
+    PageCalendarSkeleton,
     AlohaTableProps,
     AlohaTableTranslate,
     ATranslation,

@@ -4,6 +4,7 @@ import PageModalFormColumns from "./PageModalFormColumns/PageModalFormColumns.vu
 import PageModalFormDelete from "./PageModalFormDelete/PageModalFormDelete.vue";
 import PageModalFormElements from "./PageModalFormElements/PageModalFormElements.vue";
 import PageModalFormEnter from "./PageModalFormEnter/PageModalFormEnter.vue";
+import PageModalFormSkeleton from "./PageModalFormSkeleton/PageModalFormSkeleton.vue";
 import {
   ATranslation,
 } from "aloha-vue";
@@ -18,6 +19,8 @@ export default {
   components: {
     PageModalFormEnter,
     AlohaPage,
+
+    PageModalFormSkeleton,
     AlohaTableProps,
     ATranslation,
     PageModalFormColumns,
