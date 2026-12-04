@@ -4,6 +4,7 @@ export default function HtmlAPI() {
 <a-button :text="readonly ? 'Edit' : 'Read only'" @click="toggleReadonly"></a-button>
 
 <a-form
+  id-prefix="form_validation_readonly"
   v-model="model"
   :data="data"
   :errors="errors"
