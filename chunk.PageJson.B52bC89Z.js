@@ -1,0 +1,227 @@
+import{t as e}from"./chunk.AlohaPage.BTcNw94c.js";import{t}from"./chunk.AlohaTableProps.DRv8Xdii.js";import{t as n}from"./chunk.AlohaTableTranslate.CY8uRoG0.js";import{t as r}from"./chunk.AlohaTranslationVisibilityExample.B7JJFQXx.js";import{Ht as i,Tn as a,Ut as o,Wt as s,Yt as c,dn as l,hn as u,sn as d,vn as f}from"./chunk.vendor.DFTxWoSm.js";import{t as p}from"./chunk.AlohaExample.CGh71gou.js";import{O as m}from"./chunk.AFieldset.xAqz3L49.js";import{t as h}from"./chunk._plugin-vue_export-helper.BDNMzG2s.js";import{l as g,t as _}from"./chunk.ATranslation.e1zgJbov.js";function v(){return{codeHtml:`<a-json
+  v-model="model"
+  label="JSON"
+></a-json>
+<div>model:</div>
+<pre>{{ model }}</pre>`}}function y(){return{codeJs:`import {
+  ref,
+} from "vue";
+
+import { 
+  AJson,
+} from "aloha-vue";
+    
+export default {
+  name: "PageJsonBasic",
+  components: {
+    AJson,
+  },
+  setup() {
+    const model = ref({});
+    
+    return {
+      model,
+    };
+  },
+};`}}var b={name:`PageJsonBasic`,components:{AJson:m,AlohaExample:p},setup(){let e=f({}),{codeHtml:t}=v(),{codeJs:n}=y();return{codeHtml:t,codeJs:n,model:e}}};function x(e,t,n,r,i,f){let p=l(`a-json`),m=l(`aloha-example`);return d(),s(m,{"code-html":e.codeHtml,"code-js":e.codeJs,header:`_A_BASIC_USAGE_`,props:[`model-value`,`label`]},{default:u(()=>[c(p,{modelValue:e.model,"onUpdate:modelValue":t[0]||=t=>e.model=t,label:`JSON`},null,8,[`modelValue`]),t[1]||=o(`div`,null,`model:`,-1),o(`pre`,null,a(e.model),1)]),_:1},8,[`code-html`,`code-js`])}var S=h(b,[[`render`,x]]);function C(){return{codeHtml:`<a-json
+  :change="changeModel"
+  :model-value="model"
+  label="JSON"
+></a-json>
+<div>model:</div>
+<pre>{{ model }}</pre>`}}function w(){return{codeJs:`import {
+  ref,
+} from "vue";
+
+import { 
+  AJson,
+} from "aloha-vue";
+    
+export default {
+  name: "PageJsonChange",
+  components: {
+    AJson,
+  },
+  setup() {
+    const model = ref({
+      glossary: {
+        title: "example glossary",
+        GlossDiv: {
+          title: "S",
+          GlossList: {
+            GlossEntry: {
+              ID: "SGML",
+              SortAs: "SGML",
+              GlossTerm: "Standard Generalized Markup Language",
+              Acronym: "SGML",
+              Abbrev: "ISO 8879:1986",
+              GlossDef: {
+                para: "A meta-markup language, used to create markup languages such as DocBook.",
+                GlossSeeAlso: ["GML", "XML"]
+              },
+              GlossSee: "markup"
+            }
+          }
+        }
+      }
+    });
+    
+    const changeModel = ({ model: _model, id, props }) => {
+      model.value = _model;
+      console.log(id, props);
+    };
+    
+    return {
+      changeModel,
+      model,
+    };
+  },
+};`}}var T={name:`PageJsonChange`,components:{AJson:m,AlohaExample:p},setup(){let e=f({glossary:{title:`example glossary`,GlossDiv:{title:`S`,GlossList:{GlossEntry:{ID:`SGML`,SortAs:`SGML`,GlossTerm:`Standard Generalized Markup Language`,Acronym:`SGML`,Abbrev:`ISO 8879:1986`,GlossDef:{para:`A meta-markup language, used to create markup languages such as DocBook.`,GlossSeeAlso:[`GML`,`XML`]},GlossSee:`markup`}}}}}),t=({model:t,id:n,props:r})=>{e.value=t,console.log(n,r)},{codeHtml:n}=C(),{codeJs:r}=w();return{changeModel:t,codeHtml:n,codeJs:r,model:e}}};function E(e,t,n,r,i,f){let p=l(`a-json`),m=l(`aloha-example`);return d(),s(m,{"code-html":e.codeHtml,"code-js":e.codeJs,header:`_A_UI_GROUP_CHANGE_HEADER_`,description:`_A_UI_GROUP_CHANGE_DESCRIPTION_`,props:[`change`,`model-value`]},{default:u(()=>[c(p,{change:e.changeModel,"model-value":e.model,label:`JSON`},null,8,[`change`,`model-value`]),t[0]||=o(`div`,null,`model:`,-1),o(`pre`,null,a(e.model),1)]),_:1},8,[`code-html`,`code-js`])}var D=h(T,[[`render`,E]]);function O(){return{codeHtml:`<a-json
+  v-model="model"
+  errors="Aloha"
+  label="JSON"
+></a-json>`}}function k(){return{codeJs:`import {
+  ref,
+} from "vue";
+
+import { 
+  AJson,
+} from "aloha-vue";
+    
+export default {
+  name: "PageJsonErrors",
+  components: {
+    AInput,
+  },
+  setup() {
+    const model = ref({});
+    
+    return {
+      model,
+    };
+  },
+};`}}var A={name:`PageJsonErrors`,components:{AJson:m,AlohaExample:p},setup(){let e=f({}),{codeHtml:t}=O(),{codeJs:n}=k();return{codeHtml:t,codeJs:n,model:e}}};function j(e,t,n,r,i,a){let o=l(`a-json`),f=l(`aloha-example`);return d(),s(f,{"code-html":e.codeHtml,"code-js":e.codeJs,header:`_A_UI_GROUP_ERRORS_HEADER_`,description:`_A_UI_GROUP_ERRORS_DESCRIPTION_`,props:[`errors`]},{default:u(()=>[c(o,{modelValue:e.model,"onUpdate:modelValue":t[0]||=t=>e.model=t,errors:`Aloha`,label:`JSON`},null,8,[`modelValue`])]),_:1},8,[`code-html`,`code-js`])}var M=h(A,[[`render`,j]]);function N(){return{codeHtml:`<a-json
+  v-model="model"
+  help-text="Aloha"
+  label="JSON"
+></a-json>`}}function P(){return{codeJs:`import {
+  ref,
+} from "vue";
+
+import { 
+  AJson,
+} from "aloha-vue";
+    
+export default {
+  name: "PageJsonHelpText",
+  components: {
+    AJson,
+  },
+  setup() {
+    const model = ref({});
+    
+    return {
+      model,
+    };
+  },
+};`}}var F={name:`PageJsonHelpText`,components:{AJson:m,AlohaExample:p},setup(){let e=f({}),{codeHtml:t}=N(),{codeJs:n}=P();return{codeHtml:t,codeJs:n,model:e}}};function I(e,t,n,r,i,a){let o=l(`a-json`),f=l(`aloha-example`);return d(),s(f,{"code-html":e.codeHtml,"code-js":e.codeJs,header:`_A_UI_GROUP_HELP_TEXT_HEADER_`,description:`_A_UI_GROUP_HELP_TEXT_DESCRIPTION_`,props:[`help-text`]},{default:u(()=>[c(o,{modelValue:e.model,"onUpdate:modelValue":t[0]||=t=>e.model=t,"help-text":`Aloha`,label:`JSON`},null,8,[`modelValue`])]),_:1},8,[`code-html`,`code-js`])}var L=h(F,[[`render`,I]]);function R(){return{codeHtml:`<a-json
+  v-model="model"
+  label="JSON"
+  label-description="Aloha"
+></a-json>`}}function z(){return{codeJs:`import {
+  ref,
+} from "vue";
+
+import { 
+  AJson,
+} from "aloha-vue";
+    
+export default {
+  name: "PageJsonLabelDescription",
+  components: {
+    AJson,
+  },
+  setup() {
+    const model = ref({});
+    
+    return {
+      model,
+    };
+  },
+};`}}var ee={name:`PageJsonLabelDescription`,components:{AJson:m,AlohaExample:p},setup(){let e=f({}),{codeHtml:t}=R(),{codeJs:n}=z();return{codeHtml:t,codeJs:n,model:e}}};function B(e,t,n,r,i,a){let o=l(`a-json`),f=l(`aloha-example`);return d(),s(f,{"code-html":e.codeHtml,"code-js":e.codeJs,header:`_A_UI_GROUP_LABEL_DESCRIPTION_HEADER_`,description:`_A_UI_GROUP_LABEL_DESCRIPTION_DESCRIPTION_`,props:[`label-description`]},{default:u(()=>[c(o,{modelValue:e.model,"onUpdate:modelValue":t[0]||=t=>e.model=t,label:`JSON`,"label-description":`Aloha`},null,8,[`modelValue`])]),_:1},8,[`code-html`,`code-js`])}var V=h(ee,[[`render`,B]]);function H(){return{codeHtml:`<a-json
+  v-model="model"
+  label="JSON"
+></a-json>
+<a-json
+  v-model="model"
+  class="a_mt_3"
+  label-screen-reader="JSON"
+></a-json>`}}function U(){return{codeJs:`import {
+  ref,
+} from "vue";
+
+import { 
+  AJson,
+} from "aloha-vue";
+    
+export default {
+  name: "PageJsonLabelScreenReader",
+  components: {
+    AInput,
+  },
+  setup() {
+    const model = ref({});
+    
+    return {
+      model,
+    };
+  },
+};`}}var W={name:`PageJsonLabelScreenReader`,components:{AJson:m,AlohaExample:p},setup(){let e=f({}),{codeHtml:t}=H(),{codeJs:n}=U();return{codeHtml:t,codeJs:n,model:e}}};function G(e,t,n,r,i,a){let o=l(`a-json`),f=l(`aloha-example`);return d(),s(f,{"code-html":e.codeHtml,"code-js":e.codeJs,header:`_A_UI_GROUP_LABEL_SCREEN_READER_HEADER_`,description:`_A_UI_GROUP_LABEL_SCREEN_READER_DESCRIPTION_`,props:[`label-screen-reader`]},{default:u(()=>[c(o,{modelValue:e.model,"onUpdate:modelValue":t[0]||=t=>e.model=t,label:`JSON`},null,8,[`modelValue`]),c(o,{class:`a_mt_3`,modelValue:e.model,"onUpdate:modelValue":t[1]||=t=>e.model=t,"label-screen-reader":`JSON`},null,8,[`modelValue`])]),_:1},8,[`code-html`,`code-js`])}var K=h(W,[[`render`,G]]);function q(){return{codeHtml:`<a-json
+  :model-value="model1"
+  :readonly="true"
+  label="JSON 1"
+></a-json>
+<a-json
+  :model-value="model2"
+  :readonly="true"
+  class="a_mt_3"
+  label="JSON 2"
+></a-json>
+<a-json
+  :model-value="model3"
+  :readonly="true"
+  class="a_mt_3"
+  help-text="Aloha"
+  label="JSON 3"
+  readonly-default="-"
+></a-json>`}}function J(){return{codeJs:`import {
+  ref,
+} from "vue";
+
+import { 
+  AJson,
+} from "aloha-vue";
+    
+export default {
+  name: "PageJsonReadonly",
+  components: {
+    AJson,
+  },
+  setup() {
+    const model1 = ref({
+      aloha: 123,
+      hola: [1, 2, 3],
+      foo: {
+        bar: "111",
+      },
+    });
+    const model2 = ref({});
+    const model3 = ref(undefined);
+    
+    return {
+      model1,
+      model2,
+      model3,
+    };
+  },
+};`}}var Y={name:`PageJsonReadonly`,components:{AJson:m,AlohaExample:p},setup(){let e=f({aloha:123,hola:[1,2,3],foo:{bar:`111`}}),t=f({}),n=f(void 0),{codeHtml:r}=q(),{codeJs:i}=J();return{codeHtml:r,codeJs:i,model1:e,model2:t,model3:n}}};function X(e,t,n,r,i,a){let o=l(`a-json`),f=l(`aloha-example`);return d(),s(f,{"code-html":e.codeHtml,"code-js":e.codeJs,header:`_A_UI_GROUP_READONLY_HEADER_`,description:`_A_UI_GROUP_READONLY_DESCRIPTION_`,props:[`readonly`,`default-label`]},{default:u(()=>[c(o,{"model-value":e.model1,readonly:!0,label:`JSON 1`},null,8,[`model-value`]),c(o,{class:`a_mt_3`,"model-value":e.model2,readonly:!0,label:`JSON 2`},null,8,[`model-value`]),c(o,{class:`a_mt_3`,"model-value":e.model3,readonly:!0,"help-text":`Aloha`,label:`JSON 3`,"readonly-default":`-`},null,8,[`model-value`])]),_:1},8,[`code-html`,`code-js`])}var Z=h(Y,[[`render`,X]]);function Q(){return{dataEvents:[{name:`update:model-value`,description:`_A_UI_EVENTS_UPDATE_MODEL_VALUE_DESCRIPTION_`,type:`Function`},{name:`focus`,description:`_A_UI_EVENTS_FOCUS_DESCRIPTION_`,type:`Function`},{name:`blur`,description:`_A_UI_EVENTS_BLUR_DESCRIPTION_`,type:`Function`}]}}function $(){let e=i(()=>g({placeholder:`_A_JSON_COMPONENT_NAME_`})),t=i(()=>g({placeholder:`_A_JSON_COMPONENT_NAME_H1_`}));return{pageTitle:i(()=>`AJson${e.value?` (${e.value})`:``}`),pageTitleH1:i(()=>`AJson${t.value?` (${t.value})`:``}`)}}function te(){return{dataProps:[{name:`hide-help-text-without-translation`,description:`_DOCS_TRANSLATION_HIDE_HELP_PROP_`,type:`Boolean`,default:!1,required:!1},{name:`hide-label-description-without-translation`,description:`_DOCS_TRANSLATION_HIDE_DESCRIPTION_PROP_`,type:`Boolean`,default:!1,required:!1},{name:`always-translate`,description:`_A_TRANSLATION_PROPS_ALWAYS_TRANSLATE_DESCRIPTION_`,type:`Boolean`,default:void 0,required:!1},{name:`change`,description:`_A_UI_PROPS_CHANGE_DESCRIPTION_`,type:`Function`,default:`() => {}`,required:!1},{name:`disabled`,description:`_A_UI_PROPS_DISABLED_DESCRIPTION_`,type:`Boolean`,default:void 0,required:!1},{name:`dependencies`,description:`_A_UI_PROPS_DEPENDENCIES_DESCRIPTION_`,type:`Array / Object`,default:void 0,required:!1},{name:`errors`,description:`_A_UI_PROPS_ERRORS_DESCRIPTION_`,type:`String / Array`,default:void 0,required:!1},{name:`exclude-render-attributes`,description:`_A_UI_PROPS_EXCLUDE_RENDER_ATTRIBUTES_DESCRIPTION_`,type:`Array`,default:`() => []`,required:!1},{name:`extra`,description:`_A_GLOBAL_PROPS_EXTRA_DESCRIPTION_`,type:`Object`,default:void 0,required:!1},{name:`height-css`,description:`_A_JSON_PROPS_HEIGHT_CSS_DESCRIPTION_`,type:`String`,default:`400px;`,required:!1},{name:`help-text`,description:`_A_UI_PROPS_HELP_TEXT_DESCRIPTION_`,type:`String`,default:void 0,required:!1},{name:`html-id`,description:`_A_UI_PROPS_HTML_ID_DESCRIPTION_`,type:`String`,default:void 0,required:!1},{name:`id`,description:`_A_UI_PROPS_ID_DESCRIPTION_`,type:`String / Number`,default:`() => uniqueId("a_json_")`,required:!1},{name:`id-prefix`,description:`_A_UI_PROPS_ID_PREFIX_DESCRIPTION_`,type:`String`,default:void 0,required:!1},{name:`input-attributes`,description:`_A_UI_PROPS_INPUT_ATTRIBUTES_DESCRIPTION_`,type:`Object`,default:`() => ({})`,required:!1},{name:`input-class`,description:`_A_UI_PROPS_INPUT_CLASS_DESCRIPTION_`,type:`String / Object`,default:void 0,required:!1},{name:`is-hide`,description:`_A_UI_PROPS_IS_HIDE_DESCRIPTION_`,type:`Boolean`,default:void 0,required:!1},{name:`is-render`,description:`_A_UI_PROPS_IS_RENDER_DESCRIPTION_`,type:`Boolean`,default:!0,required:!1},{name:`label`,description:`_A_UI_PROPS_LABEL_DESCRIPTION_`,type:`String / Number`,default:void 0,required:!1},{name:`label-class`,description:`_A_UI_PROPS_LABEL_CLASS_DESCRIPTION_`,type:`String / Object`,default:void 0,required:!1},{name:`label-description`,description:`_A_UI_PROPS_LABEL_DESCRIPTION_DESCRIPTION_`,type:`String`,default:void 0,required:!1},{name:`label-screen-reader`,description:`_A_UI_PROPS_LABEL_SCREEN_READER_DESCRIPTION_`,type:`String / Number`,default:void 0,required:!1},{name:`model-dependencies`,description:`_A_UI_PROPS_MODEL_DEPENDENCIES_DESCRIPTION_`,type:`Object`,default:`() => ({})`,required:!1},{name:`model-undefined`,description:`_A_UI_PROPS_MODEL_UNDEFINED_DESCRIPTION_`,type:`String / Number / Object / Array / Boolean`,default:void 0,required:!1},{name:`model-value`,description:`_A_UI_PROPS_MODEL_VALUE_DESCRIPTION_`,type:`String / Number / Object / Array / Boolean`,default:void 0,required:!1},{name:`readonly`,description:`_A_UI_PROPS_READONLY_DESCRIPTION_`,type:`Boolean`,default:void 0,required:!1},{name:`readonly-default`,description:`_A_UI_PROPS_READONLY_DEFAULT_DESCRIPTION_`,type:`String`,default:``,required:!1},{name:`required`,description:`_A_UI_PROPS_REQUIRED_DESCRIPTION_`,type:`Boolean`,default:void 0,required:!1}]}}function ne(){return{dataTranslate:[`_A_JSON_CURRENT_VALUE_`,`_A_JSON_DISCARD_ALL_CHANGES_`,`_A_JSON_ERROR_HTML_{{error}}_`,`_A_JSON_FORMAT_INPUT_`,`_A_JSON_INPUT_`,`_A_JSON_RESET_INPUT_`]}}var re={name:`PageJson`,components:{AlohaTranslationVisibilityExample:r,AlohaPage:e,AlohaTableProps:t,AlohaTableTranslate:n,ATranslation:_,PageJsonBasic:S,PageJsonChange:D,PageJsonErrors:M,PageJsonHelpText:L,PageJsonLabelDescription:V,PageJsonLabelScreenReader:K,PageJsonReadonly:Z},setup(){let{pageTitle:e,pageTitleH1:t}=$(),{dataProps:n}=te(),{dataTranslate:r}=ne(),{dataEvents:i}=Q();return{dataEvents:i,dataProps:n,dataTranslate:r,pageTitle:e,pageTitleH1:t}}};function ie(e,t,n,r,i,a){let o=l(`a-translation`),f=l(`aloha-translation-visibility-example`),p=l(`page-json-basic`),m=l(`page-json-change`),h=l(`page-json-help-text`),g=l(`page-json-errors`),_=l(`page-json-label-description`),v=l(`page-json-label-screen-reader`),y=l(`page-json-readonly`),b=l(`aloha-table-props`),x=l(`aloha-table-translate`),S=l(`aloha-page`);return d(),s(S,{"page-title":e.pageTitle,"page-title-h1":e.pageTitleH1},{body:u(()=>[c(o,{tag:`p`,html:`_A_JSON_COMPONENT_DESCRIPTION_`}),c(f,{"component-name":`AJson`,"is-field":!0}),c(p),c(m),c(h),c(g),c(_),c(v),c(y),c(b,{data:e.dataProps},null,8,[`data`]),c(b,{"table-label":`Events`,data:e.dataEvents,columns:[`name`,`type`,`description`]},null,8,[`data`]),c(x,{data:e.dataTranslate},null,8,[`data`])]),_:1},8,[`page-title`,`page-title-h1`])}var ae=h(re,[[`render`,ie]]);export{ae as default};
