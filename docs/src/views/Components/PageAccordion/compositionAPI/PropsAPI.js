@@ -155,6 +155,14 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "loading",
+      description: "_ALOHA_PROP_LOADING_SKELETON_",
+      type: "Boolean",
+      default: "false",
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "model-value",
       description: "_A_ACCORDION_PROPS_MODEL_VALUE_DESCRIPTION_",
       type: "Array",
@@ -181,6 +189,14 @@ export default function PropsAPI() {
       type: "Boolean",
       default: undefined,
       required: false,
+    },
+    {
+      name: "skeleton",
+      description: "_ALOHA_PROP_SKELETON_",
+      type: "Boolean / Object",
+      default: "false",
+      required: false,
+      since: "3.0.0",
     },
     {
       name: "stop",

@@ -1,4 +1,5 @@
 import {
+  AButton,
   ATable,
 } from "aloha-vue";
 
@@ -8,6 +9,7 @@ import DataAPI from "./compositionAPI/DataAPI";
 export default {
   name: "AlohaTableProps",
   components: {
+    AButton,
     ATable,
   },
   props: {
@@ -26,24 +28,30 @@ export default {
       default: () => [
         "name",
         "type",
+        "values",
         "default",
+        "plugin",
         "required",
+        "since",
+        "example",
         "description",
       ],
     },
   },
   setup(props) {
     const {
-      columnsLocal,
-    } = ColumnsAPI(props);
+      dataTranslated,
+      goToExample,
+    } = DataAPI(props);
 
     const {
-      dataTranslated,
-    } = DataAPI(props);
+      columnsLocal,
+    } = ColumnsAPI(props, dataTranslated);
 
     return {
       columnsLocal,
       dataTranslated,
+      goToExample,
     };
   },
 };

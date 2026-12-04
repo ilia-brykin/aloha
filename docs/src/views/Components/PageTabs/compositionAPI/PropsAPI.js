@@ -120,11 +120,27 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "loading",
+      description: "_ALOHA_PROP_LOADING_SKELETON_",
+      type: "Boolean",
+      default: "false",
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "render-content",
       description: "_A_TABS_PROPS_RENDER_CONTENT_DESCRIPTION_",
       type: "String",
       default: "all",
       required: false,
+    },
+    {
+      name: "skeleton",
+      description: "_ALOHA_PROP_SKELETON_",
+      type: "Boolean / Object",
+      default: "false",
+      required: false,
+      since: "3.0.0",
     },
     {
       name: "title-placement",

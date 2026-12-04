@@ -78,6 +78,14 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "skeleton",
+      description: "_ALOHA_PROP_SKELETON_",
+      type: "Boolean / Object",
+      default: "false",
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "text",
       description: "_A_ALERT_PROPS_TEXT_DESCRIPTION_",
       type: "String",

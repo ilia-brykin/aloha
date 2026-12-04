@@ -204,6 +204,14 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "skeleton",
+      description: "_ALOHA_PROP_SKELETON_",
+      type: "Boolean / Object",
+      default: "false",
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "timeStep",
       description: "_A_CALENDAR_PROPS_TIME_STEP_",
       type: "Number",

@@ -183,6 +183,14 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "is-loading-content",
+      description: "_ALOHA_PROP_IS_LOADING_CONTENT_",
+      type: "Boolean",
+      default: "false",
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "is-modal-hidden",
       description: "_A_MODAL_PROPS_IS_MODAL_HIDDEN_DESCRIPTION_",
       type: "Boolean",
@@ -286,6 +294,14 @@ export default function PropsAPI() {
       type: "String",
       default: undefined,
       required: false,
+    },
+    {
+      name: "skeleton",
+      description: "_ALOHA_PROP_SKELETON_",
+      type: "Boolean / Object",
+      default: "false",
+      required: false,
+      since: "3.0.0",
     },
     {
       name: "stop",

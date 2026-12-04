@@ -29,6 +29,14 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "skeleton",
+      description: "_ALOHA_PROP_SKELETON_",
+      type: "Boolean / Object",
+      default: "false",
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "spinner-class",
       description: "_A_CLOAK_PROPS_SPINNER_CLASS_DESCRIPTION_",
       type: "String / Number",

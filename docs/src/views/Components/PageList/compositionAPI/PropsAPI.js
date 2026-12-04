@@ -78,6 +78,14 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "loading",
+      description: "_ALOHA_PROP_LOADING_SKELETON_",
+      type: "Boolean",
+      default: "false",
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "separator",
       description: "_A_LIST_SEPARATOR_PROP_DESCRIPTION_",
       type: "String",
@@ -90,6 +98,14 @@ export default function PropsAPI() {
       type: "String",
       default: undefined,
       required: false,
+    },
+    {
+      name: "skeleton",
+      description: "_ALOHA_PROP_SKELETON_",
+      type: "Boolean / Object",
+      default: "false",
+      required: false,
+      since: "3.0.0",
     },
     {
       name: "tag",

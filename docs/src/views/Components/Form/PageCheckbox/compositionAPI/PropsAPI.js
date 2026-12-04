@@ -415,6 +415,14 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "skeleton",
+      description: "_ALOHA_PROP_SKELETON_",
+      type: "Boolean / Object",
+      default: "false",
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "slot-append-name",
       description: "_A_UI_PROPS_SLOT_APPEND_NAME_DESCRIPTION_",
       type: "String",

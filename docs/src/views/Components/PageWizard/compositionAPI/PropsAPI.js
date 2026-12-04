@@ -274,11 +274,27 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "loading",
+      description: "_ALOHA_PROP_LOADING_SKELETON_",
+      type: "Boolean",
+      default: "false",
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "show-only-active-step-mobile",
       description: "_A_WIZARD_PROPS_SHOW_ONLY_ACTIVE_STEP_MOBILE_DESCRIPTION_",
       type: "Boolean",
       default: true,
       required: false,
+    },
+    {
+      name: "skeleton",
+      description: "_ALOHA_PROP_SKELETON_",
+      type: "Boolean / Object",
+      default: "false",
+      required: false,
+      since: "3.0.0",
     },
     {
       name: "step-active",

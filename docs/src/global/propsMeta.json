@@ -1,0 +1,1717 @@
+{
+  "AAccordion": {
+    "skeleton": {
+      "plugin": true
+    }
+  },
+  "AAlert": {
+    "alert-class": {
+      "plugin": true
+    },
+    "alert-content-class": {
+      "plugin": true
+    },
+    "announce": {
+      "plugin": true,
+      "values": "alert, alert-changes, status, status-changes, none"
+    },
+    "btn-close-attributes": {
+      "plugin": true
+    },
+    "btn-close-icon": {
+      "plugin": true
+    },
+    "closable": {
+      "plugin": true
+    },
+    "extra": {
+      "plugin": true
+    },
+    "html": {
+      "plugin": true
+    },
+    "icon": {
+      "plugin": true
+    },
+    "icon-class": {
+      "plugin": true
+    },
+    "is-visible": {
+      "plugin": true
+    },
+    "remove-alert-on-close": {
+      "plugin": true
+    },
+    "safe-html": {
+      "plugin": true
+    },
+    "show-icon": {
+      "plugin": true
+    },
+    "text": {
+      "plugin": true
+    },
+    "text-close": {
+      "plugin": true
+    },
+    "type": {
+      "plugin": true
+    }
+  },
+  "AAvatar": {
+    "color": {
+      "plugin": true
+    },
+    "initials-limit": {
+      "plugin": true
+    },
+    "shape": {
+      "plugin": true
+    },
+    "size": {
+      "plugin": true
+    },
+    "tag": {
+      "plugin": true
+    }
+  },
+  "ABreadcrumb": {
+    "max-items": {
+      "values": "≥ 2"
+    }
+  },
+  "AButton": {
+    "loading-align": {
+      "values": "right, left"
+    },
+    "title-placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "type": {
+      "values": "button, submit, reset"
+    }
+  },
+  "ACalendar": {
+    "first-day-of-week": {
+      "plugin": true,
+      "values": "0–6"
+    },
+    "hour-end": {
+      "values": "1–24"
+    },
+    "hour-start": {
+      "values": "0–23"
+    },
+    "skeleton": {
+      "plugin": true
+    }
+  },
+  "ACarousel": {
+    "direction": {
+      "values": "horizontal, vertical"
+    },
+    "indicator-width": {
+      "values": "≥ 0"
+    },
+    "indicators-margin": {
+      "values": "≥ 0"
+    },
+    "indicators-type": {
+      "values": "dots, squares, labels"
+    },
+    "transition": {
+      "values": "slide, fade, none"
+    },
+    "type": {
+      "values": "default, card"
+    }
+  },
+  "ACarouselBtn": {
+    "type": {
+      "values": "previous, next"
+    }
+  },
+  "ACheckbox": {
+    "search-timeout": {
+      "values": "≥ 0"
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "sort-order": {
+      "values": "asc, desc"
+    },
+    "sort-order-group": {
+      "values": "asc, desc"
+    }
+  },
+  "ACheckboxRadioGroups": {
+    "type": {
+      "values": "radio, checkbox, select, multiselect"
+    }
+  },
+  "ACloak": {
+    "align": {
+      "plugin": true,
+      "values": "left, center, right"
+    },
+    "extra": {
+      "plugin": true
+    },
+    "size": {
+      "plugin": true,
+      "values": "1, 2, 3, 4, 5, 6, 7"
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "spinner-class": {
+      "plugin": true
+    },
+    "spinner-safe-html": {
+      "plugin": true
+    },
+    "spinner-tag": {
+      "plugin": true
+    },
+    "tag": {
+      "plugin": true
+    },
+    "text": {
+      "plugin": true
+    },
+    "text-align": {
+      "plugin": true,
+      "values": "left, right"
+    }
+  },
+  "AColorPicker": {
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    }
+  },
+  "ACombobox": {
+    "filter-mode": {
+      "plugin": true,
+      "values": "contains, startsWith"
+    }
+  },
+  "ADateInput": {
+    "in-body": {
+      "plugin": true
+    },
+    "is-close-by-button-invisible-in-viewport": {
+      "plugin": true
+    },
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "mode": {
+      "values": "date, datetime, month, quarter, time, week, year"
+    },
+    "popper-container-id": {
+      "plugin": true
+    }
+  },
+  "ADatepicker": {
+    "append-to-body": {
+      "plugin": true
+    },
+    "class": {
+      "plugin": true
+    },
+    "clearable": {
+      "plugin": true
+    },
+    "confirm": {
+      "plugin": true
+    },
+    "confirm-text": {
+      "plugin": true
+    },
+    "date-format": {
+      "plugin": true
+    },
+    "editable": {
+      "plugin": true
+    },
+    "first-day-of-week": {
+      "plugin": true,
+      "values": "1–7"
+    },
+    "focus-start-date": {
+      "plugin": true
+    },
+    "format": {
+      "plugin": true
+    },
+    "format-save": {
+      "plugin": true
+    },
+    "icon-day": {
+      "plugin": true
+    },
+    "input-attr": {
+      "plugin": true
+    },
+    "input-class": {
+      "plugin": true
+    },
+    "input-name": {
+      "plugin": true
+    },
+    "is-close-by-button-invisible-in-viewport": {
+      "plugin": true
+    },
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "max-date": {
+      "plugin": true
+    },
+    "min-date": {
+      "plugin": true
+    },
+    "minute-step": {
+      "plugin": true,
+      "values": "0–60"
+    },
+    "placeholder": {
+      "plugin": true
+    },
+    "placeholders-default": {
+      "plugin": true
+    },
+    "placement": {
+      "plugin": true,
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "popup-style": {
+      "plugin": true
+    },
+    "range": {
+      "plugin": true
+    },
+    "range-separator": {
+      "plugin": true
+    },
+    "readonly-default": {
+      "plugin": true
+    },
+    "shortcuts": {
+      "plugin": true
+    },
+    "start-date": {
+      "plugin": true
+    },
+    "time-precision": {
+      "plugin": true,
+      "values": "hour, minute, second"
+    },
+    "type": {
+      "plugin": true,
+      "values": "date, datetime, month, year, time"
+    },
+    "value-type": {
+      "plugin": true
+    },
+    "width": {
+      "plugin": true
+    }
+  },
+  "ADatepickerCalendarPanel": {
+    "first-day-of-week": {
+      "values": "1–7"
+    },
+    "minute-step": {
+      "values": "0–60"
+    },
+    "time-precision": {
+      "values": "hour, minute, second"
+    }
+  },
+  "ADatepickerRange": {
+    "first-day-of-week": {
+      "values": "1–7"
+    },
+    "placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    }
+  },
+  "ADrawer": {
+    "placement": {
+      "values": "left, right"
+    }
+  },
+  "ADropdown": {
+    "button-loading-align": {
+      "values": "right, left"
+    },
+    "button-title-placement": {
+      "values": "top, left, bottom, right"
+    },
+    "placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "sort-order-group": {
+      "values": "asc, desc"
+    }
+  },
+  "AElement": {
+    "loading-align": {
+      "values": "right, left"
+    },
+    "title-placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "type": {
+      "values": "button, submit, reset, link, text"
+    }
+  },
+  "AEmptyState": {
+    "header-tag": {
+      "plugin": true
+    },
+    "icon": {
+      "plugin": true
+    }
+  },
+  "AFilterCenter": {
+    "skeleton": {
+      "plugin": true
+    }
+  },
+  "AFilters": {
+    "filter-center-btn-close-all-class": {
+      "plugin": true
+    },
+    "filter-center-btn-close-class": {
+      "plugin": true
+    },
+    "filter-center-btn-go-to-class": {
+      "plugin": true
+    },
+    "filter-center-btn-not-close-class": {
+      "plugin": true
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "view": {
+      "values": "top, right"
+    }
+  },
+  "AGroupButtonDropdown": {
+    "actions-classes": {
+      "plugin": true
+    },
+    "dropdown-attributes": {
+      "plugin": true
+    },
+    "has-divider-before-dropdown": {
+      "plugin": true
+    },
+    "index-first-dropdown-action": {
+      "plugin": true,
+      "values": "≥ -1"
+    },
+    "index-first-dropdown-action-mobile": {
+      "plugin": true,
+      "values": "≥ -1"
+    },
+    "min-dropdown-actions": {
+      "plugin": true
+    }
+  },
+  "AInput": {
+    "label-position": {
+      "values": "float, inset, top"
+    }
+  },
+  "AInputCurrency": {
+    "controls-type": {
+      "plugin": true,
+      "values": "plus-minus, arrows, none"
+    },
+    "currency-symbol": {
+      "plugin": true
+    },
+    "currency-symbol-position": {
+      "plugin": true,
+      "values": "right, left"
+    },
+    "decimal-divider": {
+      "plugin": true
+    },
+    "decimal-part-length": {
+      "plugin": true,
+      "values": "≥ 0"
+    },
+    "icon-prepend": {
+      "plugin": true
+    },
+    "input-width": {
+      "plugin": true
+    },
+    "integer-part-max-length": {
+      "plugin": true
+    },
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "max": {
+      "plugin": true
+    },
+    "min": {
+      "plugin": true
+    },
+    "model-type": {
+      "values": "number, string"
+    },
+    "model-undefined": {
+      "plugin": true
+    },
+    "placeholder": {
+      "plugin": true
+    },
+    "step": {
+      "plugin": true,
+      "values": "> 0"
+    },
+    "thousand-divider": {
+      "plugin": true
+    }
+  },
+  "AInputNumber": {
+    "controls-type": {
+      "plugin": true,
+      "values": "plus-minus, arrows, none"
+    },
+    "e-allowed": {
+      "plugin": true
+    },
+    "icon-prepend": {
+      "plugin": true
+    },
+    "input-width": {
+      "plugin": true
+    },
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "max": {
+      "plugin": true
+    },
+    "min": {
+      "plugin": true
+    },
+    "model-undefined": {
+      "plugin": true
+    },
+    "placeholder": {
+      "plugin": true
+    },
+    "precision": {
+      "plugin": true
+    },
+    "step": {
+      "plugin": true
+    },
+    "step-strictly": {
+      "plugin": true
+    },
+    "type": {
+      "plugin": true,
+      "values": "number, integerNonNegative, integerPositive, integer"
+    }
+  },
+  "AInputNumberRange": {
+    "controls-type": {
+      "values": "plus-minus, arrows"
+    }
+  },
+  "AInputOtp": {
+    "char-type": {
+      "values": "numeric, alphanumeric, any"
+    },
+    "length": {
+      "values": "> 0"
+    },
+    "size": {
+      "values": "small, large"
+    },
+    "variant": {
+      "values": "outlined, filled, underlined"
+    }
+  },
+  "AInputTags": {
+    "filter-mode": {
+      "plugin": true,
+      "values": "contains, startsWith"
+    },
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "model-key": {
+      "values": "id"
+    },
+    "size": {
+      "plugin": true,
+      "values": "small, medium, large"
+    }
+  },
+  "AJsonEditor": {
+    "big-numbers": {
+      "values": "bigint, string, warn"
+    },
+    "density": {
+      "values": "compact, normal"
+    },
+    "error-summary-position": {
+      "values": "top, bottom"
+    },
+    "format-on": {
+      "values": "none, blur"
+    },
+    "mode": {
+      "values": "tree, code, split"
+    },
+    "model-type": {
+      "values": "object, string"
+    },
+    "path-format": {
+      "values": "dot, pointer"
+    },
+    "search-in": {
+      "values": "keys, values, both"
+    },
+    "validate-on": {
+      "values": "change, blur, submit, none"
+    }
+  },
+  "ALink": {
+    "loading-align": {
+      "values": "right, left"
+    },
+    "title-placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    }
+  },
+  "ALinkCopy": {
+    "button-position": {
+      "values": "right, left"
+    }
+  },
+  "AList": {
+    "skeleton": {
+      "plugin": true
+    }
+  },
+  "ALoading": {
+    "align": {
+      "plugin": true,
+      "values": "left, center, right"
+    },
+    "extra": {
+      "plugin": true
+    },
+    "size": {
+      "plugin": true,
+      "values": "1, 2, 3, 4, 5, 6, 7"
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "spinner-safe-html": {
+      "plugin": true
+    },
+    "spinner-tag": {
+      "plugin": true
+    },
+    "tag": {
+      "plugin": true
+    },
+    "text": {
+      "plugin": true
+    },
+    "text-align": {
+      "plugin": true,
+      "values": "left, right"
+    }
+  },
+  "AModal": {
+    "close-button-class": {
+      "plugin": true
+    },
+    "close-button-text": {
+      "plugin": true
+    },
+    "close-button-text-screen-reader-footer": {
+      "plugin": true
+    },
+    "close-button-text-screen-reader-header": {
+      "plugin": true
+    },
+    "close-on-backdrop": {
+      "plugin": true
+    },
+    "header-tag": {
+      "plugin": true
+    },
+    "is-close-button-hide": {
+      "plugin": true
+    },
+    "is-footer-sticky": {
+      "plugin": true
+    },
+    "is-save-button-hide": {
+      "plugin": true
+    },
+    "modal-class": {
+      "plugin": true
+    },
+    "modal-style": {
+      "plugin": true
+    },
+    "save-button-class": {
+      "plugin": true
+    },
+    "save-button-text": {
+      "plugin": true
+    },
+    "save-button-text-screen-reader": {
+      "plugin": true
+    },
+    "selector-close": {
+      "plugin": true
+    },
+    "selector-close-ids": {
+      "plugin": true
+    },
+    "size": {
+      "plugin": true,
+      "values": "small, large, xl, xxl, fullscreen"
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "teleport-selector": {
+      "plugin": true
+    },
+    "use-escape": {
+      "plugin": true
+    },
+    "use-inert": {
+      "plugin": true
+    }
+  },
+  "AModalForm": {
+    "close-button-class": {
+      "plugin": true
+    },
+    "close-button-text": {
+      "plugin": true
+    },
+    "close-button-text-screen-reader-footer": {
+      "plugin": true
+    },
+    "close-button-text-screen-reader-header": {
+      "plugin": true
+    },
+    "header-tag": {
+      "plugin": true
+    },
+    "id-prefix": {
+      "plugin": true
+    },
+    "is-close-button-hide": {
+      "plugin": true
+    },
+    "is-data-form-hide": {
+      "plugin": true
+    },
+    "is-data-form-render": {
+      "plugin": true
+    },
+    "is-footer-sticky": {
+      "plugin": true
+    },
+    "is-required": {
+      "plugin": true
+    },
+    "is-save-button-hide": {
+      "plugin": true
+    },
+    "modal-class": {
+      "plugin": true
+    },
+    "modal-style": {
+      "plugin": true
+    },
+    "save-button-class": {
+      "plugin": true
+    },
+    "save-button-text": {
+      "plugin": true
+    },
+    "save-button-text-screen-reader": {
+      "plugin": true
+    },
+    "selector-close": {
+      "plugin": true
+    },
+    "selector-close-ids": {
+      "plugin": true
+    },
+    "size": {
+      "plugin": true,
+      "values": "small, large, xl, xxl, fullscreen"
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "teleport-selector": {
+      "plugin": true
+    },
+    "text-required": {
+      "plugin": true
+    },
+    "use-escape": {
+      "plugin": true
+    }
+  },
+  "AModalWizard": {
+    "close-button-class": {
+      "plugin": true
+    },
+    "close-button-text": {
+      "plugin": true
+    },
+    "close-button-text-screen-reader-footer": {
+      "plugin": true
+    },
+    "close-button-text-screen-reader-header": {
+      "plugin": true
+    },
+    "header-tag": {
+      "plugin": true
+    },
+    "is-close-button-hide": {
+      "plugin": true
+    },
+    "is-footer-sticky": {
+      "plugin": true
+    },
+    "is-save-button-hide": {
+      "plugin": true
+    },
+    "is-save-button-last-step-only": {
+      "plugin": true
+    },
+    "modal-class": {
+      "plugin": true
+    },
+    "modal-style": {
+      "plugin": true
+    },
+    "save-button-class": {
+      "plugin": true
+    },
+    "save-button-text": {
+      "plugin": true
+    },
+    "save-button-text-screen-reader": {
+      "plugin": true
+    },
+    "selector-close": {
+      "plugin": true
+    },
+    "selector-close-ids": {
+      "plugin": true
+    },
+    "size": {
+      "plugin": true,
+      "values": "small, large, xl, xxl, fullscreen"
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "type": {
+      "values": "arrows, line, round, basic"
+    },
+    "use-escape": {
+      "plugin": true
+    }
+  },
+  "AMultiselectOrdered": {
+    "attributes-btn-deselect-all": {
+      "plugin": true
+    },
+    "attributes-btn-select-all": {
+      "plugin": true
+    },
+    "attributes-fieldset": {
+      "plugin": true
+    },
+    "btn-delete-class": {
+      "plugin": true
+    },
+    "btn-delete-icon": {
+      "plugin": true
+    },
+    "btn-down-class": {
+      "plugin": true
+    },
+    "btn-down-icon": {
+      "plugin": true
+    },
+    "btn-group-class": {
+      "plugin": true
+    },
+    "btn-up-class": {
+      "plugin": true
+    },
+    "btn-up-icon": {
+      "plugin": true
+    },
+    "class-fieldset": {
+      "plugin": true
+    },
+    "has-border": {
+      "plugin": true
+    },
+    "is-deselect-all": {
+      "plugin": true
+    },
+    "is-select-all": {
+      "plugin": true
+    },
+    "key-disabled": {
+      "plugin": true
+    },
+    "key-group": {
+      "plugin": true
+    },
+    "key-id": {
+      "plugin": true
+    },
+    "key-label": {
+      "plugin": true
+    },
+    "label-class": {
+      "plugin": true
+    },
+    "list-item-class": {
+      "plugin": true
+    },
+    "readonly-default": {
+      "plugin": true
+    },
+    "search": {
+      "plugin": true
+    },
+    "search-api": {
+      "plugin": true
+    },
+    "search-api-key": {
+      "plugin": true
+    },
+    "search-in-group": {
+      "plugin": true
+    },
+    "search-outside": {
+      "plugin": true
+    },
+    "search-text-in-html": {
+      "plugin": true
+    },
+    "search-timeout": {
+      "plugin": true
+    },
+    "select-button-class": {
+      "plugin": true
+    },
+    "select-button-class-default": {
+      "plugin": true
+    },
+    "select-caret-icon": {
+      "plugin": true
+    },
+    "select-has-caret": {
+      "plugin": true
+    },
+    "select-in-body": {
+      "plugin": true
+    },
+    "select-is-close-by-click": {
+      "plugin": true
+    },
+    "select-is-label-float": {
+      "plugin": true
+    },
+    "select-is-selection-closeable": {
+      "plugin": true
+    },
+    "select-label": {
+      "plugin": true
+    },
+    "select-label-class": {
+      "plugin": true
+    },
+    "select-label-position": {
+      "plugin": true,
+      "values": "float, inset, top"
+    },
+    "select-menu-class": {
+      "plugin": true
+    },
+    "select-menu-width-type": {
+      "plugin": true,
+      "values": "as_button, by_content"
+    },
+    "select-placement": {
+      "plugin": true,
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "select-popper-container-id": {
+      "plugin": true
+    },
+    "slot-name": {
+      "plugin": true
+    },
+    "sort-order": {
+      "plugin": true,
+      "values": "asc, desc"
+    },
+    "sort-order-group": {
+      "plugin": true,
+      "values": "asc, desc"
+    },
+    "texts": {
+      "plugin": true
+    },
+    "translate-data": {
+      "plugin": true
+    },
+    "translate-group": {
+      "plugin": true
+    }
+  },
+  "ANavbar": {
+    "drawer-placement": {
+      "plugin": true,
+      "values": "left, right"
+    },
+    "overflow": {
+      "plugin": true,
+      "values": "more, wrap, scroll"
+    },
+    "trigger": {
+      "plugin": true,
+      "values": "click, hover"
+    }
+  },
+  "ANotification": {
+    "has-progress": {
+      "plugin": true
+    },
+    "max": {
+      "plugin": true
+    },
+    "placement": {
+      "plugin": true
+    },
+    "size": {
+      "plugin": true
+    },
+    "width": {
+      "plugin": true
+    }
+  },
+  "APagination": {
+    "max-pages": {
+      "values": "> 0"
+    }
+  },
+  "APaginationCountPerPage": {
+    "mode": {
+      "values": "inline, group, select"
+    }
+  },
+  "APaginationPages": {
+    "limit": {
+      "values": "> 0"
+    },
+    "max-pages": {
+      "values": "> 0"
+    },
+    "mode": {
+      "values": "normal, short, loadMore, infinite"
+    },
+    "offset": {
+      "values": "≥ 0"
+    },
+    "page": {
+      "values": "> 0"
+    },
+    "size": {
+      "values": "small, medium, large"
+    },
+    "total-count": {
+      "values": "≥ 0"
+    }
+  },
+  "APanelDate": {
+    "first-day-of-week": {
+      "values": "1–7"
+    }
+  },
+  "APanelTime": {
+    "minute-step": {
+      "values": "0–60"
+    },
+    "time-precision": {
+      "values": "hour, minute, second"
+    }
+  },
+  "APath": {
+    "fill-rule": {
+      "values": "evenodd, inherit, initial, nonzero, revert, unset"
+    }
+  },
+  "APolygon": {
+    "fill-rule": {
+      "values": "evenodd, inherit, initial, nonzero, revert, unset"
+    }
+  },
+  "APopover": {
+    "focus-on-open": {
+      "plugin": true,
+      "values": "first, popover, none"
+    },
+    "placement": {
+      "plugin": true,
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "trigger": {
+      "plugin": true,
+      "values": "click, hover"
+    }
+  },
+  "APopup": {
+    "placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    }
+  },
+  "AProgressCircle": {
+    "rotate": {
+      "values": "0–360"
+    },
+    "stroke-width": {
+      "values": "> 0"
+    }
+  },
+  "ARadio": {
+    "search-timeout": {
+      "values": "≥ 0"
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "sort-order": {
+      "values": "asc, desc"
+    },
+    "sort-order-group": {
+      "values": "asc, desc"
+    }
+  },
+  "ARate": {
+    "max": {
+      "values": "> 0"
+    },
+    "size": {
+      "values": "small, large, medium, big"
+    }
+  },
+  "AResizer": {
+    "direction": {
+      "values": "x, y"
+    }
+  },
+  "ARouterLinkConfig": {
+    "attributes-fieldset": {
+      "plugin": true
+    },
+    "class-column": {
+      "plugin": true
+    },
+    "class-columns": {
+      "plugin": true
+    },
+    "class-fieldset": {
+      "plugin": true
+    },
+    "exclude-render-attributes": {
+      "plugin": true
+    },
+    "extra": {
+      "plugin": true
+    },
+    "has-border": {
+      "plugin": true
+    },
+    "help-text-param": {
+      "plugin": true
+    },
+    "help-text-query": {
+      "plugin": true
+    },
+    "help-text-route": {
+      "plugin": true
+    },
+    "help-text-target": {
+      "plugin": true
+    },
+    "key-id-route": {
+      "plugin": true
+    },
+    "key-label-route": {
+      "plugin": true
+    },
+    "label-class": {
+      "plugin": true
+    },
+    "label-param": {
+      "plugin": true
+    },
+    "label-query": {
+      "plugin": true
+    },
+    "label-route": {
+      "plugin": true
+    },
+    "label-target": {
+      "plugin": true
+    },
+    "readonly-default": {
+      "plugin": true
+    },
+    "readonly-default-param": {
+      "plugin": true
+    },
+    "readonly-default-query": {
+      "plugin": true
+    },
+    "readonly-default-route": {
+      "plugin": true
+    },
+    "readonly-default-target": {
+      "plugin": true
+    },
+    "routes": {
+      "plugin": true
+    },
+    "sort-order-route": {
+      "plugin": true,
+      "values": "asc, desc"
+    },
+    "targets": {
+      "plugin": true
+    },
+    "type": {
+      "values": "routerLinkConfig, selectRoute, multiselectRoute"
+    }
+  },
+  "AScale": {
+    "value": {
+      "values": "-100–100"
+    }
+  },
+  "AScaleBowl": {
+    "direction": {
+      "values": "left, right"
+    }
+  },
+  "ASelect": {
+    "button-class": {
+      "plugin": true
+    },
+    "caret-icon": {
+      "plugin": true
+    },
+    "class": {
+      "plugin": true
+    },
+    "class-menu-search": {
+      "plugin": true
+    },
+    "count-multiselect": {
+      "plugin": true
+    },
+    "data-extra": {
+      "plugin": true
+    },
+    "deselectable": {
+      "plugin": true
+    },
+    "exceeded-items-deletable": {
+      "plugin": true
+    },
+    "in-body": {
+      "plugin": true
+    },
+    "is-close-by-button-invisible-in-viewport": {
+      "plugin": true
+    },
+    "is-close-by-click": {
+      "plugin": true
+    },
+    "is-data-simple-array": {
+      "plugin": true
+    },
+    "is-deselect-all": {
+      "plugin": true
+    },
+    "is-select-all": {
+      "plugin": true
+    },
+    "is-selection-closeable": {
+      "plugin": true
+    },
+    "key-disabled": {
+      "plugin": true
+    },
+    "key-group": {
+      "plugin": true
+    },
+    "key-id": {
+      "plugin": true
+    },
+    "key-label": {
+      "plugin": true
+    },
+    "key-title": {
+      "plugin": true
+    },
+    "label-not-found": {
+      "plugin": true
+    },
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "max-count-multiselect": {
+      "plugin": true,
+      "values": "> 0"
+    },
+    "menu-width-type": {
+      "plugin": true,
+      "values": "as_button, by_content"
+    },
+    "mode": {
+      "values": "default, one_per_group"
+    },
+    "model-value": {
+      "plugin": true
+    },
+    "placement": {
+      "plugin": true,
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "popper-container-id": {
+      "plugin": true
+    },
+    "readonly-default": {
+      "plugin": true
+    },
+    "search": {
+      "plugin": true
+    },
+    "search-api": {
+      "plugin": true
+    },
+    "search-api-key": {
+      "plugin": true
+    },
+    "search-outside": {
+      "plugin": true
+    },
+    "search-text-in-html": {
+      "plugin": true
+    },
+    "search-timeout": {
+      "plugin": true
+    },
+    "show-not-found": {
+      "plugin": true
+    },
+    "show-selected-first": {
+      "plugin": true
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "slot-name": {
+      "plugin": true
+    },
+    "sort-order": {
+      "plugin": true,
+      "values": "asc, desc"
+    },
+    "sort-order-group": {
+      "plugin": true,
+      "values": "asc, desc"
+    },
+    "text-deselect-all": {
+      "plugin": true
+    },
+    "text-select-all": {
+      "plugin": true
+    },
+    "translate-data": {
+      "plugin": true
+    },
+    "translate-group": {
+      "plugin": true
+    },
+    "type": {
+      "plugin": true,
+      "values": "select, multiselect"
+    }
+  },
+  "ASelectIcon": {
+    "button-class": {
+      "plugin": true
+    },
+    "caret-icon": {
+      "plugin": true
+    },
+    "count-multiselect": {
+      "plugin": true
+    },
+    "deselectable": {
+      "plugin": true
+    },
+    "exceeded-items-deletable": {
+      "plugin": true
+    },
+    "in-body": {
+      "plugin": true
+    },
+    "is-close-by-click": {
+      "plugin": true
+    },
+    "is-deselect-all": {
+      "plugin": true
+    },
+    "is-select-all": {
+      "plugin": true
+    },
+    "is-selection-closeable": {
+      "plugin": true
+    },
+    "key-disabled": {
+      "plugin": true
+    },
+    "key-group": {
+      "plugin": true
+    },
+    "key-title": {
+      "plugin": true
+    },
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "max-count-multiselect": {
+      "plugin": true,
+      "values": "> 0"
+    },
+    "menu-width-type": {
+      "plugin": true,
+      "values": "as_button, by_content"
+    },
+    "model-value": {
+      "plugin": true
+    },
+    "placement": {
+      "plugin": true,
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "popper-container-id": {
+      "plugin": true
+    },
+    "readonly-default": {
+      "plugin": true
+    },
+    "search-text-in-html": {
+      "plugin": true
+    },
+    "search-timeout": {
+      "plugin": true
+    },
+    "sort-order": {
+      "plugin": true,
+      "values": "asc, desc"
+    },
+    "text-deselect-all": {
+      "plugin": true
+    },
+    "text-select-all": {
+      "plugin": true
+    },
+    "translate-group": {
+      "plugin": true
+    },
+    "type": {
+      "plugin": true,
+      "values": "select, selectIcon, multiselect, multiselectIcon"
+    }
+  },
+  "ASelectStyle": {
+    "button-class": {
+      "plugin": true
+    },
+    "caret-icon": {
+      "plugin": true
+    },
+    "count-multiselect": {
+      "plugin": true
+    },
+    "deselectable": {
+      "plugin": true
+    },
+    "exceeded-items-deletable": {
+      "plugin": true
+    },
+    "in-body": {
+      "plugin": true
+    },
+    "is-close-by-click": {
+      "plugin": true
+    },
+    "is-deselect-all": {
+      "plugin": true
+    },
+    "is-select-all": {
+      "plugin": true
+    },
+    "is-selection-closeable": {
+      "plugin": true
+    },
+    "key-disabled": {
+      "plugin": true
+    },
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "max-count-multiselect": {
+      "plugin": true,
+      "values": "> 0"
+    },
+    "menu-width-type": {
+      "plugin": true,
+      "values": "as_button, by_content"
+    },
+    "model-value": {
+      "plugin": true
+    },
+    "placement": {
+      "plugin": true,
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "popper-container-id": {
+      "plugin": true
+    },
+    "readonly-default": {
+      "plugin": true
+    },
+    "search-timeout": {
+      "plugin": true
+    },
+    "sort-order": {
+      "values": "asc, desc"
+    },
+    "sort-order-group": {
+      "values": "asc, desc"
+    },
+    "text-deselect-all": {
+      "plugin": true
+    },
+    "text-select-all": {
+      "plugin": true
+    },
+    "translate-group": {
+      "plugin": true
+    },
+    "type": {
+      "plugin": true,
+      "values": "select, selectStyle, multiselect, multiselectStyle"
+    }
+  },
+  "ASelectValueCloseable": {
+    "mode": {
+      "values": "default, one_per_group"
+    }
+  },
+  "AShowMore": {
+    "height": {
+      "values": "≥ 0"
+    },
+    "text-length": {
+      "values": "> 0"
+    }
+  },
+  "ASkeleton": {
+    "animated": {
+      "plugin": true
+    },
+    "rows": {
+      "plugin": true
+    },
+    "tag": {
+      "plugin": true
+    },
+    "text": {
+      "plugin": true
+    },
+    "throttle": {
+      "plugin": true
+    }
+  },
+  "ASpinner": {
+    "aria-label": {
+      "plugin": true
+    },
+    "extra": {
+      "plugin": true
+    },
+    "safe-html": {
+      "plugin": true
+    },
+    "size": {
+      "plugin": true,
+      "values": "1, 2, 3, 4, 5, 6, 7"
+    },
+    "tag": {
+      "plugin": true
+    }
+  },
+  "ASwitch": {
+    "title-placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    }
+  },
+  "ATable": {
+    "border-type": {
+      "plugin": true,
+      "values": "bordered, innerBordered"
+    },
+    "column-actions-view": {
+      "values": "onePlusDropdown, onePlusDropdownEmptyPlace, dropdown"
+    },
+    "count-visible-mobile-columns": {
+      "values": "> 0"
+    },
+    "is-striped": {
+      "plugin": true
+    },
+    "preview": {
+      "values": "right, down"
+    },
+    "rows-count-render-per-tick": {
+      "values": "≥ 0"
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "sorting-multi-column-key": {
+      "values": "shift, ctrl, alt"
+    }
+  },
+  "ATableForm": {
+    "row-view": {
+      "values": "list, table"
+    }
+  },
+  "ATableFormRow": {
+    "row-view": {
+      "values": "list, table"
+    }
+  },
+  "ATablePreviewRight": {
+    "skeleton": {
+      "plugin": true
+    }
+  },
+  "ATabs": {
+    "activation": {
+      "values": "auto, manual"
+    },
+    "render-content": {
+      "values": "all, active, once"
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "title-placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    }
+  },
+  "ATabsTab": {
+    "title-placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    }
+  },
+  "ATextarea": {
+    "label-position": {
+      "values": "float, inset, top"
+    },
+    "resize": {
+      "values": "v, h, none, auto"
+    }
+  },
+  "ATooltip": {
+    "placement": {
+      "values": "auto, top, right, bottom, left (+ -start, -end)"
+    },
+    "render-description": {
+      "values": "always, visible"
+    },
+    "time-close": {
+      "values": "≥ 0"
+    },
+    "time-open": {
+      "values": "≥ 0"
+    }
+  },
+  "ATree": {
+    "skeleton": {
+      "plugin": true
+    }
+  },
+  "AValidatedJson": {
+    "mode": {
+      "values": "list, json, single"
+    }
+  },
+  "AValidatedJsonItem": {
+    "mode": {
+      "values": "list, json"
+    }
+  },
+  "AValidatedJsonModalCreateOrUpdate": {
+    "mode": {
+      "values": "list, json"
+    }
+  },
+  "AWizard": {
+    "skeleton": {
+      "plugin": true
+    },
+    "type": {
+      "values": "arrows, line, round, basic"
+    }
+  }
+}
