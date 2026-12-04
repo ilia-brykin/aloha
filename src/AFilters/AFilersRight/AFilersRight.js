@@ -52,8 +52,17 @@ export default {
       idFilterRight,
     } = IdAPI(props);
 
+    /*
+     * Enter in a text field submits a form (HTML implicit submission): without this the browser reloads the page.
+     * The filters are applied on change (also by Enter), so nothing else is to do.
+     */
+    const onSubmit = $event => {
+      $event.preventDefault();
+    };
+
     return {
       idFilterRight,
+      onSubmit,
     };
   },
   render() {
@@ -61,7 +70,9 @@ export default {
       id: this.idFilterRight,
       class: "a_filters_right",
     }, [
-      h("form", {}, [
+      h("form", {
+        onSubmit: this.onSubmit,
+      }, [
         this.filters.map(filter => {
           return h(AFiltersHorizontalFilterUi, {
             id: this.id,

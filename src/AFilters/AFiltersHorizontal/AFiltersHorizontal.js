@@ -296,6 +296,8 @@ export default {
                   modelValue: this.unappliedModel,
                   showErrors: false,
                   onChange: this.onUpdateModelFilters,
+                  // Enter in a text field starts the search
+                  onSubmit: this.onSearch,
                 }, {
                   ...this.$slots,
                   groupAppend: ({ item }) => h(AElement, {
