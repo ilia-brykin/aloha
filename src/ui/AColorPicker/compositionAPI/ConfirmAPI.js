@@ -29,8 +29,18 @@ export default function ConfirmAPI(props, {
     closePopover({ isFocusToggle: true });
   };
 
+  /*
+   * A click on a button of the footer first takes the focus from the field (mousedown), the field applies
+   * the value and removes its error, the layout shifts and the mouse is released beside the button:
+   * there is no click. So the focus stays in the field, the value is applied by confirmColor.
+   */
+  const onFooterMousedown = $event => {
+    $event.preventDefault();
+  };
+
   return {
     clearColor,
     confirmColor,
+    onFooterMousedown,
   };
 }

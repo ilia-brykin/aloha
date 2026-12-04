@@ -196,6 +196,36 @@ describe("AColorPicker", () => {
     wrapper.unmount();
   });
 
+  it("saves a corrected value with a click on OK after a validation error", async() => {
+    const wrapper = mountPicker({ modelValue: "#ff0000" });
+    await wrapper.get("button.a_color_picker__toggle").trigger("click");
+    await flush();
+
+    const confirm = () => [...getPopup().querySelectorAll("button")].find(button => button.textContent.includes("_A_COLOR_PICKER_CONFIRM_"));
+    const input = getPopup().querySelector(".a_color_picker__input input");
+    input.value = "#zzzzzz";
+    input.dispatchEvent(new Event("input"));
+    confirm().click();
+    await flush();
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+
+    input.value = "#112233";
+    input.dispatchEvent(new Event("input"));
+
+    /*
+     * The mouse button goes down: the focus must stay in the field, otherwise its blur removes the error,
+     * the layout shifts and the click does not reach the button.
+     */
+    const mousedown = new MouseEvent("mousedown", { bubbles: true, cancelable: true });
+    confirm().dispatchEvent(mousedown);
+    expect(mousedown.defaultPrevented).toBe(true);
+    confirm().click();
+    await flush();
+    expect(wrapper.emitted("update:modelValue").at(-1)).toEqual(["#112233"]);
+    wrapper.unmount();
+  });
+
   it("keeps the model text when nothing is changed", async() => {
     const wrapper = mountPicker({ modelValue: "hsl(145, 63%, 29%)", colorFormats: ["hex", "hsl"] });
     await wrapper.get("button.a_color_picker__toggle").trigger("click");

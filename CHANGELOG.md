@@ -32,6 +32,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Fixes
 
+- fix(AColorPicker): a corrected HEX value was not saved by a mouse click on OK after a validation error (the blur of the field removed the error, the layout shifted and the click did not reach the button). The buttons OK, Clear and the format switch keep the focus in the field on mousedown.
 - **ASelect**, **AColorPicker**: the menu did not close by a click outside on devices with touch and a mouse (e.g. a laptop with a touch screen), because only `touchstart` was observed there. `AEventOutsideAPI` observes `click` always and `touchstart` additionally; elements that are not rendered yet are ignored.
 - fix(AFiltersAPI): `filterDate` and `filterDateRelative` pass the option `locale` to the filter (it was dropped).
 - fix(AFiltersAPI): `filterList` passes all options (`defaultValue`, `lastSeparator`, `separatorHtml`) and no longer adds ", " to the items of an HTML list.

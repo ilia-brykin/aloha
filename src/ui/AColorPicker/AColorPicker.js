@@ -336,6 +336,7 @@ export default {
     const {
       clearColor,
       confirmColor,
+      onFooterMousedown,
     } = ConfirmAPI(props, {
       applyInput,
       changeModel,
@@ -391,6 +392,7 @@ export default {
       clearModelFromToggle,
       componentStyleHide,
       confirmColor,
+      onFooterMousedown,
       cssColorLocal,
       cssColorOpaqueLocal,
       currentFormat,
@@ -711,6 +713,7 @@ export default {
                   title: "_A_COLOR_PICKER_FORMAT_SWITCH_{{format}}_{{next}}_",
                   type: "button",
                   onClick: this.switchFormat,
+                  onMousedown: this.onFooterMousedown,
                 }) :
                 "",
             ]),
@@ -758,6 +761,7 @@ export default {
                 text: "_A_COLOR_PICKER_CLEAR_",
                 type: "button",
                 onClick: this.clearColor,
+                onMousedown: this.onFooterMousedown,
               }),
               h(AButton, {
                 alwaysTranslate: this.alwaysTranslate,
@@ -765,6 +769,7 @@ export default {
                 text: "_A_COLOR_PICKER_CONFIRM_",
                 type: "button",
                 onClick: this.confirmColor,
+                onMousedown: this.onFooterMousedown,
               }),
             ]),
           ]) :
