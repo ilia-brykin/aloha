@@ -1567,6 +1567,9 @@
     "animated": {
       "plugin": true
     },
+    "row-height": {
+      "plugin": true
+    },
     "rows": {
       "plugin": true
     },

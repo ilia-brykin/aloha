@@ -25,6 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "Koliko se puta kostur ponavlja.",
   "_A_SKELETON_PROPS_EXTRA_": "Vrijednosti za rezervirana mjesta teksta učitavanja.",
   "_A_SKELETON_PROPS_LOADING_": "Prikazuje kostur. Uz false prikazuje se zadani slot.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Visina retka (broj u px ili CSS veličina), npr. za skeleton umjesto tablice.",
   "_A_SKELETON_PROPS_ROWS_": "Zadani raspored: broj redaka teksta.",
   "_A_SKELETON_PROPS_TAG_": "HTML oznaka kostura.",
   "_A_SKELETON_PROPS_TEXT_": "Tekst učitavanja za čitače zaslona.",

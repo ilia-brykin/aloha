@@ -25,6 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "Сколько раз повторить скелетон.",
   "_A_SKELETON_PROPS_EXTRA_": "Значения для плейсхолдеров текста загрузки.",
   "_A_SKELETON_PROPS_LOADING_": "Показывает скелетон. При false показывается слот по умолчанию.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Высота строки (число в px или размер CSS), например для skeleton вместо таблицы.",
   "_A_SKELETON_PROPS_ROWS_": "Раскладка по умолчанию: количество строк текста.",
   "_A_SKELETON_PROPS_TAG_": "HTML-тег скелетона.",
   "_A_SKELETON_PROPS_TEXT_": "Текст загрузки для скринридеров.",

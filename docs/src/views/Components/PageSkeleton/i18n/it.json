@@ -25,6 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "Quante volte viene ripetuto lo scheletro.",
   "_A_SKELETON_PROPS_EXTRA_": "Valori per i segnaposto del testo di caricamento.",
   "_A_SKELETON_PROPS_LOADING_": "Mostra lo scheletro. Con false viene mostrato lo slot predefinito.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Altezza di una riga (numero in px o dimensione CSS), ad es. per uno skeleton al posto di una tabella.",
   "_A_SKELETON_PROPS_ROWS_": "Layout predefinito: il numero di righe di testo.",
   "_A_SKELETON_PROPS_TAG_": "Tag HTML dello scheletro.",
   "_A_SKELETON_PROPS_TEXT_": "Testo di caricamento per gli screen reader.",

@@ -25,6 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "عدد مرات تكرار الهيكل.",
   "_A_SKELETON_PROPS_EXTRA_": "قيم للعناصر النائبة في نص التحميل.",
   "_A_SKELETON_PROPS_LOADING_": "يعرض الهيكل. مع false تُعرض الفتحة الافتراضية.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "ارتفاع الصف (رقم بالبكسل أو حجم CSS)، مثلاً لهيكل بدل جدول.",
   "_A_SKELETON_PROPS_ROWS_": "التخطيط الافتراضي: عدد أسطر النص.",
   "_A_SKELETON_PROPS_TAG_": "وسم HTML للهيكل.",
   "_A_SKELETON_PROPS_TEXT_": "نص التحميل لقارئات الشاشة.",

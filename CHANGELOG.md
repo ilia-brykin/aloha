@@ -22,6 +22,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Features
 
+- ASkeleton: prop **rowHeight** (number in px or CSS size) sets the height of the rows. The skeleton of ATable is one row of 160px by default: `:skeleton="{ rowHeight: 240 }"`.
 - docs: the props tables get the columns **Allowed values**, **Plugin** (the default can be set with AComponentsPlugin), **Since** and **Example** (a button that scrolls to the first example with this prop). Plugin and allowed values are generated from the sources (`npm run build-props-meta`), a column is shown only if at least one row has a value.
 - prop **skeleton** (`true` or an object with the props of ASkeleton) in ATable, ACloak, ALoading, AModal / AModalForm / AModalWizard (shows while `isLoadingContent`), ACalendar, AFilters, ATree, AList, AAccordion, ATabs, AWizard (these five show it while `loading`) and, over ACloak, in ASelect, ARadio, ACheckbox, ATablePreviewRight. The default is `false` (old behavior) and can be set per component with AComponentsPlugin.
 - directives **AFocus** (focus on show, `selector`, `select`, `delay`), **AResize** (size of an element via `ResizeObserver`) and **AClickOutside** (`exclude`, `enabled`, mouse and touch), with docs pages.

@@ -36,6 +36,14 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "row-height",
+      description: "_A_SKELETON_PROPS_ROW_HEIGHT_",
+      type: "String / Number",
+      default: undefined,
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "rows",
       description: "_A_SKELETON_PROPS_ROWS_",
       type: "Number",

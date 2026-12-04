@@ -3998,6 +3998,7 @@ export interface ASkeletonProps {
   extra?: Record<string, any>;
   /** @default true */
   loading?: boolean;
+  rowHeight?: string | number;
   /** @default 3 */
   rows?: number;
   /** @default "div" */

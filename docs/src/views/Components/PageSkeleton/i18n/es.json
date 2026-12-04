@@ -25,6 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "Cuántas veces se repite el esqueleto.",
   "_A_SKELETON_PROPS_EXTRA_": "Valores para los marcadores del texto de carga.",
   "_A_SKELETON_PROPS_LOADING_": "Muestra el esqueleto. Con false se muestra el slot por defecto.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Altura de una fila (número en px o tamaño CSS), p. ej. para un skeleton en lugar de una tabla.",
   "_A_SKELETON_PROPS_ROWS_": "Diseño por defecto: el número de filas de texto.",
   "_A_SKELETON_PROPS_TAG_": "Etiqueta HTML del esqueleto.",
   "_A_SKELETON_PROPS_TEXT_": "Texto de carga para lectores de pantalla.",

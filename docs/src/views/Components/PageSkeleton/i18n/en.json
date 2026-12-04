@@ -25,6 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "How often the skeleton is repeated.",
   "_A_SKELETON_PROPS_EXTRA_": "Values for the placeholders of the loading text.",
   "_A_SKELETON_PROPS_LOADING_": "Shows the skeleton. With false the default slot is shown.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Height of a row (number in px or a CSS size), e.g. for a skeleton in place of a table.",
   "_A_SKELETON_PROPS_ROWS_": "Default layout: the number of text rows.",
   "_A_SKELETON_PROPS_TAG_": "HTML tag of the skeleton.",
   "_A_SKELETON_PROPS_TEXT_": "Loading text for screen readers.",

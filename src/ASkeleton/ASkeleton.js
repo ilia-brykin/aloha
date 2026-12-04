@@ -41,6 +41,11 @@ export default {
       required: false,
       default: true,
     },
+    rowHeight: {
+      type: [String, Number],
+      required: false,
+      default: () => getPropDefault({ componentName: "ASkeleton", propName: "rowHeight" }),
+    },
     rows: {
       type: Number,
       required: false,
@@ -105,6 +110,7 @@ export default {
         ...times(this.rows, index => h(ASkeletonItem, {
           key: index,
           class: "a_skeleton__row",
+          height: this.rowHeight,
         })),
       ]),
     ]);

@@ -25,6 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "Wie oft das Skeleton wiederholt wird.",
   "_A_SKELETON_PROPS_EXTRA_": "Werte für die Platzhalter des Ladetextes.",
   "_A_SKELETON_PROPS_LOADING_": "Zeigt das Skeleton. Mit false wird der Default-Slot gezeigt.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Höhe einer Zeile (Zahl in px oder CSS-Größe), z. B. für ein Skeleton anstelle einer Tabelle.",
   "_A_SKELETON_PROPS_ROWS_": "Standardlayout: die Anzahl der Textzeilen.",
   "_A_SKELETON_PROPS_TAG_": "HTML-Tag des Skeletons.",
   "_A_SKELETON_PROPS_TEXT_": "Ladetext für Screenreader.",

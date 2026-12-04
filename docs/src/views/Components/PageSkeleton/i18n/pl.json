@@ -25,6 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "Ile razy szkielet jest powtarzany.",
   "_A_SKELETON_PROPS_EXTRA_": "Wartości dla symboli zastępczych tekstu ładowania.",
   "_A_SKELETON_PROPS_LOADING_": "Pokazuje szkielet. Przy false pokazywany jest domyślny slot.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Wysokość wiersza (liczba w px lub rozmiar CSS), np. dla skeletonu zamiast tabeli.",
   "_A_SKELETON_PROPS_ROWS_": "Domyślny układ: liczba wierszy tekstu.",
   "_A_SKELETON_PROPS_TAG_": "Znacznik HTML szkieletu.",
   "_A_SKELETON_PROPS_TEXT_": "Tekst ładowania dla czytników ekranu.",

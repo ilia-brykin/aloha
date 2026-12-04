@@ -25,6 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "Hoe vaak het skelet wordt herhaald.",
   "_A_SKELETON_PROPS_EXTRA_": "Waarden voor de plaatshouders van de laadtekst.",
   "_A_SKELETON_PROPS_LOADING_": "Toont het skelet. Met false wordt de standaardslot getoond.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Hoogte van een rij (getal in px of CSS-grootte), bijv. voor een skeleton in plaats van een tabel.",
   "_A_SKELETON_PROPS_ROWS_": "Standaardindeling: het aantal tekstregels.",
   "_A_SKELETON_PROPS_TAG_": "HTML-tag van het skelet.",
   "_A_SKELETON_PROPS_TEXT_": "Laadtekst voor schermlezers.",

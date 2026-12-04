@@ -45,6 +45,13 @@ describe("ASkeleton", () => {
     expect(wrapper.get(".a_skeleton").classes()).not.toContain("a_skeleton_animated");
   });
 
+  it("rowHeight sets the height of the rows", () => {
+    const wrapper = mount(ASkeleton, { props: { rows: 2, rowHeight: 120 } });
+    const ROWS = wrapper.findAll(".a_skeleton__row");
+    expect(ROWS).toHaveLength(2);
+    expect(ROWS[0].attributes("style")).toContain("height: 120px");
+  });
+
   it("shows the content when loading is false", async() => {
     const wrapper = mount(ASkeleton, {
       props: { loading: true },

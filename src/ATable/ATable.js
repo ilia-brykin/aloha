@@ -1045,7 +1045,7 @@ export default {
           }, [
             h(ALoading, {
               isLoading: this.isLoadingTable,
-              skeleton: mergeSkeleton(this.skeleton, { title: false, rows: 1 }),
+              skeleton: mergeSkeleton(this.skeleton, { title: false, rows: 1, rowHeight: 160 }),
             }, () => [
               h("div", {
                 class: "a_table__body",
