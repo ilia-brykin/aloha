@@ -5,12 +5,38 @@ aloha-example(
   description="_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_"
   :props="['skeleton']"
 )
+  a-radio(
+    v-model="variant"
+    :data="dataVariant"
+    label="skeleton"
+    :inline="true"
+  )
+
+  template(
+    v-if="variant === 'object'"
+  )
+    a-radio(
+      v-model="rows"
+      :data="dataRows"
+      label="rows"
+      :inline="true"
+    )
+    .a_d_flex.a_gap_4.a_mb_3
+      a-switch(
+        v-model="title"
+        label="title"
+      )
+      a-switch(
+        v-model="avatar"
+        label="avatar"
+      )
+      a-switch(
+        v-model="animated"
+        label="animated"
+      )
+
+  pre.a_mb_3 :skeleton="{{ skeletonJson }}"
+
   a-cloak(
-    :skeleton="true"
-  )
-  a-cloak.a_mt_4(
-    :skeleton="{ rows: 3 }"
-  )
-  a-cloak.a_mt_4(
-    :skeleton="{ rows: 2, title: true, avatar: true }"
+    :skeleton="skeleton"
   )
