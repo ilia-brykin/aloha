@@ -15,6 +15,7 @@ import {
   isArray,
   isFunction,
   isNil,
+  isPlainObject,
   isUndefined,
   upperFirst,
 } from "lodash-es";
@@ -48,14 +49,16 @@ export default {
       info: "Standardwert, wenn Lodash-Funktion 'get' undefined zurückschickt",
     },
     filter: {
-      type: String,
+      type: [String, Array],
       required: false,
       default: undefined,
+      info: "Name des Filters oder Array von Filtern, die nacheinander angewendet werden: ['fileSize', { name: 'float', parameters: { digits: 1 } }]",
     },
     filterParameters: {
-      type: [Object, String, Number, Boolean],
+      type: [Object, String, Number, Boolean, Array],
       required: false,
-      default: () => {},
+      default: undefined,
+      info: "Parameter des Filters. Bei einem Array von Filtern: Array mit Parametern in der gleichen Reihenfolge",
     },
     replacedWithDefault: {
       type: [String, Number, Boolean, Array, Object, Date, Function, Symbol],
@@ -78,16 +81,27 @@ export default {
       if (this.isValueEqualsWithValueThenDefaultValue(value)) {
         return this.defaultValue;
       }
-      if (this.filter) {
-        const FILTER_FUNCTION_NAME = `filter${ upperFirst(this.filter) }`;
-        if (isFunction(this[FILTER_FUNCTION_NAME])) {
-          return this[FILTER_FUNCTION_NAME](value, this.filterParameters);
-        }
-        if (isDev()) {
-          console.warn(`filter "${ FILTER_FUNCTION_NAME }" ist not defined`);
-        }
+      if (this.filtersLocal.length) {
+        return this.applyFilters(value);
       }
       return value;
+    },
+
+    filtersLocal() {
+      const FILTERS = isArray(this.filter) ? this.filter : [this.filter];
+      return FILTERS
+        .map((filter, index) => {
+          const ITEM = isPlainObject(filter) ? filter : { name: filter };
+          const PARAMETERS = ITEM.parameters ??
+            (isArray(this.filter) ?
+              (isArray(this.filterParameters) ? this.filterParameters[index] : undefined) :
+              this.filterParameters);
+          return {
+            name: ITEM.name,
+            parameters: PARAMETERS,
+          };
+        })
+        .filter(filter => filter.name);
     },
 
     keyLabelLocal() {
@@ -98,6 +112,19 @@ export default {
     },
   },
   methods: {
+    applyFilters(value) {
+      let result = value;
+      forEach(this.filtersLocal, ({ name, parameters }) => {
+        const FILTER_FUNCTION_NAME = `filter${ upperFirst(name) }`;
+        if (isFunction(this[FILTER_FUNCTION_NAME])) {
+          result = this[FILTER_FUNCTION_NAME](result, parameters);
+        } else if (isDev()) {
+          console.warn(`filter "${ FILTER_FUNCTION_NAME }" ist not defined`);
+        }
+      });
+      return result;
+    },
+
     isValueEqualsWithValueThenDefaultValue(value) {
       if (isUndefined(this.replacedWithDefault)) {
         return false;

@@ -209,6 +209,6 @@ describe("AScrollMenu", () => {
     document.body.innerHTML = `<main id="main"><h2>Props<span class="a_sr_only">Total: 21</span><span>(21)</span></h2><h2>Slots</h2></main>`;
     const wrapper = mount(AScrollMenu, { attachTo: document.body });
     await nextTick();
-    expect(wrapper.find(".a_scroll_menu__link").text()).toBe("Props(21)");
+    expect(wrapper.find(".a_scroll_menu__link").text()).toBe("Props (21)");
   });
 });

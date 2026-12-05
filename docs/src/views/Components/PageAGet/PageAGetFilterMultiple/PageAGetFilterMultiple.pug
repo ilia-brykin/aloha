@@ -1,0 +1,20 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_GET_GROUP_FILTER_MULTIPLE_"
+  description="_A_GET_FILTER_MULTIPLE_DESCRIPTION_"
+  :props="['filter', 'filter-parameters']"
+)
+  div
+    a-get(
+      :data="user"
+      key-label="title"
+      :filter="['upperCase', 'limitTo']"
+      :filter-parameters="[undefined, { limit: 10 }]"
+    )
+    |  / 
+    a-get(
+      :data="user"
+      key-label="title"
+      :filter="[{ name: 'titleCase' }, { name: 'limitTo', parameters: { limit: 12 } }]"
+    )

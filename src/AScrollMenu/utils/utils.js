@@ -44,6 +44,12 @@ export function isElementHidden(element, container) {
 export function getLabel(element) {
   const CLONE = element.cloneNode(true);
   CLONE.querySelectorAll(".a_sr_only").forEach(item => item.remove());
+  // a count like "(21)" in its own element: a space before it, "Props (21)"
+  CLONE.querySelectorAll("*").forEach(item => {
+    if (item.previousSibling && /^\s*\(/.test(item.textContent)) {
+      item.before(" ");
+    }
+  });
   return `${ CLONE.textContent }`.replace(/\s+/g, " ").trim();
 }
 

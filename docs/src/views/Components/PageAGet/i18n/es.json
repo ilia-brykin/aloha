@@ -1,6 +1,6 @@
 {
   "_A_GET_COMPONENT_NAME_": "Value from data",
-  "_A_GET_COMPONENT_DESCRIPTION_": "The <strong lang=\"es\">AGet</strong> component shows a value from an object or an array by a path, like <strong lang=\"es\">get</strong> of Lodash. Without a value it shows the default value. A filter from the library can format the value. The result is inserted as safe <strong lang=\"es\">HTML</strong>.",
+  "_A_GET_COMPONENT_DESCRIPTION_": "The <strong lang=\"es\">AGet</strong> component shows a value from an object or an array by a path, like <strong lang=\"es\">get</strong> of Lodash. Without a value it shows the default value. A filter from the library can format the value. All filters of the library can be used (the menu <strong lang=\"es\">Functions → Filters</strong>), for example <a href=\"/aloha/filter-boolean\" lang=\"es\">filterBoolean</a>, <a href=\"/aloha/filter-file-size\" lang=\"es\">filterFileSize</a>, <a href=\"/aloha/filter-date\" lang=\"es\">filterDate</a>, <a href=\"/aloha/filter-currency\" lang=\"es\">filterCurrency</a>. One filter or several filters one after another. The result is inserted as safe <strong lang=\"es\">HTML</strong>.",
   "_A_GET_GROUP_PATH_": "Path as a string or an array",
   "_A_GET_GROUP_DEFAULT_VALUE_": "Default value",
   "_A_GET_GROUP_REPLACED_WITH_DEFAULT_": "Replace values with the default",
@@ -8,9 +8,19 @@
   "_A_GET_GROUP_TAG_": "HTML tag",
   "_A_GET_PROPS_DATA_DESCRIPTION_": "The object or array in which the value is searched.",
   "_A_GET_PROPS_DEFAULT_VALUE_DESCRIPTION_": "Is shown when the value is <strong lang=\"es\">null</strong> or <strong lang=\"es\">undefined</strong>.",
-  "_A_GET_PROPS_FILTER_DESCRIPTION_": "The name of a filter without the prefix, for example <strong lang=\"es\">fileSize</strong> for <strong lang=\"es\">filterFileSize</strong>.",
+  "_A_GET_PROPS_FILTER_DESCRIPTION_": "The name of a filter or an array of filters, without the prefix, for example <strong lang=\"es\">fileSize</strong> for <strong lang=\"es\">filterFileSize</strong>.",
   "_A_GET_PROPS_FILTER_PARAMETERS_DESCRIPTION_": "The parameters that are passed to the filter.",
   "_A_GET_PROPS_KEY_LABEL_DESCRIPTION_": "The path to the value, for example <strong lang=\"es\">a[0].b.c</strong> or <strong lang=\"es\">['a', 0, 'b']</strong>.",
   "_A_GET_PROPS_REPLACED_WITH_DEFAULT_DESCRIPTION_": "A value or an array of values that are replaced with the default value, for example an empty string.",
-  "_A_GET_PROPS_TAG_DESCRIPTION_": "The <strong lang=\"es\">HTML</strong> tag of the element."
+  "_A_GET_PROPS_TAG_DESCRIPTION_": "The <strong lang=\"es\">HTML</strong> tag of the element.",
+  "_A_GET_GROUP_FILTER_BOOLEAN_": "Boolean filter",
+  "_A_GET_GROUP_FILTER_MULTIPLE_": "Several filters",
+  "_A_GET_BASIC_DESCRIPTION_": "<strong lang=\"es\">key-label</strong> is the path to the value inside <strong lang=\"es\">data</strong>.",
+  "_A_GET_PATH_DESCRIPTION_": "The path can be a string with dots and indexes or an array of keys.",
+  "_A_GET_DEFAULT_VALUE_DESCRIPTION_": "The value <strong lang=\"es\">email</strong> does not exist, so the default value is shown.",
+  "_A_GET_REPLACED_WITH_DEFAULT_DESCRIPTION_": "The empty string and <strong lang=\"es\">0</strong> are replaced with the default value.",
+  "_A_GET_FILTER_DESCRIPTION_": "A filter formats the value. The parameters of the filter are passed with <strong lang=\"es\">filter-parameters</strong>.",
+  "_A_GET_FILTER_BOOLEAN_DESCRIPTION_": "The filter <a href=\"/aloha/filter-boolean\" lang=\"es\">filterBoolean</a> turns a boolean value into a text. The texts can be changed with <strong lang=\"es\">trueValue</strong> and <strong lang=\"es\">falseValue</strong>.",
+  "_A_GET_FILTER_MULTIPLE_DESCRIPTION_": "<strong lang=\"es\">filter</strong> can be an array. The filters are applied one after another. The parameters are an array in the same order (<strong lang=\"es\">filter-parameters</strong>) or an object <strong lang=\"es\">{ name, parameters }</strong> in the array.",
+  "_A_GET_TAG_DESCRIPTION_": "The <strong lang=\"es\">HTML</strong> tag of the element."
 }

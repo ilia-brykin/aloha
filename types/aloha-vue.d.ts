@@ -1545,8 +1545,8 @@ export interface AGetProps {
   /** @default "span" */
   tag?: string;
   defaultValue?: string | number | boolean | any[] | Record<string, any> | Date | ((...args: any[]) => any) | symbol;
-  filter?: string;
-  filterParameters?: Record<string, any> | string | number | boolean;
+  filter?: string | any[];
+  filterParameters?: Record<string, any> | string | number | boolean | any[];
   replacedWithDefault?: string | number | boolean | any[] | Record<string, any> | Date | ((...args: any[]) => any) | symbol;
 }
 export declare const AGet: DefineComponent<AGetProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (never)[]>;

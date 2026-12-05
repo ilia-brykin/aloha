@@ -1,0 +1,20 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_GET_GROUP_FILTER_BOOLEAN_"
+  description="_A_GET_FILTER_BOOLEAN_DESCRIPTION_"
+  :props="['filter', 'filter-parameters']"
+)
+  div
+    a-get(
+      :data="user"
+      key-label="isActive"
+      filter="boolean"
+    )
+    |  / 
+    a-get(
+      :data="user"
+      key-label="isArchived"
+      filter="boolean"
+      :filter-parameters="{ trueValue: 'archived', falseValue: 'active' }"
+    )

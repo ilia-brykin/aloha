@@ -3,6 +3,8 @@ import AlohaTableProps from "../../../global/components/AlohaTableProps/AlohaTab
 import PageAGetBasic from "./PageAGetBasic/PageAGetBasic.vue";
 import PageAGetDefaultValue from "./PageAGetDefaultValue/PageAGetDefaultValue.vue";
 import PageAGetFilter from "./PageAGetFilter/PageAGetFilter.vue";
+import PageAGetFilterBoolean from "./PageAGetFilterBoolean/PageAGetFilterBoolean.vue";
+import PageAGetFilterMultiple from "./PageAGetFilterMultiple/PageAGetFilterMultiple.vue";
 import PageAGetPath from "./PageAGetPath/PageAGetPath.vue";
 import PageAGetReplacedWithDefault from "./PageAGetReplacedWithDefault/PageAGetReplacedWithDefault.vue";
 import PageAGetTag from "./PageAGetTag/PageAGetTag.vue";
@@ -24,6 +26,8 @@ export default {
     PageAGetDefaultValue,
     PageAGetReplacedWithDefault,
     PageAGetFilter,
+    PageAGetFilterBoolean,
+    PageAGetFilterMultiple,
     PageAGetTag,
   },
   setup() {

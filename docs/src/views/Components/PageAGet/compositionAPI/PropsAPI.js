@@ -17,14 +17,14 @@ export default function PropsAPI() {
     {
       name: "filter",
       description: "_A_GET_PROPS_FILTER_DESCRIPTION_",
-      type: "String",
+      type: "String / Array",
       default: undefined,
       required: false,
     },
     {
       name: "filter-parameters",
       description: "_A_GET_PROPS_FILTER_PARAMETERS_DESCRIPTION_",
-      type: "Object / String / Number / Boolean",
+      type: "Object / String / Number / Boolean / Array",
       default: undefined,
       required: false,
     },
