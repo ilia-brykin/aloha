@@ -49,6 +49,14 @@ export default function ComponentItemsAPI() {
         },
       },
       {
+        id: "a-back-to-top",
+        label: "BackToTop",
+        class: "test_menu_a_back_to_top",
+        to: {
+          name: "PageABackToTop",
+        },
+      },
+      {
         id: "PageBreadcrumb",
         label: "Breadcrumb",
         class: "test_menu_breadcrumb",

@@ -1,0 +1,17 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_BASIC_USAGE_"
+  description="_A_BACK_TO_TOP_BASIC_DESCRIPTION_"
+  :props="['scroll-container', 'offset']"
+)
+  div(style="position: relative; height: 12rem; transform: translateZ(0);")
+    div(
+      id="back_to_top_basic"
+      style="height: 100%; overflow: auto;"
+    )
+      p(v-for="n in 30" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    a-back-to-top(
+      scroll-container="#back_to_top_basic"
+      :offset="50"
+    )

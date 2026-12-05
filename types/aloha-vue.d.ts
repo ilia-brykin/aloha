@@ -121,6 +121,21 @@ export interface AAvatarGroupProps {
 }
 export declare const AAvatarGroup: DefineComponent<AAvatarGroupProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (never)[]>;
 
+export interface ABackToTopProps {
+  /** @default "smooth" */
+  behavior?: string;
+  /** @default "a_btn a_btn_secondary" */
+  buttonClass?: string | Record<string, any> | any[];
+  /** @default 300 */
+  offset?: number;
+  /** @default "bottom-end" */
+  placement?: string;
+  scrollContainer?: string | Record<string, any>;
+  /** @default "_A_BACK_TO_TOP_TITLE_" */
+  title?: string;
+}
+export declare const ABackToTop: DefineComponent<ABackToTopProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("change" | "click")[]>;
+
 export interface ABadgeProps {
   alwaysTranslate?: boolean;
   color?: string;
@@ -5048,6 +5063,7 @@ declare module "vue" {
     AAlert: typeof AAlert;
     AAvatar: typeof AAvatar;
     AAvatarGroup: typeof AAvatarGroup;
+    ABackToTop: typeof ABackToTop;
     ABadge: typeof ABadge;
     ABreadcrumb: typeof ABreadcrumb;
     AButton: typeof AButton;

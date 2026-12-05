@@ -2,6 +2,7 @@
 import core from "../de.json";
 import AAlert from "../../AAlert/i18n/de.json";
 import AAvatar from "../../AAvatar/i18n/de.json";
+import ABackToTop from "../../ABackToTop/i18n/de.json";
 import ABreadcrumb from "../../ABreadcrumb/i18n/de.json";
 import ACalendar from "../../ACalendar/i18n/de.json";
 import ACarousel from "../../ACarousel/i18n/de.json";
@@ -61,6 +62,7 @@ export default {
   ...core,
   ...AAlert,
   ...AAvatar,
+  ...ABackToTop,
   ...ABreadcrumb,
   ...ACalendar,
   ...ACarousel,

@@ -1,0 +1,19 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_BACK_TO_TOP_GROUP_CHANGE_"
+  description="_A_BACK_TO_TOP_CHANGE_DESCRIPTION_"
+  :props="['offset']"
+)
+  div(style="position: relative; height: 12rem; transform: translateZ(0);")
+    div(
+      id="back_to_top_change"
+      style="height: 100%; overflow: auto;"
+    )
+      p(v-for="n in 30" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    a-back-to-top(
+      scroll-container="#back_to_top_change"
+      :offset="50"
+      @change="isVisible = $event"
+    )
+  p.a_mt_2 {{ isVisible ? "visible" : "hidden" }}

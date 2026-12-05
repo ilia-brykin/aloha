@@ -169,6 +169,11 @@ const ROUTES = [
     component: () => import("../views/Components/PageAGet/PageAGet.vue"),
   },
   {
+    path: "/a-back-to-top",
+    name: "PageABackToTop",
+    component: () => import("../views/Components/PageABackToTop/PageABackToTop.vue"),
+  },
+  {
     path: "/cloak",
     name: "PageCloak",
     component: () => import("../views/Components/PageCloak/PageCloak.vue"),

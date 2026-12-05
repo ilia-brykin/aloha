@@ -1,0 +1,21 @@
+{
+  "_A_BACK_TO_TOP_COMPONENT_NAME_": "Back to top",
+  "_A_BACK_TO_TOP_COMPONENT_DESCRIPTION_": "The <strong lang=\"nl\">ABackToTop</strong> component shows a button in the corner of the window after the page has been scrolled down by <strong lang=\"nl\">offset</strong> pixels. A click scrolls back to the top. It works with the window or with any scrolling element (<strong lang=\"nl\">scroll-container</strong>) and respects reduced motion.",
+  "_A_BACK_TO_TOP_GROUP_PLACEMENT_": "Placement",
+  "_A_BACK_TO_TOP_GROUP_BUTTON_CLASS_": "Button class",
+  "_A_BACK_TO_TOP_GROUP_CHANGE_": "Event change",
+  "_A_BACK_TO_TOP_BASIC_DESCRIPTION_": "Scroll the box down. Without <strong lang=\"nl\">scroll-container</strong> the button follows the scrolling of the window. In these examples the button sits in the corner of the box.",
+  "_A_BACK_TO_TOP_PLACEMENT_DESCRIPTION_": "<strong lang=\"nl\">bottom-end</strong> (default) or <strong lang=\"nl\">bottom-start</strong>. The side follows the writing direction.",
+  "_A_BACK_TO_TOP_BUTTON_CLASS_DESCRIPTION_": "The classes of the button, for example another color.",
+  "_A_BACK_TO_TOP_CHANGE_DESCRIPTION_": "<strong lang=\"nl\">change</strong> is emitted when the button appears or disappears.",
+  "_A_BACK_TO_TOP_PROPS_BEHAVIOR_DESCRIPTION_": "<strong lang=\"nl\">smooth</strong> or <strong lang=\"nl\">auto</strong>. With reduced motion it is always <strong lang=\"nl\">auto</strong>.",
+  "_A_BACK_TO_TOP_PROPS_BUTTON_CLASS_DESCRIPTION_": "The classes of the button.",
+  "_A_BACK_TO_TOP_PROPS_OFFSET_DESCRIPTION_": "The button appears when the scroll position is greater than this value in pixels.",
+  "_A_BACK_TO_TOP_PROPS_PLACEMENT_DESCRIPTION_": "Corner of the window: <strong lang=\"nl\">bottom-end</strong> or <strong lang=\"nl\">bottom-start</strong>.",
+  "_A_BACK_TO_TOP_PROPS_SCROLL_CONTAINER_DESCRIPTION_": "Selector or element that scrolls. By default the window is used.",
+  "_A_BACK_TO_TOP_PROPS_TITLE_DESCRIPTION_": "Text of the button for screen readers and as a title. Can be a translation placeholder.",
+  "_A_BACK_TO_TOP_EVENTS_CHANGE_DESCRIPTION_": "Is emitted with <strong lang=\"nl\">true</strong> or <strong lang=\"nl\">false</strong> when the button appears or disappears.",
+  "_A_BACK_TO_TOP_EVENTS_CLICK_DESCRIPTION_": "Is emitted after a click. <strong lang=\"nl\">preventDefault</strong> cancels the scrolling.",
+  "_A_BACK_TO_TOP_EXPOSES_IS_VISIBLE_DESCRIPTION_": "Ref: <strong lang=\"nl\">true</strong> while the button is shown.",
+  "_A_BACK_TO_TOP_EXPOSES_SCROLL_TO_TOP_DESCRIPTION_": "Scrolls to the top."
+}

@@ -75,6 +75,24 @@
       "plugin": true
     }
   },
+  "ABackToTop": {
+    "behavior": {
+      "plugin": true,
+      "values": "smooth, auto"
+    },
+    "button-class": {
+      "plugin": true
+    },
+    "offset": {
+      "plugin": true
+    },
+    "placement": {
+      "plugin": true
+    },
+    "title": {
+      "plugin": true
+    }
+  },
   "ABadge": {
     "color": {
       "plugin": true

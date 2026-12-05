@@ -1,0 +1,18 @@
+.a_back_to_top {
+  position: fixed;
+  z-index: var(--a_back_to_top_z_index);
+  inset-block-end: var(--a_back_to_top_offset);
+}
+
+.a_back_to_top_bottom-end {
+  inset-inline-end: var(--a_back_to_top_offset);
+}
+
+.a_back_to_top_bottom-start {
+  inset-inline-start: var(--a_back_to_top_offset);
+}
+
+:where(.a_back_to_top) {
+  --a_back_to_top_offset: 1.5rem; // Distance from the bottom and the side of the window.
+  --a_back_to_top_z_index: 1030; // Stacking order of the button.
+}

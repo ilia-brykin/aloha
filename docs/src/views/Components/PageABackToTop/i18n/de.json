@@ -1,0 +1,21 @@
+{
+  "_A_BACK_TO_TOP_COMPONENT_NAME_": "Nach-oben-Schaltfläche",
+  "_A_BACK_TO_TOP_COMPONENT_DESCRIPTION_": "Die Komponente <strong lang=\"de\">ABackToTop</strong> zeigt eine Schaltfläche in der Ecke des Fensters, nachdem die Seite um mehr als <strong lang=\"de\">offset</strong> Pixel nach unten gescrollt wurde. Ein Klick scrollt zurück nach oben. Sie funktioniert mit dem Fenster oder mit jedem scrollenden Element (<strong lang=\"de\">scroll-container</strong>) und beachtet die Einstellung für reduzierte Bewegung.",
+  "_A_BACK_TO_TOP_GROUP_PLACEMENT_": "Position",
+  "_A_BACK_TO_TOP_GROUP_BUTTON_CLASS_": "Klasse der Schaltfläche",
+  "_A_BACK_TO_TOP_GROUP_CHANGE_": "Ereignis change",
+  "_A_BACK_TO_TOP_BASIC_DESCRIPTION_": "Scrollen Sie den Kasten nach unten. Ohne <strong lang=\"de\">scroll-container</strong> folgt die Schaltfläche dem Scrollen des Fensters. In diesen Beispielen sitzt die Schaltfläche in der Ecke des Kastens.",
+  "_A_BACK_TO_TOP_PLACEMENT_DESCRIPTION_": "<strong lang=\"de\">bottom-end</strong> (Standard) oder <strong lang=\"de\">bottom-start</strong>. Die Seite folgt der Schreibrichtung.",
+  "_A_BACK_TO_TOP_BUTTON_CLASS_DESCRIPTION_": "Die Klassen der Schaltfläche, zum Beispiel eine andere Farbe.",
+  "_A_BACK_TO_TOP_CHANGE_DESCRIPTION_": "<strong lang=\"de\">change</strong> wird ausgelöst, wenn die Schaltfläche erscheint oder verschwindet.",
+  "_A_BACK_TO_TOP_PROPS_BEHAVIOR_DESCRIPTION_": "<strong lang=\"de\">smooth</strong> oder <strong lang=\"de\">auto</strong>. Bei reduzierter Bewegung immer <strong lang=\"de\">auto</strong>.",
+  "_A_BACK_TO_TOP_PROPS_BUTTON_CLASS_DESCRIPTION_": "Die Klassen der Schaltfläche.",
+  "_A_BACK_TO_TOP_PROPS_OFFSET_DESCRIPTION_": "Die Schaltfläche erscheint, wenn die Scrollposition größer als dieser Wert in Pixeln ist.",
+  "_A_BACK_TO_TOP_PROPS_PLACEMENT_DESCRIPTION_": "Ecke des Fensters: <strong lang=\"de\">bottom-end</strong> oder <strong lang=\"de\">bottom-start</strong>.",
+  "_A_BACK_TO_TOP_PROPS_SCROLL_CONTAINER_DESCRIPTION_": "Selektor oder Element, das scrollt. Standardmäßig wird das Fenster verwendet.",
+  "_A_BACK_TO_TOP_PROPS_TITLE_DESCRIPTION_": "Text der Schaltfläche für Screenreader und als Titel. Kann ein Übersetzungsplatzhalter sein.",
+  "_A_BACK_TO_TOP_EVENTS_CHANGE_DESCRIPTION_": "Wird mit <strong lang=\"de\">true</strong> oder <strong lang=\"de\">false</strong> ausgelöst, wenn die Schaltfläche erscheint oder verschwindet.",
+  "_A_BACK_TO_TOP_EVENTS_CLICK_DESCRIPTION_": "Wird nach einem Klick ausgelöst. <strong lang=\"de\">preventDefault</strong> bricht das Scrollen ab.",
+  "_A_BACK_TO_TOP_EXPOSES_IS_VISIBLE_DESCRIPTION_": "Ref: <strong lang=\"de\">true</strong>, solange die Schaltfläche angezeigt wird.",
+  "_A_BACK_TO_TOP_EXPOSES_SCROLL_TO_TOP_DESCRIPTION_": "Scrollt nach oben."
+}

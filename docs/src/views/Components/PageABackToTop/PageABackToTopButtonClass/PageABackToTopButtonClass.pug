@@ -1,0 +1,18 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_BACK_TO_TOP_GROUP_BUTTON_CLASS_"
+  description="_A_BACK_TO_TOP_BUTTON_CLASS_DESCRIPTION_"
+  :props="['button-class']"
+)
+  div(style="position: relative; height: 12rem; transform: translateZ(0);")
+    div(
+      id="back_to_top_button_class"
+      style="height: 100%; overflow: auto;"
+    )
+      p(v-for="n in 30" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    a-back-to-top(
+      scroll-container="#back_to_top_button_class"
+      :offset="50"
+      button-class="a_btn a_btn_primary"
+    )

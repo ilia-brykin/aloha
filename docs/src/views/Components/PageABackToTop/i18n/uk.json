@@ -1,0 +1,21 @@
+{
+  "_A_BACK_TO_TOP_COMPONENT_NAME_": "Кнопка «Наверх»",
+  "_A_BACK_TO_TOP_COMPONENT_DESCRIPTION_": "Компонент <strong lang=\"uk\">ABackToTop</strong> показывает кнопку в углу окна, когда страница прокручена вниз больше чем на <strong lang=\"uk\">offset</strong> пикселей. Клик прокручивает обратно наверх. Работает с окном или с любым прокручиваемым элементом (<strong lang=\"uk\">scroll-container</strong>) и учитывает настройку уменьшения анимации.",
+  "_A_BACK_TO_TOP_GROUP_PLACEMENT_": "Положение",
+  "_A_BACK_TO_TOP_GROUP_BUTTON_CLASS_": "Класс кнопки",
+  "_A_BACK_TO_TOP_GROUP_CHANGE_": "Событие change",
+  "_A_BACK_TO_TOP_BASIC_DESCRIPTION_": "Прокрутите блок вниз. Без <strong lang=\"uk\">scroll-container</strong> кнопка следует за прокруткой окна. В этих примерах кнопка находится в углу блока.",
+  "_A_BACK_TO_TOP_PLACEMENT_DESCRIPTION_": "<strong lang=\"uk\">bottom-end</strong> (по умолчанию) или <strong lang=\"uk\">bottom-start</strong>. Сторона зависит от направления письма.",
+  "_A_BACK_TO_TOP_BUTTON_CLASS_DESCRIPTION_": "Классы кнопки, например другой цвет.",
+  "_A_BACK_TO_TOP_CHANGE_DESCRIPTION_": "<strong lang=\"uk\">change</strong> вызывается, когда кнопка появляется или исчезает.",
+  "_A_BACK_TO_TOP_PROPS_BEHAVIOR_DESCRIPTION_": "<strong lang=\"uk\">smooth</strong> или <strong lang=\"uk\">auto</strong>. При уменьшенной анимации всегда <strong lang=\"uk\">auto</strong>.",
+  "_A_BACK_TO_TOP_PROPS_BUTTON_CLASS_DESCRIPTION_": "Классы кнопки.",
+  "_A_BACK_TO_TOP_PROPS_OFFSET_DESCRIPTION_": "Кнопка появляется, когда позиция прокрутки больше этого значения в пикселях.",
+  "_A_BACK_TO_TOP_PROPS_PLACEMENT_DESCRIPTION_": "Угол окна: <strong lang=\"uk\">bottom-end</strong> или <strong lang=\"uk\">bottom-start</strong>.",
+  "_A_BACK_TO_TOP_PROPS_SCROLL_CONTAINER_DESCRIPTION_": "Селектор или элемент, который прокручивается. По умолчанию — окно.",
+  "_A_BACK_TO_TOP_PROPS_TITLE_DESCRIPTION_": "Текст кнопки для скринридеров и как подсказка. Может быть плейсхолдером перевода.",
+  "_A_BACK_TO_TOP_EVENTS_CHANGE_DESCRIPTION_": "Вызывается с <strong lang=\"uk\">true</strong> или <strong lang=\"uk\">false</strong>, когда кнопка появляется или исчезает.",
+  "_A_BACK_TO_TOP_EVENTS_CLICK_DESCRIPTION_": "Вызывается после клика. <strong lang=\"uk\">preventDefault</strong> отменяет прокрутку.",
+  "_A_BACK_TO_TOP_EXPOSES_IS_VISIBLE_DESCRIPTION_": "Ref: <strong lang=\"uk\">true</strong>, пока кнопка показана.",
+  "_A_BACK_TO_TOP_EXPOSES_SCROLL_TO_TOP_DESCRIPTION_": "Прокручивает наверх."
+}

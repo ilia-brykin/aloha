@@ -22,6 +22,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Features
 
+- feat(ABackToTop): new component, a button in the corner of the window that appears after scrolling down by `offset` pixels and scrolls back to the top. `scrollContainer`, `behavior`, `placement`, `buttonClass`, event `change`; reduced motion is respected. With docs page.
 - feat(AGet): `filter` can be an array of filters that are applied one after another (`['upperCase', 'limitTo']`), the parameters in `filterParameters` as an array in the same order or as `{ name, parameters }` in the array. A single filter works as before. Docs page for AGet.
 - feat(ABadge): new component, a label or a counter. `count` with `max` (`99+`) and `showZero`, `isDot`, `isPill`, `color`, `textScreenReader` for screen readers. With the default slot the badge sits on the corner of the content (`placement`).
 - feat(AScrollMenu): new component, a table of contents for a page. It collects headings (`h2, h3` by default), highlights the visible section while scrolling, scrolls smoothly on click and updates the URL hash. Props: `items`, `selector`, `container`, `scrollContainer`, `offset`, `minItems`, `modelValue` and more; slots `item`, `title`. The docs show it on the right side of every page (`isScrollMenu` of `AlohaPage`).

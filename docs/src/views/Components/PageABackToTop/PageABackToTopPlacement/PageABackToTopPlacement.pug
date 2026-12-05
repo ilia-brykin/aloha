@@ -1,0 +1,18 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_BACK_TO_TOP_GROUP_PLACEMENT_"
+  description="_A_BACK_TO_TOP_PLACEMENT_DESCRIPTION_"
+  :props="['placement']"
+)
+  div(style="position: relative; height: 12rem; transform: translateZ(0);")
+    div(
+      id="back_to_top_placement"
+      style="height: 100%; overflow: auto;"
+    )
+      p(v-for="n in 30" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    a-back-to-top(
+      scroll-container="#back_to_top_placement"
+      :offset="50"
+      placement="bottom-start"
+    )

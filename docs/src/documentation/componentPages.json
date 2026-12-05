@@ -69,6 +69,13 @@
       "_A_GET_COMPONENT_DESCRIPTION_"
     ]
   },
+  "PageABackToTop": {
+    "label": "ABackToTop",
+    "searchKeys": [
+      "_A_BACK_TO_TOP_COMPONENT_NAME_",
+      "_A_BACK_TO_TOP_COMPONENT_DESCRIPTION_"
+    ]
+  },
   "PageCloak": {
     "label": "ACloak",
     "searchKeys": [

@@ -1,0 +1,38 @@
+aloha-page(
+  :page-title="pageTitle"
+)
+  template(
+    v-slot:body
+  )
+    a-translation(
+      tag="p"
+      html="_A_BACK_TO_TOP_COMPONENT_DESCRIPTION_"
+    )
+
+    page-a-back-to-top-basic
+
+    page-a-back-to-top-placement
+
+    page-a-back-to-top-button-class
+
+    page-a-back-to-top-change
+
+    aloha-table-props(
+      :data="dataProps"
+    )
+
+    aloha-table-props(
+      table-label="Events"
+      :data="dataEvents"
+      :columns="['name', 'type', 'description']"
+    )
+
+    aloha-table-props(
+      table-label="Exposes"
+      :data="dataExposes"
+      :columns="['name', 'type', 'description']"
+    )
+
+    aloha-table-translate(
+      :data="dataTranslate"
+    )
