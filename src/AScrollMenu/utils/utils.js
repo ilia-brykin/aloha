@@ -42,7 +42,9 @@ export function isElementHidden(element, container) {
 }
 
 export function getLabel(element) {
-  return `${ element.textContent }`.replace(/\s+/g, " ").trim();
+  const CLONE = element.cloneNode(true);
+  CLONE.querySelectorAll(".a_sr_only").forEach(item => item.remove());
+  return `${ CLONE.textContent }`.replace(/\s+/g, " ").trim();
 }
 
 export function getLevel(element) {
