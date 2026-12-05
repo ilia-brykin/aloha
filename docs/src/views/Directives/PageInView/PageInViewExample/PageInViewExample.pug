@@ -1,0 +1,23 @@
+div
+  aloha-example(
+    :code-html="codeHtmlBasic"
+    :code-js="codeJsBasic"
+    header="_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_"
+  )
+    a-translation.a_mb_2(
+      tag="p"
+      text="_A_IN_VIEW_DIRECTIVE_HINT_"
+    )
+    div(
+      style="height: 10rem; overflow: auto; border: 1px solid var(--a_border_color); border-radius: .5rem;"
+    )
+      div(style="height: 14rem;")
+      .a_p_2(
+        v-a-in-view="onInView"
+        :class="isVisible ? 'a_text_success' : 'a_text_danger'"
+      )
+        a-translation(
+          tag="span"
+          :text="isVisible ? '_A_IN_VIEW_DIRECTIVE_VISIBLE_' : '_A_IN_VIEW_DIRECTIVE_HIDDEN_'"
+        )
+      div(style="height: 14rem;")

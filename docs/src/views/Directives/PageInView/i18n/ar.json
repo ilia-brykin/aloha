@@ -1,0 +1,9 @@
+{
+  "_A_IN_VIEW_DIRECTIVE_NAME_": "Visibility observer",
+  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"ar\">AInView</strong> calls a function when the element enters or leaves the visible area. It uses <strong lang=\"ar\">IntersectionObserver</strong>. The function receives <code lang=\"ar\">{ isIntersecting, ratio, entry, el }</code>.</p>",
+  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"ar\">function</code></td><td>The function that is called with the information about the element.</td></tr><tr><td><code lang=\"ar\">handler</code></td><td>The same function inside an object.</td></tr><tr><td><code lang=\"ar\">once</code></td><td>Stops observing after the first enter. The modifier <code lang=\"ar\">.once</code> does the same.</td></tr><tr><td><code lang=\"ar\">threshold</code></td><td>Share of the element (0 to 1 or an array) at which the function is called. Default 0.</td></tr><tr><td><code lang=\"ar\">rootMargin</code></td><td>Margin around the root, for example <code lang=\"ar\">100px</code>. Default 0px.</td></tr><tr><td><code lang=\"ar\">root</code></td><td>Scrolling element instead of the window.</td></tr></tbody></table>",
+  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Basic usage",
+  "_A_IN_VIEW_DIRECTIVE_HINT_": "Scroll the box. The marker shows whether the element is visible.",
+  "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Visible",
+  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Hidden"
+}

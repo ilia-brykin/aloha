@@ -1,0 +1,25 @@
+div
+  aloha-example(
+    :code-html="codeHtmlBasic"
+    :code-js="codeJsBasic"
+    header="_A_SCROLL_INTO_VIEW_DIRECTIVE_EXAMPLE_BASIC_"
+  )
+    a-translation.a_mb_2(
+      tag="p"
+      text="_A_SCROLL_INTO_VIEW_DIRECTIVE_HINT_"
+    )
+    a-button.a_btn.a_btn_primary(
+      :text="'_A_SCROLL_INTO_VIEW_DIRECTIVE_BUTTON_'"
+      @click="scrollToLast"
+    )
+    div(
+      style="height: 10rem; overflow: auto; margin-top: .5rem; border: 1px solid var(--a_border_color); border-radius: .5rem;"
+    )
+      .a_p_2(v-for="n in 12" :key="n") {{ n }}
+      .a_p_2.a_fw_bold(
+        v-a-scroll-into-view="{ enabled: isScroll, behavior: 'smooth' }"
+      )
+        a-translation(
+          tag="span"
+          text="_A_SCROLL_INTO_VIEW_DIRECTIVE_LAST_ROW_"
+        )

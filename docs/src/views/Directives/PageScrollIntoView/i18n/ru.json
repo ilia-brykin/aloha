@@ -1,0 +1,9 @@
+{
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_NAME_": "Прокрутка к элементу",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"ru\">AScrollIntoView</strong> прокручивает элемент в видимую область, когда значение становится <code lang=\"ru\">true</code>. Без значения прокручивает один раз при монтировании. Настройка уменьшения анимации учитывается.</p>",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Значение</th><th scope=\"col\">Описание</th></tr></thead><tbody><tr><td><code lang=\"ru\">true / false</code></td><td>Прокручивает, когда значение меняется с <code lang=\"ru\">false</code> на <code lang=\"ru\">true</code>.</td></tr><tr><td><code lang=\"ru\">enabled</code></td><td>То же внутри объекта.</td></tr><tr><td><code lang=\"ru\">behavior</code></td><td><code lang=\"ru\">auto</code> (по умолчанию) или <code lang=\"ru\">smooth</code>. Модификатор <code lang=\"ru\">.smooth</code> включает плавную прокрутку.</td></tr><tr><td><code lang=\"ru\">block</code></td><td>Вертикальное выравнивание: <code lang=\"ru\">nearest</code> (по умолчанию), <code lang=\"ru\">start</code>, <code lang=\"ru\">center</code> или <code lang=\"ru\">end</code>.</td></tr><tr><td><code lang=\"ru\">inline</code></td><td>Горизонтальное выравнивание, значения как у <code lang=\"ru\">block</code>.</td></tr><tr><td><code lang=\"ru\">offset</code></td><td>Отступ в пикселях сверху, например высота фиксированной шапки.</td></tr><tr><td><code lang=\"ru\">delay</code></td><td>Задержка в миллисекундах перед прокруткой.</td></tr></tbody></table>",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Базовое использование",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_HINT_": "Нажмите на кнопку, чтобы прокрутить к последней строке.",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_BUTTON_": "Прокрутить к последней строке",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_LAST_ROW_": "Последняя строка"
+}

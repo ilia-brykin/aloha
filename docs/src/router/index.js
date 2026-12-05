@@ -474,6 +474,16 @@ const ROUTES = [
     component: () => import("../views/Directives/PageFocus/PageFocus.vue"),
   },
   {
+    path: "/in-view",
+    name: "PageInView",
+    component: () => import("../views/Directives/PageInView/PageInView.vue"),
+  },
+  {
+    path: "/scroll-into-view",
+    name: "PageScrollIntoView",
+    component: () => import("../views/Directives/PageScrollIntoView/PageScrollIntoView.vue"),
+  },
+  {
     path: "/resize",
     name: "PageResize",
     component: () => import("../views/Directives/PageResize/PageResize.vue"),

@@ -33,6 +33,22 @@ export default function DirectiveItemsAPI() {
         },
       },
       {
+        id: "InView",
+        label: "AInView",
+        class: "test_menu_in_view",
+        to: {
+          name: "PageInView",
+        },
+      },
+      {
+        id: "ScrollIntoView",
+        label: "AScrollIntoView",
+        class: "test_menu_scroll_into_view",
+        to: {
+          name: "PageScrollIntoView",
+        },
+      },
+      {
         id: "Resize",
         label: "AResize",
         class: "test_menu_resize",

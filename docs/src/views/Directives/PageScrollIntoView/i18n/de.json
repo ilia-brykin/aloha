@@ -1,0 +1,9 @@
+{
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_NAME_": "Zum Element scrollen",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"de\">AScrollIntoView</strong> scrollt das Element in den sichtbaren Bereich, wenn der Wert <code lang=\"de\">true</code> wird. Ohne Wert scrollt die Direktive einmal beim Einbinden. Die Einstellung für reduzierte Bewegung wird beachtet.</p>",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Wert</th><th scope=\"col\">Beschreibung</th></tr></thead><tbody><tr><td><code lang=\"de\">true / false</code></td><td>Scrollt, wenn der Wert von <code lang=\"de\">false</code> auf <code lang=\"de\">true</code> wechselt.</td></tr><tr><td><code lang=\"de\">enabled</code></td><td>Dasselbe innerhalb eines Objekts.</td></tr><tr><td><code lang=\"de\">behavior</code></td><td><code lang=\"de\">auto</code> (Standard) oder <code lang=\"de\">smooth</code>. Der Modifikator <code lang=\"de\">.smooth</code> aktiviert sanftes Scrollen.</td></tr><tr><td><code lang=\"de\">block</code></td><td>Vertikale Ausrichtung: <code lang=\"de\">nearest</code> (Standard), <code lang=\"de\">start</code>, <code lang=\"de\">center</code> oder <code lang=\"de\">end</code>.</td></tr><tr><td><code lang=\"de\">inline</code></td><td>Horizontale Ausrichtung, dieselben Werte wie bei <code lang=\"de\">block</code>.</td></tr><tr><td><code lang=\"de\">offset</code></td><td>Abstand in Pixeln von oben, zum Beispiel die Höhe einer fixierten Kopfzeile.</td></tr><tr><td><code lang=\"de\">delay</code></td><td>Verzögerung in Millisekunden vor dem Scrollen.</td></tr></tbody></table>",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Grundlegende Verwendung",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_HINT_": "Klicken Sie auf die Schaltfläche, um zur letzten Zeile zu scrollen.",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_BUTTON_": "Zur letzten Zeile scrollen",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_LAST_ROW_": "Letzte Zeile"
+}

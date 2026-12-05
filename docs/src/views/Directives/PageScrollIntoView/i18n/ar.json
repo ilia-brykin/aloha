@@ -1,0 +1,9 @@
+{
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_NAME_": "Scroll to element",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"ar\">AScrollIntoView</strong> scrolls the element into the visible area when the value becomes <code lang=\"ar\">true</code>. Without a value it scrolls once on mount. Reduced motion is respected.</p>",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"ar\">true / false</code></td><td>Scrolls when the value changes from <code lang=\"ar\">false</code> to <code lang=\"ar\">true</code>.</td></tr><tr><td><code lang=\"ar\">enabled</code></td><td>The same inside an object.</td></tr><tr><td><code lang=\"ar\">behavior</code></td><td><code lang=\"ar\">auto</code> (default) or <code lang=\"ar\">smooth</code>. The modifier <code lang=\"ar\">.smooth</code> sets smooth.</td></tr><tr><td><code lang=\"ar\">block</code></td><td>Vertical alignment: <code lang=\"ar\">nearest</code> (default), <code lang=\"ar\">start</code>, <code lang=\"ar\">center</code> or <code lang=\"ar\">end</code>.</td></tr><tr><td><code lang=\"ar\">inline</code></td><td>Horizontal alignment, the same values as <code lang=\"ar\">block</code>.</td></tr><tr><td><code lang=\"ar\">offset</code></td><td>Distance in pixels from the top, for example the height of a fixed header.</td></tr><tr><td><code lang=\"ar\">delay</code></td><td>Delay in milliseconds before the scrolling.</td></tr></tbody></table>",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Basic usage",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_HINT_": "Click the button to scroll to the last row.",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_BUTTON_": "Scroll to the last row",
+  "_A_SCROLL_INTO_VIEW_DIRECTIVE_LAST_ROW_": "Last row"
+}

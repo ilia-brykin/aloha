@@ -3,8 +3,10 @@ import FormI18n from "./views/Components/Form/i18n/FormI18n";
 import PageAAlertI18n from "./views/Components/PageAlert/i18n/PageAAlertI18n";
 import PageAClickOutsideI18n from "./views/Directives/PageClickOutside/i18n/PageAClickOutsideI18n";
 import PageAFocusI18n from "./views/Directives/PageFocus/i18n/PageAFocusI18n";
+import PageAInViewI18n from "./views/Directives/PageInView/i18n/PageAInViewI18n";
 import PageAOnHooksI18n from "./views/Directives/PageOnHooks/i18n/PageAOnHooksI18n";
 import PageAResizeI18n from "./views/Directives/PageResize/i18n/PageAResizeI18n";
+import PageAScrollIntoViewI18n from "./views/Directives/PageScrollIntoView/i18n/PageAScrollIntoViewI18n";
 import PageAccordionI18n from "./views/Components/PageAccordion/i18n/PageAccordionI18n";
 import PageAvatarI18n from "./views/Components/PageAvatar/i18n/PageAvatarI18n";
 import PageBadgeI18n from "./views/CSS/PageBadge/i18n/PageBadgeI18n";
@@ -200,6 +202,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.ar,
     ...PageAFocusI18n.ar,
     ...PageAResizeI18n.ar,
+    ...PageAScrollIntoViewI18n.ar,
+    ...PageAInViewI18n.ar,
     ...PageAClickOutsideI18n.ar,
     ...PageRateI18n.ar,
     ...PageButtonI18n.ar,
@@ -355,6 +359,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.de,
     ...PageAFocusI18n.de,
     ...PageAResizeI18n.de,
+    ...PageAScrollIntoViewI18n.de,
+    ...PageAInViewI18n.de,
     ...PageAClickOutsideI18n.de,
     ...PageRateI18n.de,
     ...PageButtonI18n.de,
@@ -510,6 +516,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.en,
     ...PageAFocusI18n.en,
     ...PageAResizeI18n.en,
+    ...PageAScrollIntoViewI18n.en,
+    ...PageAInViewI18n.en,
     ...PageAClickOutsideI18n.en,
     ...PageRateI18n.en,
     ...PageButtonI18n.en,
@@ -665,6 +673,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.es,
     ...PageAFocusI18n.es,
     ...PageAResizeI18n.es,
+    ...PageAScrollIntoViewI18n.es,
+    ...PageAInViewI18n.es,
     ...PageAClickOutsideI18n.es,
     ...PageRateI18n.es,
     ...PageButtonI18n.es,
@@ -820,6 +830,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.fr,
     ...PageAFocusI18n.fr,
     ...PageAResizeI18n.fr,
+    ...PageAScrollIntoViewI18n.fr,
+    ...PageAInViewI18n.fr,
     ...PageAClickOutsideI18n.fr,
     ...PageRateI18n.fr,
     ...PageButtonI18n.fr,
@@ -975,6 +987,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.hr,
     ...PageAFocusI18n.hr,
     ...PageAResizeI18n.hr,
+    ...PageAScrollIntoViewI18n.hr,
+    ...PageAInViewI18n.hr,
     ...PageAClickOutsideI18n.hr,
     ...PageRateI18n.hr,
     ...PageButtonI18n.hr,
@@ -1130,6 +1144,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.it,
     ...PageAFocusI18n.it,
     ...PageAResizeI18n.it,
+    ...PageAScrollIntoViewI18n.it,
+    ...PageAInViewI18n.it,
     ...PageAClickOutsideI18n.it,
     ...PageRateI18n.it,
     ...PageButtonI18n.it,
@@ -1285,6 +1301,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.nl,
     ...PageAFocusI18n.nl,
     ...PageAResizeI18n.nl,
+    ...PageAScrollIntoViewI18n.nl,
+    ...PageAInViewI18n.nl,
     ...PageAClickOutsideI18n.nl,
     ...PageRateI18n.nl,
     ...PageButtonI18n.nl,
@@ -1440,6 +1458,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.pl,
     ...PageAFocusI18n.pl,
     ...PageAResizeI18n.pl,
+    ...PageAScrollIntoViewI18n.pl,
+    ...PageAInViewI18n.pl,
     ...PageAClickOutsideI18n.pl,
     ...PageRateI18n.pl,
     ...PageButtonI18n.pl,
@@ -1595,6 +1615,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.ru,
     ...PageAFocusI18n.ru,
     ...PageAResizeI18n.ru,
+    ...PageAScrollIntoViewI18n.ru,
+    ...PageAInViewI18n.ru,
     ...PageAClickOutsideI18n.ru,
     ...PageRateI18n.ru,
     ...PageButtonI18n.ru,
@@ -1750,6 +1772,8 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.uk,
     ...PageAFocusI18n.uk,
     ...PageAResizeI18n.uk,
+    ...PageAScrollIntoViewI18n.uk,
+    ...PageAInViewI18n.uk,
     ...PageAClickOutsideI18n.uk,
     ...PageRateI18n.uk,
     ...PageButtonI18n.uk,
