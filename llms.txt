@@ -130,6 +130,7 @@ Start with [AGENTS.md](https://ilia-brykin.github.io/aloha/AGENTS.md): setup in 
 - [OnHooks](https://ilia-brykin.github.io/aloha/llms/directives/on-hooks.md): AOnHooks is a powerful Vue.js directive allowing for binding of the specific functions executions when different lifecycle stages of a Vue.js component or HTML tag are reached.
 - [AInView](https://ilia-brykin.github.io/aloha/llms/directives/in-view.md): **AInView** calls a function when the element enters or leaves the visible area.
 - [AScrollIntoView](https://ilia-brykin.github.io/aloha/llms/directives/scroll-into-view.md): **AScrollIntoView** scrolls the element into the visible area when the value becomes `true`.
+- [ATrapFocus](https://ilia-brykin.github.io/aloha/llms/directives/trap-focus.md): **ATrapFocus** keeps the keyboard focus inside the element.
 - [AResize](https://ilia-brykin.github.io/aloha/llms/directives/resize.md): **AResize** calls a function when the size of the element changes.
 
 ## Functions
