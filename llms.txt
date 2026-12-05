@@ -128,6 +128,8 @@ Start with [AGENTS.md](https://ilia-brykin.github.io/aloha/AGENTS.md): setup in 
 - [AClickOutside](https://ilia-brykin.github.io/aloha/llms/directives/click-outside.md): **AClickOutside** calls a function when the user clicks or taps outside of the element.
 - [AFocus](https://ilia-brykin.github.io/aloha/llms/directives/focus.md): **AFocus** sets the focus on an element when it is shown.
 - [OnHooks](https://ilia-brykin.github.io/aloha/llms/directives/on-hooks.md): AOnHooks is a powerful Vue.js directive allowing for binding of the specific functions executions when different lifecycle stages of a Vue.js component or HTML tag are reached.
+- [AInView](https://ilia-brykin.github.io/aloha/llms/directives/in-view.md): **AInView** calls a function when the element enters or leaves the visible area.
+- [AScrollIntoView](https://ilia-brykin.github.io/aloha/llms/directives/scroll-into-view.md): **AScrollIntoView** scrolls the element into the visible area when the value becomes `true`.
 - [AResize](https://ilia-brykin.github.io/aloha/llms/directives/resize.md): **AResize** calls a function when the size of the element changes.
 
 ## Functions

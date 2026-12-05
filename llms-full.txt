@@ -258,6 +258,8 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [AClickOutside](https://ilia-brykin.github.io/aloha/llms/directives/click-outside.md) — **AClickOutside** calls a function when the user clicks or taps outside of the element.
 - [AFocus](https://ilia-brykin.github.io/aloha/llms/directives/focus.md) — **AFocus** sets the focus on an element when it is shown.
 - [OnHooks](https://ilia-brykin.github.io/aloha/llms/directives/on-hooks.md) — AOnHooks is a powerful Vue.js directive allowing for binding of the specific functions executions when different lifecycle stages of a Vue.js component or HTML tag are reached.
+- [AInView](https://ilia-brykin.github.io/aloha/llms/directives/in-view.md) — **AInView** calls a function when the element enters or leaves the visible area.
+- [AScrollIntoView](https://ilia-brykin.github.io/aloha/llms/directives/scroll-into-view.md) — **AScrollIntoView** scrolls the element into the visible area when the value becomes `true`.
 - [AResize](https://ilia-brykin.github.io/aloha/llms/directives/resize.md) — **AResize** calls a function when the size of the element changes.
 
 ### Functions
@@ -61778,6 +61780,120 @@ export default {
       onCreated,
       onMounted,
       onUnmounted,
+    };
+  },
+};
+```
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/directives/in-view.md -->
+
+# AInView (Visibility observer)
+
+**AInView** calls a function when the element enters or leaves the visible area. It uses **IntersectionObserver**. The function receives `{ isIntersecting, ratio, entry, el }`.
+
+Value  Description
+
+ `function`  The function that is called with the information about the element.
+
+ `handler`  The same function inside an object.
+
+ `once`  Stops observing after the first enter. The modifier `.once` does the same.
+
+ `threshold`  Share of the element (0 to 1 or an array) at which the function is called. Default 0.
+
+ `rootMargin`  Margin around the root, for example `100px`. Default 0px.
+
+ `root`  Scrolling element instead of the window.
+
+## Basic usage
+
+```html
+<div v-a-in-view="onInView">...</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+import {
+  AInView,
+} from "aloha-vue";
+
+export default {
+  directives: {
+    AInView,
+  },
+  setup() {
+    const isVisible = ref(false);
+
+    const onInView = info => {
+      isVisible.value = info.isIntersecting;
+    };
+
+    return {
+      isVisible,
+      onInView,
+    };
+  },
+};
+```
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/directives/scroll-into-view.md -->
+
+# AScrollIntoView (Scroll to element)
+
+**AScrollIntoView** scrolls the element into the visible area when the value becomes `true`. Without a value it scrolls once on mount. Reduced motion is respected.
+
+Value  Description
+
+ `true / false`  Scrolls when the value changes from `false` to `true`.
+
+ `enabled`  The same inside an object.
+
+ `behavior`  `auto` (default) or `smooth`. The modifier `.smooth` sets smooth.
+
+ `block`  Vertical alignment: `nearest` (default), `start`, `center` or `end`.
+
+ `inline`  Horizontal alignment, the same values as `block`.
+
+ `offset`  Distance in pixels from the top, for example the height of a fixed header.
+
+ `delay`  Delay in milliseconds before the scrolling.
+
+## Basic usage
+
+```html
+<div v-a-scroll-into-view="{ enabled: isScroll, behavior: 'smooth' }">...</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+import {
+  AScrollIntoView,
+} from "aloha-vue";
+
+export default {
+  directives: {
+    AScrollIntoView,
+  },
+  setup() {
+    const isScroll = ref(false);
+
+    const scrollToLast = () => {
+      isScroll.value = true;
+    };
+
+    return {
+      isScroll,
+      scrollToLast,
     };
   },
 };
