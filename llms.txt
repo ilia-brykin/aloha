@@ -27,6 +27,7 @@ Start with [AGENTS.md](https://ilia-brykin.github.io/aloha/AGENTS.md): setup in 
 - [Avatar](https://ilia-brykin.github.io/aloha/llms/components/avatar.md): The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.
 - [Badge](https://ilia-brykin.github.io/aloha/llms/components/abadge.md): The **ABadge** component shows a short label or a counter.
 - [Get](https://ilia-brykin.github.io/aloha/llms/components/aget.md): The **AGet** component shows a value from an object or an array by a path, like **get** of Lodash.
+- [BackToTop](https://ilia-brykin.github.io/aloha/llms/components/aback-to-top.md): The **ABackToTop** component shows a button in the corner of the window after the page has been scrolled down by **offset** pixels.
 - [Breadcrumb](https://ilia-brykin.github.io/aloha/llms/components/breadcrumb.md): **ABreadcrumb** shows the path to the current page in a navigation landmark with an ordered list.
 - [Button](https://ilia-brykin.github.io/aloha/llms/components/button.md): The **AButton** component is a versatile button with extensive customization options via props.
 - [Calendar](https://ilia-brykin.github.io/aloha/llms/components/calendar.md): The **ACalendar** component shows a month, a week or a day with events, like Outlook.
