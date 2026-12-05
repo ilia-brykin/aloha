@@ -1,0 +1,11 @@
+{
+  "_A_TRAP_FOCUS_DIRECTIVE_NAME_": "Fokusfalle",
+  "_A_TRAP_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"de\">ATrapFocus</strong> hält den Tastaturfokus innerhalb des Elements. Tab auf dem letzten Element springt zum ersten, Umschalt+Tab auf dem ersten zum letzten. Wird die Falle ausgeschaltet, kehrt der Fokus zum vorherigen Element zurück. Geeignet für Dialoge und Panels.</p>",
+  "_A_TRAP_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Wert</th><th scope=\"col\">Beschreibung</th></tr></thead><tbody><tr><td><code lang=\"de\">true / false</code></td><td>Schaltet die Falle ein und aus. Ohne Wert ist die Falle aktiv, solange das Element existiert.</td></tr><tr><td><code lang=\"de\">selector</code></td><td>Ein CSS-Selektor des Elements, das zu Beginn den Fokus erhält. Dasselbe wie <code lang=\"de\">initialFocus</code>.</td></tr><tr><td><code lang=\"de\">enabled</code></td><td>Dasselbe wie <code>true / false</code> innerhalb eines Objekts.</td></tr><tr><td><code lang=\"de\">initialFocus</code></td><td>Ein CSS-Selektor oder <code lang=\"de\">false</code>, damit der Fokus bleibt, wo er ist. Standardmäßig erhält das erste fokussierbare Element den Fokus.</td></tr><tr><td><code lang=\"de\">restoreFocus</code></td><td><code lang=\"de\">false</code> lässt den Fokus beim Ausschalten der Falle, wo er ist (Standard <code lang=\"de\">true</code>).</td></tr><tr><td><code lang=\"de\">delay</code></td><td>Verzögerung in Millisekunden vor dem ersten Fokus.</td></tr></tbody></table>",
+  "_A_TRAP_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Grundlegende Verwendung",
+  "_A_TRAP_FOCUS_DIRECTIVE_HINT_": "Öffnen Sie das Panel und drücken Sie Tab. Der Fokus bleibt im Panel.",
+  "_A_TRAP_FOCUS_DIRECTIVE_OPEN_": "Panel öffnen",
+  "_A_TRAP_FOCUS_DIRECTIVE_CLOSE_": "Schließen",
+  "_A_TRAP_FOCUS_DIRECTIVE_NAME_FIELD_": "Name",
+  "_A_TRAP_FOCUS_DIRECTIVE_EMAIL_FIELD_": "E-Mail"
+}

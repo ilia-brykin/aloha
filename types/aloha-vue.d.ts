@@ -4884,6 +4884,7 @@ export declare const AResize: any;
 export declare const ASafeHtml: any;
 export declare const AScrollIntoView: any;
 export declare const aSortBy: any;
+export declare const ATrapFocus: any;
 export declare const AUiTypes_typesContainer: any;
 export declare const AUiTypes_typesLabelProps: any;
 export declare const AUiTypes_typesModelArray: any;

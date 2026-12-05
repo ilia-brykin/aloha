@@ -200,6 +200,7 @@ export { default as AOnHooks } from "./directives/AOnHooks";
 export { default as AResize } from "./directives/AResize";
 export { default as AScrollIntoView } from "./directives/AScrollIntoView";
 export { default as ASafeHtml } from "./directives/ASafeHtml";
+export { default as ATrapFocus } from "./directives/ATrapFocus";
 
 // plugins
 export {

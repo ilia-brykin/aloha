@@ -49,6 +49,14 @@ export default function DirectiveItemsAPI() {
         },
       },
       {
+        id: "TrapFocus",
+        label: "ATrapFocus",
+        class: "test_menu_trap_focus",
+        to: {
+          name: "PageTrapFocus",
+        },
+      },
+      {
         id: "Resize",
         label: "AResize",
         class: "test_menu_resize",

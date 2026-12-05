@@ -7,6 +7,7 @@ import PageAInViewI18n from "./views/Directives/PageInView/i18n/PageAInViewI18n"
 import PageAOnHooksI18n from "./views/Directives/PageOnHooks/i18n/PageAOnHooksI18n";
 import PageAResizeI18n from "./views/Directives/PageResize/i18n/PageAResizeI18n";
 import PageAScrollIntoViewI18n from "./views/Directives/PageScrollIntoView/i18n/PageAScrollIntoViewI18n";
+import PageATrapFocusI18n from "./views/Directives/PageTrapFocus/i18n/PageATrapFocusI18n";
 import PageAccordionI18n from "./views/Components/PageAccordion/i18n/PageAccordionI18n";
 import PageAvatarI18n from "./views/Components/PageAvatar/i18n/PageAvatarI18n";
 import PageBadgeI18n from "./views/CSS/PageBadge/i18n/PageBadgeI18n";
@@ -202,6 +203,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.ar,
     ...PageAFocusI18n.ar,
     ...PageAResizeI18n.ar,
+    ...PageATrapFocusI18n.ar,
     ...PageAScrollIntoViewI18n.ar,
     ...PageAInViewI18n.ar,
     ...PageAClickOutsideI18n.ar,
@@ -359,6 +361,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.de,
     ...PageAFocusI18n.de,
     ...PageAResizeI18n.de,
+    ...PageATrapFocusI18n.de,
     ...PageAScrollIntoViewI18n.de,
     ...PageAInViewI18n.de,
     ...PageAClickOutsideI18n.de,
@@ -516,6 +519,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.en,
     ...PageAFocusI18n.en,
     ...PageAResizeI18n.en,
+    ...PageATrapFocusI18n.en,
     ...PageAScrollIntoViewI18n.en,
     ...PageAInViewI18n.en,
     ...PageAClickOutsideI18n.en,
@@ -673,6 +677,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.es,
     ...PageAFocusI18n.es,
     ...PageAResizeI18n.es,
+    ...PageATrapFocusI18n.es,
     ...PageAScrollIntoViewI18n.es,
     ...PageAInViewI18n.es,
     ...PageAClickOutsideI18n.es,
@@ -830,6 +835,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.fr,
     ...PageAFocusI18n.fr,
     ...PageAResizeI18n.fr,
+    ...PageATrapFocusI18n.fr,
     ...PageAScrollIntoViewI18n.fr,
     ...PageAInViewI18n.fr,
     ...PageAClickOutsideI18n.fr,
@@ -987,6 +993,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.hr,
     ...PageAFocusI18n.hr,
     ...PageAResizeI18n.hr,
+    ...PageATrapFocusI18n.hr,
     ...PageAScrollIntoViewI18n.hr,
     ...PageAInViewI18n.hr,
     ...PageAClickOutsideI18n.hr,
@@ -1144,6 +1151,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.it,
     ...PageAFocusI18n.it,
     ...PageAResizeI18n.it,
+    ...PageATrapFocusI18n.it,
     ...PageAScrollIntoViewI18n.it,
     ...PageAInViewI18n.it,
     ...PageAClickOutsideI18n.it,
@@ -1301,6 +1309,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.nl,
     ...PageAFocusI18n.nl,
     ...PageAResizeI18n.nl,
+    ...PageATrapFocusI18n.nl,
     ...PageAScrollIntoViewI18n.nl,
     ...PageAInViewI18n.nl,
     ...PageAClickOutsideI18n.nl,
@@ -1458,6 +1467,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.pl,
     ...PageAFocusI18n.pl,
     ...PageAResizeI18n.pl,
+    ...PageATrapFocusI18n.pl,
     ...PageAScrollIntoViewI18n.pl,
     ...PageAInViewI18n.pl,
     ...PageAClickOutsideI18n.pl,
@@ -1615,6 +1625,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.ru,
     ...PageAFocusI18n.ru,
     ...PageAResizeI18n.ru,
+    ...PageATrapFocusI18n.ru,
     ...PageAScrollIntoViewI18n.ru,
     ...PageAInViewI18n.ru,
     ...PageAClickOutsideI18n.ru,
@@ -1772,6 +1783,7 @@ export const mainTranslation = {
     ...PageAOnHooksI18n.uk,
     ...PageAFocusI18n.uk,
     ...PageAResizeI18n.uk,
+    ...PageATrapFocusI18n.uk,
     ...PageAScrollIntoViewI18n.uk,
     ...PageAInViewI18n.uk,
     ...PageAClickOutsideI18n.uk,

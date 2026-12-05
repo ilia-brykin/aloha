@@ -1,0 +1,37 @@
+div
+  aloha-example(
+    :code-html="codeHtmlBasic"
+    :code-js="codeJsBasic"
+    header="_A_TRAP_FOCUS_DIRECTIVE_EXAMPLE_BASIC_"
+  )
+    a-translation.a_mb_2(
+      tag="p"
+      text="_A_TRAP_FOCUS_DIRECTIVE_HINT_"
+    )
+    a-button.a_btn.a_btn_primary(
+      text="_A_TRAP_FOCUS_DIRECTIVE_OPEN_"
+      @click="isOpen = true"
+    )
+    .a_p_3.a_mt_2(
+      v-if="isOpen"
+      v-a-trap-focus
+      style="border: 1px solid var(--a_border_color); border-radius: .5rem;"
+    )
+      .a_mb_2
+        label.a_form_label(for="trap_focus_name")
+          a-translation(
+            tag="span"
+            text="_A_TRAP_FOCUS_DIRECTIVE_NAME_FIELD_"
+          )
+        input#trap_focus_name.a_form_control(type="text")
+      .a_mb_2
+        label.a_form_label(for="trap_focus_email")
+          a-translation(
+            tag="span"
+            text="_A_TRAP_FOCUS_DIRECTIVE_EMAIL_FIELD_"
+          )
+        input#trap_focus_email.a_form_control(type="text")
+      a-button.a_btn.a_btn_secondary(
+        text="_A_TRAP_FOCUS_DIRECTIVE_CLOSE_"
+        @click="isOpen = false"
+      )

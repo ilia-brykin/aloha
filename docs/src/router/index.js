@@ -484,6 +484,11 @@ const ROUTES = [
     component: () => import("../views/Directives/PageScrollIntoView/PageScrollIntoView.vue"),
   },
   {
+    path: "/trap-focus",
+    name: "PageTrapFocus",
+    component: () => import("../views/Directives/PageTrapFocus/PageTrapFocus.vue"),
+  },
+  {
     path: "/resize",
     name: "PageResize",
     component: () => import("../views/Directives/PageResize/PageResize.vue"),
