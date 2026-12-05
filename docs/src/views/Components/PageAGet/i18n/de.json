@@ -1,0 +1,16 @@
+{
+  "_A_GET_COMPONENT_NAME_": "Wert aus Daten",
+  "_A_GET_COMPONENT_DESCRIPTION_": "Die Komponente <strong lang=\"de\">AGet</strong> zeigt einen Wert aus einem Objekt oder Array über einen Pfad an, wie <strong lang=\"de\">get</strong> von Lodash. Fehlt der Wert, wird der Standardwert angezeigt. Ein Filter der Bibliothek kann den Wert formatieren. Das Ergebnis wird als sicheres <strong lang=\"de\">HTML</strong> eingefügt.",
+  "_A_GET_GROUP_PATH_": "Pfad als String oder Array",
+  "_A_GET_GROUP_DEFAULT_VALUE_": "Standardwert",
+  "_A_GET_GROUP_REPLACED_WITH_DEFAULT_": "Werte durch den Standardwert ersetzen",
+  "_A_GET_GROUP_FILTER_": "Filter",
+  "_A_GET_GROUP_TAG_": "HTML-Tag",
+  "_A_GET_PROPS_DATA_DESCRIPTION_": "Das Objekt oder Array, in dem der Wert gesucht wird.",
+  "_A_GET_PROPS_DEFAULT_VALUE_DESCRIPTION_": "Wird angezeigt, wenn der Wert <strong lang=\"de\">null</strong> oder <strong lang=\"de\">undefined</strong> ist.",
+  "_A_GET_PROPS_FILTER_DESCRIPTION_": "Der Name eines Filters ohne Präfix, zum Beispiel <strong lang=\"de\">fileSize</strong> für <strong lang=\"de\">filterFileSize</strong>.",
+  "_A_GET_PROPS_FILTER_PARAMETERS_DESCRIPTION_": "Die Parameter, die an den Filter übergeben werden.",
+  "_A_GET_PROPS_KEY_LABEL_DESCRIPTION_": "Der Pfad zum Wert, zum Beispiel <strong lang=\"de\">a[0].b.c</strong> oder <strong lang=\"de\">['a', 0, 'b']</strong>.",
+  "_A_GET_PROPS_REPLACED_WITH_DEFAULT_DESCRIPTION_": "Ein Wert oder ein Array von Werten, die durch den Standardwert ersetzt werden, zum Beispiel ein leerer String.",
+  "_A_GET_PROPS_TAG_DESCRIPTION_": "Das <strong lang=\"de\">HTML</strong>-Tag des Elements."
+}

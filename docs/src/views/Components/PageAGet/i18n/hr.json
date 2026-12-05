@@ -1,0 +1,16 @@
+{
+  "_A_GET_COMPONENT_NAME_": "Value from data",
+  "_A_GET_COMPONENT_DESCRIPTION_": "The <strong lang=\"hr\">AGet</strong> component shows a value from an object or an array by a path, like <strong lang=\"hr\">get</strong> of Lodash. Without a value it shows the default value. A filter from the library can format the value. The result is inserted as safe <strong lang=\"hr\">HTML</strong>.",
+  "_A_GET_GROUP_PATH_": "Path as a string or an array",
+  "_A_GET_GROUP_DEFAULT_VALUE_": "Default value",
+  "_A_GET_GROUP_REPLACED_WITH_DEFAULT_": "Replace values with the default",
+  "_A_GET_GROUP_FILTER_": "Filter",
+  "_A_GET_GROUP_TAG_": "HTML tag",
+  "_A_GET_PROPS_DATA_DESCRIPTION_": "The object or array in which the value is searched.",
+  "_A_GET_PROPS_DEFAULT_VALUE_DESCRIPTION_": "Is shown when the value is <strong lang=\"hr\">null</strong> or <strong lang=\"hr\">undefined</strong>.",
+  "_A_GET_PROPS_FILTER_DESCRIPTION_": "The name of a filter without the prefix, for example <strong lang=\"hr\">fileSize</strong> for <strong lang=\"hr\">filterFileSize</strong>.",
+  "_A_GET_PROPS_FILTER_PARAMETERS_DESCRIPTION_": "The parameters that are passed to the filter.",
+  "_A_GET_PROPS_KEY_LABEL_DESCRIPTION_": "The path to the value, for example <strong lang=\"hr\">a[0].b.c</strong> or <strong lang=\"hr\">['a', 0, 'b']</strong>.",
+  "_A_GET_PROPS_REPLACED_WITH_DEFAULT_DESCRIPTION_": "A value or an array of values that are replaced with the default value, for example an empty string.",
+  "_A_GET_PROPS_TAG_DESCRIPTION_": "The <strong lang=\"hr\">HTML</strong> tag of the element."
+}

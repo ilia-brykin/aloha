@@ -1,0 +1,16 @@
+{
+  "_A_GET_COMPONENT_NAME_": "Значение из данных",
+  "_A_GET_COMPONENT_DESCRIPTION_": "Компонент <strong lang=\"ru\">AGet</strong> показывает значение из объекта или массива по пути, как <strong lang=\"ru\">get</strong> из Lodash. Если значения нет, показывается значение по умолчанию. Фильтр из библиотеки может отформатировать значение. Результат вставляется как безопасный <strong lang=\"ru\">HTML</strong>.",
+  "_A_GET_GROUP_PATH_": "Путь строкой или массивом",
+  "_A_GET_GROUP_DEFAULT_VALUE_": "Значение по умолчанию",
+  "_A_GET_GROUP_REPLACED_WITH_DEFAULT_": "Замена значений на значение по умолчанию",
+  "_A_GET_GROUP_FILTER_": "Фильтр",
+  "_A_GET_GROUP_TAG_": "HTML-тег",
+  "_A_GET_PROPS_DATA_DESCRIPTION_": "Объект или массив, в котором ищется значение.",
+  "_A_GET_PROPS_DEFAULT_VALUE_DESCRIPTION_": "Показывается, если значение <strong lang=\"ru\">null</strong> или <strong lang=\"ru\">undefined</strong>.",
+  "_A_GET_PROPS_FILTER_DESCRIPTION_": "Имя фильтра без префикса, например <strong lang=\"ru\">fileSize</strong> для <strong lang=\"ru\">filterFileSize</strong>.",
+  "_A_GET_PROPS_FILTER_PARAMETERS_DESCRIPTION_": "Параметры, которые передаются в фильтр.",
+  "_A_GET_PROPS_KEY_LABEL_DESCRIPTION_": "Путь к значению, например <strong lang=\"ru\">a[0].b.c</strong> или <strong lang=\"ru\">['a', 0, 'b']</strong>.",
+  "_A_GET_PROPS_REPLACED_WITH_DEFAULT_DESCRIPTION_": "Значение или массив значений, которые заменяются значением по умолчанию, например пустая строка.",
+  "_A_GET_PROPS_TAG_DESCRIPTION_": "<strong lang=\"ru\">HTML</strong>-тег элемента."
+}

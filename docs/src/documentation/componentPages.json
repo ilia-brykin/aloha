@@ -62,6 +62,13 @@
       "_A_BADGE_COMPONENT_DESCRIPTION_"
     ]
   },
+  "PageAGet": {
+    "label": "AGet",
+    "searchKeys": [
+      "_A_GET_COMPONENT_NAME_",
+      "_A_GET_COMPONENT_DESCRIPTION_"
+    ]
+  },
   "PageCloak": {
     "label": "ACloak",
     "searchKeys": [

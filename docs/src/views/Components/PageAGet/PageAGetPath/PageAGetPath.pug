@@ -1,0 +1,15 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_GET_GROUP_PATH_"
+)
+  div
+    a-get(
+      :data="user"
+      key-label="tags[1]"
+    )
+    |  / 
+    a-get(
+      :data="user"
+      :key-label="['tags', 0]"
+    )

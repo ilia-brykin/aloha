@@ -148,6 +148,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [Alert](https://ilia-brykin.github.io/aloha/llms/components/alert.md) — Displays important alert messages.
 - [Avatar](https://ilia-brykin.github.io/aloha/llms/components/avatar.md) — The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.
 - [Badge](https://ilia-brykin.github.io/aloha/llms/components/abadge.md) — The **ABadge** component shows a short label or a counter.
+- [Get](https://ilia-brykin.github.io/aloha/llms/components/aget.md) — The **AGet** component shows a value from an object or an array by a path, like **get** of Lodash.
 - [Breadcrumb](https://ilia-brykin.github.io/aloha/llms/components/breadcrumb.md) — **ABreadcrumb** shows the path to the current page in a navigation landmark with an ordered list.
 - [Button](https://ilia-brykin.github.io/aloha/llms/components/button.md) — The **AButton** component is a versatile button with extensive customization options via props.
 - [Calendar](https://ilia-brykin.github.io/aloha/llms/components/calendar.md) — The **ACalendar** component shows a month, a week or a day with events, like Outlook.
@@ -2785,6 +2786,205 @@ export default {
 | --- | --- |
 | default | The element the badge sits on. Without this slot the badge is inline. |
 | badge | Content of the badge. Receives **label** and **count**. |
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/components/aget.md -->
+
+# AGet (Value from data)
+
+The **AGet** component shows a value from an object or an array by a path, like **get** of Lodash. Without a value it shows the default value. A filter from the library can format the value. The result is inserted as safe **HTML**.
+
+## Basic usage
+
+```html
+<a-get
+  :data="user"
+  key-label="name"
+></a-get>
+```
+
+```js
+import {
+  AGet,
+} from "aloha-vue";
+
+export default {
+  name: "PageAGetBasic",
+  components: {
+    AGet,
+  },
+  setup() {
+    const user = { name: "Anna" };
+
+    return {
+      user,
+    };
+  },
+};
+```
+
+## Path as a string or an array
+
+```html
+<a-get :data="user" key-label="tags[1]"></a-get>
+<a-get :data="user" :key-label="['tags', 0]"></a-get>
+```
+
+```js
+import {
+  AGet,
+} from "aloha-vue";
+
+export default {
+  name: "PageAGetPath",
+  components: {
+    AGet,
+  },
+  setup() {
+    const user = { tags: ["vue", "docs"] };
+
+    return {
+      user,
+    };
+  },
+};
+```
+
+## Default value
+
+```html
+<a-get
+  :data="user"
+  key-label="email"
+  default-value="—"
+></a-get>
+```
+
+```js
+import {
+  AGet,
+} from "aloha-vue";
+
+export default {
+  name: "PageAGetDefaultValue",
+  components: {
+    AGet,
+  },
+  setup() {
+    const user = { name: "Anna" };
+
+    return {
+      user,
+    };
+  },
+};
+```
+
+## Replace values with the default
+
+```html
+<a-get
+  :data="user"
+  key-label="phone"
+  default-value="—"
+  :replaced-with-default="['', 0]"
+></a-get>
+```
+
+```js
+import {
+  AGet,
+} from "aloha-vue";
+
+export default {
+  name: "PageAGetReplacedWithDefault",
+  components: {
+    AGet,
+  },
+  setup() {
+    const user = { phone: "" };
+
+    return {
+      user,
+    };
+  },
+};
+```
+
+## Filter
+
+```html
+<a-get
+  :data="user"
+  key-label="size"
+  filter="fileSize"
+  :filter-parameters="{ units: 'mb' }"
+></a-get>
+```
+
+```js
+import {
+  AGet,
+} from "aloha-vue";
+
+export default {
+  name: "PageAGetFilter",
+  components: {
+    AGet,
+  },
+  setup() {
+    const user = { size: 3145728 };
+
+    return {
+      user,
+    };
+  },
+};
+```
+
+## HTML tag
+
+```html
+<a-get
+  tag="strong"
+  :data="user"
+  key-label="name"
+></a-get>
+```
+
+```js
+import {
+  AGet,
+} from "aloha-vue";
+
+export default {
+  name: "PageAGetTag",
+  components: {
+    AGet,
+  },
+  setup() {
+    const user = { name: "Anna" };
+
+    return {
+      user,
+    };
+  },
+};
+```
+
+## Props
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| data | String / Number / Boolean / Array / Object / Date / Function / Symbol |  |  | The object or array in which the value is searched. |
+| default-value | String / Number / Boolean / Array / Object / Date / Function / Symbol |  |  | Is shown when the value is **null** or **undefined**. |
+| filter | String |  |  | The name of a filter without the prefix, for example **fileSize** for **filterFileSize**. |
+| filter-parameters | Object / String / Number / Boolean |  |  | The parameters that are passed to the filter. |
+| key-label | String / Array |  | yes | The path to the value, for example **a[0].b.c** or **['a', 0, 'b']**. |
+| replaced-with-default | String / Number / Boolean / Array / Object / Date / Function / Symbol |  |  | A value or an array of values that are replaced with the default value, for example an empty string. |
+| tag | String | span |  | The **HTML** tag of the element. |
 
 
 ---

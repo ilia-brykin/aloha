@@ -1,0 +1,26 @@
+aloha-page(
+  :page-title="pageTitle"
+)
+  template(
+    v-slot:body
+  )
+    a-translation(
+      tag="p"
+      html="_A_GET_COMPONENT_DESCRIPTION_"
+    )
+
+    page-a-get-basic
+
+    page-a-get-path
+
+    page-a-get-default-value
+
+    page-a-get-replaced-with-default
+
+    page-a-get-filter
+
+    page-a-get-tag
+
+    aloha-table-props(
+      :data="dataProps"
+    )

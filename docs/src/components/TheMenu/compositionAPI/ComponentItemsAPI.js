@@ -41,6 +41,14 @@ export default function ComponentItemsAPI() {
         },
       },
       {
+        id: "a-get",
+        label: "Get",
+        class: "test_menu_a_get",
+        to: {
+          name: "PageAGet",
+        },
+      },
+      {
         id: "PageBreadcrumb",
         label: "Breadcrumb",
         class: "test_menu_breadcrumb",

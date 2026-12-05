@@ -164,6 +164,11 @@ const ROUTES = [
     component: () => import("../views/Components/PageABadge/PageABadge.vue"),
   },
   {
+    path: "/a-get",
+    name: "PageAGet",
+    component: () => import("../views/Components/PageAGet/PageAGet.vue"),
+  },
+  {
     path: "/cloak",
     name: "PageCloak",
     component: () => import("../views/Components/PageCloak/PageCloak.vue"),
