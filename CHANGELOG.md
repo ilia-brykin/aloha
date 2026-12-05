@@ -22,6 +22,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
 ### Features
 
+- feat(ABadge): new component, a label or a counter. `count` with `max` (`99+`) and `showZero`, `isDot`, `isPill`, `color`, `textScreenReader` for screen readers. With the default slot the badge sits on the corner of the content (`placement`).
 - feat(AScrollMenu): new component, a table of contents for a page. It collects headings (`h2, h3` by default), highlights the visible section while scrolling, scrolls smoothly on click and updates the URL hash. Props: `items`, `selector`, `container`, `scrollContainer`, `offset`, `minItems`, `modelValue` and more; slots `item`, `title`. The docs show it on the right side of every page (`isScrollMenu` of `AlohaPage`).
 - ASkeleton: prop **rowHeight** (number in px or CSS size) sets the height of the rows. The skeleton of ATable is one row of 160px by default: `:skeleton="{ rowHeight: 240 }"`.
 - docs: the props tables get the columns **Allowed values**, **Plugin** (the default can be set with AComponentsPlugin), **Since** and **Example** (a button that scrolls to the first example with this prop). Plugin and allowed values are generated from the sources (`npm run build-props-meta`), a column is shown only if at least one row has a value.

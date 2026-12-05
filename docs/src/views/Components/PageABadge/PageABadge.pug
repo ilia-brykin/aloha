@@ -1,0 +1,32 @@
+aloha-page(
+  :page-title="pageTitle"
+)
+  template(
+    v-slot:body
+  )
+    a-translation(
+      tag="p"
+      html="_A_BADGE_COMPONENT_DESCRIPTION_"
+    )
+
+    page-a-badge-basic
+
+    page-a-badge-colors
+
+    page-a-badge-pill
+
+    page-a-badge-count
+
+    page-a-badge-floating
+
+    page-a-badge-screen-reader
+
+    aloha-table-props(
+      :data="dataProps"
+    )
+
+    aloha-table-props(
+      table-label="Slots"
+      :data="dataSlots"
+      :columns="['name', 'description']"
+    )

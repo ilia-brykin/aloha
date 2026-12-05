@@ -1,0 +1,24 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_BADGE_GROUP_COUNT_"
+)
+  div
+    a-badge.a_me_2(
+      color="danger"
+      :count="5"
+    )
+    a-badge.a_me_2(
+      color="danger"
+      :count="120"
+    )
+    a-badge.a_me_2(
+      color="danger"
+      :count="120"
+      :max="999"
+    )
+    a-badge(
+      color="danger"
+      :count="0"
+      show-zero
+    )

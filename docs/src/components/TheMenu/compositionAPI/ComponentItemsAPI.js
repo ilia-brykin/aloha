@@ -33,6 +33,14 @@ export default function ComponentItemsAPI() {
         },
       },
       {
+        id: "a-badge",
+        label: "Badge",
+        class: "test_menu_a_badge",
+        to: {
+          name: "PageABadge",
+        },
+      },
+      {
         id: "PageBreadcrumb",
         label: "Breadcrumb",
         class: "test_menu_breadcrumb",

@@ -1,0 +1,12 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_BADGE_GROUP_COLORS_"
+)
+  div
+    a-badge.a_me_2(
+      v-for="color in colors"
+      :key="color"
+      :color="color"
+      :text="color"
+    )

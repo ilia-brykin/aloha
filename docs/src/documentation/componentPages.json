@@ -55,6 +55,13 @@
       "_A_SCROLL_MENU_COMPONENT_DESCRIPTION_"
     ]
   },
+  "PageABadge": {
+    "label": "ABadge",
+    "searchKeys": [
+      "_A_BADGE_COMPONENT_NAME_",
+      "_A_BADGE_COMPONENT_DESCRIPTION_"
+    ]
+  },
   "PageCloak": {
     "label": "ACloak",
     "searchKeys": [

@@ -159,6 +159,11 @@ const ROUTES = [
     component: () => import("../views/Components/PageScrollMenu/PageScrollMenu.vue"),
   },
   {
+    path: "/a-badge",
+    name: "PageABadge",
+    component: () => import("../views/Components/PageABadge/PageABadge.vue"),
+  },
+  {
     path: "/cloak",
     name: "PageCloak",
     component: () => import("../views/Components/PageCloak/PageCloak.vue"),

@@ -75,6 +75,29 @@
       "plugin": true
     }
   },
+  "ABadge": {
+    "color": {
+      "plugin": true
+    },
+    "is-dot": {
+      "plugin": true
+    },
+    "is-pill": {
+      "plugin": true
+    },
+    "max": {
+      "plugin": true
+    },
+    "placement": {
+      "plugin": true
+    },
+    "show-zero": {
+      "plugin": true
+    },
+    "tag": {
+      "plugin": true
+    }
+  },
   "ABreadcrumb": {
     "max-items": {
       "values": "≥ 2"

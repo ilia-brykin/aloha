@@ -1,0 +1,11 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_BADGE_GROUP_SCREEN_READER_"
+)
+  div
+    a-badge(
+      color="danger"
+      :count="3"
+      text-screen-reader="_A_BADGE_EXAMPLE_UNREAD_{{count}}_"
+    )

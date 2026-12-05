@@ -1,0 +1,68 @@
+// Badge on top of an element: <a-badge :count="3"><a-button ... /></a-badge>
+.a_badge_wrapper {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.a_badge_floating {
+  position: absolute;
+  z-index: 1;
+  min-width: var(--a_badge_floating_min_size);
+  transform: translate(var(--a_badge_floating_translate_x), var(--a_badge_floating_translate_y));
+}
+
+.a_badge_floating_top-end {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  --a_badge_floating_translate_x: 50%;
+  --a_badge_floating_translate_y: -50%;
+}
+
+.a_badge_floating_top-start {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  --a_badge_floating_translate_x: -50%;
+  --a_badge_floating_translate_y: -50%;
+}
+
+.a_badge_floating_bottom-end {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  --a_badge_floating_translate_x: 50%;
+  --a_badge_floating_translate_y: 50%;
+}
+
+.a_badge_floating_bottom-start {
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  --a_badge_floating_translate_x: -50%;
+  --a_badge_floating_translate_y: 50%;
+}
+
+[dir="rtl"] {
+  .a_badge_floating_top-end,
+  .a_badge_floating_bottom-end {
+    --a_badge_floating_translate_x: -50%;
+  }
+
+  .a_badge_floating_top-start,
+  .a_badge_floating_bottom-start {
+    --a_badge_floating_translate_x: 50%;
+  }
+}
+
+.a_badge_dot {
+  min-width: 0;
+  width: var(--a_badge_dot_size);
+  height: var(--a_badge_dot_size);
+  padding: 0;
+}
+
+:where(.a_badge_floating) {
+  --a_badge_floating_min_size: 1.6em; // Minimal width of a badge over an element, so that one digit stays round.
+}
+
+:where(.a_badge_dot) {
+  --a_badge_dot_size: .75em; // Size of a badge without text.
+}

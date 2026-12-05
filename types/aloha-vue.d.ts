@@ -121,6 +121,28 @@ export interface AAvatarGroupProps {
 }
 export declare const AAvatarGroup: DefineComponent<AAvatarGroupProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (never)[]>;
 
+export interface ABadgeProps {
+  alwaysTranslate?: boolean;
+  color?: string;
+  count?: number | string;
+  extra?: Record<string, any>;
+  /** @default false */
+  isDot?: boolean;
+  /** @default false */
+  isPill?: boolean;
+  /** @default 99 */
+  max?: number;
+  /** @default "top-end" */
+  placement?: string;
+  /** @default false */
+  showZero?: boolean;
+  /** @default "span" */
+  tag?: string;
+  text?: string;
+  textScreenReader?: string;
+}
+export declare const ABadge: DefineComponent<ABadgeProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (never)[]>;
+
 export interface ABreadcrumbProps {
   alwaysTranslate?: boolean;
   /** @default "_A_BREADCRUMB_ARIA_LABEL_" */
@@ -5026,6 +5048,7 @@ declare module "vue" {
     AAlert: typeof AAlert;
     AAvatar: typeof AAvatar;
     AAvatarGroup: typeof AAvatarGroup;
+    ABadge: typeof ABadge;
     ABreadcrumb: typeof ABreadcrumb;
     AButton: typeof AButton;
     ACalendar: typeof ACalendar;

@@ -1,0 +1,17 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_BADGE_GROUP_FLOATING_"
+)
+  div
+    a-badge.a_me_3(
+      color="danger"
+      :count="3"
+    )
+      a-button.a_btn.a_btn_secondary(text="Mail")
+    a-badge.a_me_3(
+      color="success"
+      is-dot
+      placement="top-start"
+    )
+      a-button.a_btn.a_btn_secondary(text="Online")
