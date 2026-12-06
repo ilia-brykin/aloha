@@ -426,6 +426,68 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `is-loading-table`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-table :columns="columns" :data="data" :is-loading-table="loading" :skeleton="true" label="Aloha" key-id="id"></a-table>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  ATable,
+} from "aloha-vue";
+
+export default {
+  name: "PageTableSimpleSkeleton",
+  components: {
+    AButton,
+    ATable,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const columns = [
+      { id: "column1", keyLabel: "id", label: "ID" },
+      { id: "column2", keyLabel: "name", label: "Name" },
+    ];
+    const data = [
+      { id: 1, name: "Aloha 1" },
+      { id: 2, name: "Aloha 2" },
+      { id: 3, name: "Aloha 3" },
+    ];
+
+    return {
+      columns,
+      data,
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## CSS variables (`scss/components/ATable.scss`, `scss/components/AResizer.scss`)
 
 | name | value | description |

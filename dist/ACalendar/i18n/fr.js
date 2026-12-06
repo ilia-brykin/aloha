@@ -1,0 +1,36 @@
+//#region src/ACalendar/i18n/fr.json
+var e = "Mois précédent", t = "Mois suivant", n = "Aujourd'hui", r = "Semaine précédente", i = "Semaine suivante", a = "Mois", o = "Semaine", s = "Toute la journée", c = "Jour précédent", l = "Jour suivant", u = "Jour", d = "périodique", f = "Semaine de travail", p = "Liste", m = "Aucun rendez-vous", h = "Sem.", g = "non disponible", _ = "provisoire", v = "annulé", y = "Chargement des rendez-vous…", b = "Fermer", x = "Heure", S = "Lieu", C = "Description", w = "Alt et flèches : déplacer le rendez-vous, Alt, Maj et flèches : changer sa fin.", T = {
+	_A_CALENDAR_PREVIOUS_MONTH_: e,
+	_A_CALENDAR_NEXT_MONTH_: t,
+	_A_CALENDAR_TODAY_: n,
+	"_A_CALENDAR_MORE_{{count}}_": "+{{count}} de plus",
+	"_A_CALENDAR_EVENTS_{{count}}_": "Rendez-vous : {{count}}",
+	_A_CALENDAR_PREVIOUS_WEEK_: r,
+	_A_CALENDAR_NEXT_WEEK_: i,
+	_A_CALENDAR_VIEW_: "Vue",
+	_A_CALENDAR_VIEW_MONTH_: a,
+	_A_CALENDAR_VIEW_WEEK_: o,
+	_A_CALENDAR_ALL_DAY_: s,
+	_A_CALENDAR_PREVIOUS_DAY_: c,
+	_A_CALENDAR_NEXT_DAY_: l,
+	_A_CALENDAR_VIEW_DAY_: u,
+	_A_CALENDAR_RECURRING_: d,
+	_A_CALENDAR_VIEW_WORKWEEK_: f,
+	_A_CALENDAR_VIEW_AGENDA_: p,
+	_A_CALENDAR_AGENDA_EMPTY_: m,
+	_A_CALENDAR_WEEK_NUMBER_SHORT_: h,
+	"_A_CALENDAR_WEEK_NUMBER_{{week}}_": "Semaine {{week}}",
+	_A_CALENDAR_DAY_DISABLED_: g,
+	_A_CALENDAR_STATUS_TENTATIVE_: _,
+	_A_CALENDAR_STATUS_CANCELLED_: v,
+	_A_CALENDAR_LOADING_: y,
+	_A_CALENDAR_POPOVER_CLOSE_: b,
+	_A_CALENDAR_POPOVER_TIME_: x,
+	_A_CALENDAR_POPOVER_LOCATION_: S,
+	_A_CALENDAR_POPOVER_DESCRIPTION_: C,
+	_A_CALENDAR_KEYBOARD_HINT_: w,
+	"_A_CALENDAR_KEYBOARD_MOVED_{{label}}_{{time}}_": "« {{label}} » déplacé : {{time}}",
+	"_A_CALENDAR_KEYBOARD_RESIZED_{{label}}_{{time}}_": "Durée de « {{label}} » modifiée : {{time}}"
+};
+//#endregion
+export { m as _A_CALENDAR_AGENDA_EMPTY_, s as _A_CALENDAR_ALL_DAY_, g as _A_CALENDAR_DAY_DISABLED_, w as _A_CALENDAR_KEYBOARD_HINT_, y as _A_CALENDAR_LOADING_, l as _A_CALENDAR_NEXT_DAY_, t as _A_CALENDAR_NEXT_MONTH_, i as _A_CALENDAR_NEXT_WEEK_, b as _A_CALENDAR_POPOVER_CLOSE_, C as _A_CALENDAR_POPOVER_DESCRIPTION_, S as _A_CALENDAR_POPOVER_LOCATION_, x as _A_CALENDAR_POPOVER_TIME_, c as _A_CALENDAR_PREVIOUS_DAY_, e as _A_CALENDAR_PREVIOUS_MONTH_, r as _A_CALENDAR_PREVIOUS_WEEK_, d as _A_CALENDAR_RECURRING_, v as _A_CALENDAR_STATUS_CANCELLED_, _ as _A_CALENDAR_STATUS_TENTATIVE_, n as _A_CALENDAR_TODAY_, p as _A_CALENDAR_VIEW_AGENDA_, u as _A_CALENDAR_VIEW_DAY_, a as _A_CALENDAR_VIEW_MONTH_, o as _A_CALENDAR_VIEW_WEEK_, f as _A_CALENDAR_VIEW_WORKWEEK_, h as _A_CALENDAR_WEEK_NUMBER_SHORT_, T as default };

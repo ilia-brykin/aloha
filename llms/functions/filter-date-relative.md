@@ -30,6 +30,7 @@ filterDateRelative(value, { [now=new Date()], [numeric="auto"] })
 
 - **value** (String | Date): The date
 - **[now=new Date()]** (String | Date): The date the value is compared to
+- **[locale]** (String): The language of the text, e.g. `"de"`. Default: the current language of the library.
 - **[numeric="auto"]** (String): "auto" ("yesterday", "tomorrow") or "always" ("1 day ago", "in 1 day")
 
 ## Basic usage
@@ -39,7 +40,7 @@ filterDateRelative(new Date(Date.now() - 5 * 60 * 1000));
 // 5 minutes ago
 
 filterDateRelative(new Date(Date.now() + 2 * 24 * 60 * 60 * 1000));
-// tomorrow
+// in 2 days
 
 filterDateRelative("Aloha");
 // Aloha

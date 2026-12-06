@@ -134,6 +134,15 @@
               "type": "boolean"
             },
             {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
+            },
+            {
               "name": "stop",
               "type": "boolean"
             },
@@ -374,6 +383,122 @@
               "name": "tag",
               "type": "string",
               "default": "\"div\""
+            }
+          ],
+          "js": {
+            "events": []
+          }
+        },
+        {
+          "name": "ABackToTop",
+          "source": {
+            "module": "aloha-vue",
+            "symbol": "ABackToTop"
+          },
+          "doc-url": "https://ilia-brykin.github.io/aloha/",
+          "props": [
+            {
+              "name": "behavior",
+              "type": "string",
+              "default": "\"smooth\""
+            },
+            {
+              "name": "buttonClass",
+              "type": "string | Record<string, any> | any[]",
+              "default": "\"a_btn a_btn_secondary\""
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "default": "300"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "\"bottom-end\""
+            },
+            {
+              "name": "scrollContainer",
+              "type": "string | Record<string, any>"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "default": "\"_A_BACK_TO_TOP_TITLE_\""
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "change"
+              },
+              {
+                "name": "click"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ABadge",
+          "source": {
+            "module": "aloha-vue",
+            "symbol": "ABadge"
+          },
+          "doc-url": "https://ilia-brykin.github.io/aloha/",
+          "props": [
+            {
+              "name": "alwaysTranslate",
+              "type": "boolean"
+            },
+            {
+              "name": "color",
+              "type": "string"
+            },
+            {
+              "name": "count",
+              "type": "number | string"
+            },
+            {
+              "name": "extra",
+              "type": "Record<string, any>"
+            },
+            {
+              "name": "isDot",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
+              "name": "isPill",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "default": "99"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "\"top-end\""
+            },
+            {
+              "name": "showZero",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
+              "name": "tag",
+              "type": "string",
+              "default": "\"span\""
+            },
+            {
+              "name": "text",
+              "type": "string"
+            },
+            {
+              "name": "textScreenReader",
+              "type": "string"
             }
           ],
           "js": {
@@ -781,6 +906,11 @@
               "name": "scrollToHour",
               "type": "number",
               "default": "8"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "timeStep",
@@ -1309,6 +1439,11 @@
               "default": "0"
             },
             {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
+            },
+            {
               "name": "slotAppendName",
               "type": "string"
             },
@@ -1561,6 +1696,11 @@
               "name": "size",
               "type": "string | number",
               "default": "6"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "spinnerClass",
@@ -3140,6 +3280,10 @@
               "default": "false"
             },
             {
+              "name": "isLoadingContent",
+              "type": "boolean"
+            },
+            {
               "name": "loading",
               "type": "boolean"
             },
@@ -3194,6 +3338,11 @@
             {
               "name": "size",
               "type": "string"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "stop",
@@ -3372,7 +3521,8 @@
             },
             {
               "name": "elementsForArrows",
-              "type": "string"
+              "type": "string",
+              "default": "\"a[href]:not([tabindex='-1']), button:not([disabled]):not([tabindex='-1']), area[href]:not([tabindex='-1']), input:not([disabled]):not([tabindex='-1']), select:not([disabled]):not([tabindex='-1']), textarea:not([disabled]):not([tabindex='-1']), iframe:not([tabindex='-1']), [tabindex]:not([tabindex='-1']), [contentEditable=true]:not([tabindex='-1'])\""
             },
             {
               "name": "extra",
@@ -4159,6 +4309,11 @@
               "name": "id",
               "type": "string",
               "required": true
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             }
           ],
           "js": {
@@ -4233,6 +4388,11 @@
             {
               "name": "mainModel",
               "type": "Record<string, any>"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "showAddFilterButtonWhenEmpty",
@@ -4941,11 +5101,11 @@
             },
             {
               "name": "filter",
-              "type": "string"
+              "type": "string | any[]"
             },
             {
               "name": "filterParameters",
-              "type": "Record<string, any> | string | number | boolean"
+              "type": "Record<string, any> | string | number | boolean | any[]"
             },
             {
               "name": "replacedWithDefault",
@@ -7937,6 +8097,15 @@
               "type": "string"
             },
             {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
+            },
+            {
               "name": "tag",
               "type": "string",
               "default": "\"ul\""
@@ -7970,6 +8139,11 @@
             {
               "name": "isLoading",
               "type": "boolean"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "size",
@@ -8372,6 +8546,10 @@
               "default": "false"
             },
             {
+              "name": "isLoadingContent",
+              "type": "boolean"
+            },
+            {
               "name": "loading",
               "type": "boolean"
             },
@@ -8426,6 +8604,11 @@
             {
               "name": "size",
               "type": "string"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "stop",
@@ -8632,6 +8815,10 @@
               "default": "false"
             },
             {
+              "name": "isLoadingContent",
+              "type": "boolean"
+            },
+            {
               "name": "loading",
               "type": "boolean"
             },
@@ -8680,6 +8867,11 @@
             {
               "name": "size",
               "type": "string"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "stop",
@@ -8850,6 +9042,10 @@
               "default": "false"
             },
             {
+              "name": "isLoadingContent",
+              "type": "boolean"
+            },
+            {
               "name": "loading",
               "type": "boolean"
             },
@@ -8904,6 +9100,11 @@
             {
               "name": "size",
               "type": "string"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "stop",
@@ -10694,6 +10895,11 @@
               "default": "0"
             },
             {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
+            },
+            {
               "name": "slotAppendName",
               "type": "string"
             },
@@ -11418,6 +11624,91 @@
           }
         },
         {
+          "name": "AScrollMenu",
+          "source": {
+            "module": "aloha-vue",
+            "symbol": "AScrollMenu"
+          },
+          "doc-url": "https://ilia-brykin.github.io/aloha/",
+          "props": [
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "default": "\"_A_SCROLL_MENU_ARIA_LABEL_\""
+            },
+            {
+              "name": "container",
+              "type": "string | Record<string, any>",
+              "default": "\"#main\""
+            },
+            {
+              "name": "debounce",
+              "type": "number",
+              "default": "100"
+            },
+            {
+              "name": "isFocusAfterClick",
+              "type": "boolean",
+              "default": "true"
+            },
+            {
+              "name": "isHashUpdate",
+              "type": "boolean",
+              "default": "true"
+            },
+            {
+              "name": "items",
+              "type": "any[]"
+            },
+            {
+              "name": "minItems",
+              "type": "number",
+              "default": "2"
+            },
+            {
+              "name": "modelValue",
+              "type": "string"
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "default": "0"
+            },
+            {
+              "name": "scrollBehavior",
+              "type": "string",
+              "default": "\"smooth\""
+            },
+            {
+              "name": "scrollContainer",
+              "type": "string | Record<string, any>"
+            },
+            {
+              "name": "selector",
+              "type": "string",
+              "default": "\"h2, h3\""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "default": "\"_A_SCROLL_MENU_TITLE_\""
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "click"
+              },
+              {
+                "name": "itemsChange"
+              },
+              {
+                "name": "update:modelValue"
+              }
+            ]
+          }
+        },
+        {
           "name": "ASelect",
           "source": {
             "module": "aloha-vue",
@@ -11799,6 +12090,11 @@
             {
               "name": "showSelectedFirst",
               "type": "boolean",
+              "default": "false"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
               "default": "false"
             },
             {
@@ -12714,6 +13010,10 @@
               "default": "true"
             },
             {
+              "name": "rowHeight",
+              "type": "string | number"
+            },
+            {
               "name": "rows",
               "type": "number",
               "default": "3"
@@ -13596,6 +13896,11 @@
               "default": "false"
             },
             {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
+            },
+            {
               "name": "sortingMultiColumnKey",
               "type": "string",
               "default": "\"shift\""
@@ -13968,6 +14273,15 @@
               "name": "renderContent",
               "type": "string",
               "default": "\"all\""
+            },
+            {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "titlePlacement",
@@ -14562,6 +14876,15 @@
               "default": "\"\""
             },
             {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
+            },
+            {
               "name": "selected",
               "type": "string | number"
             }
@@ -15037,6 +15360,15 @@
               "name": "showOnlyActiveStepMobile",
               "type": "boolean",
               "default": "true"
+            },
+            {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "skeleton",
+              "type": "boolean | Record<string, any>",
+              "default": "false"
             },
             {
               "name": "stepActive",

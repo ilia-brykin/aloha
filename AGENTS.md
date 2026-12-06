@@ -147,10 +147,14 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [Accordion](llms/components/accordion.md) — **AAccordion** shows sections that can be opened and closed, e.g.
 - [Alert](llms/components/alert.md) — Displays important alert messages.
 - [Avatar](llms/components/avatar.md) — The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.
+- [Badge](llms/components/abadge.md) — The **ABadge** component shows a short label or a counter.
+- [Get](llms/components/aget.md) — The **AGet** component shows a value from an object or an array by a path, like **get** of Lodash.
+- [BackToTop](llms/components/aback-to-top.md) — The **ABackToTop** component shows a button in the corner of the window after the page has been scrolled down by **offset** pixels.
 - [Breadcrumb](llms/components/breadcrumb.md) — **ABreadcrumb** shows the path to the current page in a navigation landmark with an ordered list.
 - [Button](llms/components/button.md) — The **AButton** component is a versatile button with extensive customization options via props.
 - [Calendar](llms/components/calendar.md) — The **ACalendar** component shows a month, a week or a day with events, like Outlook.
 - [Carousel](llms/components/carousel.md) — A carousel is a component for cyclically displaying elements (images, text, etc.) in a limited space.
+- [ScrollMenu](llms/components/scroll-menu.md) — The **AScrollMenu** component builds a table of contents from the headings of a page and highlights the section that is currently visible.
 - [Cloak](llms/components/cloak.md) — The **ACloak** component displays a loading indicator with text indicating the current loading of the page or a large component.
 - [Confirm](llms/components/confirm.md) — AConfirm is a confirmation dialog API built on top of the modal system.
 - [Disclosure](llms/components/disclosure.md) — The component allows users to show or hide text content by clicking on a button.
@@ -257,6 +261,9 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [AClickOutside](llms/directives/click-outside.md) — **AClickOutside** calls a function when the user clicks or taps outside of the element.
 - [AFocus](llms/directives/focus.md) — **AFocus** sets the focus on an element when it is shown.
 - [OnHooks](llms/directives/on-hooks.md) — AOnHooks is a powerful Vue.js directive allowing for binding of the specific functions executions when different lifecycle stages of a Vue.js component or HTML tag are reached.
+- [AInView](llms/directives/in-view.md) — **AInView** calls a function when the element enters or leaves the visible area.
+- [AScrollIntoView](llms/directives/scroll-into-view.md) — **AScrollIntoView** scrolls the element into the visible area when the value becomes `true`.
+- [ATrapFocus](llms/directives/trap-focus.md) — **ATrapFocus** keeps the keyboard focus inside the element.
 - [AResize](llms/directives/resize.md) — **AResize** calls a function when the size of the element changes.
 
 ### Functions

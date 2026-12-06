@@ -241,6 +241,65 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 </div>
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `is-loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<div class="a_position_relative">
+  <a-loading :is-loading="loading" :skeleton="{ rows: 4, avatar: true }">
+    <ul>
+      <li>aloha 1</li>
+      <li>aloha 2</li>
+      <li>aloha 3</li>
+    </ul>
+  </a-loading>
+</div>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  ALoading,
+} from "aloha-vue";
+
+export default {
+  name: "PageLoadingSkeleton",
+  components: {
+    AButton,
+    ALoading,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+
+    return {
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -250,6 +309,7 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 | extra | Object |  |  | An object that contains variables for substitution in the translation template. It is used for dynamically replacing values in translation strings. For example, if the translation string has placeholders like **"_WELCOME_{{foo}}_{{bar}}_"**, which is translated as **"Welcome {{ foo }}: {{ bar }}"**, you can pass an object like **{ foo: "abc", bar: "123" }**, and the result will be the translation **"Welcome abc: 123"**. |
 | is-loading | Boolean |  |  | Determines whether the loading indicator should be displayed. If set to **true**, the loading indicator will appear over the component's content. |
 | size | String / Number | 6 |  | Defines the size of the text and loading indicator. Valid values range from **1** (largest) to **7** (smallest). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | spinner-class | String / Number |  |  | **CSS** class for customizing the appearance of the loading indicator. |
 | spinner-safe-html | String |  |  | Safe **HTML** content to be displayed inside the loading spinner. Used to customize the spinner's inner content. |
 | spinner-tag | String | span |  | The **HTML** tag used for rendering the loading spinner. By default, it is **span**, but it can be changed to any other appropriate tag. |

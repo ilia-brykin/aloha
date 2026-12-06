@@ -676,6 +676,62 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-tree :data="data" :loading="loading" :skeleton="true" aria-label="Aloha"></a-tree>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  ATree,
+} from "aloha-vue";
+
+export default {
+  name: "PageTreeSkeleton",
+  components: {
+    AButton,
+    ATree,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const data = [
+      { id: "it", label: "IT", children: [{ id: "dev", label: "Development" }] },
+      { id: "sales", label: "Sales" },
+    ];
+
+    return {
+      data,
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -703,9 +759,11 @@ export default {
 | key-is-leaf | String / Function | "isLeaf" |  | With load: key, path or function that marks a node without children. |
 | key-label | String / Function | "label" |  | Key, path or function of the label. |
 | load | Function |  |  | Loads children: ({ item, key, level }) => Promise. |
+| loading | Boolean | false |  | The content is loading: shows the skeleton instead of the content (needs `skeleton`). |
 | model-value | Array |  |  | Keys of the checked nodes (v-model). |
 | search-model | String | "" |  | Search text. |
 | selected | String / Number |  |  | Key of the selected node (v-model:selected). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 
 ## Events
 

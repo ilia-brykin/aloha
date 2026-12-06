@@ -34,7 +34,7 @@ filterList(array, { [defaultValue=""], [isHtml=true], [isSimpleArray=false], [ke
 - **[isSimpleArray=false]** (Boolean): Indicates whether only a simple array without objects is used
 - **[keyChildren=""]** (String): Key for child elements (only if **isSimpleArray=false**)
 - **[keyLabel=""]** (String): Key for the label to be displayed (only if **isSimpleArray=false**)
-- **[keyLabelCallback]** (Function): Function for generating labels with two parameters (**item**, **itemIndex**)
+- **[keyLabelCallback]** (Function): A function for generating labels. It receives one object with the properties **item** and **itemIndex**
 - **[lastSeparator]** (String): Specifies the separator to be used before the final element in the list.
 - **[listClass=""]** (String): CSS class e.g.: (a_list_without_styles)
 - **[separator]** (String): Separator between elements (only if **isHtml=false**)

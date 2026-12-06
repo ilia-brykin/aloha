@@ -2835,6 +2835,7 @@ export default {
 | search-outside | Boolean |  |  | Determines whether the search will be performed outside the component, for example, via **API** or another external data source. |
 | search-text-in-html | Boolean |  |  | If set to `true`, the search will be performed on the text extracted from the rendered **HTML**. This allows searching only visible text shown to the user, ignoring tags and attributes. |
 | search-timeout | Number | 0 |  | Specifies the delay time in milliseconds before performing the search. Useful for preventing excessive requests during fast text input by the user. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | slot-append-name | String |  |  | The name of the slot that will be appended after the component's main content. This allows extending the functionality of the component by adding custom content. |
 | slot-name | String |  |  | The name of the main slot used to insert custom content into the component. |
 | sort-order | String |  |  | Specifies the sort order of items. Possible values: **asc** (ascending) or **desc** (descending). |
