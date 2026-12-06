@@ -7,7 +7,7 @@
 ---
 # Versions
 
-## Unreleased
+## 3.0.0-alpha.6
 
 Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 
@@ -33,6 +33,7 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 - docs: new section **Skills** (about skills, `client-aloha-vue`, `client-aloha-vue-modal`); the start page links to the GitHub repository and shows the current NPM version.
 - `loadI18n(languages, { i18n })`: loads the dictionaries of the library lazily, one file per language (code splitting in Vite and webpack), merges own dictionaries (an object or `() => import("./i18n/de.json")`, they overwrite the library) and updates `ATranslation`.
 - `aloha-vue/i18n/<language>` and `aloha-vue/i18n/all` with types. The files are generated from `src/<Component>/i18n/<language>.json` by `npm run build-i18n` (part of `npm run build`), a test checks that they are up to date.
+- Popups close when their trigger scrolls out of view (`is-close-by-button-invisible-in-viewport`, enabled by default); opening them no longer scrolls the page, and suggestion lists scroll independently.
 
 ### Fixes
 
@@ -48,6 +49,11 @@ Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.
 - fix(AFiltersAPI): `filterDate` and `filterDateRelative` pass the option `locale` to the filter (it was dropped).
 - fix(AFiltersAPI): `filterList` passes all options (`defaultValue`, `lastSeparator`, `separatorHtml`) and no longer adds ", " to the items of an HTML list.
 - fix(AHttpAPI): `getUrlParams` reads an array in the url with several values in the encoded form (`%5B%22a%22%2C%22b%22%5D`) instead of throwing.
+- fix(ADateInput, ACombobox): clicking a time field no longer scrolls the page to the top; only the suggestion list scrolls.
+- fix(ADatepickerRange, AInputNumberRange): a class passed to the component is applied to its root element.
+- fix(ADatepicker): the clear button uses the library icon and no longer changes size or position on hover.
+- fix(form fields): floating labels stay at the top of the field, and `ACombobox` / `AInputTags` translate their placeholders.
+- fix(styles): clamp contrast color lightness for consistent antialiasing; restore outline icons to `currentColor` and correct the form control style order and focus ring in `ADateInput` / `AInputTags`.
 
 ## 3.0.0-alpha.5
 
