@@ -211,6 +211,82 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `skeleton`, `is-loading-content`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" id="btn_skeleton_modal" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="open"></a-button>
+<a-modal-wizard v-if="isModalVisible" selector-close-ids="btn_skeleton_modal" header-text="Aloha" :close="close" :is-loading-content="loading" :skeleton="{ rows: 4 }" :steps="steps">
+  <template v-slot:step1>
+    <p>Lorem ipsum dolor sit amet.</p>
+  </template>
+  <template v-slot:step2>
+    <p>Consectetur adipiscing elit.</p>
+  </template>
+</a-modal-wizard>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AModalWizard,
+} from "aloha-vue";
+
+export default {
+  name: "PageModalWizardSkeleton",
+  components: {
+    AButton,
+    AModalWizard,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const isModalVisible = ref(false);
+
+    const open = () => {
+      isModalVisible.value = true;
+      load();
+    };
+
+    const close = () => {
+      isModalVisible.value = false;
+    };
+    const steps = [
+      { slot: "step1", label: "Step 1", title: "Step 1" },
+      { slot: "step2", label: "Step 2", title: "Step 2" },
+    ];
+
+    return {
+      close,
+      isModalVisible,
+      load,
+      loading,
+      open,
+      steps,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -239,6 +315,7 @@ export default {
 | hide-header | Boolean |  |  | Hides the header of the modal window. |
 | is-close-button-hide | Boolean | false |  | Determines whether the close button is visible. |
 | is-footer-sticky | Boolean | false |  | Determines if the footer is fixed to the bottom of the modal window. |
+| is-loading-content | Boolean | false |  | The content is loading: shows the skeleton in the body (needs `skeleton`). `loading` stays the state of saving. |
 | is-save-button-hide | Boolean | false |  | Determines whether the save button is visible. |
 | is-save-button-last-step-only | Boolean | false |  | The save button is only on the last step of the wizard. |
 | is-step-heading-visible | Boolean | false |  | The heading "Step 2 of 4: Address" of the step is visible. Without it the heading is only for screen readers. |
@@ -255,6 +332,7 @@ export default {
 | selector-close-ids | String / Array |  |  | ID or IDs for the focus after closing the modal. If no element is found, the focus goes back to the element that opened the modal. |
 | show-close-button-header | Boolean | true |  | Determines whether to display the close button ("x") in the header of the modal window. |
 | size | String |  |  | The size of the modal (small, large, xl, xxl, fullscreen). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | step-heading-tag | String | h3 |  | Tag of the heading of the step, default `"h3"`. |
 | stop | Boolean |  |  | Adds a click event with stopPropagation to the modal window's parent element to prevent the event from propagating further. |
 | use-escape | Boolean | true |  | Specifies whether the Escape key can close the modal. |

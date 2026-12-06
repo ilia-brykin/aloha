@@ -1557,6 +1557,59 @@ export default function ImportAPI({ getSampleIcs = () => "" } = {}) {
 }
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `is-loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-calendar v-model="model" :is-loading="loading" :skeleton="true"></a-calendar>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  ACalendar,
+} from "aloha-vue";
+
+export default {
+  name: "PageCalendarSkeleton",
+  components: {
+    AButton,
+    ACalendar,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const model = ref(undefined);
+
+    return {
+      load,
+      loading,
+      model,
+    };
+  },
+};
+```
+
 ## ACalendar
 
 | name | type | default | required | description |
@@ -1565,6 +1618,7 @@ export default function ImportAPI({ getSampleIcs = () => "" } = {}) {
 | disabledDates | Array \| Function | undefined |  | Days that cannot be chosen: an array of dates or a function that gets the day ("YYYY-MM-DD") and returns true. |
 | events | Array | [] |  | The events. An event without a valid start is ignored. |
 | firstDayOfWeek | Number | 1 |  | The first day of the week: 0 is Sunday, 1 is Monday. The default can be set with AComponentsPlugin (also for ADatepicker). |
+| locale | String | undefined |  | The language of the names of the months and of the days, e.g. "de". Default: the current language of the library. |
 | hourEnd | Number | 24 |  | Week and day view: the hour where the time grid ends (1 to 24). |
 | hourStart | Number | 0 |  | Week and day view: the hour where the time grid starts (0 to 23). |
 | id | String | uniqueId("a_calendar_") |  | The id of the component. The title has the id `{id}_title`. |
@@ -1589,6 +1643,7 @@ export default function ImportAPI({ getSampleIcs = () => "" } = {}) {
 | minDate | String \| Date \| Number | undefined |  | The first day that can be chosen. |
 | modelValue | String \| Date \| Number | undefined |  | The selected day. The calendar shows its month, week or day. |
 | scrollToHour | Number | 8 |  | Week and day view: the hour visible at the top of the time grid. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | timeStep | Number | 30 |  | Week and day view: the minutes to which the start of `time-click` is rounded. |
 | view | String | "month" |  | The view: **month**, **week**, **workweek**, **day** or **agenda**. Works with `v-model:view`. |
 | views | Array | ["month", "week", "day"] |  | The views of the switch in the header. With one view the switch is hidden. |

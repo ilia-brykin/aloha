@@ -38,8 +38,6 @@ updateI18nForLanguage({
 
 ## Basic usage
 
-There are many CSS classes that you can use with the button.
-
 *props: `class`*
 
 ```html
@@ -1244,9 +1242,9 @@ The AButton component allows you to display additional text inside the button. T
 ```html
 <a-button
   class="a_btn a_btn_primary"
-  text="_A_SHOW_MORE_MORE_"
-  text-after=" €"
-  text-before="$ "
+  text="Download"
+  text-after=" (PDF)"
+  text-before="↓ "
 ></a-button>
 ```
 
@@ -1459,9 +1457,9 @@ The AButton component allows you to display the title as HTML and control the ti
 </div>
 ```
 
-## In the example below, the title is displayed as translated text with a parameter. The number parameter is passed via the extra attribute.
+## Display of HTML titles with translation and parameters
 
-Display of HTML titles with translation and parameters
+In the example below, the title is displayed as translated text with a parameter. The number parameter is passed via the extra attribute.
 
 *props: `is-title-html`, `title`, `extra`*
 

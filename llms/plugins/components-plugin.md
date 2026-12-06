@@ -101,7 +101,7 @@ app.mount("#app");
 
 ## Own components
 
-Own components read their settings with `getPropDefault(componentName, propName, defaultValue)` and `getComponentOption(componentName, key, defaultValue)`:
+Own components read their settings with `getPropDefault({ componentName, propName, defaultValue })` and `getComponentOption(componentName, key, defaultValue)`:
 
 ```javascript
 import {
@@ -115,7 +115,7 @@ export default {
     size: {
       type: String,
       required: false,
-      default: () => getPropDefault("MyDialog", "size", "medium"),
+      default: () => getPropDefault({ componentName: "MyDialog", propName: "size", defaultValue: "medium" }),
     },
   },
   computed: {

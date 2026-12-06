@@ -84,6 +84,88 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 ></a-cloak>
 ```
 
+## Skeleton without loading
+
+The cloak shows a skeleton all the time: `true` is one row, an object sets the props of ASkeleton (`rows`, `title`, `avatar` …).
+
+*props: `skeleton`*
+
+```html
+<a-radio
+  v-model="variant"
+  :data="dataVariant"
+  label="skeleton"
+  :inline="true"
+></a-radio>
+<a-radio
+  v-model="rows"
+  :data="dataRows"
+  label="rows"
+></a-radio>
+<a-switch v-model="title" label="title"></a-switch>
+<a-switch v-model="avatar" label="avatar"></a-switch>
+<a-switch v-model="animated" label="animated"></a-switch>
+
+<a-cloak :skeleton="skeleton"></a-cloak>
+```
+
+```js
+import {
+  ACloak,
+  ARadio,
+  ASwitch,
+} from "aloha-vue";
+import {
+  computed,
+  ref,
+} from "vue";
+
+export default {
+  components: {
+    ACloak,
+    ARadio,
+    ASwitch,
+  },
+  setup() {
+    const variant = ref("true");
+    const rows = ref(1);
+    const title = ref(false);
+    const avatar = ref(false);
+    const animated = ref(true);
+
+    const dataVariant = [
+      { value: "true", label: "true" },
+      { value: "object", label: "{ ... }" },
+    ];
+    const dataRows = [1, 2, 3, 5].map(value => ({ value, label: `${ value }` }));
+
+    // true: one row. An object sets the props of ASkeleton.
+    const skeleton = computed(() => {
+      if (variant.value === "true") {
+        return true;
+      }
+      return {
+        rows: rows.value,
+        title: title.value,
+        avatar: avatar.value,
+        animated: animated.value,
+      };
+    });
+
+    return {
+      animated,
+      avatar,
+      dataRows,
+      dataVariant,
+      rows,
+      skeleton,
+      title,
+      variant,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -92,6 +174,7 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 | always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
 | extra | Object |  |  | An object that contains variables for substitution in the translation template. It is used for dynamically replacing values in translation strings. For example, if the translation string has placeholders like **"_WELCOME_{{foo}}_{{bar}}_"**, which is translated as **"Welcome {{ foo }}: {{ bar }}"**, you can pass an object like **{ foo: "abc", bar: "123" }**, and the result will be the translation **"Welcome abc: 123"**. |
 | size | String / Number | 6 |  | Defines the size of the text and loading indicator. Valid values range from **1** (largest) to **7** (smallest). |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | spinner-class | String / Number |  |  | **CSS** class for customizing the appearance of the loading indicator. |
 | spinner-safe-html | String |  |  | Safe **HTML** content to be displayed inside the loading spinner. Used to customize the spinner's inner content. |
 | spinner-tag | String | span |  | The **HTML** tag used for rendering the loading spinner. By default, it is **span**, but it can be changed to any other appropriate tag. |

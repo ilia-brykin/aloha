@@ -2,6 +2,8 @@
 
 The **ASkeleton** component shows gray placeholders in the shape of the content while it is loading. The page does not jump when the content appears. Screen readers announce the loading text, the shapes are hidden from them.
 
+Other components can show a skeleton instead of the spinner: the prop `skeleton` (`true` or an object with the props of ASkeleton, e.g. `{ rows: 5, avatar: true }`) is available in ATable, ACloak, ALoading, AModal (with `isLoadingContent`), AModalForm, AModalWizard, ACalendar, AFilters, ATree, AList, AAccordion, ATabs (with `loading`), AWizard and in ASelect, ARadio, ACheckbox. The default of the prop is `false` (the old behavior) and can be changed for each component with AComponentsPlugin.
+
 ## Basic usage
 
 Without props the skeleton shows a title and three rows.
@@ -243,6 +245,7 @@ export default {
 | count | Number | 1 |  | How often the skeleton is repeated. |
 | extra | Object | undefined |  | Values for the placeholders of the loading text. |
 | loading | Boolean | true |  | Shows the skeleton. With false the default slot is shown. |
+| row-height | String / Number |  |  | Height of a row (number in px or a CSS size), e.g. for a skeleton in place of a table. |
 | rows | Number | 3 |  | Default layout: the number of text rows. |
 | tag | String | "div" |  | HTML tag of the skeleton. |
 | text | String | "_A_SKELETON_LOADING_" |  | Loading text for screen readers. |

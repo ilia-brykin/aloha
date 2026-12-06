@@ -779,6 +779,7 @@ export default {
 | date-format | String |  |  | Format used for the date tooltip and time header inside the panel. |
 | dependencies | Array / Object |  |  | Specifies dependencies that may affect the visibility or behavior of the component based on the values of other elements. |
 | disabled | Boolean | false |  | Determines whether the component is disabled. If set to **true**, the component becomes inactive and the user cannot interact with it. |
+| locale | String |  |  | The language of the names of the months and of the days, e.g. "de". Default: the current language of the library. |
 | editable | Boolean | true |  | Allows typing directly into the input field. If disabled, the value can only be changed via the panel. |
 | errors | String / Array |  |  | Contains text or an array of errors that should be displayed to the user. If there are errors, they are displayed below the component. |
 | error-icon | String / Object |  |  | Specifies the icon displayed when the component has validation errors. If the component has an input field, the icon is shown inside it; otherwise, it is displayed next to the control. The icon is shown only when **errors** is present. |

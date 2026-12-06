@@ -365,6 +365,62 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-accordion :data="data" :loading="loading" :skeleton="true"></a-accordion>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AAccordion,
+} from "aloha-vue";
+
+export default {
+  name: "PageAccordionSkeleton",
+  components: {
+    AButton,
+    AAccordion,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const data = [
+      { label: "Aloha 1", content: "Lorem ipsum dolor sit amet." },
+      { label: "Aloha 2", content: "Consectetur adipiscing elit." },
+    ];
+
+    return {
+      data,
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -391,10 +447,12 @@ export default {
 | key-is-render | String | "isRender" |  | Key of an item: `false` hides the item. |
 | key-is-render-body-by-first-open | String | "isRenderBodyByFirstOpen" |  | Key of an item: `true` renders the content only when the item is opened for the first time, e.g. for heavy content. |
 | key-label | String | "label" |  | Key of the label of an item. Accepts a translation key and HTML, the HTML is sanitized. |
+| loading | Boolean | false |  | The content is loading: shows the skeleton instead of the content (needs `skeleton`). |
 | model-value | Array |  |  | Ids of the open items (`v-model`), e.g. `['0', '1_0']`. Every opening and closing updates it. |
 | one-item-always-open | Boolean | false |  | One item always stays open. Its button can not close it and has `aria-disabled="true"`. Has no effect with `always-open`. |
 | prevent | Boolean |  |  | Calls `preventDefault()` on the click of a header. |
 | readonly | Boolean |  |  | The headers are text, not buttons: the items can not be opened or closed. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | stop | Boolean |  |  | Calls `stopPropagation()` on the click of a header, e.g. inside a clickable element. |
 | with-gap | Boolean |  |  | Space between the items, every item gets rounded corners. |
 

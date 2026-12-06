@@ -3174,6 +3174,69 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-wizard :steps="steps" :loading="loading" :skeleton="true">
+  <template v-slot:step1>
+    <p>Lorem ipsum dolor sit amet.</p>
+  </template>
+  <template v-slot:step2>
+    <p>Consectetur adipiscing elit.</p>
+  </template>
+</a-wizard>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AWizard,
+} from "aloha-vue";
+
+export default {
+  name: "PageWizardSkeleton",
+  components: {
+    AButton,
+    AWizard,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const steps = [
+      { slot: "step1", label: "Step 1", title: "Step 1" },
+      { slot: "step2", label: "Step 2", title: "Step 2" },
+    ];
+
+    return {
+      load,
+      loading,
+      steps,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -3217,7 +3280,9 @@ export default {
 | is-toolbar-bottom | Boolean | true |  | Specifies weather the wizard navigation toolbar will be placed at the bottom, under the content of the currently active step. This is the default placement. |
 | is-toolbar-top | Boolean | false |  | Specifies weather the wizard navigation toolbar will be placed at the top, above the content of the currently active step. |
 | key-id | String |  |  | A unique identifier key for each step. Used for performance enhancement. |
+| loading | Boolean | false |  | The content is loading: shows the skeleton instead of the content (needs `skeleton`). |
 | show-only-active-step-mobile | Boolean | true |  | Show only the currently active step in a wizard. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | step-active | Number |  |  | Index of the currently active step in the wizard. |
 | step-heading-tag | String | h3 |  | Tag of the heading of the step, default `"h3"`. |
 | steps-icon-error | String | AlertDanger |  | Icon displayed in case of an error in the step |

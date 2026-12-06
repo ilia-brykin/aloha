@@ -738,6 +738,63 @@ export default {
 };
 ```
 
+## Skeleton while loading
+
+Click the button: for 5 seconds the component shows a skeleton (`skeleton`) instead of the spinner.
+
+*props: `loading`, `skeleton`*
+
+```html
+<a-button class="a_btn a_btn_secondary a_mb_3" text="_A_SKELETON_EXAMPLE_BTN_LOAD_" :disabled="loading" @click="load"></a-button>
+<a-list :data="data" :loading="loading" :skeleton="true" key-label="label"></a-list>
+```
+
+```js
+import {
+  onBeforeUnmount,
+  ref,
+} from "vue";
+import {
+  AButton,
+  AList,
+} from "aloha-vue";
+
+export default {
+  name: "PageListSkeleton",
+  components: {
+    AButton,
+    AList,
+  },
+  setup() {
+    const loading = ref(false);
+    let timer;
+
+    const load = () => {
+      loading.value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        loading.value = false;
+      }, 5000);
+    };
+
+    onBeforeUnmount(() => {
+      clearTimeout(timer);
+    });
+    const data = [
+      { label: "Aloha 1" },
+      { label: "Aloha 2" },
+      { label: "Aloha 3" },
+    ];
+
+    return {
+      data,
+      load,
+      loading,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -753,8 +810,10 @@ export default {
 | key-label-callback | Function |  |  | Function to generate labels with two parameters (**item** and **itemIndex**), if data is an array of objects |
 | label-tag | String | span |  | HTML tag for the labels |
 | list-item-tag | String | li |  | HTML tag for the items in the list |
+| loading | Boolean | false |  | The content is loading: shows the skeleton instead of the content (needs `skeleton`). |
 | separator | String |  |  | Separator between items in the list. |
 | separator-html | String |  |  | Separator between items in HTML format. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | tag | String | ul |  | HTML tag for the entire list |
 
 ## Slots
