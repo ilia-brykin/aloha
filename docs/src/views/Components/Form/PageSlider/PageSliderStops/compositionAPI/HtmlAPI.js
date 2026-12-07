@@ -11,6 +11,7 @@ export default function HtmlAPI() {
   :max="20"
   :min="10"
   :show-stops="true"
+  class="a_mt_3"
   label="_A_SLIDER_LABEL_SHOW_STOPS_"
 ></a-slider>`;
 

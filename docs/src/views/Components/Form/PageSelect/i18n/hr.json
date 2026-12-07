@@ -59,5 +59,16 @@
   "_A_SELECT_A11Y_DESCRIPTION_": "Polje je <code>role=\"combobox\"</code> s <code>aria-controls</code> na <code>role=\"listbox\"</code>; na popisu su samo opcije (i grupe), pretraživanje i „Odaberi sve” nalaze se iznad. Tipkovnica: Enter, razmak ili strelica dolje otvaraju popis, strelice idu u krug, Home i End idu na prvu i posljednju opciju, slovo na sljedeću opciju koja njime počinje, Escape zatvara i vraća fokus na polje. Pretraživanje javlja čitaču zaslona koliko je opcija pronašlo. S <code>type=\"multiselect\"</code> popis ima <code>aria-multiselectable=\"true\"</code>.",
   "_A_SELECT_GROUP_MULTISELECT_CLOSEABLE_HEADER_": "Višestruki odabir s uklonjivim vrijednostima",
   "_A_SELECT_GROUP_MULTISELECT_CLOSEABLE_DESCRIPTION_": "Odabrane vrijednosti su gumbi pokraj polja: dostupni su tipkom Tab, a njihov naziv govori koja se vrijednost uklanja („Ukloni Berlin”). Samo polje javlja čitaču zaslona koliko je vrijednosti odabrano.",
-  "_A_SELECT_EXAMPLE_CITIES_": "Gradovi"
+  "_A_SELECT_EXAMPLE_CITIES_": "Gradovi",
+  "_A_SELECT_PROPS_CLASS_MENU_SEARCH_DESCRIPTION_": "CSS klasa popisa kada ima polje za pretraživanje (search, search-outside ili search-api).",
+  "_A_SELECT_PROPS_ERRORS_CLASS_DESCRIPTION_": "Dodatna CSS klasa teksta pogreške.",
+  "_A_SELECT_PROPS_EXCLUSIVE_OPTION_LABEL_DESCRIPTION_": "Multiselect: oznaka ekskluzivne opcije (tekst ili ključ prijevoda).",
+  "_A_SELECT_PROPS_EXCLUSIVE_OPTION_VALUE_DESCRIPTION_": "Multiselect: vrijednost ekskluzivne opcije u modelu.",
+  "_A_SELECT_PROPS_IS_EXCLUSIVE_OPTION_ENABLED_DESCRIPTION_": "Multiselect: dodaje ekskluzivnu opciju na vrh popisa. Kada je odabrana, model sadrži samo tu vrijednost, a ostale opcije su onemogućene. Samo s type=\"multiselect\".",
+  "_A_SELECT_PROPS_LABEL_NOT_FOUND_DESCRIPTION_": "Tekst koji se prikazuje umjesto odabrane vrijednosti koje nema u data (sa show-not-found).",
+  "_A_SELECT_PROPS_MODE_DESCRIPTION_": "\"default\" ili \"one_per_group\". Sa \"one_per_group\" i key-group multiselect dopušta samo jednu opciju po grupi.",
+  "_A_SELECT_PROPS_READONLY_VALUE_PARENT_CLASS_DESCRIPTION_": "CSS klasa spremnika vrijednosti u načinu samo za čitanje.",
+  "_A_SELECT_PROPS_SHOW_NOT_FOUND_DESCRIPTION_": "Prikazuje label-not-found za odabrane vrijednosti kojih nema u data. Uz false takve se vrijednosti ne prikazuju.",
+  "_A_SELECT_PROPS_TRANSLATE_GROUP_DESCRIPTION_": "Prevodi oznake grupa (key-group) ako su ključevi prijevoda.",
+  "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (jedna vrijednost) ili \"multiselect\" (više vrijednosti, model je niz)."
 }

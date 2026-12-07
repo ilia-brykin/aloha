@@ -59,5 +59,16 @@
   "_A_SELECT_A11Y_DESCRIPTION_": "Het veld is een <code>role=\"combobox\"</code> met <code>aria-controls</code> naar de <code>role=\"listbox\"</code>; in de lijst staan alleen de opties (en groepen), de zoekfunctie en ‘Alles selecteren’ staan erboven. Toetsenbord: Enter, spatie of pijl omlaag openen de lijst, de pijlen gaan rond, Home en End gaan naar de eerste en laatste optie, een letter naar de volgende optie die ermee begint, Escape sluit en geeft de focus terug aan het veld. De zoekfunctie meldt een schermlezer hoeveel opties hij vond. Met <code>type=\"multiselect\"</code> heeft de lijst <code>aria-multiselectable=\"true\"</code>.",
   "_A_SELECT_GROUP_MULTISELECT_CLOSEABLE_HEADER_": "Meervoudige selectie met verwijderbare waarden",
   "_A_SELECT_GROUP_MULTISELECT_CLOSEABLE_DESCRIPTION_": "De geselecteerde waarden zijn knoppen naast het veld: ze zijn bereikbaar met Tab en hun naam zegt welke waarde wordt verwijderd (‘Berlin verwijderen’). Het veld zelf meldt een schermlezer hoeveel waarden geselecteerd zijn.",
-  "_A_SELECT_EXAMPLE_CITIES_": "Steden"
+  "_A_SELECT_EXAMPLE_CITIES_": "Steden",
+  "_A_SELECT_PROPS_CLASS_MENU_SEARCH_DESCRIPTION_": "CSS-klasse van de lijst als deze een zoekveld heeft (search, search-outside of search-api).",
+  "_A_SELECT_PROPS_ERRORS_CLASS_DESCRIPTION_": "Extra CSS-klasse van de fouttekst.",
+  "_A_SELECT_PROPS_EXCLUSIVE_OPTION_LABEL_DESCRIPTION_": "Multiselect: label van de exclusieve optie (tekst of vertaalsleutel).",
+  "_A_SELECT_PROPS_EXCLUSIVE_OPTION_VALUE_DESCRIPTION_": "Multiselect: waarde van de exclusieve optie in het model.",
+  "_A_SELECT_PROPS_IS_EXCLUSIVE_OPTION_ENABLED_DESCRIPTION_": "Multiselect: voegt bovenaan de lijst een exclusieve optie toe. Als deze is geselecteerd, bevat het model alleen deze waarde en zijn de andere opties uitgeschakeld. Alleen met type=\"multiselect\".",
+  "_A_SELECT_PROPS_LABEL_NOT_FOUND_DESCRIPTION_": "Tekst die wordt getoond in plaats van een geselecteerde waarde die niet in data staat (met show-not-found).",
+  "_A_SELECT_PROPS_MODE_DESCRIPTION_": "\"default\" of \"one_per_group\". Met \"one_per_group\" en key-group staat een multiselect maar één optie per groep toe.",
+  "_A_SELECT_PROPS_READONLY_VALUE_PARENT_CLASS_DESCRIPTION_": "CSS-klasse van de container van de waarden in de alleen-lezen-modus.",
+  "_A_SELECT_PROPS_SHOW_NOT_FOUND_DESCRIPTION_": "Toont label-not-found voor geselecteerde waarden die niet in data staan. Bij false worden zulke waarden niet getoond.",
+  "_A_SELECT_PROPS_TRANSLATE_GROUP_DESCRIPTION_": "Vertaalt de labels van de groepen (key-group) als het vertaalsleutels zijn.",
+  "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (één waarde) of \"multiselect\" (meerdere waarden, het model is een array)."
 }

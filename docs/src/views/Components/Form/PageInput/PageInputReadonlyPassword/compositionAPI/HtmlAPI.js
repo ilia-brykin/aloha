@@ -29,6 +29,7 @@ export default function HtmlAPI() {
   :model-value="model"
   :readonly="true"
   :show-password="true"
+  class="a_mt_3"
   label="Input4"
   type="password"
 ></a-input>`;

@@ -16,6 +16,7 @@ export default function HtmlAPI() {
     ></a-select>
     <a-switch
       v-model="wizardSteps[0].warning"
+      class="a_mt_3"
       label="_A_WIZARD_STEP_1_"
     ></a-switch>
     <a-switch

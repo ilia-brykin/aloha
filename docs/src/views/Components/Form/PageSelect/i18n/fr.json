@@ -59,5 +59,16 @@
   "_A_SELECT_A11Y_DESCRIPTION_": "Le champ est un <code>role=\"combobox\"</code> avec <code>aria-controls</code> vers la <code>role=\"listbox\"</code> ; la liste ne contient que les options (et groupes), la recherche et « Tout sélectionner » sont au-dessus. Clavier : Entrée, Espace ou flèche bas ouvrent la liste, les flèches bouclent, Début et Fin vont à la première et à la dernière option, une lettre à l'option suivante qui commence par elle, Échap ferme et rend le focus au champ. La recherche indique à un lecteur d'écran combien d'options elle a trouvées. Avec <code>type=\"multiselect\"</code>, la liste a <code>aria-multiselectable=\"true\"</code>.",
   "_A_SELECT_GROUP_MULTISELECT_CLOSEABLE_HEADER_": "Sélection multiple avec valeurs supprimables",
   "_A_SELECT_GROUP_MULTISELECT_CLOSEABLE_DESCRIPTION_": "Les valeurs sélectionnées sont des boutons à côté du champ : on les atteint avec Tab, et leur nom indique quelle valeur est retirée (« Retirer Berlin »). Le champ lui-même indique à un lecteur d'écran combien de valeurs sont sélectionnées.",
-  "_A_SELECT_EXAMPLE_CITIES_": "Villes"
+  "_A_SELECT_EXAMPLE_CITIES_": "Villes",
+  "_A_SELECT_PROPS_CLASS_MENU_SEARCH_DESCRIPTION_": "Classe CSS de la liste lorsqu'elle contient un champ de recherche (search, search-outside ou search-api).",
+  "_A_SELECT_PROPS_ERRORS_CLASS_DESCRIPTION_": "Classe CSS supplémentaire du texte d'erreur.",
+  "_A_SELECT_PROPS_EXCLUSIVE_OPTION_LABEL_DESCRIPTION_": "Multiselect : libellé de l'option exclusive (texte ou clé de traduction).",
+  "_A_SELECT_PROPS_EXCLUSIVE_OPTION_VALUE_DESCRIPTION_": "Multiselect : valeur de l'option exclusive dans le modèle.",
+  "_A_SELECT_PROPS_IS_EXCLUSIVE_OPTION_ENABLED_DESCRIPTION_": "Multiselect : ajoute une option exclusive en haut de la liste. Lorsqu'elle est sélectionnée, le modèle ne contient que cette valeur et les autres options sont désactivées. Uniquement avec type=\"multiselect\".",
+  "_A_SELECT_PROPS_LABEL_NOT_FOUND_DESCRIPTION_": "Texte affiché à la place d'une valeur sélectionnée qui n'est pas dans data (avec show-not-found).",
+  "_A_SELECT_PROPS_MODE_DESCRIPTION_": "\"default\" ou \"one_per_group\". Avec \"one_per_group\" et key-group, un multiselect n'autorise qu'une option par groupe.",
+  "_A_SELECT_PROPS_READONLY_VALUE_PARENT_CLASS_DESCRIPTION_": "Classe CSS du conteneur des valeurs en mode lecture seule.",
+  "_A_SELECT_PROPS_SHOW_NOT_FOUND_DESCRIPTION_": "Affiche label-not-found pour les valeurs sélectionnées qui ne sont pas dans data. Avec false, ces valeurs ne sont pas affichées.",
+  "_A_SELECT_PROPS_TRANSLATE_GROUP_DESCRIPTION_": "Traduit les libellés des groupes (key-group) s'il s'agit de clés de traduction.",
+  "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (une valeur) ou \"multiselect\" (plusieurs valeurs, le modèle est un tableau)."
 }

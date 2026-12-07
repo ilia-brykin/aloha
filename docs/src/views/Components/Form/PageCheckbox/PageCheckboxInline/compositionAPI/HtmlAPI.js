@@ -12,6 +12,7 @@ export default function HtmlAPI() {
   :data="data"
   :inline="true"
   :key-group="['alohaBR', 'aloha']"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="Aloha group"

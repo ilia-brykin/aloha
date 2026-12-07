@@ -59,5 +59,16 @@
   "_A_SELECT_A11Y_DESCRIPTION_": "The field is a <code>role=\"combobox\"</code> with <code>aria-controls</code> to the <code>role=\"listbox\"</code>; in the listbox are only the options (and groups), the search and \"Select all\" are above it. Keyboard: Enter, Space or ArrowDown open the list, the arrows go round, Home and End go to the first and last option, a letter to the next option that starts with it, Escape closes and gives the focus back to the field. The search tells a screen reader how many options it found. With <code>type=\"multiselect\"</code> the list has <code>aria-multiselectable=\"true\"</code>.",
   "_A_SELECT_GROUP_MULTISELECT_CLOSEABLE_HEADER_": "Multiple selection with removable values",
   "_A_SELECT_GROUP_MULTISELECT_CLOSEABLE_DESCRIPTION_": "The selected values are buttons next to the field: they can be reached with Tab, and their name says which value is removed (\"Remove Berlin\"). The field itself tells a screen reader how many values are selected.",
-  "_A_SELECT_EXAMPLE_CITIES_": "Cities"
+  "_A_SELECT_EXAMPLE_CITIES_": "Cities",
+  "_A_SELECT_PROPS_CLASS_MENU_SEARCH_DESCRIPTION_": "CSS class of the list when it has a search field (search, search-outside or search-api).",
+  "_A_SELECT_PROPS_ERRORS_CLASS_DESCRIPTION_": "Additional CSS class of the error text.",
+  "_A_SELECT_PROPS_EXCLUSIVE_OPTION_LABEL_DESCRIPTION_": "Multiselect: label of the exclusive option (text or translation key).",
+  "_A_SELECT_PROPS_EXCLUSIVE_OPTION_VALUE_DESCRIPTION_": "Multiselect: value of the exclusive option in the model.",
+  "_A_SELECT_PROPS_IS_EXCLUSIVE_OPTION_ENABLED_DESCRIPTION_": "Multiselect: adds an exclusive option at the top of the list. When it is selected, the model contains only this value and the other options are disabled. Only with type=\"multiselect\".",
+  "_A_SELECT_PROPS_LABEL_NOT_FOUND_DESCRIPTION_": "Text shown instead of a selected value that is not in data (with show-not-found).",
+  "_A_SELECT_PROPS_MODE_DESCRIPTION_": "\"default\" or \"one_per_group\". With \"one_per_group\" and key-group a multiselect allows only one option per group.",
+  "_A_SELECT_PROPS_READONLY_VALUE_PARENT_CLASS_DESCRIPTION_": "CSS class of the value container in readonly mode.",
+  "_A_SELECT_PROPS_SHOW_NOT_FOUND_DESCRIPTION_": "Shows label-not-found for selected values that are not in data. With false such values are not shown.",
+  "_A_SELECT_PROPS_TRANSLATE_GROUP_DESCRIPTION_": "Translates the group labels (key-group) if they are translation keys.",
+  "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (one value) or \"multiselect\" (several values, the model is an array)."
 }

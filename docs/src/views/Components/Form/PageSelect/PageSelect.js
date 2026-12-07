@@ -1,5 +1,6 @@
 import AlohaPage from "../../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../../global/components/AlohaTableProps/AlohaTableProps.vue";
+import AlohaTableTranslate from "../../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
 import AlohaTranslationVisibilityExample from "../../../../global/components/AlohaTranslationVisibilityExample/AlohaTranslationVisibilityExample.vue";
 import PageSelectBasic from "./PageSelectBasic/PageSelectBasic.vue";
 import PageSelectDataExtra from "./PageSelectDataExtra/PageSelectDataExtra.vue";
@@ -20,29 +21,23 @@ import PageSelectShowSelectedFirst from "./PageSelectShowSelectedFirst/PageSelec
 import PageSelectTranslateData from "./PageSelectTranslateData/PageSelectTranslateData.vue";
 import PageSelectUrlTemplate from "./PageSelectUrlTemplate/PageSelectUrlTemplate.vue";
 import {
-  AIcon,
-  ASelect,
   ATranslation,
 } from "aloha-vue";
 
 import EventsAPI from "./compositionAPI/EventsAPI";
-import ExposesAPI from "./compositionAPI/ExposesAPI";
 import PageTitleAPI from "./compositionAPI/PageTitleAPI";
 import PropsAPI from "./compositionAPI/PropsAPI";
-import SlotsAPI from "./compositionAPI/SlotsAPI";
+import TranslateAPI from "./compositionAPI/TranslateAPI";
 
 export default {
   name: "PageSelect",
   components: {
-    AlohaTranslationVisibilityExample,
-    PageSelectMultiselectCloseable,
-    AIcon,
     AlohaPage,
     AlohaTableProps,
-    ASelect,
+    AlohaTableTranslate,
+    AlohaTranslationVisibilityExample,
     ATranslation,
     PageSelectBasic,
-    PageSelectLabelPosition,
     PageSelectDataExtra,
     PageSelectErrorIcon,
     PageSelectExclusiveOption,
@@ -50,14 +45,16 @@ export default {
     PageSelectKeyDisabled,
     PageSelectLabelDescription,
     PageSelectLabelNotFound,
+    PageSelectLabelPosition,
     PageSelectModeOnePerGroup,
+    PageSelectMultiselectCloseable,
     PageSelectReadonly,
     PageSelectRetrieve,
-    PageSelectUrlTemplate,
     PageSelectSearch,
     PageSelectSearchTextInHtml,
     PageSelectShowSelectedFirst,
     PageSelectTranslateData,
+    PageSelectUrlTemplate,
   },
   setup() {
     const {
@@ -69,74 +66,18 @@ export default {
     } = PropsAPI();
 
     const {
-      dataSlots,
-    } = SlotsAPI();
-
-    const {
       dataEvents,
     } = EventsAPI();
 
     const {
-      dataExposes,
-    } = ExposesAPI();
+      dataTranslate,
+    } = TranslateAPI();
 
     return {
       dataEvents,
-      dataExposes,
       dataProps,
-      dataSlots,
+      dataTranslate,
       pageTitle,
     };
-  },
-  data() {
-    return {
-      model: undefined,
-      modelArr: undefined,
-      modelArr2: undefined,
-      data: [
-        {
-          label: "Aloha 1",
-          id: "aloha_1",
-          group: "group 1",
-        },
-        {
-          label: "Aloha 2",
-          id: "aloha_2",
-        },
-        {
-          label: "Aloha 3",
-          id: "aloha_3",
-          group: "group 1",
-        },
-        {
-          label: "Aloha 4",
-          id: "aloha_4",
-        },
-        {
-          label: "Aloha 5",
-          id: "aloha_5",
-          group: "group 2",
-        },
-        {
-          label: "AlohaAlohaAlohaAlohaAlohaAlohaAl ohaAlohaAlohaAlohaAlohaAloha AlohaAlohaAlohaAlohaAlohaAlohaAloha 6",
-          id: "aloha_6",
-          group: "group 2",
-        },
-        {
-          label: "AlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAloha 7",
-          id: "aloha_7",
-          group: "group 2",
-        },
-        {
-          label: "AlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAlohaAloha 8",
-          id: "aloha_8",
-        },
-      ],
-    };
-  },
-  methods: {
-    getLabel({ item }) {
-      return `callback: ${ item.label }`;
-    },
   },
 };

@@ -12,11 +12,12 @@ export default function HtmlAPI() {
   v-model="modelBasic"
   :url="urlBasic"
   :url-template-data="templateDataBasic"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
 />
-<div>model: {{ modelBasic }}</div>`;
+<div class="a_mt_3">model: {{ modelBasic }}</div>`;
   const codeHtmlReactive = `<a-select
   v-model="templateDataReactive.source.file"
   :data="sources"
@@ -28,17 +29,19 @@ export default function HtmlAPI() {
 />
 <a-input
   v-model="templateDataReactive.note"
+  class="a_mt_3"
   label="_A_UI_URL_TEMPLATE_NOTE_"
 />
 <a-checkbox
   v-model="modelReactive"
   :url="urlReactive"
   :url-template-data="templateDataReactive"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
 />
-<div>model: {{ modelReactive }}</div>`;
+<div class="a_mt_3">model: {{ modelReactive }}</div>`;
 
   return {
     codeHtmlBasic,
