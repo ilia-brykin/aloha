@@ -76,6 +76,7 @@
   "_A_CAROUSEL_COMPONENT_TRANSITION_FADE_": "Vervagen (<strong lang=\"en\">fade</strong>)",
   "_A_CAROUSEL_COMPONENT_TRANSITION_MOTION_BLUR_": "Schuiven met vervaging (<strong lang=\"en\">motion-blur</strong>)",
   "_A_CAROUSEL_COMPONENT_TRANSITION_NONE_": "Zonder animatie (<strong lang=\"en\">none</strong>)",
+  "_A_CAROUSEL_COMPONENT_VERTICAL_": "Verticaal",
   "_A_CAROUSEL_COMPONENT_VERTICAL_MOTION_BLUR_": "Verticaal met vervaging",
   "_A_CAROUSEL_COMPONENT_CARD_VERTICAL_": "Verticaal (<strong lang=\"en\">card-scale</strong> 0.7)",
   "_A_CAROUSEL_COMPONENT_LABELS_OUTSIDE_": "Labels onder de slides",

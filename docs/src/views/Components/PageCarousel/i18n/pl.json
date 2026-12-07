@@ -76,6 +76,7 @@
   "_A_CAROUSEL_COMPONENT_TRANSITION_FADE_": "Przenikanie (<strong lang=\"en\">fade</strong>)",
   "_A_CAROUSEL_COMPONENT_TRANSITION_MOTION_BLUR_": "Przesunięcie z rozmyciem (<strong lang=\"en\">motion-blur</strong>)",
   "_A_CAROUSEL_COMPONENT_TRANSITION_NONE_": "Bez animacji (<strong lang=\"en\">none</strong>)",
+  "_A_CAROUSEL_COMPONENT_VERTICAL_": "Pionowo",
   "_A_CAROUSEL_COMPONENT_VERTICAL_MOTION_BLUR_": "Pionowo z rozmyciem",
   "_A_CAROUSEL_COMPONENT_CARD_VERTICAL_": "Pionowo (<strong lang=\"en\">card-scale</strong> 0.7)",
   "_A_CAROUSEL_COMPONENT_LABELS_OUTSIDE_": "Etykiety pod slajdami",

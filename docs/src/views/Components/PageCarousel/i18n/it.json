@@ -76,6 +76,7 @@
   "_A_CAROUSEL_COMPONENT_TRANSITION_FADE_": "Dissolvenza (<strong lang=\"en\">fade</strong>)",
   "_A_CAROUSEL_COMPONENT_TRANSITION_MOTION_BLUR_": "Scorrimento con sfocatura (<strong lang=\"en\">motion-blur</strong>)",
   "_A_CAROUSEL_COMPONENT_TRANSITION_NONE_": "Senza animazione (<strong lang=\"en\">none</strong>)",
+  "_A_CAROUSEL_COMPONENT_VERTICAL_": "Verticale",
   "_A_CAROUSEL_COMPONENT_VERTICAL_MOTION_BLUR_": "Verticale con sfocatura",
   "_A_CAROUSEL_COMPONENT_CARD_VERTICAL_": "Verticale (<strong lang=\"en\">card-scale</strong> 0.7)",
   "_A_CAROUSEL_COMPONENT_LABELS_OUTSIDE_": "Etichette sotto le diapositive",

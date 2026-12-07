@@ -1,6 +1,10 @@
 export default function HtmlAPI() {
   const codeHtml = `<div class="a_columns a_columns_count_12">
   <div class="a_column a_column_12_touch a_column_4">
+    <a-translation
+      tag="h3"
+      html="_A_CAROUSEL_COMPONENT_VERTICAL_"
+    ></a-translation>
     <a-carousel
       :data="data"
       aria-label="_A_CAROUSEL_COMPONENT_BALLS_ARIA_LABEL_"

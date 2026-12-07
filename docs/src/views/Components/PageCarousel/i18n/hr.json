@@ -76,6 +76,7 @@
   "_A_CAROUSEL_COMPONENT_TRANSITION_FADE_": "Pretapanje (<strong lang=\"en\">fade</strong>)",
   "_A_CAROUSEL_COMPONENT_TRANSITION_MOTION_BLUR_": "Klizanje sa zamućenjem (<strong lang=\"en\">motion-blur</strong>)",
   "_A_CAROUSEL_COMPONENT_TRANSITION_NONE_": "Bez animacije (<strong lang=\"en\">none</strong>)",
+  "_A_CAROUSEL_COMPONENT_VERTICAL_": "Okomito",
   "_A_CAROUSEL_COMPONENT_VERTICAL_MOTION_BLUR_": "Okomito sa zamućenjem",
   "_A_CAROUSEL_COMPONENT_CARD_VERTICAL_": "Okomito (<strong lang=\"en\">card-scale</strong> 0.7)",
   "_A_CAROUSEL_COMPONENT_LABELS_OUTSIDE_": "Oznake ispod slajdova",
