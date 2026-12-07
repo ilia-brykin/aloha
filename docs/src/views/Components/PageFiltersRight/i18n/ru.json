@@ -1,4 +1,16 @@
 {
   "_A_FILTERS_RIGHT_COMPONENT_NAME_": "Фильтры справа",
-  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "С <code>view=\"right\"</code> компонент <strong>AFilters</strong> показывает фильтры в колонке справа от содержимого, а не над ним."
+  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "С <code>view=\"right\"</code> компонент <strong>AFilters</strong> показывает фильтры в колонке справа от содержимого, а не над ним.",
+  "_A_FILTERS_RIGHT_COMPONENT_DIFFERENCES_": "Отличия от <strong lang=\"en\">view=\"top\"</strong>: все фильтры показываются всегда, нет кнопки поиска и кнопки нового фильтра, каждое изменение сразу попадает в <strong lang=\"en\">applied-model</strong>. Пропсы <strong lang=\"en\">filter-main</strong>, <strong lang=\"en\">main-model</strong>, <strong lang=\"en\">unapplied-model</strong>, <strong lang=\"en\">can-save</strong>, <strong lang=\"en\">filters-saved</strong>, <strong lang=\"en\">update-filters-saved</strong>, <strong lang=\"en\">show-add-filter-button-when-empty</strong> работают только с <strong lang=\"en\">view=\"top\"</strong>, см. <a href=\"filters\">AFilters</a>.",
+  "_A_FILTERS_RIGHT_GROUP_BASIC_DESCRIPTION_": "Каждое изменение фильтра применяется сразу: <strong lang=\"en\">applied-model</strong> обновляется без кнопки поиска. Над фильтрами показываются применённые значения, каждое можно там удалить.",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_HEADER_": "Фильтры рядом с содержимым",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_DESCRIPTION_": "С <strong lang=\"en\">view-right-teleport-selector</strong> фильтры переносятся в другой элемент, здесь — в колонку справа от списка. Список фильтруется по <strong lang=\"en\">applied-model</strong>. Элемент должен существовать до рендера AFilters, поэтому AFilters показывается после onMounted.",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_HEADER_": "Список применённых фильтров",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_DESCRIPTION_": "Применённые значения показываются над фильтрами. У фильтра с <strong lang=\"en\">hasNotClose</strong> вместо кнопки удаления — булавка, фильтр с <strong lang=\"en\">hideFilterCenter</strong> в этом списке не показывается.",
+  "_A_FILTERS_RIGHT_EXAMPLE_CITY_": "Город",
+  "_A_FILTERS_RIGHT_EXAMPLE_COUNTRY_": "Страна",
+  "_A_FILTERS_RIGHT_EXAMPLE_NOT_FOUND_": "Города не найдены.",
+  "_A_FILTERS_RIGHT_PROPS_APPLIED_MODEL_DESCRIPTION_": "Модель фильтров. С <strong lang=\"en\">view=\"right\"</strong> каждое изменение фильтра сразу попадает в неё. Используется с v-model:applied-model.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_APPLIED_MODEL_DESCRIPTION_": "Вызывается после каждого изменения фильтра и после удаления значения в списке применённых фильтров.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_UNAPPLIED_MODEL_DESCRIPTION_": "Вызывается, когда в списке применённых фильтров удаляется значение."
 }

@@ -28,33 +28,28 @@ export default {
     const filters = [
       {
         type: "text",
-        id: "search",
-        label: "_A_PAGE_FILTER_SEARCH_",
-        main: true,
-      },
-      {
-        type: "text",
         id: "aloha",
         label: "_A_PAGE_FILTER_TEXT_",
-        alwaysVisible: true,
       },
       {
         type: "date",
         id: "date",
         label: "_A_PAGE_FILTER_DATE_",
-        alwaysVisible: true,
+      },
+      {
+        type: "integer",
+        id: "integer",
+        label: "_A_PAGE_FILTER_INTEGER_",
       },
     ];
 
     const appliedModel = ref({});
-    const unappliedModel = ref({});
 
     return {
       appliedModel,
       codeHtml,
       codeJs,
       filters,
-      unappliedModel,
     };
   },
 };

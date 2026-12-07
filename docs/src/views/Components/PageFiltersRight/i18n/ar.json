@@ -1,4 +1,16 @@
 {
   "_A_FILTERS_RIGHT_COMPONENT_NAME_": "الفلاتر على اليمين",
-  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "مع <code>view=\"right\"</code> يعرض المكوّن <strong>AFilters</strong> الفلاتر في عمود على يمين المحتوى بدلاً من أعلاه."
+  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "مع <code>view=\"right\"</code> يعرض المكوّن <strong>AFilters</strong> الفلاتر في عمود على يمين المحتوى بدلاً من أعلاه.",
+  "_A_FILTERS_RIGHT_COMPONENT_DIFFERENCES_": "الاختلافات عن <strong lang=\"en\">view=\"top\"</strong>: تُعرض كل الفلاتر دائمًا، ولا يوجد زر بحث ولا زر فلتر جديد، وكل تغيير يذهب مباشرة إلى <strong lang=\"en\">applied-model</strong>. الخصائص <strong lang=\"en\">filter-main</strong>, <strong lang=\"en\">main-model</strong>, <strong lang=\"en\">unapplied-model</strong>, <strong lang=\"en\">can-save</strong>, <strong lang=\"en\">filters-saved</strong>, <strong lang=\"en\">update-filters-saved</strong>, <strong lang=\"en\">show-add-filter-button-when-empty</strong> تعمل فقط مع <strong lang=\"en\">view=\"top\"</strong>، انظر <a href=\"filters\">AFilters</a>.",
+  "_A_FILTERS_RIGHT_GROUP_BASIC_DESCRIPTION_": "يُطبَّق كل تغيير في الفلتر فورًا: يُحدَّث <strong lang=\"en\">applied-model</strong> بدون زر بحث. تُعرض القيم المطبقة فوق الفلاتر ويمكن إزالة كل قيمة هناك.",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_HEADER_": "الفلاتر بجانب المحتوى",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_DESCRIPTION_": "مع <strong lang=\"en\">view-right-teleport-selector</strong> تُنقل الفلاتر إلى عنصر آخر، هنا إلى العمود على يمين قائمة. تُرشَّح القائمة حسب <strong lang=\"en\">applied-model</strong>. يجب أن يوجد العنصر قبل عرض AFilters، لذلك يُعرض AFilters بعد onMounted.",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_HEADER_": "قائمة الفلاتر المطبقة",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_DESCRIPTION_": "تُعرض القيم المطبقة فوق الفلاتر. الفلتر مع <strong lang=\"en\">hasNotClose</strong> له دبوس بدل زر الإزالة، والفلتر مع <strong lang=\"en\">hideFilterCenter</strong> لا يُعرض في هذه القائمة.",
+  "_A_FILTERS_RIGHT_EXAMPLE_CITY_": "المدينة",
+  "_A_FILTERS_RIGHT_EXAMPLE_COUNTRY_": "الدولة",
+  "_A_FILTERS_RIGHT_EXAMPLE_NOT_FOUND_": "لم يتم العثور على مدن.",
+  "_A_FILTERS_RIGHT_PROPS_APPLIED_MODEL_DESCRIPTION_": "نموذج الفلاتر. مع <strong lang=\"en\">view=\"right\"</strong> يذهب كل تغيير في الفلتر إليه فورًا. يُستخدم مع v-model:applied-model.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_APPLIED_MODEL_DESCRIPTION_": "يُطلق بعد كل تغيير في الفلتر وبعد إزالة قيمة من قائمة الفلاتر المطبقة.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_UNAPPLIED_MODEL_DESCRIPTION_": "يُطلق عند إزالة قيمة من قائمة الفلاتر المطبقة."
 }

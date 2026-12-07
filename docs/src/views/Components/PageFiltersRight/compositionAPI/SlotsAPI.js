@@ -1,8 +1,8 @@
 export default function SlotsAPI() {
   const dataSlots = [
     {
-      name: "default",
-      description: "_A_ALERT_SLOTS_DEFAULT_DESCRIPTION_",
+      name: "[filter.slotName]",
+      description: "_A_FILTERS_SLOTS_SLOT_NAME_DESCRIPTION_",
     },
   ];
 

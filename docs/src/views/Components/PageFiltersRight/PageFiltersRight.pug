@@ -8,21 +8,42 @@ aloha-page(
       tag="p"
       html="_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_"
     )
+    a-translation(
+      tag="p"
+      html="_A_FILTERS_RIGHT_COMPONENT_DIFFERENCES_"
+    )
 
     page-filters-right-example
 
-    //aloha-table-props(
-    //  :data="dataProps"
-    //)
-    //
-    //aloha-table-props(
-    //  table-label="Slots"
-    //  :data="dataSlots"
-    //  :columns="['name', 'description']"
-    //)
-    //
-    //aloha-table-props(
-    //  table-label="Events"
-    //  :data="dataEvents"
-    //  :columns="['name', 'type', 'description']"
-    //)
+    page-filters-right-content
+
+    page-filters-right-center
+
+    aloha-table-props(
+      :data="dataProps"
+    )
+
+    aloha-table-props(
+      table-label="Filter"
+      :data="dataFilterOptions"
+    )
+
+    aloha-table-props(
+      table-label="Events"
+      :data="dataEvents"
+      :columns="['name', 'type', 'description']"
+    )
+
+    aloha-table-props(
+      table-label="Slots"
+      :data="dataSlots"
+      :columns="['name', 'description']"
+    )
+
+    aloha-table-translate(
+      :data="dataTranslate"
+    )
+
+    aloha-table-css-vars(
+      files="components/AFilters"
+    )

@@ -1,4 +1,16 @@
 {
   "_A_FILTERS_RIGHT_COMPONENT_NAME_": "Filter rechts",
-  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "Mit <code>view=\"right\"</code> zeigt die Komponente <strong>AFilters</strong> die Filter in einer Spalte rechts neben dem Inhalt statt darüber."
+  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "Mit <code>view=\"right\"</code> zeigt die Komponente <strong>AFilters</strong> die Filter in einer Spalte rechts neben dem Inhalt statt darüber.",
+  "_A_FILTERS_RIGHT_COMPONENT_DIFFERENCES_": "Unterschiede zu <strong lang=\"en\">view=\"top\"</strong>: Alle Filter werden immer angezeigt, es gibt keinen Suchen-Button und keinen Button für ein neues Filterkriterium, jede Änderung geht direkt in <strong lang=\"en\">applied-model</strong>. Die Props <strong lang=\"en\">filter-main</strong>, <strong lang=\"en\">main-model</strong>, <strong lang=\"en\">unapplied-model</strong>, <strong lang=\"en\">can-save</strong>, <strong lang=\"en\">filters-saved</strong>, <strong lang=\"en\">update-filters-saved</strong>, <strong lang=\"en\">show-add-filter-button-when-empty</strong> funktionieren nur mit <strong lang=\"en\">view=\"top\"</strong>, siehe <a href=\"filters\">AFilters</a>.",
+  "_A_FILTERS_RIGHT_GROUP_BASIC_DESCRIPTION_": "Jede Änderung eines Filters wird sofort angewendet: <strong lang=\"en\">applied-model</strong> wird ohne Suchen-Button aktualisiert. Über den Filtern stehen die angewendeten Werte, jeder Wert kann dort entfernt werden.",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_HEADER_": "Filter neben dem Inhalt",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_DESCRIPTION_": "Mit <strong lang=\"en\">view-right-teleport-selector</strong> werden die Filter in ein anderes Element verschoben, hier in die Spalte rechts neben einer Liste. Die Liste wird nach <strong lang=\"en\">applied-model</strong> gefiltert. Das Element muss existieren, bevor AFilters gerendert wird, deshalb wird AFilters erst nach onMounted angezeigt.",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_HEADER_": "Liste der angewendeten Filter",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_DESCRIPTION_": "Die angewendeten Werte stehen über den Filtern. Ein Filter mit <strong lang=\"en\">hasNotClose</strong> hat statt des Buttons zum Entfernen einen Pin, ein Filter mit <strong lang=\"en\">hideFilterCenter</strong> wird in dieser Liste nicht angezeigt.",
+  "_A_FILTERS_RIGHT_EXAMPLE_CITY_": "Stadt",
+  "_A_FILTERS_RIGHT_EXAMPLE_COUNTRY_": "Land",
+  "_A_FILTERS_RIGHT_EXAMPLE_NOT_FOUND_": "Keine Städte gefunden.",
+  "_A_FILTERS_RIGHT_PROPS_APPLIED_MODEL_DESCRIPTION_": "Model der Filter. Mit <strong lang=\"en\">view=\"right\"</strong> geht jede Änderung eines Filters sofort hinein. Mit v-model:applied-model verwenden.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_APPLIED_MODEL_DESCRIPTION_": "Wird nach jeder Änderung eines Filters und nach dem Entfernen eines Wertes in der Liste der angewendeten Filter ausgelöst.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_UNAPPLIED_MODEL_DESCRIPTION_": "Wird ausgelöst, wenn ein Wert in der Liste der angewendeten Filter entfernt wird."
 }

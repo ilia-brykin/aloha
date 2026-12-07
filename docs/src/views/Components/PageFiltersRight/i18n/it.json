@@ -1,4 +1,16 @@
 {
   "_A_FILTERS_RIGHT_COMPONENT_NAME_": "Filtri a destra",
-  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "Con <code>view=\"right\"</code> il componente <strong>AFilters</strong> mostra i filtri in una colonna a destra del contenuto invece che sopra."
+  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "Con <code>view=\"right\"</code> il componente <strong>AFilters</strong> mostra i filtri in una colonna a destra del contenuto invece che sopra.",
+  "_A_FILTERS_RIGHT_COMPONENT_DIFFERENCES_": "Differenze rispetto a <strong lang=\"en\">view=\"top\"</strong>: tutti i filtri sono sempre visibili, non c'è il pulsante di ricerca né quello per un nuovo filtro, ogni modifica va direttamente in <strong lang=\"en\">applied-model</strong>. Le props <strong lang=\"en\">filter-main</strong>, <strong lang=\"en\">main-model</strong>, <strong lang=\"en\">unapplied-model</strong>, <strong lang=\"en\">can-save</strong>, <strong lang=\"en\">filters-saved</strong>, <strong lang=\"en\">update-filters-saved</strong>, <strong lang=\"en\">show-add-filter-button-when-empty</strong> funzionano solo con <strong lang=\"en\">view=\"top\"</strong>, vedi <a href=\"filters\">AFilters</a>.",
+  "_A_FILTERS_RIGHT_GROUP_BASIC_DESCRIPTION_": "Ogni modifica di un filtro viene applicata subito: <strong lang=\"en\">applied-model</strong> viene aggiornato senza pulsante di ricerca. Sopra i filtri vengono mostrati i valori applicati, ogni valore può essere rimosso lì.",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_HEADER_": "Filtri accanto al contenuto",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_DESCRIPTION_": "Con <strong lang=\"en\">view-right-teleport-selector</strong> i filtri vengono spostati in un altro elemento, qui nella colonna a destra di un elenco. L'elenco viene filtrato in base a <strong lang=\"en\">applied-model</strong>. L'elemento deve esistere prima del rendering di AFilters, per questo AFilters viene mostrato dopo onMounted.",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_HEADER_": "Elenco dei filtri applicati",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_DESCRIPTION_": "I valori applicati vengono mostrati sopra i filtri. Un filtro con <strong lang=\"en\">hasNotClose</strong> ha una puntina al posto del pulsante per rimuoverlo, un filtro con <strong lang=\"en\">hideFilterCenter</strong> non viene mostrato in questo elenco.",
+  "_A_FILTERS_RIGHT_EXAMPLE_CITY_": "Città",
+  "_A_FILTERS_RIGHT_EXAMPLE_COUNTRY_": "Paese",
+  "_A_FILTERS_RIGHT_EXAMPLE_NOT_FOUND_": "Nessuna città trovata.",
+  "_A_FILTERS_RIGHT_PROPS_APPLIED_MODEL_DESCRIPTION_": "Modello dei filtri. Con <strong lang=\"en\">view=\"right\"</strong> ogni modifica di un filtro vi arriva subito. Da usare con v-model:applied-model.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_APPLIED_MODEL_DESCRIPTION_": "Viene emesso dopo ogni modifica di un filtro e dopo la rimozione di un valore nell'elenco dei filtri applicati.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_UNAPPLIED_MODEL_DESCRIPTION_": "Viene emesso quando un valore viene rimosso nell'elenco dei filtri applicati."
 }

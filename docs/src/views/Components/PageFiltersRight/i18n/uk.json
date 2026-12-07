@@ -1,4 +1,16 @@
 {
   "_A_FILTERS_RIGHT_COMPONENT_NAME_": "Фільтри праворуч",
-  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "З <code>view=\"right\"</code> компонент <strong>AFilters</strong> показує фільтри в колонці праворуч від вмісту, а не над ним."
+  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "З <code>view=\"right\"</code> компонент <strong>AFilters</strong> показує фільтри в колонці праворуч від вмісту, а не над ним.",
+  "_A_FILTERS_RIGHT_COMPONENT_DIFFERENCES_": "Відмінності від <strong lang=\"en\">view=\"top\"</strong>: усі фільтри показуються завжди, немає кнопки пошуку й кнопки нового фільтра, кожна зміна одразу потрапляє до <strong lang=\"en\">applied-model</strong>. Пропси <strong lang=\"en\">filter-main</strong>, <strong lang=\"en\">main-model</strong>, <strong lang=\"en\">unapplied-model</strong>, <strong lang=\"en\">can-save</strong>, <strong lang=\"en\">filters-saved</strong>, <strong lang=\"en\">update-filters-saved</strong>, <strong lang=\"en\">show-add-filter-button-when-empty</strong> працюють лише з <strong lang=\"en\">view=\"top\"</strong>, див. <a href=\"filters\">AFilters</a>.",
+  "_A_FILTERS_RIGHT_GROUP_BASIC_DESCRIPTION_": "Кожна зміна фільтра застосовується одразу: <strong lang=\"en\">applied-model</strong> оновлюється без кнопки пошуку. Над фільтрами показуються застосовані значення, кожне можна там видалити.",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_HEADER_": "Фільтри поруч із вмістом",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_DESCRIPTION_": "З <strong lang=\"en\">view-right-teleport-selector</strong> фільтри переносяться в інший елемент, тут — у колонку праворуч від списку. Список фільтрується за <strong lang=\"en\">applied-model</strong>. Елемент має існувати до рендеру AFilters, тому AFilters показується після onMounted.",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_HEADER_": "Список застосованих фільтрів",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_DESCRIPTION_": "Застосовані значення показуються над фільтрами. У фільтра з <strong lang=\"en\">hasNotClose</strong> замість кнопки видалення — шпилька, фільтр з <strong lang=\"en\">hideFilterCenter</strong> у цьому списку не показується.",
+  "_A_FILTERS_RIGHT_EXAMPLE_CITY_": "Місто",
+  "_A_FILTERS_RIGHT_EXAMPLE_COUNTRY_": "Країна",
+  "_A_FILTERS_RIGHT_EXAMPLE_NOT_FOUND_": "Міст не знайдено.",
+  "_A_FILTERS_RIGHT_PROPS_APPLIED_MODEL_DESCRIPTION_": "Модель фільтрів. З <strong lang=\"en\">view=\"right\"</strong> кожна зміна фільтра одразу потрапляє до неї. Використовується з v-model:applied-model.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_APPLIED_MODEL_DESCRIPTION_": "Викликається після кожної зміни фільтра та після видалення значення у списку застосованих фільтрів.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_UNAPPLIED_MODEL_DESCRIPTION_": "Викликається, коли у списку застосованих фільтрів видаляється значення."
 }

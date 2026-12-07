@@ -1,4 +1,16 @@
 {
   "_A_FILTERS_RIGHT_COMPONENT_NAME_": "Filters rechts",
-  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "Met <code>view=\"right\"</code> toont de component <strong>AFilters</strong> de filters in een kolom rechts van de inhoud in plaats van erboven."
+  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "Met <code>view=\"right\"</code> toont de component <strong>AFilters</strong> de filters in een kolom rechts van de inhoud in plaats van erboven.",
+  "_A_FILTERS_RIGHT_COMPONENT_DIFFERENCES_": "Verschillen met <strong lang=\"en\">view=\"top\"</strong>: alle filters worden altijd getoond, er is geen zoekknop en geen knop voor een nieuw filter, elke wijziging gaat direct naar <strong lang=\"en\">applied-model</strong>. De props <strong lang=\"en\">filter-main</strong>, <strong lang=\"en\">main-model</strong>, <strong lang=\"en\">unapplied-model</strong>, <strong lang=\"en\">can-save</strong>, <strong lang=\"en\">filters-saved</strong>, <strong lang=\"en\">update-filters-saved</strong>, <strong lang=\"en\">show-add-filter-button-when-empty</strong> werken alleen met <strong lang=\"en\">view=\"top\"</strong>, zie <a href=\"filters\">AFilters</a>.",
+  "_A_FILTERS_RIGHT_GROUP_BASIC_DESCRIPTION_": "Elke wijziging van een filter wordt direct toegepast: <strong lang=\"en\">applied-model</strong> wordt bijgewerkt zonder zoekknop. Boven de filters staan de toegepaste waarden, elke waarde kan daar worden verwijderd.",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_HEADER_": "Filters naast de inhoud",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_DESCRIPTION_": "Met <strong lang=\"en\">view-right-teleport-selector</strong> worden de filters naar een ander element verplaatst, hier naar de kolom rechts van een lijst. De lijst wordt gefilterd op <strong lang=\"en\">applied-model</strong>. Het element moet bestaan voordat AFilters wordt gerenderd, daarom wordt AFilters pas na onMounted getoond.",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_HEADER_": "Lijst met toegepaste filters",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_DESCRIPTION_": "De toegepaste waarden staan boven de filters. Een filter met <strong lang=\"en\">hasNotClose</strong> heeft een punaise in plaats van de verwijderknop, een filter met <strong lang=\"en\">hideFilterCenter</strong> wordt niet in deze lijst getoond.",
+  "_A_FILTERS_RIGHT_EXAMPLE_CITY_": "Stad",
+  "_A_FILTERS_RIGHT_EXAMPLE_COUNTRY_": "Land",
+  "_A_FILTERS_RIGHT_EXAMPLE_NOT_FOUND_": "Geen steden gevonden.",
+  "_A_FILTERS_RIGHT_PROPS_APPLIED_MODEL_DESCRIPTION_": "Model van de filters. Met <strong lang=\"en\">view=\"right\"</strong> gaat elke wijziging van een filter er direct in. Gebruik het met v-model:applied-model.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_APPLIED_MODEL_DESCRIPTION_": "Wordt verzonden na elke wijziging van een filter en nadat een waarde in de lijst met toegepaste filters is verwijderd.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_UNAPPLIED_MODEL_DESCRIPTION_": "Wordt verzonden wanneer een waarde in de lijst met toegepaste filters wordt verwijderd."
 }

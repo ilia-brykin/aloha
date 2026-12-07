@@ -1,0 +1,30 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_FILTERS_RIGHT_GROUP_CONTENT_HEADER_"
+  description="_A_FILTERS_RIGHT_GROUP_CONTENT_DESCRIPTION_"
+  :props="['view', 'view-right-teleport-selector']"
+)
+  a-filters(
+    v-if="isMounted"
+    v-model:applied-model="appliedModel"
+    :filters="filters"
+    view="right"
+    view-right-teleport-selector="#filters_right_content_aside"
+  )
+  .a_columns.a_columns_count_12
+    .a_column.a_column_8.a_column_12_mobile
+      ul.a_mb_0(
+        v-if="citiesFiltered.length"
+      )
+        li(
+          v-for="city in citiesFiltered"
+          :key="city.name"
+        ) {{ city.name }} ({{ city.country }})
+      a-translation(
+        v-else
+        tag="p"
+        text="_A_FILTERS_RIGHT_EXAMPLE_NOT_FOUND_"
+      )
+    .a_column.a_column_4.a_column_12_mobile
+      aside#filters_right_content_aside

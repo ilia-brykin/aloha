@@ -1,10 +1,10 @@
 export default function HtmlAPI() {
   const codeHtml = `<a-filters
-  :filters="filters"
   v-model:applied-model="appliedModel"
-  v-model:unapplied-model="unappliedModel"
->
-</a-filters>`;
+  :filters="filters"
+  view="right"
+></a-filters>
+<pre class="a_mt_3">appliedModel: {{ appliedModel }}</pre>`;
 
   return {
     codeHtml,

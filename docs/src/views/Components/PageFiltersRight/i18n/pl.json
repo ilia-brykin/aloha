@@ -1,4 +1,16 @@
 {
   "_A_FILTERS_RIGHT_COMPONENT_NAME_": "Filtry po prawej",
-  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "Z <code>view=\"right\"</code> komponent <strong>AFilters</strong> pokazuje filtry w kolumnie po prawej stronie treści zamiast nad nią."
+  "_A_FILTERS_RIGHT_COMPONENT_DESCRIPTION_": "Z <code>view=\"right\"</code> komponent <strong>AFilters</strong> pokazuje filtry w kolumnie po prawej stronie treści zamiast nad nią.",
+  "_A_FILTERS_RIGHT_COMPONENT_DIFFERENCES_": "Różnice względem <strong lang=\"en\">view=\"top\"</strong>: wszystkie filtry są zawsze widoczne, nie ma przycisku wyszukiwania ani przycisku nowego filtra, każda zmiana trafia od razu do <strong lang=\"en\">applied-model</strong>. Propsy <strong lang=\"en\">filter-main</strong>, <strong lang=\"en\">main-model</strong>, <strong lang=\"en\">unapplied-model</strong>, <strong lang=\"en\">can-save</strong>, <strong lang=\"en\">filters-saved</strong>, <strong lang=\"en\">update-filters-saved</strong>, <strong lang=\"en\">show-add-filter-button-when-empty</strong> działają tylko z <strong lang=\"en\">view=\"top\"</strong>, zob. <a href=\"filters\">AFilters</a>.",
+  "_A_FILTERS_RIGHT_GROUP_BASIC_DESCRIPTION_": "Każda zmiana filtra jest stosowana od razu: <strong lang=\"en\">applied-model</strong> jest aktualizowany bez przycisku wyszukiwania. Nad filtrami wyświetlane są zastosowane wartości, każdą można tam usunąć.",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_HEADER_": "Filtry obok treści",
+  "_A_FILTERS_RIGHT_GROUP_CONTENT_DESCRIPTION_": "Z <strong lang=\"en\">view-right-teleport-selector</strong> filtry są przenoszone do innego elementu, tutaj do kolumny po prawej stronie listy. Lista jest filtrowana według <strong lang=\"en\">applied-model</strong>. Element musi istnieć przed renderowaniem AFilters, dlatego AFilters jest wyświetlany po onMounted.",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_HEADER_": "Lista zastosowanych filtrów",
+  "_A_FILTERS_RIGHT_GROUP_CENTER_DESCRIPTION_": "Zastosowane wartości są wyświetlane nad filtrami. Filtr z <strong lang=\"en\">hasNotClose</strong> ma pinezkę zamiast przycisku usuwania, filtr z <strong lang=\"en\">hideFilterCenter</strong> nie jest wyświetlany na tej liście.",
+  "_A_FILTERS_RIGHT_EXAMPLE_CITY_": "Miasto",
+  "_A_FILTERS_RIGHT_EXAMPLE_COUNTRY_": "Kraj",
+  "_A_FILTERS_RIGHT_EXAMPLE_NOT_FOUND_": "Nie znaleziono miast.",
+  "_A_FILTERS_RIGHT_PROPS_APPLIED_MODEL_DESCRIPTION_": "Model filtrów. Z <strong lang=\"en\">view=\"right\"</strong> każda zmiana filtra trafia do niego od razu. Używaj z v-model:applied-model.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_APPLIED_MODEL_DESCRIPTION_": "Emitowane po każdej zmianie filtra i po usunięciu wartości na liście zastosowanych filtrów.",
+  "_A_FILTERS_RIGHT_EVENTS_UPDATE_UNAPPLIED_MODEL_DESCRIPTION_": "Emitowane, gdy na liście zastosowanych filtrów usuwana jest wartość."
 }

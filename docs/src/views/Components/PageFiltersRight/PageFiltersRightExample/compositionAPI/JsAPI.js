@@ -3,12 +3,12 @@ export default function JsAPI() {
   ref,
 } from "vue";
 
-import { 
+import {
   AFilters,
 } from "aloha-vue";
-    
+
 export default {
-  name: "PageFiltersExample",
+  name: "PageFiltersRightExample",
   components: {
     AFilters,
   },
@@ -16,31 +16,26 @@ export default {
     const filters = [
       {
         type: "text",
-        id: "search",
-        label: "_A_PAGE_FILTER_SEARCH_",
-        main: true,
-      },
-      {
-        type: "text",
         id: "aloha",
         label: "_A_PAGE_FILTER_TEXT_",
-        alwaysVisible: true,
       },
       {
         type: "date",
         id: "date",
         label: "_A_PAGE_FILTER_DATE_",
-        alwaysVisible: true,
+      },
+      {
+        type: "integer",
+        id: "integer",
+        label: "_A_PAGE_FILTER_INTEGER_",
       },
     ];
 
     const appliedModel = ref({});
-    const unappliedModel = ref({});
-    
+
     return {
       appliedModel,
       filters,
-      unappliedModel,
     };
   },
 };`;
