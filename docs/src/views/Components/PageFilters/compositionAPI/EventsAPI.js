@@ -1,8 +1,23 @@
 export default function EventsAPI() {
   const dataEvents = [
     {
-      name: "close",
-      description: "_A_ALERT_EVENTS_CLOSE_DESCRIPTION_",
+      name: "update:applied-model",
+      description: "_A_FILTERS_EVENTS_UPDATE_APPLIED_MODEL_DESCRIPTION_",
+      type: "Function",
+    },
+    {
+      name: "update:unapplied-model",
+      description: "_A_FILTERS_EVENTS_UPDATE_UNAPPLIED_MODEL_DESCRIPTION_",
+      type: "Function",
+    },
+    {
+      name: "start-search",
+      description: "_A_FILTERS_EVENTS_START_SEARCH_DESCRIPTION_",
+      type: "Function",
+    },
+    {
+      name: "update:main-model",
+      description: "_A_FILTERS_EVENTS_UPDATE_MAIN_MODEL_DESCRIPTION_",
       type: "Function",
     },
   ];

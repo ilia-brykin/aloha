@@ -11,7 +11,7 @@ import HtmlAPI from "./compositionAPI/HtmlAPI";
 import JsAPI from "./compositionAPI/JsAPI";
 
 export default {
-  name: "PageFiltersModelId",
+  name: "PageFiltersCheckbox",
   components: {
     AFilters,
     AlohaExample,

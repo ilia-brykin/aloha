@@ -8,7 +8,7 @@ import {
 } from "aloha-vue";
     
 export default {
-  name: "PageFiltersDefaultHide",
+  name: "PageFiltersCheckbox",
   components: {
     AFilters,
   },

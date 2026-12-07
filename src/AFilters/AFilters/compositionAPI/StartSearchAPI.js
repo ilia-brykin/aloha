@@ -10,6 +10,7 @@ export default function StartSearchAPI(props, { emit }, {
 
   const startSearch = () => {
     emit("update:appliedModel", unappliedModel.value);
+    emit("startSearch", { model: unappliedModel.value });
 
     setTimeout(() => {
       onUpdateModelFilters({ fullModel: appliedModel.value });
