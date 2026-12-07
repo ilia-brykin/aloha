@@ -1,0 +1,33 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_SCROLL_MENU_GROUP_DIVIDER_"
+  description="_A_SCROLL_MENU_GROUP_DIVIDER_DESCRIPTION_"
+  :props="['selector-divider', 'items']"
+)
+  .a_d_flex.a_gap_3
+    div(
+      id="scroll_menu_divider"
+      style="height: 14rem; overflow: auto; flex: 1 1 auto; position: relative;"
+    )
+      h4(id="scroll_menu_divider_1") Section 1
+      p(v-for="n in 4" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      h4(id="scroll_menu_divider_2") Section 2
+      p(v-for="n in 4" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      hr
+      h4(id="scroll_menu_divider_3") Props
+      p(v-for="n in 4" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      h4(id="scroll_menu_divider_4") Events
+      p(v-for="n in 4" :key="n") Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    a-scroll-menu(
+      container="#scroll_menu_divider"
+      scroll-container="#scroll_menu_divider"
+      selector="h4"
+      selector-divider="hr"
+    )
+    a-scroll-menu(
+      :items="items"
+      container="#scroll_menu_divider"
+      scroll-container="#scroll_menu_divider"
+      title="items"
+    )

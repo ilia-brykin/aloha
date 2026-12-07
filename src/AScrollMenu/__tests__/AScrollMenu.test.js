@@ -95,6 +95,36 @@ describe("AScrollMenu", () => {
     expect(wrapper.findAll(".a_scroll_menu__link").map(link => link.text())).toEqual(["A", "B"]);
   });
 
+  it("renders the dividers of the manual items and drops them at the edges and twice in a row", async() => {
+    await create({
+      items: [
+        { divider: true },
+        { id: "a", label: "A" },
+        { divider: true },
+        { divider: true },
+        { id: "b", label: "B" },
+        { divider: true },
+      ],
+    });
+    const items = wrapper.findAll(".a_scroll_menu__list > li");
+    expect(items.map(item => item.classes("a_scroll_menu__divider"))).toEqual([false, true, false]);
+    expect(items[1].attributes("role")).toBe("separator");
+    expect(items[1].find("a").exists()).toBe(false);
+  });
+
+  it("collects the dividers with selectorDivider and does not count them for minItems", async() => {
+    document.getElementById("last").insertAdjacentHTML("beforebegin", "<hr class=\"menu_divider\">");
+    document.getElementById("first").insertAdjacentHTML("beforebegin", "<hr class=\"menu_divider\">");
+    await create({ selectorDivider: ".menu_divider" });
+    const items = wrapper.findAll(".a_scroll_menu__list > li");
+    expect(items.map(item => item.classes("a_scroll_menu__divider"))).toEqual([false, false, false, true, false]);
+    expect(wrapper.emitted("itemsChange")[0][0][3]).toEqual({ id: "a_scroll_menu_divider_2", divider: true });
+
+    wrapper.unmount();
+    await create({ selectorDivider: ".menu_divider", selector: "h2#last", minItems: 2 });
+    expect(wrapper.find("nav").exists()).toBe(false);
+  });
+
   it("rebuilds the items after a change of the DOM and after a change of the text", async() => {
     await create();
     document.getElementById("last").textContent = "Final section";

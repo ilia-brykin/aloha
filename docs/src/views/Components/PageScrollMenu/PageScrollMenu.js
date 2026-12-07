@@ -2,6 +2,7 @@ import AlohaPage from "../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../global/components/AlohaTableProps/AlohaTableProps.vue";
 import AlohaTableTranslate from "../../../global/components/AlohaTableTranslate/AlohaTableTranslate.vue";
 import PageScrollMenuBasic from "./PageScrollMenuBasic/PageScrollMenuBasic.vue";
+import PageScrollMenuDivider from "./PageScrollMenuDivider/PageScrollMenuDivider.vue";
 import PageScrollMenuItems from "./PageScrollMenuItems/PageScrollMenuItems.vue";
 import PageScrollMenuModelValue from "./PageScrollMenuModelValue/PageScrollMenuModelValue.vue";
 import PageScrollMenuSlotItem from "./PageScrollMenuSlotItem/PageScrollMenuSlotItem.vue";
@@ -24,6 +25,7 @@ export default {
     AlohaTableTranslate,
     ATranslation,
     PageScrollMenuBasic,
+    PageScrollMenuDivider,
     PageScrollMenuItems,
     PageScrollMenuModelValue,
     PageScrollMenuSlotItem,

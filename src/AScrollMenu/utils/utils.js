@@ -53,6 +53,24 @@ export function getLabel(element) {
   return `${ CLONE.textContent }`.replace(/\s+/g, " ").trim();
 }
 
+/**
+ * Removes the dividers at the start, at the end and the dividers that follow each other,
+ * e.g. when the headings between them are hidden.
+ */
+export function cleanDividers(items) {
+  const RESULT = [];
+  items.forEach(item => {
+    if (item.divider && (!RESULT.length || RESULT[RESULT.length - 1].divider)) {
+      return;
+    }
+    RESULT.push(item);
+  });
+  if (RESULT.length && RESULT[RESULT.length - 1].divider) {
+    RESULT.pop();
+  }
+  return RESULT;
+}
+
 export function getLevel(element) {
   const MATCH = /^h([1-6])$/i.exec(element.tagName);
   return MATCH ? Number(MATCH[1]) : 2;

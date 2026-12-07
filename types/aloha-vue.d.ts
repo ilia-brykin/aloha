@@ -3643,6 +3643,7 @@ export interface AScrollMenuProps {
   scrollContainer?: string | Record<string, any>;
   /** @default "h2, h3" */
   selector?: string;
+  selectorDivider?: string;
   /** @default "_A_SCROLL_MENU_TITLE_" */
   title?: string;
 }

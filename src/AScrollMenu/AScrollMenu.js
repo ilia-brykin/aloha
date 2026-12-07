@@ -88,6 +88,12 @@ export default {
       required: false,
       default: () => getPropDefault({ componentName: "AScrollMenu", propName: "selector", defaultValue: "h2, h3" }),
     },
+    // Elements in the container that become a divider in the menu, e.g. "hr" or "[data-scroll-menu-divider]"
+    selectorDivider: {
+      type: String,
+      required: false,
+      default: () => getPropDefault({ componentName: "AScrollMenu", propName: "selectorDivider" }),
+    },
     title: {
       type: String,
       required: false,
@@ -102,6 +108,7 @@ export default {
   setup(props, context) {
     const {
       getElementByItemId,
+      itemsLinks,
       itemsLocal,
       refresh,
     } = ItemsAPI(props, context);
@@ -111,7 +118,7 @@ export default {
       lock,
     } = ActiveAPI(props, context, {
       getElementByItemId,
-      itemsLocal,
+      itemsLocal: itemsLinks,
     });
 
     const {
@@ -140,7 +147,7 @@ export default {
         // The hash stays as it is.
       }
       isHashHandled = true;
-      if (find(itemsLocal.value, { id })) {
+      if (find(itemsLinks.value, { id })) {
         nextTick(() => scrollTo(id, { isInstant: true }));
       }
     };
@@ -155,12 +162,13 @@ export default {
 
     return {
       activeId,
+      itemsLinks,
       itemsLocal,
       onClick,
     };
   },
   render() {
-    if (this.itemsLocal.length < this.minItems) {
+    if (this.itemsLinks.length < this.minItems) {
       return null;
     }
     return h("nav", {
@@ -191,6 +199,13 @@ export default {
       });
     },
     renderItem(item) {
+      if (item.divider) {
+        return h("li", {
+          key: item.id,
+          class: "a_scroll_menu__divider",
+          role: "separator",
+        });
+      }
       const IS_ACTIVE = item.id === this.activeId;
       return h("li", {
         key: item.id,

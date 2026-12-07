@@ -8,6 +8,7 @@ import {
 } from "vue";
 
 import {
+  cleanDividers,
   getElementById,
   getLabel,
   getLevel,
@@ -30,19 +31,35 @@ export default function ItemsAPI(props, { emit }) {
   const debounceTime = toRef(props, "debounce");
   const items = toRef(props, "items");
   const selector = toRef(props, "selector");
+  const selectorDivider = toRef(props, "selectorDivider");
 
   const itemsCollected = ref([]);
   let observer;
 
   const itemsLocal = computed(() => {
     if (isArray(items.value)) {
-      return items.value.map(item => ({
-        id: item.id,
-        label: item.label,
-        level: item.level || 2,
+      let dividerIndex = 0;
+      return cleanDividers(items.value.map(item => {
+        if (item.divider) {
+          dividerIndex += 1;
+          return {
+            id: item.id || `a_scroll_menu_divider_${ dividerIndex }`,
+            divider: true,
+          };
+        }
+        return {
+          id: item.id,
+          label: item.label,
+          level: item.level || 2,
+        };
       }));
     }
     return itemsCollected.value;
+  });
+
+  // The items without the dividers: the links.
+  const itemsLinks = computed(() => {
+    return itemsLocal.value.filter(item => !item.divider);
   });
 
   const getContainerElement = () => {
@@ -67,7 +84,19 @@ export default function ItemsAPI(props, { emit }) {
     }
     const RESULT = [];
     const USED_IDS = new Set();
-    forEach(CONTAINER.querySelectorAll(selector.value), element => {
+    const SELECTOR = selectorDivider.value ? `${ selector.value }, ${ selectorDivider.value }` : selector.value;
+    let dividerIndex = 0;
+    forEach(CONTAINER.querySelectorAll(SELECTOR), element => {
+      if (selectorDivider.value && element.matches(selectorDivider.value)) {
+        if (!isElementHidden(element, CONTAINER)) {
+          dividerIndex += 1;
+          RESULT.push({
+            id: `a_scroll_menu_divider_${ dividerIndex }`,
+            divider: true,
+          });
+        }
+        return;
+      }
       const LABEL = getLabel(element);
       if (!LABEL || isElementHidden(element, CONTAINER)) {
         return;
@@ -82,10 +111,11 @@ export default function ItemsAPI(props, { emit }) {
         level: getLevel(element),
       });
     });
+    const ITEMS = cleanDividers(RESULT);
     const OLD = JSON.stringify(itemsCollected.value);
-    if (OLD !== JSON.stringify(RESULT)) {
-      itemsCollected.value = RESULT;
-      emit("itemsChange", RESULT);
+    if (OLD !== JSON.stringify(ITEMS)) {
+      itemsCollected.value = ITEMS;
+      emit("itemsChange", ITEMS);
     }
   };
 
@@ -124,7 +154,7 @@ export default function ItemsAPI(props, { emit }) {
     stopObserve();
   });
 
-  watch([container, selector], () => {
+  watch([container, selector, selectorDivider], () => {
     collect();
     startObserve();
   });
@@ -132,6 +162,7 @@ export default function ItemsAPI(props, { emit }) {
   return {
     getContainerElement,
     getElementByItemId: id => getElementById(id, getContainerElement()),
+    itemsLinks,
     itemsLocal,
     refresh,
   };

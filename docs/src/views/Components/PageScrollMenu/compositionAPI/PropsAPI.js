@@ -85,6 +85,14 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "selector-divider",
+      description: "_A_SCROLL_MENU_PROPS_SELECTOR_DIVIDER_DESCRIPTION_",
+      type: "String",
+      default: undefined,
+      required: false,
+      since: "3.0.0",
+    },
+    {
       name: "title",
       description: "_A_SCROLL_MENU_PROPS_TITLE_DESCRIPTION_",
       type: "String",
