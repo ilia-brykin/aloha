@@ -1,0 +1,1 @@
+import{l as e}from"./chunk.ATranslation.C7PPB2JP.js";import{N as t}from"./chunk.vendor-lodash.BlwxXd8z.js";function n(n,{trueValue:r=`_YES_`,falseValue:i=`_NO_`,useNil:a=!0}={}){return a&&t(n)?``:e(n?{placeholder:r}:{placeholder:i})}export{n as t};

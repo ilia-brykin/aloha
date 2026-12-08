@@ -1,0 +1,1 @@
+import{N as e,ft as t}from"./chunk.vendor-lodash.BlwxXd8z.js";function n(n){return e(n)?``:t(n).replace(/(^|[\s-])(\p{L})/gu,(e,t,n)=>`${t}${n.toLocaleUpperCase()}`)}export{n as t};

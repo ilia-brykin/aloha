@@ -1151,10 +1151,11 @@ export default {
 | dropdown-tag | String | ul |  | Specifies the HTML tag to be used for dropdown menu elements. The default value is ul. |
 | elements-for-arrows | String | a[href]:not([tabindex='-1']), button:not([disabled]):not([tabindex='-1']), area[href]:not([tabindex='-1']), input:not([disabled]):not([tabindex='-1']), select:not([disabled]):not([tabindex='-1']), textarea:not([disabled]):not([tabindex='-1']), iframe:not([tabindex='-1']), [tabindex]:not([tabindex='-1']), [contentEditable=true]:not([tabindex='-1']) |  | Elements that are moved between with the arrows, only for own content (slot dropdown, type template). In a menu built from actions the menu items are used. |
 | extra | Object |  |  | Additional values used for insertion into translations. |
+| floating-flip | Object | () => ({}) |  | Options of **flip()** of **floating-ui**: the popup goes to the other side when there is not enough space. **{ use: false }** switches it off. |
+| floating-offset | Number / Object | 0 |  | Distance in px between the popup and its element (**offset()** of **floating-ui**): a number or an object **{ mainAxis, crossAxis, alignmentAxis }**, e.g. **{ crossAxis: 20 }** moves the popup along the element. |
+| floating-shift | Object | () => ({ use: true, crossAxis: true, padding: 20 }) |  | Options of **shift()** of **floating-ui**: the popup moves into the view. **limiter: true** uses **limitShift()**, **{ use: false }** switches it off. |
 | key-group | String / Number / Array |  |  | A field name or an array of field names used to group actions. Arrays create nested groups. |
 | key-group-label-callback | Function |  |  | Callback for customizing the displayed label of a group. |
-| floating-flip | Object | () => ({}) |  | Configuration for the flip function. It optimizes the visibility of the dropdown menu by changing its position along the x-axis to keep it in view when the preferred position is out of bounds. |
-| floating-shift | Object | () => ({ use: true, crossAxis: true, padding: 20 }) |  | Configuration for the shift function. It optimizes the visibility of the dropdown menu by changing its position along the y-axis to keep it in view when the preferred position is out of bounds. |
 | has-caret | Boolean | true |  | Determines whether there is an icon next to the dropdown button. The default value is true. |
 | id | String | () => uniqueId("a_dropdown_btn_") |  | Specifies a unique ID for the HTML element corresponding to the dropdown menu. |
 | in-body | Boolean | false |  | Determines whether the content of the dropdown menu is generated in the body or immediately after the dropdown button. |

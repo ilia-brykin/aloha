@@ -1,1 +1,0 @@
-import{M as e,dt as t}from"./chunk.vendor-lodash.6GKqynKW.js";function n(n){return e(n)?``:t(n).replace(/(^|[\s-])(\p{L})/gu,(e,t,n)=>`${t}${n.toLocaleUpperCase()}`)}export{n as t};

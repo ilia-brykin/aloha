@@ -1,0 +1,1 @@
+import{N as e,ft as t}from"./chunk.vendor-lodash.BlwxXd8z.js";var n={"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`,"'":`&#39;`};function r(r){return e(r)?``:t(r).replace(/[&<>"']/g,e=>n[e]).replace(/\r\n|\r|\n/g,`<br>`)}export{r as t};

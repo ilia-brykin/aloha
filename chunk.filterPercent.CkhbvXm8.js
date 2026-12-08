@@ -1,0 +1,1 @@
+import{t as e}from"./chunk.filterFloat.CDPNpfzP.js";import{N as t,ft as n,gt as r}from"./chunk.vendor-lodash.BlwxXd8z.js";function i(i,{digits:a=2,digitGrouping:o=!0,isFraction:s=!1}={}){if(t(i)||i===``)return``;let c=i;if(s){let e=r(n(i).replace(`,`,`.`));if(!Number.isFinite(e))return i;c=e*100}return e(c,{suffix:`%`,digits:a,digitGrouping:o})}export{i as t};

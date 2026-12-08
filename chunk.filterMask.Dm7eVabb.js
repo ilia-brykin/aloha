@@ -1,1 +1,0 @@
-import{D as e,M as t,dt as n}from"./chunk.vendor-lodash.6GKqynKW.js";function r(r,{chars:i=4,mask:a=`*`}={}){if(t(r))return``;let o=n(r);if(o.length<=i)return o;let s=e([i,0]);return`${a.repeat(o.length-s)}${s===0?``:o.slice(-s)}`}export{r as t};

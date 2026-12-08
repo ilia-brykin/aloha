@@ -1,0 +1,1 @@
+import{N as e,U as t}from"./chunk.vendor-lodash.BlwxXd8z.js";function n(n,{linkText:r=``,protocol:i=`https://`,target:a=``,linkClass:o=``}={}){if(e(n)||!t(n))return``;let s=i;(n.startsWith(`https://`)||n.startsWith(`http://`))&&(s=``);let c=a?` target="${a}"`:``,l=o?` class="${o}"`:``;return`<a href="${s}${n}"${c}${l}>${r||n}</a>`}export{n as t};

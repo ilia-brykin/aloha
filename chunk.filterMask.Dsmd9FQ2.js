@@ -1,0 +1,1 @@
+import{N as e,O as t,ft as n}from"./chunk.vendor-lodash.BlwxXd8z.js";function r(r,{chars:i=4,mask:a=`*`}={}){if(e(r))return``;let o=n(r);if(o.length<=i)return o;let s=t([i,0]);return`${a.repeat(o.length-s)}${s===0?``:o.slice(-s)}`}export{r as t};
