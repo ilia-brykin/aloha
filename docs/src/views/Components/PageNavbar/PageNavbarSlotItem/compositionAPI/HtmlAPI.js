@@ -6,7 +6,7 @@ export default function HtmlAPI() {
     <span>{{ item.label }}</span>
     <span
       v-if="item.count"
-      class="a_badge a_badge_danger a_ms_2"
+      class="a_badge a_badge_danger a_ml_2"
     >{{ item.count }}</span>
   </template>
 </a-navbar>`;
