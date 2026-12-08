@@ -1,63 +1,30 @@
 import {
-  nextTick,
-} from "vue";
-import {
   afterEach,
   beforeAll,
   describe,
   expect,
   it,
 } from "vitest";
+
 import {
-  flushPromises,
-  mount,
-} from "@vue/test-utils";
-
-import ATable from "../ATable";
-
-const COLUMNS = [
-  { id: "a", label: "Alpha", keyLabel: "a" },
-  { id: "b", label: "Beta", keyLabel: "b" },
-];
-const getData = (ids = [1, 2, 3]) => ids.map(id => ({ id, a: `a${ id }`, b: `b${ id }` }));
+  COLUMNS,
+  getData,
+  keydown,
+  mountTable as mountTableHelper,
+  stubResizeObserver,
+  wait,
+} from "./mountTable";
 
 let wrapper;
 
-const wait = async(ms = 10) => {
-  await new Promise(resolve => setTimeout(resolve, ms));
-  await flushPromises();
-  await nextTick();
-};
-
-const mountTable = async({ props = {}, slots = {} } = {}) => {
-  wrapper = mount(ATable, {
-    attachTo: document.body,
-    props: {
-      id: "t",
-      label: "Table",
-      columns: COLUMNS,
-      data: getData(),
-      ...props,
-    },
-    slots: {
-      preview: ({ row }) => `PREVIEW ${ row.a }`,
-      ...slots,
-    },
-  });
-  await wait();
+const mountTable = async options => {
+  wrapper = await mountTableHelper(options);
   return wrapper;
 };
 
 const getRows = () => wrapper.findAll(".a_table__body__row");
-const keydown = (element, keyCode) => element.dispatchEvent(new KeyboardEvent("keydown", { keyCode, bubbles: true }));
 
-beforeAll(() => {
-  globalThis.ResizeObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-});
+beforeAll(stubResizeObserver);
 
 afterEach(() => {
   wrapper?.unmount();
