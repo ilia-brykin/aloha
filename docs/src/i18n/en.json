@@ -4,7 +4,7 @@
   "_A_SKELETON_EXAMPLE_HEADER_": "Skeleton while loading",
   "_A_SKELETON_EXAMPLE_DESCRIPTION_": "Click the button: for 5 seconds the component shows a skeleton (<code>skeleton</code>) instead of the spinner.",
   "_A_SKELETON_EXAMPLE_CLOAK_HEADER_": "Skeleton without loading",
-  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "The cloak shows a skeleton all the time: <code>true</code> is one row, an object sets the props of ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
+  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "<strong lang=\"en\">ACloak</strong> shows a skeleton all the time: <code>true</code> is one row, an object sets the props of ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
   "_A_SKELETON_EXAMPLE_BTN_LOAD_": "Load for 5 seconds",
   "_A_BASIC_USAGE_": "Basic usage",
   "_A_GLOBAL_ADD_": "Add",

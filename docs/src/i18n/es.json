@@ -4,7 +4,7 @@
   "_A_SKELETON_EXAMPLE_HEADER_": "Esqueleto durante la carga",
   "_A_SKELETON_EXAMPLE_DESCRIPTION_": "Haga clic en el botón: durante 5 segundos el componente muestra un esqueleto (<code>skeleton</code>) en lugar del spinner.",
   "_A_SKELETON_EXAMPLE_CLOAK_HEADER_": "Esqueleto sin carga",
-  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "El cloak muestra un esqueleto todo el tiempo: <code>true</code> es una fila, un objeto define las props de ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
+  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "<strong lang=\"en\">ACloak</strong> muestra un esqueleto todo el tiempo: <code>true</code> es una fila, un objeto define las props de ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
   "_A_SKELETON_EXAMPLE_BTN_LOAD_": "Cargar durante 5 segundos",
   "_A_BASIC_USAGE_": "Uso básico",
   "_A_GLOBAL_ADD_": "Añadir",

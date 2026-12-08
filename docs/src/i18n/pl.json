@@ -4,7 +4,7 @@
   "_A_SKELETON_EXAMPLE_HEADER_": "Szkielet podczas ładowania",
   "_A_SKELETON_EXAMPLE_DESCRIPTION_": "Kliknij przycisk: przez 5 sekund komponent pokazuje szkielet (<code>skeleton</code>) zamiast spinnera.",
   "_A_SKELETON_EXAMPLE_CLOAK_HEADER_": "Szkielet bez ładowania",
-  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "Cloak cały czas pokazuje szkielet: <code>true</code> to jeden wiersz, obiekt ustawia propsy ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
+  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "<strong lang=\"en\">ACloak</strong> cały czas pokazuje szkielet: <code>true</code> to jeden wiersz, obiekt ustawia propsy ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
   "_A_SKELETON_EXAMPLE_BTN_LOAD_": "Ładuj przez 5 sekund",
   "_A_BASIC_USAGE_": "Podstawowe użycie",
   "_A_GLOBAL_ADD_": "Dodaj",

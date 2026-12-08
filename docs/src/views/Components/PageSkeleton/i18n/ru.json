@@ -1,7 +1,7 @@
 {
   "_A_SKELETON_COMPONENT_NAME_": "Скелетон",
   "_A_SKELETON_COMPONENT_DESCRIPTION_": "Компонент <strong lang=\"en\">ASkeleton</strong> показывает серые заглушки в форме содержимого, пока оно загружается. Страница не «прыгает», когда содержимое появляется. Скринридеры озвучивают текст загрузки, а сами фигуры от них скрыты.",
-  "_A_SKELETON_IN_COMPONENTS_": "Другие компоненты могут показывать skeleton вместо спиннера: проп <code>skeleton</code> (<code>true</code> или объект с пропсами ASkeleton, например <code>{ rows: 5, avatar: true }</code>) есть у ATable, ACloak, ALoading, AModal (с <code>isLoadingContent</code>), AModalForm, AModalWizard, ACalendar, AFilters, ATree, AList, AAccordion, ATabs (с <code>loading</code>), AWizard, а также у ASelect, ARadio и ACheckbox. Значение по умолчанию — <code>false</code> (старое поведение), его можно изменить для каждого компонента через AComponentsPlugin.",
+  "_A_SKELETON_IN_COMPONENTS_": "Другие компоненты могут показывать скелетон вместо спиннера: проп <code>skeleton</code> (<code>true</code> или объект с пропсами ASkeleton, например <code>{ rows: 5, avatar: true }</code>) есть у ATable, ACloak, ALoading, AModal (с <code>isLoadingContent</code>), AModalForm, AModalWizard, ACalendar, AFilters, ATree, AList, AAccordion, ATabs (с <code>loading</code>), AWizard, а также у ASelect, ARadio и ACheckbox. Значение по умолчанию — <code>false</code> (старое поведение), его можно изменить для каждого компонента через AComponentsPlugin.",
   "_A_SKELETON_BASIC_DESCRIPTION_": "Без пропсов скелетон показывает заголовок и три строки.",
   "_A_SKELETON_ROWS_HEADER_": "Аватар, заголовок и строки",
   "_A_SKELETON_ROWS_DESCRIPTION_": "<code>avatar</code> добавляет круг слева, <code>title</code> выключает заголовок, <code>rows</code> задаёт количество строк. Последняя строка короче, как конец абзаца.",
@@ -25,7 +25,7 @@
   "_A_SKELETON_PROPS_COUNT_": "Сколько раз повторить скелетон.",
   "_A_SKELETON_PROPS_EXTRA_": "Значения для плейсхолдеров текста загрузки.",
   "_A_SKELETON_PROPS_LOADING_": "Показывает скелетон. При false показывается слот по умолчанию.",
-  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Высота строки (число в px или размер CSS), например для skeleton вместо таблицы.",
+  "_A_SKELETON_PROPS_ROW_HEIGHT_": "Высота строки (число в px или размер CSS), например для скелетона вместо таблицы.",
   "_A_SKELETON_PROPS_ROWS_": "Раскладка по умолчанию: количество строк текста.",
   "_A_SKELETON_PROPS_TAG_": "HTML-тег скелетона.",
   "_A_SKELETON_PROPS_TEXT_": "Текст загрузки для скринридеров.",

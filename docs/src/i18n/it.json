@@ -4,7 +4,7 @@
   "_A_SKELETON_EXAMPLE_HEADER_": "Scheletro durante il caricamento",
   "_A_SKELETON_EXAMPLE_DESCRIPTION_": "Fai clic sul pulsante: per 5 secondi il componente mostra uno scheletro (<code>skeleton</code>) al posto dello spinner.",
   "_A_SKELETON_EXAMPLE_CLOAK_HEADER_": "Scheletro senza caricamento",
-  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "Il cloak mostra sempre uno scheletro: <code>true</code> è una riga, un oggetto imposta le props di ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
+  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "<strong lang=\"en\">ACloak</strong> mostra sempre uno scheletro: <code>true</code> è una riga, un oggetto imposta le props di ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
   "_A_SKELETON_EXAMPLE_BTN_LOAD_": "Carica per 5 secondi",
   "_A_BASIC_USAGE_": "Utilizzo di base",
   "_A_GLOBAL_ADD_": "Aggiungi",

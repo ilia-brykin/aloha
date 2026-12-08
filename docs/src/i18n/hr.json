@@ -4,7 +4,7 @@
   "_A_SKELETON_EXAMPLE_HEADER_": "Kostur tijekom učitavanja",
   "_A_SKELETON_EXAMPLE_DESCRIPTION_": "Kliknite gumb: 5 sekundi komponenta prikazuje kostur (<code>skeleton</code>) umjesto spinnera.",
   "_A_SKELETON_EXAMPLE_CLOAK_HEADER_": "Kostur bez učitavanja",
-  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "Cloak stalno prikazuje kostur: <code>true</code> je jedan redak, objekt postavlja propse komponente ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
+  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "<strong lang=\"en\">ACloak</strong> stalno prikazuje kostur: <code>true</code> je jedan redak, objekt postavlja propse komponente ASkeleton (<code>rows</code>, <code>title</code>, <code>avatar</code> …).",
   "_A_SKELETON_EXAMPLE_BTN_LOAD_": "Učitavaj 5 sekundi",
   "_A_BASIC_USAGE_": "Osnovna uporaba",
   "_A_GLOBAL_ADD_": "Dodaj",

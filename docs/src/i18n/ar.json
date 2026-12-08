@@ -4,7 +4,7 @@
   "_A_SKELETON_EXAMPLE_HEADER_": "الهيكل المؤقت أثناء التحميل",
   "_A_SKELETON_EXAMPLE_DESCRIPTION_": "انقر على الزر: لمدة 5 ثوانٍ يعرض المكوِّن هيكلاً مؤقتاً (<code>skeleton</code>) بدلاً من مؤشر التحميل.",
   "_A_SKELETON_EXAMPLE_CLOAK_HEADER_": "الهيكل المؤقت بدون تحميل",
-  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "يعرض الغطاء هيكلاً مؤقتاً طوال الوقت: <code>true</code> صف واحد، والكائن يضبط خصائص ASkeleton (<code>rows</code>، <code>title</code>، <code>avatar</code> …).",
+  "_A_SKELETON_EXAMPLE_CLOAK_DESCRIPTION_": "يعرض <strong lang=\"en\">ACloak</strong> هيكلاً مؤقتاً طوال الوقت: <code>true</code> صف واحد، والكائن يضبط خصائص ASkeleton (<code>rows</code>، <code>title</code>، <code>avatar</code> …).",
   "_A_SKELETON_EXAMPLE_BTN_LOAD_": "التحميل لمدة 5 ثوانٍ",
   "_A_BASIC_USAGE_": "الاستخدام الأساسي",
   "_A_GLOBAL_ADD_": "إضافة",
