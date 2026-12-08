@@ -75,6 +75,11 @@ const dayClasses = (panelIndex, date) => {
   const BUTTON = [...panels()[panelIndex].querySelectorAll(".a_datepicker__panel__button")].find(button => button.textContent.endsWith(date));
   return BUTTON.closest("td").className;
 };
+const hoverDay = async(panelIndex, date) => {
+  const BUTTON = [...panels()[panelIndex].querySelectorAll(".a_datepicker__panel__button")].find(button => button.textContent.endsWith(date));
+  BUTTON.closest("td").dispatchEvent(new MouseEvent("mouseenter"));
+  await flush();
+};
 const lastModel = wrapper => wrapper.emitted("update:modelValue")?.at(-1)?.[0];
 
 describe("ADatepicker range", () => {
@@ -169,18 +174,40 @@ describe("ADatepicker range", () => {
     expect(dayClasses(1, "31.03.2025")).not.toContain("inrange");
   });
 
-  it("a day before the start starts again, a click after a complete range too", async() => {
+  it("a click after a complete range starts again, a day before the start selects backwards", async() => {
     const wrapper = mountDatepicker({ modelValue: ["2025-03-01", "2025-03-05"] });
     await flush();
     await open(wrapper);
 
-    await clickDay(0, "20.03.2025");
-    await clickDay(0, "12.03.2025");
-    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
-    expect(dayClasses(0, "20.03.2025")).not.toContain("actived");
-
     await clickDay(1, "02.04.2025");
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(dayClasses(0, "01.03.2025")).not.toContain("actived");
+
+    await clickDay(0, "12.03.2025");
     expect(lastModel(wrapper)).toEqual(["2025-03-12", "2025-04-02"]);
+  });
+
+  it("marks the range to the day under the mouse, forwards and backwards", async() => {
+    const wrapper = mountDatepicker();
+    await flush();
+    await open(wrapper);
+
+    await clickDay(0, "10.03.2025");
+    await hoverDay(1, "02.04.2025");
+    expect(dayClasses(0, "11.03.2025")).toContain("inrange");
+    expect(dayClasses(1, "02.04.2025")).toContain("inrange");
+    expect(dayClasses(1, "03.04.2025")).not.toContain("inrange");
+    expect(dayClasses(0, "09.03.2025")).not.toContain("inrange");
+
+    await hoverDay(0, "07.03.2025");
+    expect(dayClasses(0, "07.03.2025")).toContain("inrange");
+    expect(dayClasses(0, "09.03.2025")).toContain("inrange");
+    expect(dayClasses(0, "10.03.2025")).toContain("actived");
+    expect(dayClasses(0, "11.03.2025")).not.toContain("inrange");
+
+    panels()[0].querySelector("table").dispatchEvent(new MouseEvent("mouseleave"));
+    await flush();
+    expect(dayClasses(0, "09.03.2025")).not.toContain("inrange");
   });
 
   it("takes a typed range and rejects a range with the end before the start", async() => {

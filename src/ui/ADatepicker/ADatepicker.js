@@ -366,6 +366,7 @@ export default {
       onModelValueChange,
       parse,
       selectDate,
+      rangeHover,
       rangeTarget,
       selectRangeDate,
       selectRangeTime,
@@ -449,6 +450,7 @@ export default {
       openPopoverWithFloatingUi,
       popupVisible,
       selectDate,
+      rangeHover,
       rangeTarget,
       selectRangeDate,
       selectRangeTime,
@@ -539,6 +541,7 @@ export default {
     popupVisible(val) {
       if (val) {
         this.rangeTarget = 0;
+        this.rangeHover = undefined;
         this.initCalendar();
       } else {
         this.userInput = null;
@@ -547,6 +550,10 @@ export default {
     },
   },
   methods: {
+    setRangeHover(time) {
+      this.rangeHover = time;
+    },
+
     isValidValue(value) {
       const { value2date } = this.transform;
       return isValidDate(value2date(value));
@@ -775,6 +782,7 @@ export default {
                       minDate: this.minDate,
                       minuteStep: this.minuteStep,
                       range: this.currentValue,
+                      rangeHover: this.rangeHover,
                       startDate: this.startDate,
                       timePrecision: this.timePrecision,
                       style: index === 0 ? "box-shadow: 1px 0 rgba(0, 0, 0, .1);" : undefined,
@@ -783,6 +791,7 @@ export default {
                       visible: this.popupVisible,
                       onSelectDate: this.selectRangeDate,
                       onSelectTime: this.selectRangeTime,
+                      onHoverDate: this.setRangeHover,
                       onClosePopup: this.closePopover,
                     })),
                   ]),

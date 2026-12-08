@@ -60,6 +60,12 @@ export default {
       required: false,
       default: undefined,
     },
+    // range: the day under the mouse, from the start to it the days are marked before the click on the end
+    rangeHover: {
+      type: Number,
+      required: false,
+      default: undefined,
+    },
     startAt: {
       type: [String, Number, Boolean, Array, Object, Date, Function, Symbol],
       required: false,
@@ -78,6 +84,7 @@ export default {
   },
   emits: [
     "handleIconMonth",
+    "hoverDate",
     "select",
   ],
   setup(props, context) {
@@ -145,6 +152,7 @@ export default {
       "aria-readonly": true,
       "aria-labelledby": this.idForHeader,
       ...this.attributesForMainElement,
+      onMouseleave: this.range ? () => this.$emit("hoverDate", undefined) : undefined,
     }, [
       h("thead", null, [
         h("tr", null, [
@@ -169,6 +177,7 @@ export default {
                   a_datepicker__panel__cell_focus: tdData.id === this.idForFocus,
                 }],
                 "aria-selected": tdData.isCurrentMonth && tdData.label === this.dayFromValue ? "true" : "false",
+                onMouseenter: this.range ? () => this.$emit("hoverDate", tdData.time) : undefined,
               }, [
                 h("button", {
                   id: tdData.id,

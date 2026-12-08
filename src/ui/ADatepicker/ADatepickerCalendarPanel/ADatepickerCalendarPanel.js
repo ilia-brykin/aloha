@@ -110,6 +110,12 @@ export default {
       required: false,
       default: undefined,
     },
+    // range: the day under the mouse for the preview of the range
+    rangeHover: {
+      type: Number,
+      required: false,
+      default: undefined,
+    },
     startAt: {
       type: [String, Number, Boolean, Array, Object, Date, Function, Symbol],
       required: false,
@@ -137,6 +143,7 @@ export default {
   },
   emits: [
     "closePopup",
+    "hoverDate",
     "selectDate",
     "selectTime",
   ],
@@ -875,6 +882,7 @@ export default {
           endAt: this.endAt,
           firstDayOfWeek: this.firstDayOfWeek,
           range: this.range,
+          rangeHover: this.rangeHover,
           startAt: this.startAt,
           startDate: this.startDate,
           style: this.panel !== "DATE" ? "display: none;" : "",
@@ -882,6 +890,7 @@ export default {
           value: this.value,
           onSelect: this.selectDate,
           onHandleIconMonth: this.handleIconMonth,
+          onHoverDate: time => this.$emit("hoverDate", time),
         }),
         h(APanelYear, {
           ref: "panelYear",

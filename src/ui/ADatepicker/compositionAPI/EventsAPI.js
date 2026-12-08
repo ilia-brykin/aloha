@@ -159,12 +159,21 @@ export default function EventsAPI(props, { emit }, {
 
   const getDay = date => new Date(date).setHours(0, 0, 0, 0);
 
-  // range: the first click is the start, the second click the end; a day before the start starts again
+  // range: the day under the mouse (time of the day) for the preview of the range
+  const rangeHover = ref(undefined);
+
+  // range: the first click is one end, the second click the other one (also before the first: backwards)
   const selectRangeDate = date => {
     const [START, END] = currentValue.value || [];
-    const IS_END = !!START && !END && getDay(date) >= getDay(START);
-    rangeTarget.value = IS_END ? 1 : 0;
-    currentValue.value = IS_END ? [START, date] : [date, null];
+    const IS_END = !!START && !END;
+    const IS_BACKWARDS = IS_END && getDay(date) < getDay(START);
+    rangeTarget.value = IS_END && !IS_BACKWARDS ? 1 : 0;
+    rangeHover.value = undefined;
+    if (!IS_END) {
+      currentValue.value = [date, null];
+    } else {
+      currentValue.value = IS_BACKWARDS ? [date, START] : [START, date];
+    }
     if (IS_END && updateDate() && type.value !== "datetime") {
       closePopover();
       setCloseFocus();
@@ -331,6 +340,7 @@ export default function EventsAPI(props, { emit }, {
     onModelValueChange,
     parse,
     selectDate,
+    rangeHover,
     rangeTarget,
     selectRangeDate,
     selectRangeTime,

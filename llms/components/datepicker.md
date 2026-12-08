@@ -726,7 +726,7 @@ export default {
 
 ## Range
 
-With **range** the datepicker shows two months one after another: the first click selects the start, the second click the end, a day before the start starts again. The arrows move both months. The model is an array `[start, end]` in the format **format-save**, an empty range is `[]`. The range can also be typed, the start and the end are separated by **range-separator** (default `~`). An end before the start is not accepted.
+With **range** the datepicker shows two months one after another: the first click selects one end, the second click the other one, also backwards. Until the second click the range to the day under the mouse is marked. The arrows move both months. The model is an array `[start, end]` in the format **format-save**, an empty range is `[]`. The range can also be typed, the start and the end are separated by **range-separator** (default `~`). An end before the start is not accepted.
 
 *props: `range`, `range-separator`*
 

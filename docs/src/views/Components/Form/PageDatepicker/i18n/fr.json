@@ -54,7 +54,7 @@
   "_PAGE_DATEPICKER_LBL_TYPE_TIME_": "Heure",
   "_PAGE_DATEPICKER_LBL_TYPE_DATETIME_": "Date et heure",
   "_PAGE_DATEPICKER_RANGE_HEADER_": "Période",
-  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Avec <strong lang=\"en\">range</strong>, le datepicker affiche deux mois consécutifs : le premier clic sélectionne le début, le second la fin, un jour avant le début recommence. Les flèches font défiler les deux mois. Le modèle est un tableau <code>[début, fin]</code> au format <strong lang=\"en\">format-save</strong>, une période vide est <code>[]</code>. La période peut aussi être saisie, le début et la fin sont séparés par <strong lang=\"en\">range-separator</strong> (par défaut <code>~</code>). Une fin antérieure au début n'est pas acceptée.",
+  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Avec <strong lang=\"en\">range</strong>, le datepicker affiche deux mois consécutifs : le premier clic sélectionne une extrémité, le second l'autre, aussi en arrière. Jusqu'au second clic, la période jusqu'au jour sous la souris est marquée. Les flèches font défiler les deux mois. Le modèle est un tableau <code>[début, fin]</code> au format <strong lang=\"en\">format-save</strong>, une période vide est <code>[]</code>. La période peut aussi être saisie, le début et la fin sont séparés par <strong lang=\"en\">range-separator</strong> (par défaut <code>~</code>). Une fin antérieure au début n'est pas acceptée.",
   "_PAGE_DATEPICKER_LBL_RANGE_DATE_": "Période",
   "_PAGE_DATEPICKER_LBL_RANGE_DATETIME_": "Période avec heure et un séparateur propre",
   "_PAGE_DATEPICKER_RANGE_SHORTCUTS_HEADER_": "Sélection rapide de périodes",

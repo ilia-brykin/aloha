@@ -54,7 +54,7 @@
   "_PAGE_DATEPICKER_LBL_TYPE_TIME_": "Hora",
   "_PAGE_DATEPICKER_LBL_TYPE_DATETIME_": "Fecha y hora",
   "_PAGE_DATEPICKER_RANGE_HEADER_": "Periodo",
-  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Con <strong lang=\"en\">range</strong> el datepicker muestra dos meses seguidos: el primer clic selecciona el inicio, el segundo el fin, un día anterior al inicio vuelve a empezar. Las flechas mueven ambos meses. El modelo es un array <code>[inicio, fin]</code> en el formato <strong lang=\"en\">format-save</strong>, un periodo vacío es <code>[]</code>. El periodo también se puede escribir, el inicio y el fin se separan con <strong lang=\"en\">range-separator</strong> (por defecto <code>~</code>). Un fin anterior al inicio no se acepta.",
+  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Con <strong lang=\"en\">range</strong> el datepicker muestra dos meses seguidos: el primer clic selecciona un extremo, el segundo el otro, también hacia atrás. Hasta el segundo clic se marca el periodo hasta el día bajo el ratón. Las flechas mueven ambos meses. El modelo es un array <code>[inicio, fin]</code> en el formato <strong lang=\"en\">format-save</strong>, un periodo vacío es <code>[]</code>. El periodo también se puede escribir, el inicio y el fin se separan con <strong lang=\"en\">range-separator</strong> (por defecto <code>~</code>). Un fin anterior al inicio no se acepta.",
   "_PAGE_DATEPICKER_LBL_RANGE_DATE_": "Periodo",
   "_PAGE_DATEPICKER_LBL_RANGE_DATETIME_": "Periodo con hora y un separador propio",
   "_PAGE_DATEPICKER_RANGE_SHORTCUTS_HEADER_": "Selección rápida de periodos",

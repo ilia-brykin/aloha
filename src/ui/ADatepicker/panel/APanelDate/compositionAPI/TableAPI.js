@@ -20,6 +20,7 @@ export default function TableAPI(props, {
   const firstDayOfWeek = toRef(props, "firstDayOfWeek");
   const id = toRef(props, "id");
   const range = toRef(props, "range");
+  const rangeHover = toRef(props, "rangeHover");
   const startAt = toRef(props, "startAt");
   const value = toRef(props, "value");
 
@@ -49,7 +50,11 @@ export default function TableAPI(props, {
     if (cellTime === START || cellTime === END) {
       return "actived";
     }
-    if (START && END && cellTime > START && cellTime < END) {
+    // only the start is selected: the days to the day under the mouse (forwards or backwards) are a preview
+    const OTHER = END || (START && rangeHover.value);
+    if (START && OTHER &&
+      cellTime >= Math.min(START, OTHER) &&
+      cellTime <= Math.max(START, OTHER)) {
       return "inrange";
     }
     return undefined;
@@ -130,6 +135,7 @@ export default function TableAPI(props, {
           }),
           year: date.year,
           month: date.month,
+          time: CELL_TIME,
           fullDate: getCellTitle(date),
           date: date,
           label: date.day,

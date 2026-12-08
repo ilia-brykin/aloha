@@ -54,7 +54,7 @@
   "_PAGE_DATEPICKER_LBL_TYPE_TIME_": "Tijd",
   "_PAGE_DATEPICKER_LBL_TYPE_DATETIME_": "Datum en tijd",
   "_PAGE_DATEPICKER_RANGE_HEADER_": "Periode",
-  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Met <strong lang=\"en\">range</strong> toont de datepicker twee opeenvolgende maanden: de eerste klik kiest het begin, de tweede het einde, een dag vóór het begin begint opnieuw. De pijlen bladeren beide maanden. Het model is een array <code>[begin, einde]</code> in het formaat <strong lang=\"en\">format-save</strong>, een lege periode is <code>[]</code>. De periode kan ook worden getypt, begin en einde worden gescheiden door <strong lang=\"en\">range-separator</strong> (standaard <code>~</code>). Een einde vóór het begin wordt niet overgenomen.",
+  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Met <strong lang=\"en\">range</strong> toont de datepicker twee opeenvolgende maanden: de eerste klik kiest het ene einde, de tweede het andere, ook terug. Tot de tweede klik wordt de periode tot de dag onder de muis gemarkeerd. De pijlen bladeren beide maanden. Het model is een array <code>[begin, einde]</code> in het formaat <strong lang=\"en\">format-save</strong>, een lege periode is <code>[]</code>. De periode kan ook worden getypt, begin en einde worden gescheiden door <strong lang=\"en\">range-separator</strong> (standaard <code>~</code>). Een einde vóór het begin wordt niet overgenomen.",
   "_PAGE_DATEPICKER_LBL_RANGE_DATE_": "Periode",
   "_PAGE_DATEPICKER_LBL_RANGE_DATETIME_": "Periode met tijd en een eigen scheidingsteken",
   "_PAGE_DATEPICKER_RANGE_SHORTCUTS_HEADER_": "Snelkeuze voor periodes",
