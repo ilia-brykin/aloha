@@ -147,7 +147,7 @@ export default {
 
 ## Range
 
-With `range` there are two fields "From" and "To", each with its own calendar; the calendar shows the range. With `mode="datetime"` there are four fields. `default-time` fills the empty time, here `["00:00", "23:59"]`.
+With `range` there is one field "start – end" (also typed with " - " or "~") and a calendar with two months: the first click is one end, the second click the other one, also backwards; until then the period under the mouse is marked. With `mode="datetime"` there are four fields. `default-time` fills the empty time, here `["00:00", "23:59"]`.
 
 ```html
 <a-date-input
@@ -1023,6 +1023,7 @@ updateI18nForLanguage({
 | `--a_date_input_gap` |  | Space between the fields (date, time, from, to). |
 | `--a_date_input_date_width` |  | Width of a date field. |
 | `--a_date_input_time_width` |  | Width of a time field. |
+| `--a_date_input_range_width` |  | Width of the field of a range without time (start – end). |
 | `--a_date_input_icon_color` |  | Color of the calendar button and the buttons of the month. |
 | `--a_date_input_hover_color` |  | Color of these buttons on hover. |
 | `--a_date_input_dialog_bg` |  | Background of the calendar. |

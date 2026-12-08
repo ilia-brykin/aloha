@@ -38,6 +38,7 @@ export default function GridAPI(props, { emit }, {
   const max = toRef(props, "max");
   const min = toRef(props, "min");
   const months = toRef(props, "months");
+  const rangeBackwards = toRef(props, "rangeBackwards");
   const rangeEnd = toRef(props, "rangeEnd");
   const rangeIndex = toRef(props, "rangeIndex");
   const rangeStart = toRef(props, "rangeStart");
@@ -181,8 +182,12 @@ export default function GridAPI(props, { emit }, {
     if (!DATE || view.value !== "day") {
       return null;
     }
-    if (rangeIndex.value === 1 && rangeStart.value && compareByUnit(DATE, rangeStart.value, cellUnit.value) >= 0) {
-      return [rangeStart.value, DATE];
+    if (rangeIndex.value === 1 && rangeStart.value) {
+      if (compareByUnit(DATE, rangeStart.value, cellUnit.value) >= 0) {
+        return [rangeStart.value, DATE];
+      }
+      // the end can be chosen before the start: the range goes backwards
+      return rangeBackwards.value ? [DATE, rangeStart.value] : null;
     }
     if (rangeIndex.value === 0 && rangeEnd.value && compareByUnit(DATE, rangeEnd.value, cellUnit.value) <= 0) {
       return [DATE, rangeEnd.value];

@@ -26,6 +26,11 @@
   width: var(--a_date_input_time_width);
 }
 
+// range without time: one field "start – end"
+.a_date_input__field_range {
+  width: var(--a_date_input_range_width);
+}
+
 .a_date_input__sub_label {
   font-size: var(--a_font_size_sm);
 }
@@ -337,6 +342,7 @@
   --a_date_input_gap: var(--a_space_sm); // Space between the fields (date, time, from, to).
   --a_date_input_date_width: 11rem; // Width of a date field.
   --a_date_input_time_width: 7rem; // Width of a time field.
+  --a_date_input_range_width: 17rem; // Width of the field of a range without time (start – end).
   --a_date_input_icon_color: var(--a_color_text_muted); // Color of the calendar button and the buttons of the month.
   --a_date_input_hover_color: var(--a_color_link_hover); // Color of these buttons on hover.
   --a_date_input_dialog_bg: var(--a_color_surface_raised); // Background of the calendar.

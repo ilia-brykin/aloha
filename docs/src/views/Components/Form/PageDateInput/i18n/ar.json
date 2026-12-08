@@ -23,7 +23,7 @@
   "_A_DATE_INPUT_EXAMPLE_APPOINTMENT_": "موعد",
   "_A_DATE_INPUT_EXAMPLE_START_TIME_": "وقت البداية",
   "_A_DATE_INPUT_RANGE_HEADER_": "فترة",
-  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "مع <code>range</code> يوجد حقلان «من» و«إلى»، لكل منهما تقويم خاص؛ ويعرض التقويم الفترة. مع <code>mode=\"datetime\"</code> تصبح أربعة حقول. يملأ <code>default-time</code> الوقت الفارغ، هنا <code>[\"00:00\", \"23:59\"]</code>.",
+  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "مع <code>range</code> يوجد حقل واحد «البداية – النهاية» (يمكن كتابته أيضًا مع « - » أو «~») وتقويم بشهرين: النقرة الأولى طرف والثانية الطرف الآخر، ويمكن الاختيار إلى الوراء أيضًا؛ وحتى ذلك تُبرز الفترة حتى اليوم الموجود تحت الماوس. مع <code>mode=\"datetime\"</code> تصبح أربعة حقول. يملأ <code>default-time</code> الوقت الفارغ، هنا <code>[\"00:00\", \"23:59\"]</code>.",
   "_A_DATE_INPUT_EXAMPLE_TRAVEL_": "فترة السفر",
   "_A_DATE_INPUT_EXAMPLE_EVENT_": "فعالية",
   "_A_DATE_INPUT_FORM_HEADER_": "في نموذج",

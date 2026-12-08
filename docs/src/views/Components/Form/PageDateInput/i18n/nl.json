@@ -23,7 +23,7 @@
   "_A_DATE_INPUT_EXAMPLE_APPOINTMENT_": "Afspraak",
   "_A_DATE_INPUT_EXAMPLE_START_TIME_": "Begintijd",
   "_A_DATE_INPUT_RANGE_HEADER_": "Periode",
-  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "Met <code>range</code> zijn er twee velden ‘Van’ en ‘Tot’, elk met een eigen kalender; de kalender toont de periode. Met <code>mode=\"datetime\"</code> zijn het vier velden. <code>default-time</code> vult de lege tijd, hier <code>[\"00:00\", \"23:59\"]</code>.",
+  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "Met <code>range</code> is er één veld „begin – einde” (ook getypt met „ - ” of „~”) en een kalender met twee maanden: de eerste klik is het ene einde, de tweede het andere, ook terug; tot dan is de periode onder de muis gemarkeerd. Met <code>mode=\"datetime\"</code> zijn het vier velden. <code>default-time</code> vult de lege tijd, hier <code>[\"00:00\", \"23:59\"]</code>.",
   "_A_DATE_INPUT_EXAMPLE_TRAVEL_": "Reisperiode",
   "_A_DATE_INPUT_EXAMPLE_EVENT_": "Evenement",
   "_A_DATE_INPUT_FORM_HEADER_": "In een formulier",

@@ -23,7 +23,7 @@
   "_A_DATE_INPUT_EXAMPLE_APPOINTMENT_": "Termin",
   "_A_DATE_INPUT_EXAMPLE_START_TIME_": "Vrijeme početka",
   "_A_DATE_INPUT_RANGE_HEADER_": "Razdoblje",
-  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "S <code>range</code> postoje dva polja „Od” i „Do”, svako s vlastitim kalendarom; kalendar prikazuje razdoblje. S <code>mode=\"datetime\"</code> polja su četiri. <code>default-time</code> popunjava prazno vrijeme, ovdje <code>[\"00:00\", \"23:59\"]</code>.",
+  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "S <code>range</code> postoji jedno polje „početak – kraj” (može se upisati i s „ - ” ili „~”) i kalendar s dva mjeseca: prvi klik je jedan kraj, drugi drugi, i unatrag; do tada je označeno razdoblje ispod miša. S <code>mode=\"datetime\"</code> polja su četiri. <code>default-time</code> popunjava prazno vrijeme, ovdje <code>[\"00:00\", \"23:59\"]</code>.",
   "_A_DATE_INPUT_EXAMPLE_TRAVEL_": "Razdoblje putovanja",
   "_A_DATE_INPUT_EXAMPLE_EVENT_": "Događaj",
   "_A_DATE_INPUT_FORM_HEADER_": "U obrascu",

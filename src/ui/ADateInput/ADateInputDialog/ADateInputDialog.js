@@ -116,6 +116,11 @@ export default {
       required: false,
       default: 1,
     },
+    // range: a day before the start is the other end (one field and inline), else only after the start
+    rangeBackwards: {
+      type: Boolean,
+      required: false,
+    },
     rangeEnd: {
       type: Object,
       required: false,
@@ -202,6 +207,11 @@ export default {
       onReferenceHidden: () => context.emit("close", { focusButton: true, preventScroll: true }),
     });
 
+    // the selected value and both ends of the range
+    const isSelected = date => {
+      return [props.selected, props.rangeStart, props.rangeEnd].some(item => isSameUnit(date, item, cellUnit.value));
+    };
+
     const isInRange = date => {
       return !!props.rangeStart && !!props.rangeEnd &&
         compareByUnit(date, props.rangeStart, cellUnit.value) >= 0 &&
@@ -254,6 +264,7 @@ export default {
       isDisabled,
       isInPreview,
       isInRange,
+      isSelected,
       isTodayDisabled,
       monthGrids,
       onGridKeydown,
@@ -335,7 +346,7 @@ export default {
       if (!date) {
         return h("td", { class: "a_date_input__day_empty" });
       }
-      const IS_SELECTED = isSameUnit(date, this.selected, this.cellUnit);
+      const IS_SELECTED = this.isSelected(date);
       const IS_TODAY = isSameUnit(date, this.today, this.view);
       return h("td", {
         key: this.getCellIso(date),

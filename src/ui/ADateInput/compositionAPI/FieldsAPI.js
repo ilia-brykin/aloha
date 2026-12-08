@@ -46,6 +46,15 @@ const ERRORS_INVALID = {
   year: "_A_DATE_INPUT_ERROR_YEAR_",
 };
 
+// range without time: one field "start – end"
+export const RANGE_SEPARATOR = " – ";
+
+// "01.07.2025 – 14.07.2025", also with "-" between spaces, "—" or "~"
+export const splitRangeText = text => {
+  const PARTS = `${ text || "" }`.trim().split(/\s+[-–—~]\s+|\s*[–—~]\s*/);
+  return [PARTS[0] || "", PARTS.slice(1).join(" ")];
+};
+
 const SUB_LABELS = {
   range: ["_A_DATE_INPUT_FROM_", "_A_DATE_INPUT_TO_"],
   rangeDate: ["_A_DATE_INPUT_START_DATE_", "_A_DATE_INPUT_END_DATE_"],
@@ -101,6 +110,11 @@ export default function FieldsAPI(props, {
 
   const formatTime = time => formatTimeParts(time, withSeconds.value);
 
+  // range without time: one field for the start and the end
+  const isRangeSingle = computed(() => range.value && !hasTime.value);
+  // the typed text of the range field until it is committed
+  const rangeInput = ref(null);
+
   // date and time fields of the start (and the end); the first field has the id of the component (label, error summary)
   const fields = computed(() => {
     const FIELDS = [];
@@ -131,6 +145,25 @@ export default function FieldsAPI(props, {
     });
   });
 
+  // the rendered fields: the range without time is one field, the start and the end stay date0 and date1
+  const inputFields = computed(() => {
+    if (!isRangeSingle.value) {
+      return fields.value;
+    }
+    return [{ key: "range", kind: "date", index: 0, id: htmlIdLocal.value, isRange: true }];
+  });
+
+  const rangeText = computed(() => {
+    if (rangeInput.value !== null) {
+      return rangeInput.value;
+    }
+    const START = texts.value.date0 || "";
+    const END = texts.value.date1 || "";
+    return START || END ? `${ START }${ RANGE_SEPARATOR }${ END }` : "";
+  });
+
+  const getFieldText = field => (field.isRange ? rangeText.value : texts.value[field.key]);
+
   // the local ISO string of the start or the end
   const valueAt = (model, index) => fromModelValue(range.value ? (isArray(model) ? model[index] : undefined) : model);
 
@@ -143,6 +176,7 @@ export default function FieldsAPI(props, {
         formatTime(fromIsoTime(VALUE));
     });
     texts.value = TEXTS;
+    rangeInput.value = null;
     fieldErrors.value = {};
   };
 
@@ -285,6 +319,10 @@ export default function FieldsAPI(props, {
   };
 
   const commit = () => {
+    if (isRangeSingle.value && rangeInput.value !== null) {
+      [texts.value.date0, texts.value.date1] = splitRangeText(rangeInput.value);
+      rangeInput.value = null;
+    }
     fillDefaultTime();
     const ERRORS = {};
     const PARSED = {};
@@ -346,7 +384,13 @@ export default function FieldsAPI(props, {
   };
 
   const clearField = field => {
-    texts.value[field.key] = "";
+    if (field.isRange) {
+      rangeInput.value = null;
+      texts.value.date0 = "";
+      texts.value.date1 = "";
+    } else {
+      texts.value[field.key] = "";
+    }
     commit();
   };
 
@@ -363,6 +407,10 @@ export default function FieldsAPI(props, {
   };
 
   const onInput = (field, $event) => {
+    if (field.isRange) {
+      rangeInput.value = $event.target.value;
+      return;
+    }
     let value = $event.target.value;
     // only when the user types at the end, so deleting and editing in the middle stay as they are
     if (autoFormat.value && $event.inputType === "insertText" && $event.target.selectionStart === value.length) {
@@ -399,7 +447,10 @@ export default function FieldsAPI(props, {
 
   const isErrorsAll = computed(() => errorsAll.value.length > 0);
 
-  const getAriaInvalid = field => (isErrors.value || fieldErrors.value[field.key] ? "true" : undefined);
+  const getAriaInvalid = field => {
+    const KEYS = field.isRange ? ["date0", "date1"] : [field.key];
+    return isErrors.value || KEYS.some(key => fieldErrors.value[key]) ? "true" : undefined;
+  };
 
   return {
     applyModel,
@@ -409,10 +460,13 @@ export default function FieldsAPI(props, {
     fields,
     getAriaInvalid,
     getDateOfIndex,
+    getFieldText,
     getTimeOptions,
     hasDate,
     hasTime,
+    inputFields,
     isErrorsAll,
+    isRangeSingle,
     maxDate,
     minDate,
     onInput,

@@ -222,30 +222,60 @@ describe("ADateInput", () => {
     expect(document.activeElement).toBe(FOCUSABLE[0]);
   });
 
-  it("range: two fields in a group, the end must not be before the start", async() => {
-    const wrapper = mountInput({ range: true, modelValue: null });
-    const GROUP = wrapper.get("[role=\"group\"]");
-    expect(GROUP.attributes("aria-labelledby")).toBe("day_label");
-    expect(wrapper.get("label.a_form_element_label, .a_form_element_label").attributes("for")).toBeUndefined();
-    const [FROM, TO] = inputs(wrapper);
-    expect(wrapper.get(`label[for="${ FROM.attributes("id") }"]`).text()).toBe("From");
-    expect(wrapper.get(`label[for="${ TO.attributes("id") }"]`).text()).toBe("To");
-    expect(FROM.attributes("id")).toBe("day");
+  it("range: one field \"start – end\", typed with a separator, the end must not be before the start", async() => {
+    const wrapper = mountInput({ range: true });
+    expect(inputs(wrapper)).toHaveLength(1);
+    const FIELD = inputs(wrapper)[0];
+    expect(FIELD.attributes("id")).toBe("day");
+    expect(wrapper.find("[role=\"group\"]").exists()).toBe(false);
 
-    await type(FROM, "10.3.2025");
+    await type(FIELD, "10.3.2025");
     expect(lastModel(wrapper)).toEqual(["2025-03-10", null]);
-    await type(TO, "5.3.2025");
-    expect(TO.attributes("aria-invalid")).toBe("true");
+    expect(FIELD.element.value).toBe("10.03.2025 – ");
+    await type(FIELD, "10.3.2025 - 5.3.2025");
+    expect(FIELD.attributes("aria-invalid")).toBe("true");
     expect(wrapper.text()).toContain("To: The end must not be before the start");
-    await type(TO, "20.3.2025");
+    await type(FIELD, "10.3.2025 ~ 20.3.2025");
     expect(lastModel(wrapper)).toEqual(["2025-03-10", "2025-03-20"]);
+    expect(FIELD.element.value).toBe("10.03.2025 – 20.03.2025");
 
-    // the calendar of the end shows the range
-    const TOGGLES = wrapper.findAll(".a_date_input__toggle");
-    expect(TOGGLES[1].attributes("aria-label")).toBe("To: Change date, selected: Donnerstag, 20. März 2025");
-    await TOGGLES[1].trigger("click");
+    // one calendar with two months shows the range
+    const TOGGLE = wrapper.get(".a_date_input__toggle");
+    expect(TOGGLE.attributes("aria-label")).toBe("Change date, selected: Montag, 10. März 2025 – Donnerstag, 20. März 2025");
+    await TOGGLE.trigger("click");
     await nextTick();
+    expect(dialog().querySelectorAll("[role=\"grid\"]")).toHaveLength(2);
     expect(dialog().querySelectorAll(".a_date_input__day_in_range")).toHaveLength(11);
+    expect(Array.from(dialog().querySelectorAll("td[aria-selected=\"true\"]")).map(cell => cell.dataset.date)).toEqual(["2025-03-10", "2025-03-20"]);
+  });
+
+  it("range: two clicks in the calendar, also backwards, the period under the mouse is marked", async() => {
+    const wrapper = mountInput({ range: true });
+    const TOGGLE = wrapper.get(".a_date_input__toggle");
+    await TOGGLE.trigger("click");
+    await nextTick();
+    const cell = date => dialog().querySelector(`[data-date="${ date }"]`);
+    const preview = () => Array.from(dialog().querySelectorAll(".a_date_input__day_in_preview")).map(item => item.dataset.date);
+
+    cell("2025-03-12").click();
+    await nextTick();
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(dialog()).not.toBeNull();
+    expect(wrapper.get("[role=\"status\"]").text()).toContain("12");
+
+    cell("2025-03-14").dispatchEvent(new Event("mouseenter"));
+    await nextTick();
+    expect(preview()).toEqual(["2025-03-12", "2025-03-13", "2025-03-14"]);
+    cell("2025-03-10").dispatchEvent(new Event("mouseenter"));
+    await nextTick();
+    expect(preview()).toEqual(["2025-03-10", "2025-03-11", "2025-03-12"]);
+
+    cell("2025-03-10").click();
+    await nextTick();
+    expect(lastModel(wrapper)).toEqual(["2025-03-10", "2025-03-12"]);
+    expect(dialog()).toBeNull();
+    expect(document.activeElement).toBe(TOGGLE.element);
+    expect(inputs(wrapper)[0].element.value).toBe("10.03.2025 – 12.03.2025");
   });
 
   it("datetime and time", async() => {
@@ -291,7 +321,7 @@ describe("ADateInput", () => {
     expect(lastModel(wrapper)).toEqual(["2025-03-09", "2025-03-15"]);
     expect(dialog()).toBeNull();
     expect(document.activeElement).toBe(BUTTON.element);
-    expect(inputs(wrapper).map(input => input.element.value)).toEqual(["09.03.2025", "15.03.2025"]);
+    expect(inputs(wrapper).map(input => input.element.value)).toEqual(["09.03.2025 – 15.03.2025"]);
 
     // the value of a shortcut is checked like a typed one
     await BUTTON.trigger("click");
@@ -310,8 +340,12 @@ describe("ADateInput", () => {
     expect(document.activeElement).toBe(inputs(wrapper)[0].element);
     expect(wrapper.find(".a_date_input__clear").exists()).toBe(false);
 
+    // range: one button empties the start and the end
     const RANGE = mountInput({ id: "range", clearable: true, range: true, modelValue: ["2025-03-01", "2025-03-05"] });
-    expect(RANGE.findAll(".a_date_input__clear").map(button => button.attributes("aria-label"))).toEqual(["Clear From", "Clear To"]);
+    expect(RANGE.findAll(".a_date_input__clear").map(button => button.attributes("aria-label"))).toEqual(["Clear Day"]);
+    await RANGE.get(".a_date_input__clear").trigger("click");
+    expect(lastModel(RANGE)).toBeNull();
+    expect(inputs(RANGE)[0].element.value).toBe("");
   });
 
   it("mode month and year: own format, model and calendar of months or years", async() => {
@@ -427,30 +461,15 @@ describe("ADateInput", () => {
 
   it("range: min-days and max-days", async() => {
     const wrapper = mountInput({ range: true, minDays: 2, maxDays: 7 });
-    const [FROM, TO] = inputs(wrapper);
-    await type(FROM, "1.3.2025");
-    await type(TO, "2.3.2025");
+    const FIELD = inputs(wrapper)[0];
+    await type(FIELD, "1.3.2025 – 2.3.2025");
     expect(wrapper.text()).toContain("To: The period must be at least 2 days");
-    expect(TO.attributes("aria-invalid")).toBe("true");
-    await type(TO, "10.3.2025");
+    expect(FIELD.attributes("aria-invalid")).toBe("true");
+    await type(FIELD, "1.3.2025 – 10.3.2025");
     expect(wrapper.text()).toContain("To: The period must be at most 7 days");
     expect(lastModel(wrapper)).toEqual(["2025-03-01", null]);
-    await type(TO, "8.3.2025");
+    await type(FIELD, "1.3.2025 – 8.3.2025");
     expect(lastModel(wrapper)).toEqual(["2025-03-01", "2025-03-08"]);
-  });
-
-  it("range: the calendar shows the period under the mouse", async() => {
-    const wrapper = mountInput({ range: true, modelValue: ["2025-03-10", null] });
-    await wrapper.findAll(".a_date_input__toggle")[1].trigger("click");
-    await nextTick();
-    dialog().querySelector("[data-date=\"2025-03-14\"]").dispatchEvent(new Event("mouseenter"));
-    await nextTick();
-    const PREVIEW = Array.from(dialog().querySelectorAll(".a_date_input__day_in_preview")).map(cell => cell.dataset.date);
-    expect(PREVIEW).toEqual(["2025-03-10", "2025-03-11", "2025-03-12", "2025-03-13", "2025-03-14"]);
-    // before the start: no period
-    dialog().querySelector("[data-date=\"2025-03-05\"]").dispatchEvent(new Event("mouseenter"));
-    await nextTick();
-    expect(dialog().querySelectorAll(".a_date_input__day_in_preview")).toHaveLength(0);
   });
 
   it("months=2: two named grids, one tab stop, the days only once", async() => {
@@ -535,13 +554,13 @@ describe("ADateInput", () => {
     expect(lastModel(TIMESTAMP)).toBe(new Date(2025, 2, 5, 15, 0).getTime());
 
     const DATE = mountInput({ id: "date", modelFormat: "date", range: true, modelValue: [new Date(2025, 2, 5), null] });
-    expect(inputs(DATE)[0].element.value).toBe("05.03.2025");
-    await type(inputs(DATE)[1], "6.3.2025");
+    expect(inputs(DATE)[0].element.value).toBe("05.03.2025 – ");
+    await type(inputs(DATE)[0], "5.3.2025 – 6.3.2025");
     expect(lastModel(DATE)).toEqual([new Date(2025, 2, 5), new Date(2025, 2, 6)]);
   });
 
   it("emits open and close and has the methods open and close", async() => {
-    const wrapper = mountInput({ range: true });
+    const wrapper = mountInput({ range: true, mode: "datetime" });
     wrapper.vm.open(1);
     await nextTick();
     expect(dialog()).not.toBeNull();
@@ -550,6 +569,13 @@ describe("ADateInput", () => {
     await nextTick();
     expect(dialog()).toBeNull();
     expect(wrapper.emitted("close")).toEqual([[{ index: 1 }]]);
+
+    // a range in one field has one calendar
+    const SINGLE = mountInput({ id: "single", range: true });
+    SINGLE.vm.open(1);
+    await nextTick();
+    expect(dialog()).not.toBeNull();
+    expect(SINGLE.emitted("open")).toEqual([[{ index: 0 }]]);
 
     const TIME = mountInput({ id: "time", mode: "time" });
     TIME.vm.open();
@@ -568,9 +594,13 @@ describe("ADateInput", () => {
     expect(TOP.get(".a_form_element__parent").classes()).not.toContain("a_form_element__parent_float");
     expect(inputs(TOP)[0].attributes("aria-describedby").split(" ")).toContain("top_label_description");
 
-    const RANGE = mountInput({ id: "range", range: true, labelPosition: "float", labelDescription: "Description" });
+    const RANGE = mountInput({ id: "range", range: true, mode: "datetime", labelPosition: "float", labelDescription: "Description" });
     expect(RANGE.get(".a_form_element__parent").classes()).not.toContain("a_form_element__parent_float");
     expect(inputs(RANGE)[0].attributes("aria-describedby").split(" ")).toContain("range_label_description");
+
+    // a range without time is one field: the label can float
+    const RANGE_DATE = mountInput({ id: "range_date", range: true, labelPosition: "float" });
+    expect(RANGE_DATE.get(".a_form_element__parent").classes()).toContain("a_form_element__parent_float");
   });
   it("auto-format adds the separators while typing at the end", async() => {
     const wrapper = mountInput({ autoFormat: true, mode: "datetime" });

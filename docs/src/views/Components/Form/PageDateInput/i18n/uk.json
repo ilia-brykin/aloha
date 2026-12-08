@@ -23,7 +23,7 @@
   "_A_DATE_INPUT_EXAMPLE_APPOINTMENT_": "Зустріч",
   "_A_DATE_INPUT_EXAMPLE_START_TIME_": "Час початку",
   "_A_DATE_INPUT_RANGE_HEADER_": "Період",
-  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "З <code>range</code> є два поля «З» і «По», кожне з власним календарем; календар показує період. З <code>mode=\"datetime\"</code> полів чотири. <code>default-time</code> заповнює порожній час, тут <code>[\"00:00\", \"23:59\"]</code>.",
+  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "З <code>range</code> одне поле «початок – кінець» (можна ввести й через « - » або «~») і календар на два місяці: перший клік — один край періоду, другий — інший, зокрема назад; до другого кліку підсвічується період до дня під мишею. З <code>mode=\"datetime\"</code> полів чотири. <code>default-time</code> заповнює порожній час, тут <code>[\"00:00\", \"23:59\"]</code>.",
   "_A_DATE_INPUT_EXAMPLE_TRAVEL_": "Період подорожі",
   "_A_DATE_INPUT_EXAMPLE_EVENT_": "Захід",
   "_A_DATE_INPUT_FORM_HEADER_": "У формі",

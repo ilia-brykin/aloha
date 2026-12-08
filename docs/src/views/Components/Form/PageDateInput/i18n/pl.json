@@ -23,7 +23,7 @@
   "_A_DATE_INPUT_EXAMPLE_APPOINTMENT_": "Spotkanie",
   "_A_DATE_INPUT_EXAMPLE_START_TIME_": "Godzina rozpoczęcia",
   "_A_DATE_INPUT_RANGE_HEADER_": "Zakres",
-  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "Z <code>range</code> są dwa pola „Od” i „Do”, każde z własnym kalendarzem; kalendarz pokazuje zakres. Z <code>mode=\"datetime\"</code> są cztery pola. <code>default-time</code> wypełnia pustą godzinę, tu <code>[\"00:00\", \"23:59\"]</code>.",
+  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "Z <code>range</code> jest jedno pole „początek – koniec” (można też wpisać z „ - ” lub „~”) i kalendarz z dwoma miesiącami: pierwsze kliknięcie to jeden koniec, drugie drugi, także wstecz; do tego czasu zaznaczony jest okres pod myszą. Z <code>mode=\"datetime\"</code> są cztery pola. <code>default-time</code> wypełnia pustą godzinę, tu <code>[\"00:00\", \"23:59\"]</code>.",
   "_A_DATE_INPUT_EXAMPLE_TRAVEL_": "Okres podróży",
   "_A_DATE_INPUT_EXAMPLE_EVENT_": "Wydarzenie",
   "_A_DATE_INPUT_FORM_HEADER_": "W formularzu",

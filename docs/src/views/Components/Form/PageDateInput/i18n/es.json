@@ -23,7 +23,7 @@
   "_A_DATE_INPUT_EXAMPLE_APPOINTMENT_": "Cita",
   "_A_DATE_INPUT_EXAMPLE_START_TIME_": "Hora de inicio",
   "_A_DATE_INPUT_RANGE_HEADER_": "Rango",
-  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "Con <code>range</code> hay dos campos «Desde» y «Hasta», cada uno con su calendario; el calendario muestra el rango. Con <code>mode=\"datetime\"</code> son cuatro campos. <code>default-time</code> rellena la hora vacía, aquí <code>[\"00:00\", \"23:59\"]</code>.",
+  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "Con <code>range</code> hay un campo «inicio – fin» (también escrito con « - » o «~») y un calendario de dos meses: el primer clic es un extremo, el segundo el otro, también hacia atrás; hasta entonces se marca el periodo bajo el ratón. Con <code>mode=\"datetime\"</code> son cuatro campos. <code>default-time</code> rellena la hora vacía, aquí <code>[\"00:00\", \"23:59\"]</code>.",
   "_A_DATE_INPUT_EXAMPLE_TRAVEL_": "Periodo del viaje",
   "_A_DATE_INPUT_EXAMPLE_EVENT_": "Evento",
   "_A_DATE_INPUT_FORM_HEADER_": "En un formulario",

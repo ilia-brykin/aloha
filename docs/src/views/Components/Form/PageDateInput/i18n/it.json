@@ -23,7 +23,7 @@
   "_A_DATE_INPUT_EXAMPLE_APPOINTMENT_": "Appuntamento",
   "_A_DATE_INPUT_EXAMPLE_START_TIME_": "Ora di inizio",
   "_A_DATE_INPUT_RANGE_HEADER_": "Intervallo",
-  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "Con <code>range</code> ci sono due campi «Dal» e «Al», ognuno con il proprio calendario; il calendario mostra l'intervallo. Con <code>mode=\"datetime\"</code> i campi sono quattro. <code>default-time</code> riempie l'ora vuota, qui <code>[\"00:00\", \"23:59\"]</code>.",
+  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "Con <code>range</code> c'è un campo «inizio – fine» (digitabile anche con « - » o «~») e un calendario di due mesi: il primo clic è un estremo, il secondo l'altro, anche all'indietro; fino ad allora è evidenziato il periodo sotto il mouse. Con <code>mode=\"datetime\"</code> i campi sono quattro. <code>default-time</code> riempie l'ora vuota, qui <code>[\"00:00\", \"23:59\"]</code>.",
   "_A_DATE_INPUT_EXAMPLE_TRAVEL_": "Periodo del viaggio",
   "_A_DATE_INPUT_EXAMPLE_EVENT_": "Evento",
   "_A_DATE_INPUT_FORM_HEADER_": "In un modulo",

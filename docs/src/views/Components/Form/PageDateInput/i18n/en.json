@@ -23,7 +23,7 @@
   "_A_DATE_INPUT_EXAMPLE_APPOINTMENT_": "Appointment",
   "_A_DATE_INPUT_EXAMPLE_START_TIME_": "Start time",
   "_A_DATE_INPUT_RANGE_HEADER_": "Range",
-  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "With <code>range</code> there are two fields \"From\" and \"To\", each with its own calendar; the calendar shows the range. With <code>mode=\"datetime\"</code> there are four fields. <code>default-time</code> fills the empty time, here <code>[\"00:00\", \"23:59\"]</code>.",
+  "_A_DATE_INPUT_RANGE_DESCRIPTION_": "With <code>range</code> there is one field \"start – end\" (also typed with \" - \" or \"~\") and a calendar with two months: the first click is one end, the second click the other one, also backwards; until then the period under the mouse is marked. With <code>mode=\"datetime\"</code> there are four fields. <code>default-time</code> fills the empty time, here <code>[\"00:00\", \"23:59\"]</code>.",
   "_A_DATE_INPUT_EXAMPLE_TRAVEL_": "Travel period",
   "_A_DATE_INPUT_EXAMPLE_EVENT_": "Event",
   "_A_DATE_INPUT_FORM_HEADER_": "In a form",

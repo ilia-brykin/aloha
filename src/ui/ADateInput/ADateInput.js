@@ -4,6 +4,7 @@ import {
   onMounted,
   ref,
   Teleport,
+  watch,
 } from "vue";
 
 import ADateInputDialog from "./ADateInputDialog/ADateInputDialog";
@@ -450,10 +451,13 @@ export default {
       fields,
       getAriaInvalid,
       getDateOfIndex,
+      getFieldText,
       getTimeOptions,
       hasDate,
       hasTime,
+      inputFields,
       isErrorsAll,
+      isRangeSingle,
       maxDate,
       minDate,
       onInput,
@@ -513,6 +517,28 @@ export default {
       return unit.value === "month" ? formatMonthTitle(date) : formatDateLong(date);
     };
 
+    const announceRange = (start, end) => {
+      announcement.value = getTranslatedText({
+        placeholder: "_A_DATE_INPUT_RANGE_ANNOUNCE_",
+        extra: { start: formatSelected(start), end: formatSelected(end) },
+      });
+    };
+
+    const announceRangeStart = date => {
+      announcement.value = getTranslatedText({
+        placeholder: "_A_DATE_INPUT_RANGE_START_ANNOUNCE_",
+        extra: { date: formatSelected(date) },
+      });
+    };
+
+    // the start and the end in the right order: the second date can be before the first one
+    const setRangeTexts = (first, second) => {
+      const [START, END] = compareByUnit(second, first, unit.value) < 0 ? [second, first] : [first, second];
+      texts.value.date0 = formatDate(START);
+      texts.value.date1 = formatDate(END);
+      announceRange(START, END);
+    };
+
     const selectInline = date => {
       if (!props.range) {
         selectDate(0, date);
@@ -520,13 +546,9 @@ export default {
       }
       const START = getDateOfIndex(0);
       const END = getDateOfIndex(1);
-      if (inlineIndex.value === 1 && START && compareByUnit(date, START, unit.value) >= 0) {
-        texts.value.date1 = formatDate(date);
+      if (inlineIndex.value === 1 && START) {
+        setRangeTexts(START, date);
         inlineIndex.value = 0;
-        announcement.value = getTranslatedText({
-          placeholder: "_A_DATE_INPUT_RANGE_ANNOUNCE_",
-          extra: { start: formatSelected(START), end: formatSelected(date) },
-        });
       } else {
         // a new start; an end before it is removed
         texts.value.date0 = formatDate(date);
@@ -534,11 +556,26 @@ export default {
           texts.value.date1 = "";
         }
         inlineIndex.value = 1;
-        announcement.value = getTranslatedText({
-          placeholder: "_A_DATE_INPUT_RANGE_START_ANNOUNCE_",
-          extra: { date: formatSelected(date) },
-        });
+        announceRangeStart(date);
       }
+      commit();
+    };
+
+    // range in one field: the first click in the calendar is one end, the second click the other one, then it closes
+    const rangePending = ref(null);
+    watch(openIndex, () => {
+      rangePending.value = null;
+    });
+
+    const selectRangePopup = date => {
+      const FIRST = rangePending.value;
+      if (!FIRST) {
+        rangePending.value = date;
+        announceRangeStart(date);
+        return;
+      }
+      setRangeTexts(FIRST, date);
+      closeDialog();
       commit();
     };
 
@@ -569,7 +606,7 @@ export default {
     });
 
     // several fields: the label is always above them
-    const isGroup = computed(() => fields.value.length > 1);
+    const isGroup = computed(() => inputFields.value.length > 1);
     const isLabelFloatEffective = computed(() => isLabelFloatLocal.value && !isGroup.value);
 
     // the float label is up: a value, or the calendar / the time list is open (the field is active, no jump down and up)
@@ -598,7 +635,8 @@ export default {
 
     const open = (index = 0) => {
       if (hasCalendar.value) {
-        openDialog(index);
+        // a range in one field has one calendar
+        openDialog(isRangeSingle.value ? 0 : index);
       }
     };
 
@@ -623,16 +661,16 @@ export default {
 
     // the buttons of the first field: the float label ends before them
     const labelSpaceStyle = computed(() => {
-      const FIELD = fields.value[0];
+      const FIELD = inputFields.value[0];
       if (!FIELD) {
         return undefined;
       }
-      const BUTTONS = (props.clearable && !props.disabled && texts.value[FIELD.key] ? 1 : 0) +
+      const BUTTONS = (props.clearable && !props.disabled && getFieldText(FIELD) ? 1 : 0) +
         (FIELD.kind === "date" && !props.inline ? 1 : 0) +
         (props.showTimeList && FIELD.kind === "time" ? 1 : 0);
       return {
         "--a_date_input_label_buttons": BUTTONS,
-        "--a_date_input_label_width": `var(--a_date_input_${ FIELD.kind }_width)`,
+        "--a_date_input_label_width": `var(--a_date_input_${ FIELD.isRange ? "range" : FIELD.kind }_width)`,
       };
     });
 
@@ -674,17 +712,22 @@ export default {
       formatHintId,
       getAriaInvalid,
       getDateOfIndex,
+      getFieldText,
       helpTextId,
       htmlIdLocal,
+      inputFields,
       isErrorsAll,
+      isRangeSingle,
       labelDescriptionId,
       maxDate,
       minDate,
       onInput,
       onKeydown,
       openIndex,
+      rangePending,
       readonlyText,
       selectDate,
+      selectRangePopup,
       texts,
       toggleDialog,
     };
@@ -725,10 +768,14 @@ export default {
     const getCalendar = field => {
       const SELECTED = this.getDateOfIndex(field.index);
       const SUB_LABEL = field.subLabel ? `${ getTranslatedText({ placeholder: field.subLabel }) }: ` : "";
+      // range in one field: "start – end", also only one of them
+      const SELECTED_TEXT = field.isRange ?
+        [SELECTED, this.getDateOfIndex(1)].map(date => (date ? this.formatSelected(date) : "")).join(" – ").replace(/^ – $/, "") :
+        SELECTED && this.formatSelected(SELECTED);
       return {
         SELECTED,
-        BUTTON_LABEL: SUB_LABEL + (SELECTED ?
-          getTranslatedText({ placeholder: "_A_DATE_INPUT_CHANGE_DATE_", extra: { date: this.formatSelected(SELECTED) } }) :
+        BUTTON_LABEL: SUB_LABEL + (SELECTED_TEXT ?
+          getTranslatedText({ placeholder: "_A_DATE_INPUT_CHANGE_DATE_", extra: { date: SELECTED_TEXT } }) :
           getTranslatedText({ placeholder: "_A_DATE_INPUT_CHOOSE_DATE_" })),
         DIALOG_ID: `${ field.id }_dialog`,
         IS_OPEN: this.openIndex === field.index,
@@ -790,6 +837,20 @@ export default {
       disabled: !this.inBody,
     }, [content]);
 
+    // range in one field: two months, the first click is kept until the second one
+    const getRangeSingleProps = () => {
+      const PENDING = this.rangePending;
+      return {
+        months: Math.max(this.months, 2),
+        rangeBackwards: true,
+        rangeEnd: PENDING ? undefined : this.getDateOfIndex(1),
+        rangeIndex: PENDING ? 1 : undefined,
+        rangeStart: PENDING || this.getDateOfIndex(0),
+        selected: PENDING || this.getDateOfIndex(0),
+        onSelect: this.selectRangePopup,
+      };
+    };
+
     const renderDialog = field => {
       const { SELECTED, BUTTON_LABEL, DIALOG_ID, IS_OPEN } = getCalendar(field);
       return IS_OPEN && teleport(h(ADateInputDialog, {
@@ -802,6 +863,7 @@ export default {
         selected: SELECTED,
         onSelect: date => this.selectDate(field.index, date),
         onClose: options => this.closeDialog(options),
+        ...(field.isRange ? getRangeSingleProps() : {}),
       }, CALENDAR_SLOTS));
     };
 
@@ -818,13 +880,10 @@ export default {
           id: `${ this.htmlIdLocal }_calendar`,
           label: getTranslatedText({ placeholder: "_A_DATE_INPUT_CHOOSE_DATE_" }),
           inline: true,
+          rangeBackwards: this.range,
           selected: this.getDateOfIndex(INDEX),
           onSelect: this.selectInline,
         }, CALENDAR_SLOTS),
-        h("span", {
-          class: "a_sr_only",
-          role: "status",
-        }, this.announcement),
       ]);
     };
 
@@ -877,7 +936,7 @@ export default {
     };
 
     const renderClear = field => {
-      if (!this.clearable || this.disabled || !this.texts[field.key]) {
+      if (!this.clearable || this.disabled || !this.getFieldText(field)) {
         return null;
       }
       const LABEL = getTranslatedText({
@@ -939,14 +998,16 @@ export default {
           }],
           role: IS_GROUP ? "group" : undefined,
           "aria-labelledby": IS_GROUP && (this.label || this.labelScreenReader) ? `${ this.htmlIdLocal }_label` : undefined,
-        }, this.fields.map(field => h("div", {
+        }, this.inputFields.map(field => h("div", {
           key: field.key,
           ref: field.kind === "date" ?
             element => {
               this.fieldRefs[field.index] = element;
             } :
             undefined,
-          class: ["a_date_input__field", `a_date_input__field_${ field.kind }`],
+          class: ["a_date_input__field", `a_date_input__field_${ field.kind }`, {
+            a_date_input__field_range: field.isRange,
+          }],
         }, [
           IS_GROUP && h("label", {
             for: field.id,
@@ -965,7 +1026,7 @@ export default {
               id: field.id,
               type: "text",
               class: ["a_date_input__input", this.inputClass],
-              value: this.texts[field.key],
+              value: this.getFieldText(field),
               ...this.placeholderAttributes,
               disabled: this.disabledAttribut,
               autocomplete: "off",
@@ -986,6 +1047,11 @@ export default {
           renderTimeList(field),
         ]))),
         renderInlineCalendar(),
+        // the chosen start / range of the calendar for screen readers
+        this.range && h("span", {
+          class: "a_sr_only",
+          role: "status",
+        }, this.announcement),
         IS_FLOAT && FORMAT_HINT,
         h(AFormHelpText, {
           hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
