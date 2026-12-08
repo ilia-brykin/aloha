@@ -39,11 +39,16 @@ import {
   compareByUnit,
 } from "./utils/dateUtils";
 import {
+  FLOATING_PROP_NAMES,
+  getFloatingProps,
+} from "../../compositionAPI/AFloatingAPI";
+import {
   getPropDefault,
 } from "../../plugins/AComponentsPlugin";
 import {
   isFunction,
   isNil,
+  pick,
   uniqueId,
 } from "lodash-es";
 
@@ -156,16 +161,8 @@ export default {
       required: false,
       default: () => getPropDefault({ componentName: "ADateInput", propName: "inBody", defaultValue: true }),
     },
-    // in-body: the calendar and the time list close when the field is scrolled out of the view
-    isCloseByButtonInvisibleInViewport: {
-      type: Boolean,
-      required: false,
-      default: () => getPropDefault({
-        componentName: "ADateInput",
-        propName: "isCloseByButtonInvisibleInViewport",
-        defaultValue: true,
-      }),
-    },
+    // in-body: the position of the calendar and the time list, they close when the field is scrolled out of the view
+    ...getFloatingProps({ componentName: "ADateInput", floatingOffset: 4 }),
     // the calendar is always visible under the fields
     inline: {
       type: Boolean,
@@ -800,7 +797,7 @@ export default {
         id: DIALOG_ID,
         label: BUTTON_LABEL,
         inBody: this.inBody,
-        isCloseByButtonInvisibleInViewport: this.isCloseByButtonInvisibleInViewport,
+        ...pick(this.$props, FLOATING_PROP_NAMES),
         getReference: () => this.controlRefs[field.key],
         selected: SELECTED,
         onSelect: date => this.selectDate(field.index, date),
@@ -871,7 +868,7 @@ export default {
         options: this.getTimeOptions(field.index),
         selected: this.texts[field.key],
         inBody: this.inBody,
-        isCloseByButtonInvisibleInViewport: this.isCloseByButtonInvisibleInViewport,
+        ...pick(this.$props, FLOATING_PROP_NAMES),
         getReference: () => this.controlRefs[field.key],
         ownerId: this.htmlIdLocal,
         onSelect: option => this.selectTime(field, option),

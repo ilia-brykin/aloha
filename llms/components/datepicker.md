@@ -922,6 +922,9 @@ updateI18nForLanguage({
 
 | name | type | default | required | description |
 | --- | --- | --- | --- | --- |
+| floating-flip | Object | () => ({ use: true }) |  | Options of **flip()** of **floating-ui**: the popup goes to the other side when there is not enough space. **{ use: false }** switches it off. |
+| floating-offset | Number / Object | 0 |  | Distance in px between the popup and its element (**offset()** of **floating-ui**): a number or an object **{ mainAxis, crossAxis, alignmentAxis }**, e.g. **{ crossAxis: 20 }** moves the popup along the element. |
+| floating-shift | Object | () => ({ use: true, limiter: true }) |  | Options of **shift()** of **floating-ui**: the popup moves into the view. **limiter: true** uses **limitShift()**, **{ use: false }** switches it off. |
 | hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
 | always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
 | change | Function | () => {} |  | Function called when the model changes. It accepts the new model value and additional parameters for processing the change. |

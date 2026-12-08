@@ -31,7 +31,9 @@ import UiClearButtonAPI from "../compositionApi/UiClearButtonAPI";
 import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
 import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
-import placements from "../../const/placements";
+import {
+  getFloatingProps,
+} from "../../compositionAPI/AFloatingAPI";
 import {
   COLOR_FORMATS,
 } from "./utils/colorUtils";
@@ -195,18 +197,11 @@ export default {
       required: false,
       default: "#ff0000",
     },
-    // the popup closes when the button is scrolled out of the view
-    isCloseByButtonInvisibleInViewport: {
-      type: Boolean,
-      required: false,
-      default: true,
-    },
-    placement: {
-      type: String,
-      required: false,
-      default: "bottom-start",
-      validator: value => placements.indexOf(value) !== -1,
-    },
+    ...getFloatingProps({
+      componentName: "AColorPicker",
+      floatingOffset: 4,
+      floatingShift: { use: true, limiter: true, padding: 8 },
+    }),
     predefine: {
       type: Array,
       required: false,

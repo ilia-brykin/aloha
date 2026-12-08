@@ -222,6 +222,27 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "floating-flip",
+      description: "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_",
+      type: "Object",
+      default: "() => ({})",
+      required: false,
+    },
+    {
+      name: "floating-offset",
+      description: "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_",
+      type: "Number / Object",
+      default: 0,
+      required: false,
+    },
+    {
+      name: "floating-shift",
+      description: "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_",
+      type: "Object",
+      default: "() => ({ use: true, crossAxis: true, padding: 20 })",
+      required: false,
+    },
+    {
       name: "key-group",
       description: "_A_DROPDOWN_PROPS_KEY_GROUP_DESCRIPTION_",
       type: "String / Number / Array",
@@ -233,20 +254,6 @@ export default function PropsAPI() {
       description: "_A_DROPDOWN_PROPS_KEY_GROUP_LABEL_CALLBACK_DESCRIPTION_",
       type: "Function",
       default: undefined,
-      required: false,
-    },
-    {
-      name: "floating-flip",
-      description: "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_",
-      type: "Object",
-      default: "() => ({})",
-      required: false,
-    },
-    {
-      name: "floating-shift",
-      description: "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_",
-      type: "Object",
-      default: "() => ({ use: true, crossAxis: true, padding: 20 })",
       required: false,
     },
     {

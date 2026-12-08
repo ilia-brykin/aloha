@@ -23,6 +23,9 @@ import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
 import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 
 import {
+  getFloatingProps,
+} from "../../compositionAPI/AFloatingAPI";
+import {
   getPropDefault,
 } from "../../plugins/AComponentsPlugin";
 import {
@@ -139,8 +142,11 @@ export default {
       default: () => ({}),
     },
     inBody: plugin(Boolean, "inBody", true),
-    // the popup closes when the button / the field is scrolled out of the view
-    isCloseByButtonInvisibleInViewport: plugin(Boolean, "isCloseByButtonInvisibleInViewport", true),
+    ...getFloatingProps({
+      componentName: "ACombobox",
+      floatingOffset: 4,
+      floatingShift: { use: true, padding: 8 },
+    }),
     // the first suggestion completes the text, the added part is selected (aria-autocomplete="both")
     inlineAutocomplete: plugin(Boolean, "inlineAutocomplete", false),
     inputClass: {

@@ -42,7 +42,6 @@
   "_A_POPOVER_PROPS_HEADER_TAG_DESCRIPTION_": "Tag of the header, e.g. h2 for a heading of the page structure.",
   "_A_POPOVER_PROPS_IN_BODY_DESCRIPTION_": "The popover is in a container in body, so a parent with overflow: hidden does not cut it.",
   "_A_POPOVER_PROPS_MODEL_VALUE_DESCRIPTION_": "Open state for v-model. Without it the popover has its own state.",
-  "_A_POPOVER_PROPS_OFFSET_DESCRIPTION_": "Distance to the button in px.",
   "_A_POPOVER_PROPS_OPEN_DELAY_DESCRIPTION_": "trigger hover: delay in ms before opening.",
   "_A_POPOVER_PROPS_PLACEMENT_DESCRIPTION_": "Side of the popover: top, right, bottom, left (with -start / -end) or auto.",
   "_A_POPOVER_PROPS_POPOVER_ATTRIBUTES_DESCRIPTION_": "Attributes of the popover.",

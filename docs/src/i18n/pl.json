@@ -68,5 +68,9 @@
   "_A_DOCS_THEME_DARK_": "Ciemny",
   "_A_DOCS_THEME_AUTO_": "Systemowy",
   "_A_DOCS_LANGUAGE_": "Język",
-  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "Okno wyskakujące zamyka się, gdy przycisk / pole zostanie przewinięte poza widoczny obszar (okno lub przewijany rodzic). Okno, które na małym ekranie zasłania pole lub jest wyższe niż okno przeglądarki, pozostaje otwarte."
+  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "Okno wyskakujące zamyka się, gdy przycisk / pole zostanie przewinięte poza widoczny obszar (okno lub przewijany rodzic). Okno, które na małym ekranie zasłania pole lub jest wyższe niż okno przeglądarki, pozostaje otwarte.",
+  "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_": "Opcje <strong lang=\"en\">flip()</strong> z <strong lang=\"en\">floating-ui</strong>: okno przechodzi na drugą stronę, gdy brakuje miejsca. <strong lang=\"en\">{ use: false }</strong> to wyłącza.",
+  "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_": "Odległość w px między oknem a jego elementem (<strong lang=\"en\">offset()</strong> z <strong lang=\"en\">floating-ui</strong>): liczba lub obiekt <strong lang=\"en\">{ mainAxis, crossAxis, alignmentAxis }</strong>, np. <strong lang=\"en\">{ crossAxis: 20 }</strong> przesuwa okno wzdłuż elementu.",
+  "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Opcje <strong lang=\"en\">shift()</strong> z <strong lang=\"en\">floating-ui</strong>: okno jest przesuwane do widocznego obszaru. <strong lang=\"en\">limiter: true</strong> używa <strong lang=\"en\">limitShift()</strong>, <strong lang=\"en\">{ use: false }</strong> to wyłącza.",
+  "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_": "Położenie okna względem jego elementu, np. <strong lang=\"en\">bottom-start</strong>, <strong lang=\"en\">top</strong>, <strong lang=\"en\">right-end</strong>. <strong lang=\"en\">auto</strong>, <strong lang=\"en\">auto-start</strong>, <strong lang=\"en\">auto-end</strong> wybierają stronę z największą ilością miejsca."
 }

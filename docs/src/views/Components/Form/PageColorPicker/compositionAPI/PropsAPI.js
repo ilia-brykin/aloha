@@ -1,6 +1,27 @@
 export default function PropsAPI() {
   const dataProps = [
     {
+      name: "floating-flip",
+      description: "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_",
+      type: "Object",
+      default: "() => ({ use: true })",
+      required: false,
+    },
+    {
+      name: "floating-offset",
+      description: "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_",
+      type: "Number / Object",
+      default: 4,
+      required: false,
+    },
+    {
+      name: "floating-shift",
+      description: "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_",
+      type: "Object",
+      default: "() => ({ use: true, limiter: true, padding: 8 })",
+      required: false,
+    },
+    {
       name: "hide-help-text-without-translation",
       description: "_DOCS_TRANSLATION_HIDE_HELP_PROP_",
       type: "Boolean",

@@ -66,8 +66,6 @@
   "_A_DROPDOWN_PROPS_DROPDOWN_TAG_DESCRIPTION_": "Określa znacznik HTML używany dla elementów menu listy rozwijanej. Wartość domyślna to ul.",
   "_A_DROPDOWN_PROPS_ELEMENTS_FOR_ARROWS_DESCRIPTION_": "Elementy, między którymi przechodzą strzałki, tylko dla własnej treści (slot dropdown, typ template). W menu z akcji używane są elementy menu.",
   "_A_DROPDOWN_PROPS_EXTRA_DESCRIPTION_": "Dodatkowe wartości wstawiane do tłumaczeń.",
-  "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_": "Konfiguracja funkcji flip. Optymalizuje widoczność menu listy rozwijanej, zmieniając jego położenie wzdłuż osi x, aby pozostało widoczne, gdy preferowana pozycja wykracza poza dostępny obszar.",
-  "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Konfiguracja funkcji shift. Optymalizuje widoczność menu listy rozwijanej, zmieniając jego położenie wzdłuż osi y, aby pozostało widoczne, gdy preferowana pozycja wykracza poza dostępny obszar.",
   "_A_DROPDOWN_PROPS_HAS_CARET_DESCRIPTION_": "Określa, czy obok przycisku listy rozwijanej jest wyświetlana ikona. Wartość domyślna to true.",
   "_A_DROPDOWN_PROPS_ID_DESCRIPTION_": "Określa unikalny identyfikator ID elementu HTML odpowiadającego menu listy rozwijanej.",
   "_A_DROPDOWN_PROPS_IN_BODY_DESCRIPTION_": "Określa, czy zawartość menu listy rozwijanej jest generowana w elemencie body, czy bezpośrednio po przycisku listy rozwijanej.",

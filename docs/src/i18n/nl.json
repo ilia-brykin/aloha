@@ -68,5 +68,9 @@
   "_A_DOCS_THEME_DARK_": "Donker",
   "_A_DOCS_THEME_AUTO_": "Systeem",
   "_A_DOCS_LANGUAGE_": "Taal",
-  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "De popup sluit wanneer de knop / het veld uit beeld wordt gescrold (het venster of een scrollende ouder). Een popup die het veld op een klein scherm bedekt of hoger is dan het venster blijft open."
+  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "De popup sluit wanneer de knop / het veld uit beeld wordt gescrold (het venster of een scrollende ouder). Een popup die het veld op een klein scherm bedekt of hoger is dan het venster blijft open.",
+  "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_": "Opties van <strong lang=\"en\">flip()</strong> van <strong lang=\"en\">floating-ui</strong>: de pop-up gaat naar de andere kant als er niet genoeg ruimte is. <strong lang=\"en\">{ use: false }</strong> schakelt het uit.",
+  "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_": "Afstand in px tussen de pop-up en zijn element (<strong lang=\"en\">offset()</strong> van <strong lang=\"en\">floating-ui</strong>): een getal of een object <strong lang=\"en\">{ mainAxis, crossAxis, alignmentAxis }</strong>, bijv. <strong lang=\"en\">{ crossAxis: 20 }</strong> verschuift de pop-up langs het element.",
+  "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Opties van <strong lang=\"en\">shift()</strong> van <strong lang=\"en\">floating-ui</strong>: de pop-up wordt naar het zichtbare gebied verschoven. <strong lang=\"en\">limiter: true</strong> gebruikt <strong lang=\"en\">limitShift()</strong>, <strong lang=\"en\">{ use: false }</strong> schakelt het uit.",
+  "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_": "Positie van de pop-up ten opzichte van zijn element, bijv. <strong lang=\"en\">bottom-start</strong>, <strong lang=\"en\">top</strong>, <strong lang=\"en\">right-end</strong>. <strong lang=\"en\">auto</strong>, <strong lang=\"en\">auto-start</strong>, <strong lang=\"en\">auto-end</strong> kiezen de kant met de meeste ruimte."
 }

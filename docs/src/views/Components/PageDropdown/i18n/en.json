@@ -66,8 +66,6 @@
   "_A_DROPDOWN_PROPS_DROPDOWN_TAG_DESCRIPTION_": "Specifies the HTML tag to be used for dropdown menu elements. The default value is ul.",
   "_A_DROPDOWN_PROPS_ELEMENTS_FOR_ARROWS_DESCRIPTION_": "Elements that are moved between with the arrows, only for own content (slot dropdown, type template). In a menu built from actions the menu items are used.",
   "_A_DROPDOWN_PROPS_EXTRA_DESCRIPTION_": "Additional values used for insertion into translations.",
-  "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_": "Configuration for the flip function. It optimizes the visibility of the dropdown menu by changing its position along the x-axis to keep it in view when the preferred position is out of bounds.",
-  "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Configuration for the shift function. It optimizes the visibility of the dropdown menu by changing its position along the y-axis to keep it in view when the preferred position is out of bounds.",
   "_A_DROPDOWN_PROPS_HAS_CARET_DESCRIPTION_": "Determines whether there is an icon next to the dropdown button. The default value is true.",
   "_A_DROPDOWN_PROPS_ID_DESCRIPTION_": "Specifies a unique ID for the HTML element corresponding to the dropdown menu.",
   "_A_DROPDOWN_PROPS_IN_BODY_DESCRIPTION_": "Determines whether the content of the dropdown menu is generated in the body or immediately after the dropdown button.",

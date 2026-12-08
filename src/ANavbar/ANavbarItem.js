@@ -9,17 +9,10 @@ import {
 } from "vue";
 
 import AElement from "../AElement/AElement";
-import {
-  autoUpdate,
-  computePosition,
-  flip,
-  offset,
-  shift,
-} from "@floating-ui/vue";
 
 import {
-  isReferenceHidden,
-} from "../utils/isReferenceHidden";
+  startFloatingPosition,
+} from "../compositionAPI/AFloatingAPI";
 import {
   get,
 } from "lodash-es";
@@ -99,34 +92,25 @@ const ANavbarItem = {
         return;
       }
       const SIDE = isRtl(REFERENCE) ? "left-start" : "right-start";
-      cleanup = autoUpdate(REFERENCE, FLOATING, () => {
-        computePosition(REFERENCE, FLOATING, {
+      cleanup = startFloatingPosition({
+        getFloating: () => submenuRef.value,
+        getOptions: () => ({
+          floatingFlip: { use: true },
+          floatingOffset: props.level === 0 ? 4 : 0,
+          floatingShift: { use: true, padding: 8 },
           placement: props.level === 0 ? "bottom-start" : SIDE,
           // overflow "scroll": the list scrolls, the submenu is fixed (not cut)
           strategy: navbar.overflow.value === "scroll" ? "fixed" : "absolute",
-          middleware: [
-            offset(props.level === 0 ? 4 : 0),
-            flip(),
-            shift({ padding: 8 }),
-          ],
-        }).then(({ x, y }) => {
-          // the item is scrolled out of the view: its submenu closes
-          if (navbar.isCloseByButtonInvisibleInViewport.value && isReferenceHidden(REFERENCE, FLOATING)) {
-            const IS_FOCUS_INSIDE = !!submenuRef.value?.contains(document.activeElement);
-            navbar.close(props.path);
-            if (IS_FOCUS_INSIDE) {
-              document.getElementById(buttonId.value)?.focus({ preventScroll: true });
-            }
-            return;
+        }),
+        getReference: () => liRef.value,
+        // the item is scrolled out of the view: its submenu closes
+        isCloseByReferenceHidden: () => navbar.isCloseByButtonInvisibleInViewport.value,
+        onReferenceHidden: ({ isFocusInside }) => {
+          navbar.close(props.path);
+          if (isFocusInside) {
+            document.getElementById(buttonId.value)?.focus({ preventScroll: true });
           }
-          if (!submenuRef.value) {
-            return;
-          }
-          Object.assign(submenuRef.value.style, {
-            left: `${ x }px`,
-            top: `${ y }px`,
-          });
-        });
+        },
       });
     };
 

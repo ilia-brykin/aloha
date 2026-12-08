@@ -8,19 +8,11 @@ import {
 } from "vue";
 
 import {
-  autoUpdate,
-  computePosition,
-  flip,
-  offset,
-  shift,
   size,
 } from "@floating-ui/vue";
 
+import AFloatingAPI from "../../../compositionAPI/AFloatingAPI";
 import AMobileAPI from "../../../compositionAPI/AMobileAPI";
-
-import {
-  isReferenceHidden,
-} from "../../../utils/isReferenceHidden";
 
 /**
  * Where the list is:
@@ -36,7 +28,6 @@ export default function PopupAPI(props, {
   popupRef = ref(undefined),
 }) {
   const inBody = toRef(props, "inBody");
-  const isCloseByButtonInvisibleInViewport = toRef(props, "isCloseByButtonInvisibleInViewport");
   const isBottomSheetOnMobile = toRef(props, "isBottomSheetOnMobile");
 
   const {
@@ -47,8 +38,27 @@ export default function PopupAPI(props, {
   // before the mount there is no container in body (SSR, first render)
   const isTeleported = computed(() => isMounted.value && (inBody.value || isSheet.value));
   const sheetBottom = ref(0);
-  let cleanup;
   let resizeObserver;
+
+  const {
+    startFloating,
+    stopFloating,
+  } = AFloatingAPI(props, {}, {
+    floatingRef: popupRef,
+    getReference: () => inputRef.value,
+    // as wide as the field, not higher than the free space
+    getMiddlewareAppend: () => [
+      size({
+        apply({ availableHeight, elements, rects }) {
+          Object.assign(elements.floating.style, {
+            width: `${ rects.reference.width }px`,
+            maxHeight: `${ Math.max(availableHeight - 8, 120) }px`,
+          });
+        },
+      }),
+    ],
+    onReferenceHidden: () => onReferenceHidden(),
+  });
 
   // WCAG 2.4.11: the field with the focus is not hidden by the sheet
   const keepInputVisible = () => {
@@ -74,8 +84,7 @@ export default function PopupAPI(props, {
   };
 
   const stop = () => {
-    cleanup?.();
-    cleanup = undefined;
+    stopFloating();
     window.visualViewport?.removeEventListener("resize", updateSheetBottom);
     window.visualViewport?.removeEventListener("scroll", updateSheetBottom);
     resizeObserver?.disconnect();
@@ -105,38 +114,7 @@ export default function PopupAPI(props, {
     if (!isTeleported.value) {
       return;
     }
-    cleanup = autoUpdate(INPUT, POPUP, () => {
-      computePosition(INPUT, POPUP, {
-        placement: "bottom-start",
-        middleware: [
-          offset(4),
-          flip(),
-          shift({ padding: 8 }),
-          // as wide as the field, not higher than the free space
-          size({
-            apply({ availableHeight, elements, rects }) {
-              Object.assign(elements.floating.style, {
-                width: `${ rects.reference.width }px`,
-                maxHeight: `${ Math.max(availableHeight - 8, 120) }px`,
-              });
-            },
-          }),
-        ],
-      }).then(({ x, y }) => {
-        // the list can be closed while the position is computed
-        if (!popupRef.value) {
-          return;
-        }
-        if (isCloseByButtonInvisibleInViewport.value && isReferenceHidden(INPUT, POPUP)) {
-          onReferenceHidden();
-          return;
-        }
-        Object.assign(popupRef.value.style, {
-          left: `${ x }px`,
-          top: `${ y }px`,
-        });
-      });
-    });
+    startFloating();
   };
 
   watch([isPopupVisible, isSheet, isTeleported], start, { flush: "post" });

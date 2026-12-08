@@ -66,8 +66,6 @@
   "_A_DROPDOWN_PROPS_DROPDOWN_TAG_DESCRIPTION_": "Spécifie la balise HTML utilisée pour les éléments du menu déroulant.",
   "_A_DROPDOWN_PROPS_ELEMENTS_FOR_ARROWS_DESCRIPTION_": "Éléments entre lesquels passent les flèches, seulement pour un contenu propre (slot dropdown, type template). Dans un menu d'actions, les éléments du menu sont utilisés.",
   "_A_DROPDOWN_PROPS_EXTRA_DESCRIPTION_": "Valeurs supplémentaires utilisées pour l'insertion dans les traductions.",
-  "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_": "Configuration de la fonction flip pour optimiser la visibilité du menu déroulant.",
-  "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Configuration de la fonction shift pour optimiser la visibilité du menu déroulant.",
   "_A_DROPDOWN_PROPS_HAS_CARET_DESCRIPTION_": "Détermine si une icône est affichée à côté du bouton du menu déroulant.",
   "_A_DROPDOWN_PROPS_ID_DESCRIPTION_": "Spécifie un ID unique pour l'élément HTML du menu déroulant.",
   "_A_DROPDOWN_PROPS_IN_BODY_DESCRIPTION_": "Détermine si le contenu est généré dans le body ou juste après le bouton.",

@@ -42,7 +42,6 @@
   "_A_POPOVER_PROPS_HEADER_TAG_DESCRIPTION_": "Balise de l'en-tête, p. ex. h2 pour un titre de la structure de la page.",
   "_A_POPOVER_PROPS_IN_BODY_DESCRIPTION_": "Le popover est dans un conteneur dans body, ainsi un parent avec overflow: hidden ne le coupe pas.",
   "_A_POPOVER_PROPS_MODEL_VALUE_DESCRIPTION_": "État ouvert pour v-model. Sans lui, le popover a son propre état.",
-  "_A_POPOVER_PROPS_OFFSET_DESCRIPTION_": "Distance au bouton en px.",
   "_A_POPOVER_PROPS_OPEN_DELAY_DESCRIPTION_": "trigger hover : délai en ms avant l'ouverture.",
   "_A_POPOVER_PROPS_PLACEMENT_DESCRIPTION_": "Côté du popover : top, right, bottom, left (avec -start / -end) ou auto.",
   "_A_POPOVER_PROPS_POPOVER_ATTRIBUTES_DESCRIPTION_": "Attributs du popover.",

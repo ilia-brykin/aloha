@@ -42,7 +42,6 @@
   "_A_POPOVER_PROPS_HEADER_TAG_DESCRIPTION_": "Oznaka zaglavlja, npr. h2 za naslov u strukturi stranice.",
   "_A_POPOVER_PROPS_IN_BODY_DESCRIPTION_": "Popover je u spremniku u body, pa ga roditelj s overflow: hidden ne odsijeca.",
   "_A_POPOVER_PROPS_MODEL_VALUE_DESCRIPTION_": "Stanje otvorenosti za v-model. Bez njega popover ima vlastito stanje.",
-  "_A_POPOVER_PROPS_OFFSET_DESCRIPTION_": "Udaljenost od gumba u px.",
   "_A_POPOVER_PROPS_OPEN_DELAY_DESCRIPTION_": "trigger hover: odgoda u ms prije otvaranja.",
   "_A_POPOVER_PROPS_PLACEMENT_DESCRIPTION_": "Strana popovera: top, right, bottom, left (s -start / -end) ili auto.",
   "_A_POPOVER_PROPS_POPOVER_ATTRIBUTES_DESCRIPTION_": "Atributi popovera.",

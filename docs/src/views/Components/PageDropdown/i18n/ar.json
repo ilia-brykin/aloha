@@ -66,8 +66,6 @@
   "_A_DROPDOWN_PROPS_DROPDOWN_TAG_DESCRIPTION_": "يحدد وسم HTML لعناصر القائمة المنسدلة.",
   "_A_DROPDOWN_PROPS_ELEMENTS_FOR_ARROWS_DESCRIPTION_": "العناصر التي تنتقل الأسهم بينها، فقط للمحتوى الخاص (الفتحة dropdown، النوع template). في القائمة المبنية من الإجراءات تُستخدم عناصر القائمة.",
   "_A_DROPDOWN_PROPS_EXTRA_DESCRIPTION_": "قيم إضافية تُستخدم للإدراج في الترجمات.",
-  "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_": "إعدادات دالة flip لتحسين ظهور القائمة المنسدلة.",
-  "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_": "إعدادات دالة shift لتحسين ظهور القائمة المنسدلة.",
   "_A_DROPDOWN_PROPS_HAS_CARET_DESCRIPTION_": "يحدد ما إذا كانت هناك أيقونة بجانب زر القائمة المنسدلة.",
   "_A_DROPDOWN_PROPS_ID_DESCRIPTION_": "يحدد معرفًا فريدًا لعنصر HTML الخاص بالقائمة المنسدلة.",
   "_A_DROPDOWN_PROPS_IN_BODY_DESCRIPTION_": "يحدد ما إذا كان محتوى القائمة المنسدلة يُنشأ داخل body أو بعد الزر مباشرة.",

@@ -25,7 +25,9 @@ import ToggleAPI from "./compositionAPI/ToggleAPI";
 
 import ADropdownGroup from "./ADropdownGroup";
 import AOnHooks from "../directives/AOnHooks";
-import APlacements from "../const/placements";
+import {
+  getFloatingProps,
+} from "../compositionAPI/AFloatingAPI";
 import {
   focusableSelector,
 } from "../const/AFocusableElements";
@@ -203,29 +205,16 @@ export default {
       required: false,
       default: undefined,
     },
-    floatingFlip: {
-      type: Object,
-      required: false,
-
-      /*
-       * mainAxis?: boolean;
-       * crossAxis?: boolean;
-       * fallbackAxisSideDirection?: 'none' | 'start' | 'end';
-       * flipAlignment?: boolean;
-       * fallbackPlacements?: Array<Placement>;
-       * fallbackStrategy?: 'bestFit' | 'initialPlacement';
-       */
-      default: () => ({}),
-    },
-    floatingShift: {
-      type: Object,
-      required: false,
-      default: () => ({
+    ...getFloatingProps({
+      componentName: "ADropdown",
+      // mainAxis, crossAxis, fallbackAxisSideDirection, flipAlignment, fallbackPlacements, fallbackStrategy
+      floatingFlip: {},
+      floatingShift: {
         use: true,
         crossAxis: true,
         padding: 20,
-      }),
-    },
+      },
+    }),
     hasCaret: {
       type: Boolean,
       required: false,
@@ -247,11 +236,6 @@ export default {
       default: true,
     },
     isCloseByClickOutside: {
-      type: Boolean,
-      required: false,
-      default: true,
-    },
-    isCloseByButtonInvisibleInViewport: {
       type: Boolean,
       required: false,
       default: true,
@@ -284,12 +268,6 @@ export default {
       type: Boolean,
       required: false,
       default: true,
-    },
-    placement: {
-      type: String,
-      required: false,
-      default: "bottom-start",
-      validator: placement => APlacements.indexOf(placement) !== -1,
     },
     popperContainerId: {
       type: String,

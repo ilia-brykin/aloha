@@ -295,6 +295,7 @@ A popover in a popover: the focus and the clicks in the inner one keep the outer
 | name | type | default | required | description |
 | --- | --- | --- | --- | --- |
 | always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
+| arrow-padding | Number / Function | 8 |  | Minimum distance in px between the arrow and the edges of the tooltip. A function receives the sizes and returns the number. |
 | button-attributes | Object | () => ({}) |  | Attributes of the button. |
 | button-class | String / Object / Array | "a_btn a_btn_secondary" |  | Class of the button. The default can be set with **AComponentsPlugin**. |
 | button-icon-left | String / Object |  |  | Icon of the button: a name of **AIconPlugin** or an SVG. |
@@ -307,6 +308,9 @@ A popover in a popover: the focus and the clicks in the inner one keep the outer
 | close-on-focus-out | Boolean | true |  | The popover closes when the focus leaves the button and the popover. |
 | disabled | Boolean |  |  | Disables the button. |
 | extra | Object |  |  | An object that contains variables for substitution in the translation template. It is used for dynamically replacing values in translation strings. For example, if the translation string has placeholders like **"_WELCOME_{{foo}}_{{bar}}_"**, which is translated as **"Welcome {{ foo }}: {{ bar }}"**, you can pass an object like **{ foo: "abc", bar: "123" }**, and the result will be the translation **"Welcome abc: 123"**. |
+| floating-flip | Object | () => ({ use: true }) |  | Options of **flip()** of **floating-ui**: the popup goes to the other side when there is not enough space. **{ use: false }** switches it off. |
+| floating-offset | Number / Object | 8 |  | Distance in px between the popup and its element (**offset()** of **floating-ui**): a number or an object **{ mainAxis, crossAxis, alignmentAxis }**, e.g. **{ crossAxis: 20 }** moves the popup along the element. |
+| floating-shift | Object | () => ({ use: true, padding: 8 }) |  | Options of **shift()** of **floating-ui**: the popup moves into the view. **limiter: true** uses **limitShift()**, **{ use: false }** switches it off. |
 | focus-on-open | String | "first" |  | Focus after opening: first (the first element of the content), popover (the popover) or none. Opening by hover does not move the focus. |
 | has-arrow | Boolean | true |  | Shows the arrow to the button. |
 | has-close-button | Boolean | true |  | Shows the close button in the header. |
@@ -317,7 +321,6 @@ A popover in a popover: the focus and the clicks in the inner one keep the outer
 | is-bottom-sheet-on-mobile | Boolean | true |  | On a small screen (**AMobilePlugin**) the popover is a panel at the bottom of the window with a backdrop, without the arrow. |
 | is-close-by-button-invisible-in-viewport | Boolean | true |  | The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open. |
 | model-value | Boolean |  |  | Open state for v-model. Without it the popover has its own state. |
-| offset | Number | 8 |  | Distance to the button in px. |
 | open-delay | Number | 100 |  | trigger hover: delay in ms before opening. |
 | placement | String | "bottom" |  | Side of the popover: top, right, bottom, left (with -start / -end) or auto. |
 | popover-attributes | Object | () => ({}) |  | Attributes of the popover. |

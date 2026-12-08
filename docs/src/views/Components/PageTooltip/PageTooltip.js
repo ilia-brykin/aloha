@@ -6,9 +6,8 @@ import PageTooltipBasic from "./PageTooltipBasic/PageTooltipBasic.vue";
 import PageTooltipHideArrow from "./PageTooltipHideArrow/PageTooltipHideArrow.vue";
 import PageTooltipIconButton from "./PageTooltipIconButton/PageTooltipIconButton.vue";
 import PageTooltipIsHide from "./PageTooltipIsHide/PageTooltipIsHide.vue";
+import PageTooltipFloatingOffset from "./PageTooltipFloatingOffset/PageTooltipFloatingOffset.vue";
 import PageTooltipMaxWidth from "./PageTooltipMaxWidth/PageTooltipMaxWidth.vue";
-import PageTooltipOffsetDistance from "./PageTooltipOffsetDistance/PageTooltipOffsetDistance.vue";
-import PageTooltipOffsetSkidding from "./PageTooltipOffsetSkidding/PageTooltipOffsetSkidding.vue";
 import PageTooltipPlacement from "./PageTooltipPlacement/PageTooltipPlacement.vue";
 import PageTooltipTag from "./PageTooltipTag/PageTooltipTag.vue";
 import PageTooltipTimeClose from "./PageTooltipTimeClose/PageTooltipTimeClose.vue";
@@ -38,8 +37,7 @@ export default {
     PageTooltipWidth,
     PageTooltipTimeClose,
     PageTooltipHideArrow,
-    PageTooltipOffsetSkidding,
-    PageTooltipOffsetDistance,
+    PageTooltipFloatingOffset,
     PageTooltipArrowPadding,
     PageTooltipArrowPaddingFunction,
   },

@@ -42,7 +42,6 @@
   "_A_POPOVER_PROPS_HEADER_TAG_DESCRIPTION_": "Tag der Überschrift, z. B. h2 für eine Überschrift der Seitenstruktur.",
   "_A_POPOVER_PROPS_IN_BODY_DESCRIPTION_": "Das Popover ist in einem Container im body, so schneidet ein Eltern-Element mit overflow: hidden es nicht ab.",
   "_A_POPOVER_PROPS_MODEL_VALUE_DESCRIPTION_": "Offen-Zustand für v-model. Ohne ihn hat das Popover einen eigenen Zustand.",
-  "_A_POPOVER_PROPS_OFFSET_DESCRIPTION_": "Abstand zum Button in px.",
   "_A_POPOVER_PROPS_OPEN_DELAY_DESCRIPTION_": "trigger hover: Verzögerung in ms vor dem Öffnen.",
   "_A_POPOVER_PROPS_PLACEMENT_DESCRIPTION_": "Seite des Popovers: top, right, bottom, left (mit -start / -end) oder auto.",
   "_A_POPOVER_PROPS_POPOVER_ATTRIBUTES_DESCRIPTION_": "Attribute des Popovers.",

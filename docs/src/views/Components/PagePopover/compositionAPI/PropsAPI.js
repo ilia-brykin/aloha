@@ -8,6 +8,13 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "arrow-padding",
+      description: "_A_TOOLTIP_PROPS_ARROW_PADDING_DESCRIPTION_",
+      type: "Number / Function",
+      default: 8,
+      required: false,
+    },
+    {
       name: "button-attributes",
       description: "_A_POPOVER_PROPS_BUTTON_ATTRIBUTES_DESCRIPTION_",
       type: "Object",
@@ -92,6 +99,27 @@ export default function PropsAPI() {
       required: false,
     },
     {
+      name: "floating-flip",
+      description: "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_",
+      type: "Object",
+      default: "() => ({ use: true })",
+      required: false,
+    },
+    {
+      name: "floating-offset",
+      description: "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_",
+      type: "Number / Object",
+      default: 8,
+      required: false,
+    },
+    {
+      name: "floating-shift",
+      description: "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_",
+      type: "Object",
+      default: "() => ({ use: true, padding: 8 })",
+      required: false,
+    },
+    {
       name: "focus-on-open",
       description: "_A_POPOVER_PROPS_FOCUS_ON_OPEN_DESCRIPTION_",
       type: "String",
@@ -159,13 +187,6 @@ export default function PropsAPI() {
       description: "_A_POPOVER_PROPS_MODEL_VALUE_DESCRIPTION_",
       type: "Boolean",
       default: undefined,
-      required: false,
-    },
-    {
-      name: "offset",
-      description: "_A_POPOVER_PROPS_OFFSET_DESCRIPTION_",
-      type: "Number",
-      default: 8,
       required: false,
     },
     {

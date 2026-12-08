@@ -32,6 +32,10 @@ const SHARED = [
 ];
 
 const OWN = [
+  ["floating-flip", "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_", "Object", "() => ({ use: true })"],
+  ["floating-offset", "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_", "Number / Object", "4"],
+  ["floating-shift", "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_", "Object", "() => ({ use: true, padding: 8 })"],
+  ["placement", "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_", "String", "\"bottom-start\""],
   ["is-close-by-button-invisible-in-viewport", "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_", "Boolean", "true"],
   ["validator", "_A_INPUT_TAGS_PROPS_VALIDATOR_DESCRIPTION_", "Function", undefined],
   ["url-retrieve", "_A_INPUT_TAGS_PROPS_URL_RETRIEVE_DESCRIPTION_", "String", undefined],

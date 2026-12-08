@@ -908,6 +908,9 @@ updateI18nForLanguage({
 | exclude-render-attributes | Array | [] |  | Array of attributes that should not be rendered for this component. Useful for excluding unnecessary attributes from the final **DOM**. |
 | extra | Object |  |  | Variables for translations. |
 | first-day-of-week | Number |  |  | First day of the week in the calendar: 0 Sunday, 1 Monday. By default from the language (en-US Sunday, de Monday). |
+| floating-flip | Object | () => ({ use: true }) |  | Options of **flip()** of **floating-ui**: the popup goes to the other side when there is not enough space. **{ use: false }** switches it off. |
+| floating-offset | Number / Object | 4 |  | Distance in px between the popup and its element (**offset()** of **floating-ui**): a number or an object **{ mainAxis, crossAxis, alignmentAxis }**, e.g. **{ crossAxis: 20 }** moves the popup along the element. |
+| floating-shift | Object | () => ({ use: true, limiter: true }) |  | Options of **shift()** of **floating-ui**: the popup moves into the view. **limiter: true** uses **limitShift()**, **{ use: false }** switches it off. |
 | help-text | String |  |  | Help text displayed below the component. Provides the user with additional information or instruction. |
 | hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
 | hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
@@ -944,6 +947,7 @@ updateI18nForLanguage({
 | model-value | String / Array / Number / Date |  |  | ISO string: `"2025-03-05"`, `"2025-03-05T14:30"`, `"14:30"`. With `range` an array `[start, end]`. A wrong or incomplete input gives `null`. With `model-format` also a timestamp, a Date or an own format. |
 | months | Number | 1 |  | 1 or 2 months side by side in the calendar. |
 | placeholder | String |  |  | Specifies the placeholder text that will be displayed in the input field until the user enters data. The placeholder helps the user understand what data is expected in the field. |
+| placement | String | "bottom-start" |  | Position of the popup relative to its element, e.g. **bottom-start**, **top**, **right-end**. **auto**, **auto-start**, **auto-end** choose the side with the most space. |
 | popper-container-id | String | "a_date_input_container" |  | Id of the container in body for in-body. |
 | range | Boolean | false |  | Two values: from and to. The end must not be before the start. |
 | readonly | Boolean |  |  | Enables read-only mode, where the value is displayed as text without the possibility of editing. |

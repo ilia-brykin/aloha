@@ -42,7 +42,6 @@
   "_A_POPOVER_PROPS_HEADER_TAG_DESCRIPTION_": "وسم العنوان، مثل h2 لعنوان ضمن بنية الصفحة.",
   "_A_POPOVER_PROPS_IN_BODY_DESCRIPTION_": "النافذة المنبثقة داخل حاوية في body، فلا يقصّها عنصر أب يحمل overflow: hidden.",
   "_A_POPOVER_PROPS_MODEL_VALUE_DESCRIPTION_": "حالة الفتح لـ v-model. من دونها تحتفظ النافذة بحالتها الخاصة.",
-  "_A_POPOVER_PROPS_OFFSET_DESCRIPTION_": "المسافة إلى الزر بالبكسل.",
   "_A_POPOVER_PROPS_OPEN_DELAY_DESCRIPTION_": "trigger hover: التأخير بالمللي ثانية قبل الفتح.",
   "_A_POPOVER_PROPS_PLACEMENT_DESCRIPTION_": "جهة النافذة المنبثقة: top أو right أو bottom أو left (مع -start / -end) أو auto.",
   "_A_POPOVER_PROPS_POPOVER_ATTRIBUTES_DESCRIPTION_": "سمات النافذة المنبثقة.",

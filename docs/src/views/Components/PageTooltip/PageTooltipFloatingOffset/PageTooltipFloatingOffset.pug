@@ -1,0 +1,55 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_TOOLTIP_GROUP_FLOATING_OFFSET_HEADER_"
+  description="_A_TOOLTIP_GROUP_FLOATING_OFFSET_DESCRIPTION_"
+  props="floating-offset"
+)
+
+  a-tooltip(
+    class="a_btn a_btn_secondary"
+    tag="button"
+    :floating-offset="30"
+  )
+    span :floating-offset="30"
+
+    template(
+      v-slot:title
+    )
+      div :floating-offset="30"
+
+  a-tooltip(
+    class="a_btn a_btn_secondary a_ml_3"
+    tag="button"
+    :floating-offset="0"
+  )
+    span :floating-offset="0"
+
+    template(
+      v-slot:title
+    )
+      div :floating-offset="0"
+
+  a-tooltip(
+    class="a_btn a_btn_secondary a_ml_3"
+    tag="button"
+    :floating-offset="{ crossAxis: 30 }"
+  )
+    span :floating-offset="{ crossAxis: 30 }"
+
+    template(
+      v-slot:title
+    )
+      div :floating-offset="{ crossAxis: 30 }"
+
+  a-tooltip(
+    class="a_btn a_btn_secondary a_ml_3"
+    tag="button"
+    :floating-offset="{ mainAxis: 16, crossAxis: -30 }"
+  )
+    span :floating-offset="{ mainAxis: 16, crossAxis: -30 }"
+
+    template(
+      v-slot:title
+    )
+      div :floating-offset="{ mainAxis: 16, crossAxis: -30 }"

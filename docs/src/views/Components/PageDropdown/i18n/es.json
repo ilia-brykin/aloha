@@ -66,8 +66,6 @@
   "_A_DROPDOWN_PROPS_DROPDOWN_TAG_DESCRIPTION_": "Especifica la etiqueta HTML para los elementos del menú desplegable. El valor predeterminado es ul.",
   "_A_DROPDOWN_PROPS_ELEMENTS_FOR_ARROWS_DESCRIPTION_": "Elementos entre los que se mueven las flechas, solo para contenido propio (slot dropdown, tipo template). En un menú de acciones se usan los elementos del menú.",
   "_A_DROPDOWN_PROPS_EXTRA_DESCRIPTION_": "Valores adicionales utilizados para insertar en traducciones.",
-  "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_": "Configuración de la función flip. Optimiza la visibilidad del menú desplegable cambiando su posición en el eje x cuando la posición preferida queda fuera de límites.",
-  "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Configuración de la función shift. Optimiza la visibilidad del menú desplegable cambiando su posición en el eje y cuando la posición preferida queda fuera de límites.",
   "_A_DROPDOWN_PROPS_HAS_CARET_DESCRIPTION_": "Determina si hay un icono junto al botón del menú desplegable. El valor predeterminado es true.",
   "_A_DROPDOWN_PROPS_ID_DESCRIPTION_": "Especifica un ID único para el elemento HTML correspondiente al menú desplegable.",
   "_A_DROPDOWN_PROPS_IN_BODY_DESCRIPTION_": "Determina si el contenido del menú desplegable se genera en el body o inmediatamente después del botón.",

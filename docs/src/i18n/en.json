@@ -68,5 +68,9 @@
   "_A_DOCS_THEME_DARK_": "Dark",
   "_A_DOCS_THEME_AUTO_": "System",
   "_A_DOCS_LANGUAGE_": "Language",
-  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open."
+  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open.",
+  "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_": "Options of <strong lang=\"en\">flip()</strong> of <strong lang=\"en\">floating-ui</strong>: the popup goes to the other side when there is not enough space. <strong lang=\"en\">{ use: false }</strong> switches it off.",
+  "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_": "Distance in px between the popup and its element (<strong lang=\"en\">offset()</strong> of <strong lang=\"en\">floating-ui</strong>): a number or an object <strong lang=\"en\">{ mainAxis, crossAxis, alignmentAxis }</strong>, e.g. <strong lang=\"en\">{ crossAxis: 20 }</strong> moves the popup along the element.",
+  "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Options of <strong lang=\"en\">shift()</strong> of <strong lang=\"en\">floating-ui</strong>: the popup moves into the view. <strong lang=\"en\">limiter: true</strong> uses <strong lang=\"en\">limitShift()</strong>, <strong lang=\"en\">{ use: false }</strong> switches it off.",
+  "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_": "Position of the popup relative to its element, e.g. <strong lang=\"en\">bottom-start</strong>, <strong lang=\"en\">top</strong>, <strong lang=\"en\">right-end</strong>. <strong lang=\"en\">auto</strong>, <strong lang=\"en\">auto-start</strong>, <strong lang=\"en\">auto-end</strong> choose the side with the most space."
 }

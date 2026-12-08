@@ -68,5 +68,9 @@
   "_A_DOCS_THEME_DARK_": "Tamna",
   "_A_DOCS_THEME_AUTO_": "Sustav",
   "_A_DOCS_LANGUAGE_": "Jezik",
-  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "Skočni prozor se zatvara kada se gumb / polje pomakne izvan vidljivog područja (prozor ili roditelj koji se pomiče). Prozor koji na malom zaslonu prekriva polje ili je viši od prozora preglednika ostaje otvoren."
+  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "Skočni prozor se zatvara kada se gumb / polje pomakne izvan vidljivog područja (prozor ili roditelj koji se pomiče). Prozor koji na malom zaslonu prekriva polje ili je viši od prozora preglednika ostaje otvoren.",
+  "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_": "Opcije <strong lang=\"en\">flip()</strong> iz <strong lang=\"en\">floating-ui</strong>: skočni prozor prelazi na drugu stranu ako nema dovoljno mjesta. <strong lang=\"en\">{ use: false }</strong> to isključuje.",
+  "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_": "Razmak u px između skočnog prozora i njegovog elementa (<strong lang=\"en\">offset()</strong> iz <strong lang=\"en\">floating-ui</strong>): broj ili objekt <strong lang=\"en\">{ mainAxis, crossAxis, alignmentAxis }</strong>, npr. <strong lang=\"en\">{ crossAxis: 20 }</strong> pomiče prozor duž elementa.",
+  "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Opcije <strong lang=\"en\">shift()</strong> iz <strong lang=\"en\">floating-ui</strong>: skočni prozor se pomiče u vidljivo područje. <strong lang=\"en\">limiter: true</strong> koristi <strong lang=\"en\">limitShift()</strong>, <strong lang=\"en\">{ use: false }</strong> to isključuje.",
+  "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_": "Položaj skočnog prozora u odnosu na njegov element, npr. <strong lang=\"en\">bottom-start</strong>, <strong lang=\"en\">top</strong>, <strong lang=\"en\">right-end</strong>. <strong lang=\"en\">auto</strong>, <strong lang=\"en\">auto-start</strong>, <strong lang=\"en\">auto-end</strong> biraju stranu s najviše mjesta."
 }

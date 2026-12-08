@@ -430,6 +430,9 @@ updateI18nForLanguage({
 | extra | Object |  |  | Variables for translations. |
 | filter-callback | Function |  |  | Own filter of the local data: **({ item, label, search }) => boolean**. |
 | filter-mode | String | "contains" |  | contains: the text in any place, startsWith: only at the start. |
+| floating-flip | Object | () => ({ use: true }) |  | Options of **flip()** of **floating-ui**: the popup goes to the other side when there is not enough space. **{ use: false }** switches it off. |
+| floating-offset | Number / Object | 4 |  | Distance in px between the popup and its element (**offset()** of **floating-ui**): a number or an object **{ mainAxis, crossAxis, alignmentAxis }**, e.g. **{ crossAxis: 20 }** moves the popup along the element. |
+| floating-shift | Object | () => ({ use: true, padding: 8 }) |  | Options of **shift()** of **floating-ui**: the popup moves into the view. **limiter: true** uses **limitShift()**, **{ use: false }** switches it off. |
 | help-text | String |  |  | Help text displayed below the component. Provides the user with additional information or instruction. |
 | hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
 | hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
@@ -475,6 +478,7 @@ updateI18nForLanguage({
 | model-value | Array |  |  | The current model value associated with the component. Used to manage the data displayed in the component. |
 | open-on-focus | Boolean | false |  | Opens the list at the focus (with min-length 0 also without text). |
 | placeholder | String |  |  | Specifies the placeholder text that will be displayed in the input field until the user enters data. The placeholder helps the user understand what data is expected in the field. |
+| placement | String | "bottom-start" |  | Position of the popup relative to its element, e.g. **bottom-start**, **top**, **right-end**. **auto**, **auto-start**, **auto-end** choose the side with the most space. |
 | popper-container-id | String | "a_tooltip_container" |  | Id of the container in body for in-body and the bottom sheet. |
 | readonly | Boolean |  |  | Enables read-only mode, where the value is displayed as text without the possibility of editing. |
 | readonly-default | String | "" |  | The default text that is shown if the value is missing in read-only mode. |

@@ -66,8 +66,6 @@
   "_A_DROPDOWN_PROPS_DROPDOWN_TAG_DESCRIPTION_": "Navodi HTML oznaku koja će se koristiti za elemente padajućeg izbornika. Predefinirana vrijednost je ul",
   "_A_DROPDOWN_PROPS_ELEMENTS_FOR_ARROWS_DESCRIPTION_": "Elementi između kojih idu strelice, samo za vlastiti sadržaj (slot dropdown, tip template). U izborniku iz radnji koriste se stavke izbornika.",
   "_A_DROPDOWN_PROPS_EXTRA_DESCRIPTION_": "Dodatne vrijednosti korištene za umetanje u prijevode.",
-  "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_": "Konfiguracija za flip funkciju. Ona optimizira vidljivost padajućeg izbornika promjenom njegovog položaja po x osi kako bi se ipak zadržao u vidnom polju kad preferirani položaj izlazi iz granica.",
-  "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Konfiguracija za shift funkciju. Ona optimizira vidiljivost padajućeg izbornika promjenom njegovog položaja po y osi kako bi se ipak zadržao u vidnom polju kad preferirani položaj izlazi iz granica.",
   "_A_DROPDOWN_PROPS_HAS_CARET_DESCRIPTION_": "Određuje nalazi li se uz gumb padajućeg izbornika ikona. Predefinirana vrijednost je true",
   "_A_DROPDOWN_PROPS_ID_DESCRIPTION_": "Određuje jedinstveni ID za HTML element koji odgovara padajućem izborniku.",
   "_A_DROPDOWN_PROPS_IN_BODY_DESCRIPTION_": "Određuje hoće li se sadržaj padajućeg izbornika generiati u tijelu ili neposredno nakon gumba padajućeg izbornika.",

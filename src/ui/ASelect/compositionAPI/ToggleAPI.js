@@ -5,19 +5,8 @@ import {
   toRef,
 } from "vue";
 
-import {
-  autoUpdate,
-  computePosition,
-  flip,
-  limitShift,
-  shift,
-} from "@floating-ui/vue";
-
 import AEventOutsideAPI from "../../../compositionAPI/AEventOutsideAPI";
-
-import {
-  isReferenceHidden,
-} from "../../../utils/isReferenceHidden";
+import AFloatingAPI from "../../../compositionAPI/AFloatingAPI";
 
 
 const ELEMENTS_FOR_ARROWS = ".a_select__element_clickable:not([disabled]):not([data-hide])";
@@ -30,18 +19,15 @@ export default function ToggleAPI(props, {
   openPopup = () => {},
 }) {
   const disabled = toRef(props, "disabled");
-  const isCloseByButtonInvisibleInViewport = toRef(props, "isCloseByButtonInvisibleInViewport");
   const menuWidthType = toRef(props, "menuWidthType");
 
   const buttonRef = ref(undefined);
   // the visible box of the field: with closeable values it is a wrapper around the values and the combobox
   const toggleRef = ref(undefined);
   const getReferenceElement = () => toggleRef.value || buttonRef.value;
-  const cleanupPopper = ref(undefined);
   const isOpen = ref(false);
   const menuParentRef = ref(undefined);
   const menuRef = ref(undefined);
-  const placement = toRef(props, "placement");
   const statusEventPressArrows = ref(undefined);
 
   const elementsForClickOutside = computed(() => {
@@ -154,11 +140,36 @@ export default function ToggleAPI(props, {
     }
   };
 
+  const {
+    isFloatingStarted,
+    startFloating,
+    stopFloating,
+  } = AFloatingAPI(props, {}, {
+    floatingRef: menuRef,
+    getReference: getReferenceElement,
+    onPositioned: () => {
+      if (!getReferenceElement()?.clientWidth) { // if button hide
+        closePopover();
+        return;
+      }
+      if (menuWidth.value) {
+        Object.assign(menuRef.value.style, {
+          maxWidth: `${ menuWidth.value }px`,
+          minWidth: `${ menuWidth.value }px`,
+        });
+      }
+    },
+    onReferenceHidden: ({ isFocusInside }) => {
+      closePopover();
+      // the focus back to the select, without a scroll of the page to it
+      if (isFocusInside) {
+        buttonRef.value?.focus({ preventScroll: true });
+      }
+    },
+  });
+
   const destroyPopover = () => {
-    if (cleanupPopper.value) {
-      cleanupPopper.value();
-      cleanupPopper.value = undefined;
-    }
+    stopFloating();
   };
 
   const onOpen = () => {
@@ -192,57 +203,10 @@ export default function ToggleAPI(props, {
   };
 
   const openPopoverWithFloatingUi = () => {
-    if (!cleanupPopper.value &&
+    if (!isFloatingStarted() &&
       buttonRef.value &&
       menuRef.value) {
-      cleanupPopper.value = autoUpdate(
-        getReferenceElement(),
-        menuRef.value,
-        () => {
-          if (!getReferenceElement() ||
-            !menuRef.value) {
-            return;
-          }
-
-          computePosition(
-            getReferenceElement(),
-            menuRef.value,
-            {
-              placement: placement.value,
-              middleware: [
-                flip(),
-                shift({ limiter: limitShift() }),
-              ],
-            },
-          ).then(({ x, y }) => {
-            if (!menuRef.value) {
-              return;
-            }
-            if (isCloseByButtonInvisibleInViewport.value && isReferenceHidden(getReferenceElement(), menuRef.value)) {
-              const IS_FOCUS_INSIDE = menuRef.value.contains(document.activeElement);
-              closePopover();
-              // the focus back to the select, without a scroll of the page to it
-              if (IS_FOCUS_INSIDE) {
-                buttonRef.value?.focus({ preventScroll: true });
-              }
-              return;
-            }
-            if (!getReferenceElement()?.clientWidth) { // if button hide
-              closePopover();
-              return;
-            }
-            const SOURCE = {
-              left: `${ x }px`,
-              top: `${ y }px`,
-            };
-            if (menuWidth.value) {
-              SOURCE.maxWidth = `${ menuWidth.value }px`;
-              SOURCE.minWidth = `${ menuWidth.value }px`;
-            }
-            Object.assign(menuRef.value.style, SOURCE);
-          });
-        },
-      );
+      startFloating();
       onShow();
     }
   };

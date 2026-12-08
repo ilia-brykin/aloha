@@ -22,7 +22,9 @@ import PopperContainerAPI from "../ATooltip/compositionAPI/PopperContainerAPI";
 import ToggleAPI from "./compositionAPI/ToggleAPI";
 
 import Close from "../AIcon/Icons/Close";
-import placements from "../const/placements";
+import {
+  getFloatingProps,
+} from "../compositionAPI/AFloatingAPI";
 import {
   getPropDefault,
 } from "../plugins/AComponentsPlugin";
@@ -98,6 +100,14 @@ export default {
       default: () => getPropDefault({ componentName: "APopover", propName: "focusOnOpen", defaultValue: "first" }),
       validator: value => ["first", "popover", "none"].indexOf(value) !== -1,
     },
+    // the distance of the arrow from the corners: a number or ({ popper, reference, placement }) => number
+    arrowPadding: plugin([Number, Function], "arrowPadding", 8),
+    ...getFloatingProps({
+      componentName: "APopover",
+      floatingOffset: 8,
+      floatingShift: { use: true, padding: 8 },
+      placement: "bottom",
+    }),
     hasArrow: plugin(Boolean, "hasArrow", true),
     hasCloseButton: plugin(Boolean, "hasCloseButton", true),
     header: {
@@ -112,22 +122,13 @@ export default {
       default: () => uniqueId("a_popover_"),
     },
     inBody: plugin(Boolean, "inBody", true),
-    // the popup closes when the button / the field is scrolled out of the view
-    isCloseByButtonInvisibleInViewport: plugin(Boolean, "isCloseByButtonInvisibleInViewport", true),
     isBottomSheetOnMobile: plugin(Boolean, "isBottomSheetOnMobile", true),
     modelValue: {
       type: Boolean,
       required: false,
       default: undefined,
     },
-    offset: plugin(Number, "offset", 8),
     openDelay: plugin(Number, "openDelay", 100),
-    placement: {
-      type: String,
-      required: false,
-      default: () => getPropDefault({ componentName: "APopover", propName: "placement", defaultValue: "bottom" }),
-      validator: value => placements.indexOf(value) !== -1,
-    },
     popoverAttributes: {
       type: Object,
       required: false,

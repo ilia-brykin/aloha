@@ -229,9 +229,6 @@
   "AColorPicker": {
     "label-position": {
       "values": "float, inset, top"
-    },
-    "placement": {
-      "values": "auto, top, right, bottom, left (+ -start, -end)"
     }
   },
   "ACombobox": {
@@ -242,9 +239,6 @@
   },
   "ADateInput": {
     "in-body": {
-      "plugin": true
-    },
-    "is-close-by-button-invisible-in-viewport": {
       "plugin": true
     },
     "label-position": {
@@ -304,9 +298,6 @@
     "input-name": {
       "plugin": true
     },
-    "is-close-by-button-invisible-in-viewport": {
-      "plugin": true
-    },
     "label-position": {
       "values": "float, inset, top"
     },
@@ -325,10 +316,6 @@
     },
     "placeholders-default": {
       "plugin": true
-    },
-    "placement": {
-      "plugin": true,
-      "values": "auto, top, right, bottom, left (+ -start, -end)"
     },
     "popup-style": {
       "plugin": true
@@ -393,9 +380,6 @@
     },
     "button-title-placement": {
       "values": "top, left, bottom, right"
-    },
-    "placement": {
-      "values": "auto, top, right, bottom, left (+ -start, -end)"
     },
     "sort-order-group": {
       "values": "asc, desc"
@@ -1133,10 +1117,6 @@
       "plugin": true,
       "values": "first, popover, none"
     },
-    "placement": {
-      "plugin": true,
-      "values": "auto, top, right, bottom, left (+ -start, -end)"
-    },
     "trigger": {
       "plugin": true,
       "values": "click, hover"
@@ -1311,6 +1291,9 @@
     "selector": {
       "plugin": true
     },
+    "selector-divider": {
+      "plugin": true
+    },
     "title": {
       "plugin": true
     }
@@ -1341,9 +1324,6 @@
       "plugin": true
     },
     "in-body": {
-      "plugin": true
-    },
-    "is-close-by-button-invisible-in-viewport": {
       "plugin": true
     },
     "is-close-by-click": {
@@ -1395,10 +1375,6 @@
     },
     "model-value": {
       "plugin": true
-    },
-    "placement": {
-      "plugin": true,
-      "values": "auto, top, right, bottom, left (+ -start, -end)"
     },
     "popper-container-id": {
       "plugin": true
@@ -1756,9 +1732,6 @@
     }
   },
   "ATooltip": {
-    "placement": {
-      "values": "auto, top, right, bottom, left (+ -start, -end)"
-    },
     "render-description": {
       "values": "always, visible"
     },

@@ -68,5 +68,9 @@
   "_A_DOCS_THEME_DARK_": "Sombre",
   "_A_DOCS_THEME_AUTO_": "Système",
   "_A_DOCS_LANGUAGE_": "Langue",
-  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "La fenêtre contextuelle se ferme quand le bouton / le champ sort de la zone visible par défilement (la fenêtre ou un parent qui défile). Une fenêtre qui couvre le champ sur un petit écran ou qui est plus haute que la fenêtre reste ouverte."
+  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "La fenêtre contextuelle se ferme quand le bouton / le champ sort de la zone visible par défilement (la fenêtre ou un parent qui défile). Une fenêtre qui couvre le champ sur un petit écran ou qui est plus haute que la fenêtre reste ouverte.",
+  "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_": "Options de <strong lang=\"en\">flip()</strong> de <strong lang=\"en\">floating-ui</strong> : la fenêtre contextuelle passe de l'autre côté s'il n'y a pas assez de place. <strong lang=\"en\">{ use: false }</strong> le désactive.",
+  "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_": "Distance en px entre la fenêtre contextuelle et son élément (<strong lang=\"en\">offset()</strong> de <strong lang=\"en\">floating-ui</strong>) : un nombre ou un objet <strong lang=\"en\">{ mainAxis, crossAxis, alignmentAxis }</strong>, p. ex. <strong lang=\"en\">{ crossAxis: 20 }</strong> déplace la fenêtre le long de l'élément.",
+  "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Options de <strong lang=\"en\">shift()</strong> de <strong lang=\"en\">floating-ui</strong> : la fenêtre contextuelle est déplacée dans la zone visible. <strong lang=\"en\">limiter: true</strong> utilise <strong lang=\"en\">limitShift()</strong>, <strong lang=\"en\">{ use: false }</strong> le désactive.",
+  "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_": "Position de la fenêtre contextuelle par rapport à son élément, p. ex. <strong lang=\"en\">bottom-start</strong>, <strong lang=\"en\">top</strong>, <strong lang=\"en\">right-end</strong>. <strong lang=\"en\">auto</strong>, <strong lang=\"en\">auto-start</strong>, <strong lang=\"en\">auto-end</strong> choisissent le côté le plus spacieux."
 }

@@ -7,6 +7,9 @@ import {
 import AIcon from "../../../AIcon/AIcon";
 
 import FloatingAPI from "../compositionAPI/FloatingAPI";
+import {
+  getFloatingProps,
+} from "../../../compositionAPI/AFloatingAPI";
 import GridAPI from "./compositionAPI/GridAPI";
 import LocaleAPI from "../compositionAPI/LocaleAPI";
 import {
@@ -71,10 +74,7 @@ export default {
       type: Boolean,
       required: false,
     },
-    isCloseByButtonInvisibleInViewport: {
-      type: Boolean,
-      required: false,
-    },
+    ...getFloatingProps({ componentName: "ADateInput", floatingOffset: 4 }),
     // always visible in the page: a group instead of a modal dialog, no focus trap, no close button
     inline: {
       type: Boolean,

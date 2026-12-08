@@ -42,7 +42,6 @@
   "_A_POPOVER_PROPS_HEADER_TAG_DESCRIPTION_": "Tag van de kop, bijv. h2 voor een kop in de paginastructuur.",
   "_A_POPOVER_PROPS_IN_BODY_DESCRIPTION_": "De popover staat in een container in body, zodat een ouder met overflow: hidden hem niet afsnijdt.",
   "_A_POPOVER_PROPS_MODEL_VALUE_DESCRIPTION_": "Open-toestand voor v-model. Zonder heeft de popover een eigen toestand.",
-  "_A_POPOVER_PROPS_OFFSET_DESCRIPTION_": "Afstand tot de knop in px.",
   "_A_POPOVER_PROPS_OPEN_DELAY_DESCRIPTION_": "trigger hover: vertraging in ms voor het openen.",
   "_A_POPOVER_PROPS_PLACEMENT_DESCRIPTION_": "Kant van de popover: top, right, bottom, left (met -start / -end) of auto.",
   "_A_POPOVER_PROPS_POPOVER_ATTRIBUTES_DESCRIPTION_": "Attributen van de popover.",

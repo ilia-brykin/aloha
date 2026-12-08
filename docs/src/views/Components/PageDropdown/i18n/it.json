@@ -66,8 +66,6 @@
   "_A_DROPDOWN_PROPS_DROPDOWN_TAG_DESCRIPTION_": "Specifica il tag HTML da usare per gli elementi del menu a discesa.",
   "_A_DROPDOWN_PROPS_ELEMENTS_FOR_ARROWS_DESCRIPTION_": "Elementi tra cui si spostano le frecce, solo per contenuto proprio (slot dropdown, tipo template). In un menu di azioni si usano le voci del menu.",
   "_A_DROPDOWN_PROPS_EXTRA_DESCRIPTION_": "Valori aggiuntivi usati per l'inserimento nelle traduzioni.",
-  "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_": "Configurazione della funzione flip per ottimizzare la visibilità del menu a discesa.",
-  "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Configurazione della funzione shift per ottimizzare la visibilità del menu a discesa.",
   "_A_DROPDOWN_PROPS_HAS_CARET_DESCRIPTION_": "Determina se c'è un'icona accanto al pulsante del menu a discesa.",
   "_A_DROPDOWN_PROPS_ID_DESCRIPTION_": "Specifica un ID univoco per l'elemento HTML del menu a discesa.",
   "_A_DROPDOWN_PROPS_IN_BODY_DESCRIPTION_": "Determina se il contenuto viene generato nel body o subito dopo il pulsante.",

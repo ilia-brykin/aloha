@@ -568,6 +568,12 @@ export interface AColorPickerProps {
   modelValue?: string;
   /** @default "#ff0000" */
   panelDefaultColor?: string;
+  /** @default {"use":true} */
+  floatingFlip?: Record<string, any>;
+  /** @default 4 */
+  floatingOffset?: number | Record<string, any>;
+  /** @default {"use":true,"limiter":true,"padding":8} */
+  floatingShift?: Record<string, any>;
   /** @default true */
   isCloseByButtonInvisibleInViewport?: boolean;
   /** @default "bottom-start" */
@@ -614,8 +620,16 @@ export interface AComboboxProps {
   inputAttributes?: Record<string, any>;
   /** @default true */
   inBody?: boolean;
+  /** @default {"use":true} */
+  floatingFlip?: Record<string, any>;
+  /** @default 4 */
+  floatingOffset?: number | Record<string, any>;
+  /** @default {"use":true,"padding":8} */
+  floatingShift?: Record<string, any>;
   /** @default true */
   isCloseByButtonInvisibleInViewport?: boolean;
+  /** @default "bottom-start" */
+  placement?: string;
   /** @default false */
   inlineAutocomplete?: boolean;
   inputClass?: string | Record<string, any>;
@@ -703,8 +717,16 @@ export interface ADateInputProps {
   inputClass?: string | Record<string, any>;
   /** @default true */
   inBody?: boolean;
+  /** @default {"use":true} */
+  floatingFlip?: Record<string, any>;
+  /** @default 4 */
+  floatingOffset?: number | Record<string, any>;
+  /** @default {"use":true,"limiter":true} */
+  floatingShift?: Record<string, any>;
   /** @default true */
   isCloseByButtonInvisibleInViewport?: boolean;
+  /** @default "bottom-start" */
+  placement?: string;
   inline?: boolean;
   isDateDisabled?: ((...args: any[]) => any);
   isTimeDisabled?: ((...args: any[]) => any);
@@ -806,6 +828,12 @@ export interface ADatepickerProps {
   placeholder?: string;
   /** @default {"date":"_A_DATEPICKER_PLACEHOLDER_DATE_","dateRange":"_A_DATEPICKER_PLACEHOLDER_DATE_RANGE_","timeHour":"_A_DATEPICKER_PLACEHOLDER_TIME_HOUR_","timeMinute":"_A_DATEPICKER_PLACEHOLDER_TIME_MINUTE_","timeSecond":"_A_DATEPICKER_PLACEHOLDER_TIME_SECOND_","datetimeHour":"_A_DATEPICKER_PLACEHOLDER_DATETIME_HOUR_","datetimeMinute":"_A_DATEPICKER_PLACEHOLDER_DATETIME_MINUTE_","datetimeSecond":"_A_DATEPICKER_PLACEHOLDER_DATETIME_SECOND_"} */
   placeholdersDefault?: Record<string, any>;
+  /** @default {"use":true} */
+  floatingFlip?: Record<string, any>;
+  /** @default 0 */
+  floatingOffset?: number | Record<string, any>;
+  /** @default {"use":true,"limiter":true} */
+  floatingShift?: Record<string, any>;
   /** @default true */
   isCloseByButtonInvisibleInViewport?: boolean;
   /** @default "bottom-start" */
@@ -1092,8 +1120,14 @@ export interface ADropdownProps {
   keyGroupLabelCallback?: ((...args: any[]) => any);
   /** @default {} */
   floatingFlip?: Record<string, any>;
+  /** @default 0 */
+  floatingOffset?: number | Record<string, any>;
   /** @default {"use":true,"crossAxis":true,"padding":20} */
   floatingShift?: Record<string, any>;
+  /** @default true */
+  isCloseByButtonInvisibleInViewport?: boolean;
+  /** @default "bottom-start" */
+  placement?: string;
   /** @default true */
   hasCaret?: boolean;
   /** @default "a_dropdown_12" */
@@ -1105,8 +1139,6 @@ export interface ADropdownProps {
   /** @default true */
   isCloseByClickOutside?: boolean;
   /** @default true */
-  isCloseByButtonInvisibleInViewport?: boolean;
-  /** @default true */
   isHideWithoutActionAndSlot?: boolean;
   isListWidthSameWithButton?: boolean;
   /** @default true */
@@ -1116,8 +1148,6 @@ export interface ADropdownProps {
   menuWidth?: number;
   /** @default true */
   persist?: boolean;
-  /** @default "bottom-start" */
-  placement?: string;
   /** @default "a_tooltip_container" */
   popperContainerId?: string;
   /** @default false */
@@ -2046,8 +2076,16 @@ export interface AInputTagsProps {
   ignoreDiacritics?: boolean;
   /** @default true */
   inBody?: boolean;
+  /** @default {"use":true} */
+  floatingFlip?: Record<string, any>;
+  /** @default 4 */
+  floatingOffset?: number | Record<string, any>;
+  /** @default {"use":true,"padding":8} */
+  floatingShift?: Record<string, any>;
   /** @default true */
   isCloseByButtonInvisibleInViewport?: boolean;
+  /** @default "bottom-start" */
+  placement?: string;
   /** @default false */
   inlineAutocomplete?: boolean;
   /** @default {} */
@@ -3233,6 +3271,17 @@ export interface APopoverProps {
   extra?: Record<string, any>;
   /** @default "first" */
   focusOnOpen?: string;
+  arrowPadding?: number | ((...args: any[]) => any);
+  /** @default {"use":true} */
+  floatingFlip?: Record<string, any>;
+  /** @default 8 */
+  floatingOffset?: number | Record<string, any>;
+  /** @default {"use":true,"padding":8} */
+  floatingShift?: Record<string, any>;
+  /** @default true */
+  isCloseByButtonInvisibleInViewport?: boolean;
+  /** @default "bottom" */
+  placement?: string;
   /** @default true */
   hasArrow?: boolean;
   /** @default true */
@@ -3245,16 +3294,10 @@ export interface APopoverProps {
   /** @default true */
   inBody?: boolean;
   /** @default true */
-  isCloseByButtonInvisibleInViewport?: boolean;
-  /** @default true */
   isBottomSheetOnMobile?: boolean;
   modelValue?: boolean;
-  /** @default 8 */
-  offset?: number;
   /** @default 100 */
   openDelay?: number;
-  /** @default "bottom" */
-  placement?: string;
   /** @default {} */
   popoverAttributes?: Record<string, any>;
   popoverClass?: string | Record<string, any> | any[];
@@ -3698,8 +3741,16 @@ export interface ASelectProps {
   idPrefix?: string;
   /** @default true */
   inBody?: boolean;
+  /** @default {"use":true} */
+  floatingFlip?: Record<string, any>;
+  /** @default 0 */
+  floatingOffset?: number | Record<string, any>;
+  /** @default {"use":true,"limiter":true} */
+  floatingShift?: Record<string, any>;
   /** @default true */
   isCloseByButtonInvisibleInViewport?: boolean;
+  /** @default "bottom-end" */
+  placement?: string;
   isCloseByClick?: boolean;
   /** @default false */
   isDataSimpleArray?: boolean;
@@ -3750,8 +3801,6 @@ export interface ASelectProps {
   /** @default {} */
   options?: Record<string, any>;
   placeholder?: string;
-  /** @default "bottom-end" */
-  placement?: string;
   /** @default "a_select_container" */
   popperContainerId?: string;
   readonly?: boolean;
@@ -4559,18 +4608,23 @@ export interface ATextareaProps {
 export declare const ATextarea: DefineComponent<ATextareaProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("update:modelValue" | "focus" | "blur")[]>;
 
 export interface ATooltipProps {
+  /** @default 5 */
   arrowPadding?: number | ((...args: any[]) => any);
+  /** @default {"use":true} */
+  floatingFlip?: Record<string, any>;
+  /** @default 6 */
+  floatingOffset?: number | Record<string, any>;
+  /** @default {"use":true,"limiter":true} */
+  floatingShift?: Record<string, any>;
+  /** @default true */
+  isCloseByButtonInvisibleInViewport?: boolean;
+  /** @default "top" */
+  placement?: string;
   /** @default "a_tooltip_47" */
   id?: string;
   isHide?: boolean;
   maxWidth?: number | string;
   minWidth?: number | string;
-  /** @default 6 */
-  offsetDistance?: number;
-  /** @default 0 */
-  offsetSkidding?: number;
-  /** @default "top" */
-  placement?: string;
   /** @default "a_tooltip_container" */
   popperContainerId?: string;
   /** @default "always" */

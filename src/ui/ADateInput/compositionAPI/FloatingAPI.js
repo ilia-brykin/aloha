@@ -1,22 +1,10 @@
 import {
-  onBeforeUnmount,
   onMounted,
   ref,
   toRef,
 } from "vue";
 
-import {
-  autoUpdate,
-  computePosition,
-  flip,
-  limitShift,
-  offset,
-  shift,
-} from "@floating-ui/vue";
-
-import {
-  isReferenceHidden,
-} from "../../../utils/isReferenceHidden";
+import AFloatingAPI from "../../../compositionAPI/AFloatingAPI";
 
 /**
  * A popup in the container in body (in-body): placed under the field with floating-ui,
@@ -28,44 +16,19 @@ export default function FloatingAPI(props, {
 }) {
   const getReference = toRef(props, "getReference");
   const inBody = toRef(props, "inBody");
-  const isCloseByButtonInvisibleInViewport = toRef(props, "isCloseByButtonInvisibleInViewport");
 
-  let cleanup;
-
-  onMounted(() => {
-    const REFERENCE = getReference.value?.();
-    if (!inBody.value || !REFERENCE || !floatingRef.value) {
-      return;
-    }
-    cleanup = autoUpdate(REFERENCE, floatingRef.value, () => {
-      if (!floatingRef.value) {
-        return;
-      }
-      computePosition(REFERENCE, floatingRef.value, {
-        placement: "bottom-start",
-        middleware: [
-          offset(4),
-          flip(),
-          shift({ limiter: limitShift() }),
-        ],
-      }).then(({ x, y }) => {
-        // the popup can be closed while the position is computed
-        if (!floatingRef.value) {
-          return;
-        }
-        if (isCloseByButtonInvisibleInViewport.value && isReferenceHidden(REFERENCE, floatingRef.value)) {
-          onReferenceHidden();
-          return;
-        }
-        Object.assign(floatingRef.value.style, {
-          left: `${ x }px`,
-          top: `${ y }px`,
-        });
-      });
-    });
+  const {
+    startFloating,
+  } = AFloatingAPI(props, {}, {
+    floatingRef,
+    getReference: () => getReference.value?.(),
+    onReferenceHidden: () => onReferenceHidden(),
   });
 
-  onBeforeUnmount(() => {
-    cleanup?.();
+  onMounted(() => {
+    if (!inBody.value) {
+      return;
+    }
+    startFloating();
   });
 }

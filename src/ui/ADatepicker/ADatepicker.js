@@ -35,9 +35,11 @@ import {
 } from "../../ATranslation/compositionAPI/UtilsAPI";
 
 import AOnHooks from "../../directives/AOnHooks";
-import APlacements from "../../const/placements";
 import Close from "../../AIcon/Icons/Close";
 import UiMixinProps from "../mixins/UiMixinProps";
+import {
+  getFloatingProps,
+} from "../../compositionAPI/AFloatingAPI";
 import {
   getPropDefault,
 } from "../../plugins/AComponentsPlugin";
@@ -218,26 +220,7 @@ export default {
         },
       }),
     },
-    // the popup closes when the button / the field is scrolled out of the view
-    isCloseByButtonInvisibleInViewport: {
-      type: Boolean,
-      required: false,
-      default: () => getPropDefault({
-        componentName: "ADatepicker",
-        propName: "isCloseByButtonInvisibleInViewport",
-        defaultValue: true,
-      }),
-    },
-    placement: {
-      type: String,
-      required: false,
-      default: () => getPropDefault({
-        componentName: "ADatepicker",
-        propName: "placement",
-        defaultValue: "bottom-start",
-      }),
-      validator: placement => APlacements.indexOf(placement) !== -1,
-    },
+    ...getFloatingProps({ componentName: "ADatepicker" }),
     popupStyle: {
       type: Object,
       required: false,

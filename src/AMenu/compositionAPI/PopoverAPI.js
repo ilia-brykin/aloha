@@ -5,15 +5,11 @@ import {
 } from "vue";
 
 import {
-  autoUpdate,
-  computePosition,
-  flip,
-  limitShift,
-  shift,
-} from "@floating-ui/vue";
-import {
   getElementId,
 } from "../utils/utils";
+import {
+  startFloatingPosition,
+} from "../../compositionAPI/AFloatingAPI";
 
 import {
   clone,
@@ -94,32 +90,15 @@ export default function PopoverAPI(props, {
         !PANEL_ELEMENT) {
         return;
       }
-      cleanupPopper.value[id] = autoUpdate(
-        LINK_ELEMENT,
-        PANEL_ELEMENT,
-        () => {
-          if (!LINK_ELEMENT ||
-            !PANEL_ELEMENT) {
-            return;
-          }
-          computePosition(
-            LINK_ELEMENT,
-            PANEL_ELEMENT,
-            {
-              placement: "right",
-              middleware: [
-                flip(),
-                shift({ limiter: limitShift() }),
-              ],
-            },
-          ).then(({ x, y }) => {
-            Object.assign(PANEL_ELEMENT.style, {
-              left: `${ x }px`,
-              top: `${ y }px`,
-            });
-          });
-        },
-      );
+      cleanupPopper.value[id] = startFloatingPosition({
+        getFloating: () => PANEL_ELEMENT,
+        getOptions: () => ({
+          floatingFlip: { use: true },
+          floatingShift: { use: true, limiter: true },
+          placement: "right",
+        }),
+        getReference: () => LINK_ELEMENT,
+      });
     });
     forEach(CLEANUP_POPPER, (_, key) => {
       cleanupPopperCurrent(key);

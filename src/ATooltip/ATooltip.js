@@ -17,7 +17,9 @@ import TagAPI from "./compositionAPI/TagAPI";
 import ToggleAPI from "./compositionAPI/ToggleAPI";
 
 import AOnHooks from "../directives/AOnHooks";
-import placements from "../const/placements";
+import {
+  getFloatingProps,
+} from "../compositionAPI/AFloatingAPI";
 import {
   uniqueId,
 } from "lodash-es";
@@ -25,11 +27,17 @@ import {
 export default {
   name: "ATooltip",
   props: {
+    // the distance of the arrow from the corners: a number or ({ popper, reference, placement }) => number
     arrowPadding: {
       type: [Number, Function],
       required: false,
-      default: undefined,
+      default: 5,
     },
+    ...getFloatingProps({
+      componentName: "ATooltip",
+      floatingOffset: 6,
+      placement: "top",
+    }),
     id: {
       type: String,
       required: false,
@@ -48,22 +56,6 @@ export default {
       type: [Number, String],
       required: false,
       default: undefined,
-    },
-    offsetDistance: {
-      type: Number,
-      required: false,
-      default: 6,
-    },
-    offsetSkidding: {
-      type: Number,
-      required: false,
-      default: 0,
-    },
-    placement: {
-      type: String,
-      required: false,
-      default: "top",
-      validator: placement => placements.indexOf(placement) !== -1,
     },
     popperContainerId: {
       type: String,

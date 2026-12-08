@@ -68,5 +68,9 @@
   "_A_DOCS_THEME_DARK_": "Oscuro",
   "_A_DOCS_THEME_AUTO_": "Sistema",
   "_A_DOCS_LANGUAGE_": "Idioma",
-  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "La ventana emergente se cierra cuando el botón / el campo se desplaza fuera de la vista (la ventana o un padre con desplazamiento). Una ventana que tapa el campo en una pantalla pequeña o es más alta que la ventana permanece abierta."
+  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "La ventana emergente se cierra cuando el botón / el campo se desplaza fuera de la vista (la ventana o un padre con desplazamiento). Una ventana que tapa el campo en una pantalla pequeña o es más alta que la ventana permanece abierta.",
+  "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_": "Opciones de <strong lang=\"en\">flip()</strong> de <strong lang=\"en\">floating-ui</strong>: la ventana emergente pasa al otro lado si no hay espacio suficiente. <strong lang=\"en\">{ use: false }</strong> lo desactiva.",
+  "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_": "Distancia en px entre la ventana emergente y su elemento (<strong lang=\"en\">offset()</strong> de <strong lang=\"en\">floating-ui</strong>): un número o un objeto <strong lang=\"en\">{ mainAxis, crossAxis, alignmentAxis }</strong>, p. ej. <strong lang=\"en\">{ crossAxis: 20 }</strong> desplaza la ventana a lo largo del elemento.",
+  "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Opciones de <strong lang=\"en\">shift()</strong> de <strong lang=\"en\">floating-ui</strong>: la ventana emergente se desplaza al área visible. <strong lang=\"en\">limiter: true</strong> usa <strong lang=\"en\">limitShift()</strong>, <strong lang=\"en\">{ use: false }</strong> lo desactiva.",
+  "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_": "Posición de la ventana emergente respecto a su elemento, p. ej. <strong lang=\"en\">bottom-start</strong>, <strong lang=\"en\">top</strong>, <strong lang=\"en\">right-end</strong>. <strong lang=\"en\">auto</strong>, <strong lang=\"en\">auto-start</strong>, <strong lang=\"en\">auto-end</strong> eligen el lado con más espacio."
 }

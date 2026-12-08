@@ -7,7 +7,7 @@ import HtmlAPI from "./compositionAPI/HtmlAPI";
 import JsAPI from "./compositionAPI/JsAPI";
 
 export default {
-  name: "PageTooltipOffsetDistance",
+  name: "PageTooltipFloatingOffset",
   components: {
     AlohaExample,
     ATooltip,

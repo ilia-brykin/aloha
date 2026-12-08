@@ -1875,6 +1875,21 @@
               "default": "\"#ff0000\""
             },
             {
+              "name": "floatingFlip",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true}"
+            },
+            {
+              "name": "floatingOffset",
+              "type": "number | Record<string, any>",
+              "default": "4"
+            },
+            {
+              "name": "floatingShift",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true,\"limiter\":true,\"padding\":8}"
+            },
+            {
               "name": "isCloseByButtonInvisibleInViewport",
               "type": "boolean",
               "default": "true"
@@ -2030,9 +2045,29 @@
               "default": "true"
             },
             {
+              "name": "floatingFlip",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true}"
+            },
+            {
+              "name": "floatingOffset",
+              "type": "number | Record<string, any>",
+              "default": "4"
+            },
+            {
+              "name": "floatingShift",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true,\"padding\":8}"
+            },
+            {
               "name": "isCloseByButtonInvisibleInViewport",
               "type": "boolean",
               "default": "true"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "\"bottom-start\""
             },
             {
               "name": "inlineAutocomplete",
@@ -2312,9 +2347,29 @@
               "default": "true"
             },
             {
+              "name": "floatingFlip",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true}"
+            },
+            {
+              "name": "floatingOffset",
+              "type": "number | Record<string, any>",
+              "default": "4"
+            },
+            {
+              "name": "floatingShift",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true,\"limiter\":true}"
+            },
+            {
               "name": "isCloseByButtonInvisibleInViewport",
               "type": "boolean",
               "default": "true"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "\"bottom-start\""
             },
             {
               "name": "inline",
@@ -2645,6 +2700,21 @@
               "name": "placeholdersDefault",
               "type": "Record<string, any>",
               "default": "{\"date\":\"_A_DATEPICKER_PLACEHOLDER_DATE_\",\"dateRange\":\"_A_DATEPICKER_PLACEHOLDER_DATE_RANGE_\",\"timeHour\":\"_A_DATEPICKER_PLACEHOLDER_TIME_HOUR_\",\"timeMinute\":\"_A_DATEPICKER_PLACEHOLDER_TIME_MINUTE_\",\"timeSecond\":\"_A_DATEPICKER_PLACEHOLDER_TIME_SECOND_\",\"datetimeHour\":\"_A_DATEPICKER_PLACEHOLDER_DATETIME_HOUR_\",\"datetimeMinute\":\"_A_DATEPICKER_PLACEHOLDER_DATETIME_MINUTE_\",\"datetimeSecond\":\"_A_DATEPICKER_PLACEHOLDER_DATETIME_SECOND_\"}"
+            },
+            {
+              "name": "floatingFlip",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true}"
+            },
+            {
+              "name": "floatingOffset",
+              "type": "number | Record<string, any>",
+              "default": "0"
+            },
+            {
+              "name": "floatingShift",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true,\"limiter\":true}"
             },
             {
               "name": "isCloseByButtonInvisibleInViewport",
@@ -3542,9 +3612,24 @@
               "default": "{}"
             },
             {
+              "name": "floatingOffset",
+              "type": "number | Record<string, any>",
+              "default": "0"
+            },
+            {
               "name": "floatingShift",
               "type": "Record<string, any>",
               "default": "{\"use\":true,\"crossAxis\":true,\"padding\":20}"
+            },
+            {
+              "name": "isCloseByButtonInvisibleInViewport",
+              "type": "boolean",
+              "default": "true"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "\"bottom-start\""
             },
             {
               "name": "hasCaret",
@@ -3568,11 +3653,6 @@
             },
             {
               "name": "isCloseByClickOutside",
-              "type": "boolean",
-              "default": "true"
-            },
-            {
-              "name": "isCloseByButtonInvisibleInViewport",
               "type": "boolean",
               "default": "true"
             },
@@ -3603,11 +3683,6 @@
               "name": "persist",
               "type": "boolean",
               "default": "true"
-            },
-            {
-              "name": "placement",
-              "type": "string",
-              "default": "\"bottom-start\""
             },
             {
               "name": "popperContainerId",
@@ -6689,9 +6764,29 @@
               "default": "true"
             },
             {
+              "name": "floatingFlip",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true}"
+            },
+            {
+              "name": "floatingOffset",
+              "type": "number | Record<string, any>",
+              "default": "4"
+            },
+            {
+              "name": "floatingShift",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true,\"padding\":8}"
+            },
+            {
               "name": "isCloseByButtonInvisibleInViewport",
               "type": "boolean",
               "default": "true"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "\"bottom-start\""
             },
             {
               "name": "inlineAutocomplete",
@@ -10388,6 +10483,35 @@
               "default": "\"first\""
             },
             {
+              "name": "arrowPadding",
+              "type": "number | ((...args: any[]) => any)"
+            },
+            {
+              "name": "floatingFlip",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true}"
+            },
+            {
+              "name": "floatingOffset",
+              "type": "number | Record<string, any>",
+              "default": "8"
+            },
+            {
+              "name": "floatingShift",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true,\"padding\":8}"
+            },
+            {
+              "name": "isCloseByButtonInvisibleInViewport",
+              "type": "boolean",
+              "default": "true"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "\"bottom\""
+            },
+            {
               "name": "hasArrow",
               "type": "boolean",
               "default": "true"
@@ -10417,11 +10541,6 @@
               "default": "true"
             },
             {
-              "name": "isCloseByButtonInvisibleInViewport",
-              "type": "boolean",
-              "default": "true"
-            },
-            {
               "name": "isBottomSheetOnMobile",
               "type": "boolean",
               "default": "true"
@@ -10431,19 +10550,9 @@
               "type": "boolean"
             },
             {
-              "name": "offset",
-              "type": "number",
-              "default": "8"
-            },
-            {
               "name": "openDelay",
               "type": "number",
               "default": "100"
-            },
-            {
-              "name": "placement",
-              "type": "string",
-              "default": "\"bottom\""
             },
             {
               "name": "popoverAttributes",
@@ -11865,9 +11974,29 @@
               "default": "true"
             },
             {
+              "name": "floatingFlip",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true}"
+            },
+            {
+              "name": "floatingOffset",
+              "type": "number | Record<string, any>",
+              "default": "0"
+            },
+            {
+              "name": "floatingShift",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true,\"limiter\":true}"
+            },
+            {
               "name": "isCloseByButtonInvisibleInViewport",
               "type": "boolean",
               "default": "true"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "\"bottom-end\""
             },
             {
               "name": "isCloseByClick",
@@ -12020,11 +12149,6 @@
             {
               "name": "placeholder",
               "type": "string"
-            },
-            {
-              "name": "placement",
-              "type": "string",
-              "default": "\"bottom-end\""
             },
             {
               "name": "popperContainerId",
@@ -14618,7 +14742,33 @@
           "props": [
             {
               "name": "arrowPadding",
-              "type": "number | ((...args: any[]) => any)"
+              "type": "number | ((...args: any[]) => any)",
+              "default": "5"
+            },
+            {
+              "name": "floatingFlip",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true}"
+            },
+            {
+              "name": "floatingOffset",
+              "type": "number | Record<string, any>",
+              "default": "6"
+            },
+            {
+              "name": "floatingShift",
+              "type": "Record<string, any>",
+              "default": "{\"use\":true,\"limiter\":true}"
+            },
+            {
+              "name": "isCloseByButtonInvisibleInViewport",
+              "type": "boolean",
+              "default": "true"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "\"top\""
             },
             {
               "name": "id",
@@ -14636,21 +14786,6 @@
             {
               "name": "minWidth",
               "type": "number | string"
-            },
-            {
-              "name": "offsetDistance",
-              "type": "number",
-              "default": "6"
-            },
-            {
-              "name": "offsetSkidding",
-              "type": "number",
-              "default": "0"
-            },
-            {
-              "name": "placement",
-              "type": "string",
-              "default": "\"top\""
             },
             {
               "name": "popperContainerId",

@@ -66,8 +66,6 @@
   "_A_DROPDOWN_PROPS_DROPDOWN_TAG_DESCRIPTION_": "Geeft de HTML-tag op die voor de elementen van het dropdownmenu wordt gebruikt. De standaardwaarde is ul.",
   "_A_DROPDOWN_PROPS_ELEMENTS_FOR_ARROWS_DESCRIPTION_": "Elementen waartussen de pijlen gaan, alleen voor eigen inhoud (slot dropdown, type template). In een menu uit acties worden de menu-items gebruikt.",
   "_A_DROPDOWN_PROPS_EXTRA_DESCRIPTION_": "Aanvullende waarden die worden gebruikt voor invoeging in vertalingen.",
-  "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_": "Configuratie voor de flip-functie. Deze optimaliseert de zichtbaarheid van het dropdownmenu door de positie langs de x-as te wijzigen, zodat het in beeld blijft wanneer de gewenste positie buiten het zichtbare gebied valt.",
-  "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Configuratie voor de shift-functie. Deze optimaliseert de zichtbaarheid van het dropdownmenu door de positie langs de y-as te wijzigen, zodat het in beeld blijft wanneer de gewenste positie buiten het zichtbare gebied valt.",
   "_A_DROPDOWN_PROPS_HAS_CARET_DESCRIPTION_": "Bepaalt of er een pictogram naast de dropdownknop staat. De standaardwaarde is true.",
   "_A_DROPDOWN_PROPS_ID_DESCRIPTION_": "Geeft een unieke ID op voor het HTML-element dat bij het dropdownmenu hoort.",
   "_A_DROPDOWN_PROPS_IN_BODY_DESCRIPTION_": "Bepaalt of de inhoud van het dropdownmenu in de body of direct na de dropdownknop wordt gegenereerd.",

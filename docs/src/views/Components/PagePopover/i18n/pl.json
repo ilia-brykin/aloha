@@ -42,7 +42,6 @@
   "_A_POPOVER_PROPS_HEADER_TAG_DESCRIPTION_": "Tag nagłówka, np. h2 dla nagłówka w strukturze strony.",
   "_A_POPOVER_PROPS_IN_BODY_DESCRIPTION_": "Popover jest w kontenerze w body, więc rodzic z overflow: hidden go nie przycina.",
   "_A_POPOVER_PROPS_MODEL_VALUE_DESCRIPTION_": "Stan otwarcia dla v-model. Bez niego popover ma własny stan.",
-  "_A_POPOVER_PROPS_OFFSET_DESCRIPTION_": "Odległość od przycisku w px.",
   "_A_POPOVER_PROPS_OPEN_DELAY_DESCRIPTION_": "trigger hover: opóźnienie w ms przed otwarciem.",
   "_A_POPOVER_PROPS_PLACEMENT_DESCRIPTION_": "Strona popovera: top, right, bottom, left (z -start / -end) lub auto.",
   "_A_POPOVER_PROPS_POPOVER_ATTRIBUTES_DESCRIPTION_": "Atrybuty popovera.",

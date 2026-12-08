@@ -7,6 +7,9 @@ import {
 } from "vue";
 
 import FloatingAPI from "../compositionAPI/FloatingAPI";
+import {
+  getFloatingProps,
+} from "../../../compositionAPI/AFloatingAPI";
 
 import {
   scrollIntoList,
@@ -31,10 +34,7 @@ export default {
       type: Boolean,
       required: false,
     },
-    isCloseByButtonInvisibleInViewport: {
-      type: Boolean,
-      required: false,
-    },
+    ...getFloatingProps({ componentName: "ADateInput", floatingOffset: 4 }),
     label: {
       type: String,
       required: true,

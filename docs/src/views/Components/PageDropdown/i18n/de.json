@@ -66,8 +66,6 @@
   "_A_DROPDOWN_PROPS_DROPDOWN_TAG_DESCRIPTION_": "Legt das HTML-Tag für Dropdown-Menüelemente fest. Standardwert ist ul.",
   "_A_DROPDOWN_PROPS_ELEMENTS_FOR_ARROWS_DESCRIPTION_": "Elemente, zwischen denen die Pfeile wechseln, nur für eigenen Inhalt (Slot dropdown, Typ template). In einem Menü aus Aktionen werden die Menüeinträge verwendet.",
   "_A_DROPDOWN_PROPS_EXTRA_DESCRIPTION_": "Zusätzliche Werte, die zum Einfügen in Übersetzungen verwendet werden.",
-  "_A_DROPDOWN_PROPS_FLOATING_FLIP_DESCRIPTION_": "Konfiguration für die Flip-Funktion. Sie optimiert die Sichtbarkeit des Dropdown-Menüs, indem die Position auf der x-Achse angepasst wird, wenn die bevorzugte Position außerhalb liegt.",
-  "_A_DROPDOWN_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Konfiguration für die Shift-Funktion. Sie optimiert die Sichtbarkeit des Dropdown-Menüs, indem die Position auf der y-Achse angepasst wird, wenn die bevorzugte Position außerhalb liegt.",
   "_A_DROPDOWN_PROPS_HAS_CARET_DESCRIPTION_": "Bestimmt, ob neben dem Dropdown-Button ein Icon angezeigt wird. Standardwert ist true.",
   "_A_DROPDOWN_PROPS_ID_DESCRIPTION_": "Legt eine eindeutige ID für das HTML-Element fest, das dem Dropdown-Menü entspricht.",
   "_A_DROPDOWN_PROPS_IN_BODY_DESCRIPTION_": "Bestimmt, ob der Inhalt des Dropdown-Menüs im Body oder direkt nach dem Dropdown-Button erzeugt wird.",

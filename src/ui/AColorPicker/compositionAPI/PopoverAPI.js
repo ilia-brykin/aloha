@@ -6,24 +6,12 @@ import {
   toRef,
 } from "vue";
 
-import {
-  autoUpdate,
-  computePosition,
-  flip,
-  limitShift,
-  offset,
-  shift,
-} from "@floating-ui/vue";
-
 import AEventOutsideAPI from "../../../compositionAPI/AEventOutsideAPI";
+import AFloatingAPI from "../../../compositionAPI/AFloatingAPI";
 import {
   closePopup,
   openPopup,
 } from "../../../compositionAPI/APopupAPI";
-
-import {
-  isReferenceHidden,
-} from "../../../utils/isReferenceHidden";
 
 const FOCUSABLE = "button:not([disabled]), input:not([disabled]), [tabindex='0']";
 
@@ -32,9 +20,7 @@ export default function PopoverAPI(props, { emit }, {
   setColorFromModel = () => {},
 }) {
   const disabled = toRef(props, "disabled");
-  const placement = toRef(props, "placement");
 
-  const cleanupPopper = ref(undefined);
   const isOpen = ref(false);
 
   /*
@@ -49,50 +35,37 @@ export default function PopoverAPI(props, { emit }, {
 
   const elementsForClickOutside = computed(() => [toggleRef.value, popupRef.value]);
 
-  const startPosition = ({ onPositioned = () => {} } = {}) => {
-    if (cleanupPopper.value || !toggleRef.value || !popupRef.value) {
-      return;
-    }
-    cleanupPopper.value = autoUpdate(toggleRef.value, popupRef.value, () => {
-      if (!toggleRef.value || !popupRef.value) {
-        return;
-      }
-      computePosition(toggleRef.value, popupRef.value, {
-        placement: placement.value,
-        middleware: [
-          offset(4),
-          flip(),
-          shift({ limiter: limitShift(), padding: 8 }),
-        ],
-      }).then(({ x, y }) => {
-        if (!popupRef.value) {
-          return;
-        }
-        if (props.isCloseByButtonInvisibleInViewport && isReferenceHidden(toggleRef.value, popupRef.value)) {
-          const IS_FOCUS_INSIDE = popupRef.value.contains(document.activeElement);
-          closePopover();
-          // the focus back to the button, without a scroll of the page to it
-          if (IS_FOCUS_INSIDE) {
-            toggleRef.value?.focus({ preventScroll: true });
-          }
-          return;
-        }
-        Object.assign(popupRef.value.style, {
-          left: `${ x }px`,
-          top: `${ y }px`,
-        });
-        if (!isPositioned.value) {
-          isPositioned.value = true;
-          nextTick(onPositioned);
-        }
-      });
-    });
+  // after the first position: only as much scrolling as needed to show the whole popup, the focus into it
+  const onFirstPositioned = () => {
+    popupRef.value?.scrollIntoView?.({ block: "nearest" });
+    getFocusableElements()[0]?.focus({ preventScroll: true });
   };
 
-  const stopPosition = () => {
-    if (cleanupPopper.value) {
-      cleanupPopper.value();
-      cleanupPopper.value = undefined;
+  const {
+    isFloatingStarted,
+    startFloating,
+    stopFloating: stopPosition,
+  } = AFloatingAPI(props, {}, {
+    floatingRef: popupRef,
+    getReference: () => toggleRef.value,
+    onPositioned: () => {
+      if (!isPositioned.value) {
+        isPositioned.value = true;
+        nextTick(onFirstPositioned);
+      }
+    },
+    onReferenceHidden: ({ isFocusInside }) => {
+      closePopover();
+      // the focus back to the button, without a scroll of the page to it
+      if (isFocusInside) {
+        toggleRef.value?.focus({ preventScroll: true });
+      }
+    },
+  });
+
+  const startPosition = () => {
+    if (!isFloatingStarted()) {
+      startFloating();
     }
   };
 
@@ -136,13 +109,7 @@ export default function PopoverAPI(props, { emit }, {
     openPopup({ id: popupId.value });
     emit("open");
     nextTick(() => {
-      startPosition({
-        onPositioned: () => {
-          // only as much scrolling as needed to show the whole popup
-          popupRef.value?.scrollIntoView?.({ block: "nearest" });
-          getFocusableElements()[0]?.focus({ preventScroll: true });
-        },
-      });
+      startPosition();
       setTimeout(setEventClickOutside, 100);
     });
   };

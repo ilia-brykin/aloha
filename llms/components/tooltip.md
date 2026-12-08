@@ -421,102 +421,66 @@ The tooltip arrow can be hidden.
 </a-tooltip>
 ```
 
-## Horizontal offset
+## Distance and shift
 
-Moves the tooltip along the reference element axis.
+`floating-offset` sets the distance in px from the element. An object `{ mainAxis, crossAxis }` also moves the tooltip along the element.
 
-*props: `offset-skidding`*
-
-```html
-<a-tooltip
-  class="a_btn a_btn_primary"
-  tag="button"
-  :offset-skidding="30"
->
-  <span>:offset-skidding="30"</span>
-  
-  <template
-    v-slot:title
-  >
-    <div>:offset-skidding="30"</div>
-  </template>
-</a-tooltip>
-
-<a-tooltip
-  class="a_btn a_btn_primary a_ml_3"
-  tag="button"
-  :offset-skidding="-30"
->
-  <span>:offset-skidding="-30"</span>
-  
-  <template
-    v-slot:title
-  >
-    <div>:offset-skidding="-30"</div>
-  </template>
-</a-tooltip>
-```
-
-## Distance from trigger
-
-Changes the distance between the tooltip and the trigger element.
-
-*props: `offset-distance`*
+*props: `floating-offset`*
 
 ```html
 <a-tooltip
   class="a_btn a_btn_secondary"
   tag="button"
-  :offset-distance="30"
+  :floating-offset="30"
 >
-  <span>:offset-distance="30"</span>
-  
+  <span>:floating-offset="30"</span>
+
   <template
     v-slot:title
   >
-    <div>:offset-distance="30"</div>
+    <div>:floating-offset="30"</div>
   </template>
 </a-tooltip>
 
 <a-tooltip
   class="a_btn a_btn_secondary a_ml_3"
   tag="button"
-  :offset-distance="6"
+  :floating-offset="0"
 >
-  <span>:offset-distance="6"</span>
-  
+  <span>:floating-offset="0"</span>
+
   <template
     v-slot:title
   >
-    <div>:offset-distance="6"</div>
+    <div>:floating-offset="0"</div>
   </template>
 </a-tooltip>
 
 <a-tooltip
   class="a_btn a_btn_secondary a_ml_3"
   tag="button"
-  :offset-distance="0"
+  :floating-offset="{ crossAxis: 30 }"
 >
-  <span>:offset-distance="0"</span>
-  
+  <span>:floating-offset="{ crossAxis: 30 }"</span>
+
   <template
     v-slot:title
   >
-    <div>:offset-distance="0"</div>
+    <div>:floating-offset="{ crossAxis: 30 }"</div>
   </template>
 </a-tooltip>
 
 <a-tooltip
   class="a_btn a_btn_secondary a_ml_3"
   tag="button"
-  :offset-distance="-10"
+  :floating-offset="{ mainAxis: 16, crossAxis: -30 }"
 >
-  <span>:offset-distance="-10"</span>
-  
+  <span>:floating-offset="{ mainAxis: 16, crossAxis: -30 }"</span>
+
   <template
     v-slot:title
   >
-    <div>:offset-distance="-10"</div>
+    <div>:floating-offset="{ mainAxis: 16, crossAxis: -30 }"</div>
   </template>
 </a-tooltip>
 ```
@@ -599,12 +563,14 @@ pulvinar facilisis justo mollis, auctor consequat urna. Morbi a bibendum metus.`
 | name | type | default | required | description |
 | --- | --- | --- | --- | --- |
 | arrow-padding | Number / Function |  |  | Minimum distance in px between the arrow and the edges of the tooltip. A function receives the sizes and returns the number. |
+| floating-flip | Object | () => ({ use: true }) |  | Options of **flip()** of **floating-ui**: the popup goes to the other side when there is not enough space. **{ use: false }** switches it off. |
+| floating-offset | Number / Object | 6 |  | Distance in px between the popup and its element (**offset()** of **floating-ui**): a number or an object **{ mainAxis, crossAxis, alignmentAxis }**, e.g. **{ crossAxis: 20 }** moves the popup along the element. |
+| floating-shift | Object | () => ({ use: true, limiter: true }) |  | Options of **shift()** of **floating-ui**: the popup moves into the view. **limiter: true** uses **limitShift()**, **{ use: false }** switches it off. |
 | id | String | a_tooltip_{n} |  | ID of the tooltip. The element gets aria-describedby with this ID. |
+| is-close-by-button-invisible-in-viewport | Boolean | true |  | The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open. |
 | is-hide | Boolean |  |  | The tooltip is not shown, only the content of the default slot. Closes an open tooltip. |
 | max-width | Number / String |  |  | Maximum width of the tooltip. A number is in px, a string is used as it is. |
 | min-width | Number / String |  |  | Minimum width of the tooltip. A number is in px, a string is used as it is. |
-| offset-distance | Number | 6 |  | Distance in px between the tooltip and the element. |
-| offset-skidding | Number | 0 |  | Shift in px of the tooltip along the element. |
 | placement | String | top |  | Position of the tooltip relative to the element, e.g. top, bottom, left, right, top-start. |
 | popper-container-id | String | a_tooltip_container |  | ID of the container at the end of the body in which the tooltip is rendered. |
 | render-description | String | always |  | `always`: the text of the tooltip is always in the DOM as a hidden element (`hidden`) and the element always has `aria-describedby`, so a screen reader reads it also without focus (browse mode). `visible`: the text and `aria-describedby` exist only while the tooltip is open, e.g. for pages with very many tooltips. |

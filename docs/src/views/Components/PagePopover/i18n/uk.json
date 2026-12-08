@@ -42,7 +42,6 @@
   "_A_POPOVER_PROPS_HEADER_TAG_DESCRIPTION_": "Тег заголовка, наприклад h2 для заголовка в структурі сторінки.",
   "_A_POPOVER_PROPS_IN_BODY_DESCRIPTION_": "Поповер знаходиться в контейнері в body, тому батьківський елемент з overflow: hidden його не обрізає.",
   "_A_POPOVER_PROPS_MODEL_VALUE_DESCRIPTION_": "Стан відкриття для v-model. Без нього поповер зберігає власний стан.",
-  "_A_POPOVER_PROPS_OFFSET_DESCRIPTION_": "Відстань до кнопки в px.",
   "_A_POPOVER_PROPS_OPEN_DELAY_DESCRIPTION_": "trigger hover: затримка в мс перед відкриттям.",
   "_A_POPOVER_PROPS_PLACEMENT_DESCRIPTION_": "Бік поповера: top, right, bottom, left (з -start / -end) або auto.",
   "_A_POPOVER_PROPS_POPOVER_ATTRIBUTES_DESCRIPTION_": "Атрибути поповера.",

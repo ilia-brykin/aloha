@@ -68,5 +68,9 @@
   "_A_DOCS_THEME_DARK_": "داكن",
   "_A_DOCS_THEME_AUTO_": "النظام",
   "_A_DOCS_LANGUAGE_": "اللغة",
-  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "تُغلق النافذة المنبثقة عندما يُمرَّر الزر / الحقل خارج المنطقة المرئية (النافذة أو عنصر أب قابل للتمرير). النافذة التي تغطي الحقل على شاشة صغيرة أو أطول من نافذة المتصفح تبقى مفتوحة."
+  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "تُغلق النافذة المنبثقة عندما يُمرَّر الزر / الحقل خارج المنطقة المرئية (النافذة أو عنصر أب قابل للتمرير). النافذة التي تغطي الحقل على شاشة صغيرة أو أطول من نافذة المتصفح تبقى مفتوحة.",
+  "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_": "خيارات <strong lang=\"en\">flip()</strong> من <strong lang=\"en\">floating-ui</strong>: تنتقل النافذة المنبثقة إلى الجهة الأخرى إذا لم تكن المساحة كافية. <strong lang=\"en\">{ use: false }</strong> يوقف ذلك.",
+  "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_": "المسافة بالبكسل بين النافذة المنبثقة وعنصرها (<strong lang=\"en\">offset()</strong> من <strong lang=\"en\">floating-ui</strong>): رقم أو كائن <strong lang=\"en\">{ mainAxis, crossAxis, alignmentAxis }</strong>، مثلًا <strong lang=\"en\">{ crossAxis: 20 }</strong> يحرك النافذة على طول العنصر.",
+  "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_": "خيارات <strong lang=\"en\">shift()</strong> من <strong lang=\"en\">floating-ui</strong>: تُزاح النافذة المنبثقة إلى المنطقة المرئية. <strong lang=\"en\">limiter: true</strong> يستخدم <strong lang=\"en\">limitShift()</strong>، و<strong lang=\"en\">{ use: false }</strong> يوقف ذلك.",
+  "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_": "موضع النافذة المنبثقة بالنسبة إلى عنصرها، مثل <strong lang=\"en\">bottom-start</strong> و<strong lang=\"en\">top</strong> و<strong lang=\"en\">right-end</strong>. القيم <strong lang=\"en\">auto</strong> و<strong lang=\"en\">auto-start</strong> و<strong lang=\"en\">auto-end</strong> تختار الجهة ذات المساحة الأكبر."
 }

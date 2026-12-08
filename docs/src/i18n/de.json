@@ -68,5 +68,9 @@
   "_A_DOCS_THEME_DARK_": "Dunkel",
   "_A_DOCS_THEME_AUTO_": "System",
   "_A_DOCS_LANGUAGE_": "Sprache",
-  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "Das Popup schließt sich, wenn der Button / das Feld aus dem sichtbaren Bereich gescrollt wird (Fenster oder scrollender Elternbereich). Ein Popup, das das Feld auf einem kleinen Bildschirm verdeckt oder höher als das Fenster ist, bleibt offen."
+  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "Das Popup schließt sich, wenn der Button / das Feld aus dem sichtbaren Bereich gescrollt wird (Fenster oder scrollender Elternbereich). Ein Popup, das das Feld auf einem kleinen Bildschirm verdeckt oder höher als das Fenster ist, bleibt offen.",
+  "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_": "Optionen von <strong lang=\"en\">flip()</strong> aus <strong lang=\"en\">floating-ui</strong>: Das Popup wechselt auf die andere Seite, wenn der Platz nicht reicht. <strong lang=\"en\">{ use: false }</strong> schaltet es aus.",
+  "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_": "Abstand in px zwischen dem Popup und seinem Element (<strong lang=\"en\">offset()</strong> aus <strong lang=\"en\">floating-ui</strong>): eine Zahl oder ein Objekt <strong lang=\"en\">{ mainAxis, crossAxis, alignmentAxis }</strong>, z. B. verschiebt <strong lang=\"en\">{ crossAxis: 20 }</strong> das Popup entlang des Elements.",
+  "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Optionen von <strong lang=\"en\">shift()</strong> aus <strong lang=\"en\">floating-ui</strong>: Das Popup wird in den sichtbaren Bereich verschoben. <strong lang=\"en\">limiter: true</strong> verwendet <strong lang=\"en\">limitShift()</strong>, <strong lang=\"en\">{ use: false }</strong> schaltet es aus.",
+  "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_": "Position des Popups relativ zu seinem Element, z. B. <strong lang=\"en\">bottom-start</strong>, <strong lang=\"en\">top</strong>, <strong lang=\"en\">right-end</strong>. <strong lang=\"en\">auto</strong>, <strong lang=\"en\">auto-start</strong>, <strong lang=\"en\">auto-end</strong> wählen die Seite mit dem meisten Platz."
 }

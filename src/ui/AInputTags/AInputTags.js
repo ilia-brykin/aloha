@@ -36,6 +36,9 @@ import {
   foldText,
 } from "../ACombobox/utils/text";
 import {
+  getFloatingProps,
+} from "../../compositionAPI/AFloatingAPI";
+import {
   getPropDefault,
 } from "../../plugins/AComponentsPlugin";
 import {
@@ -186,8 +189,11 @@ export default {
     },
     ignoreDiacritics: plugin(Boolean, "ignoreDiacritics", true),
     inBody: plugin(Boolean, "inBody", true),
-    // the popup closes when the button / the field is scrolled out of the view
-    isCloseByButtonInvisibleInViewport: plugin(Boolean, "isCloseByButtonInvisibleInViewport", true),
+    ...getFloatingProps({
+      componentName: "AInputTags",
+      floatingOffset: 4,
+      floatingShift: { use: true, padding: 8 },
+    }),
     inlineAutocomplete: plugin(Boolean, "inlineAutocomplete", false),
     inputAttributes: {
       type: Object,

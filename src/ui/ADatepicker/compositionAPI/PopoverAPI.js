@@ -4,29 +4,32 @@ import {
   toRef,
 } from "vue";
 
-import {
-  autoUpdate,
-  computePosition,
-  flip,
-  limitShift,
-  shift,
-} from "@floating-ui/vue";
-
-import {
-  isReferenceHidden,
-} from "../../../utils/isReferenceHidden";
+import AFloatingAPI from "../../../compositionAPI/AFloatingAPI";
 
 export default function PopoverAPI(props, {
   calendarRef = ref(undefined),
   focusByCloseRef = ref(undefined),
   inputRef = ref(undefined),
 }) {
-  const placement = toRef(props, "placement");
   const disabled = toRef(props, "disabled");
-  const isCloseByButtonInvisibleInViewport = toRef(props, "isCloseByButtonInvisibleInViewport");
 
-  const cleanupPopper = ref(undefined);
   const popupVisible = ref(undefined);
+
+  const {
+    isFloatingStarted,
+    startFloating,
+    stopFloating,
+  } = AFloatingAPI(props, {}, {
+    floatingRef: calendarRef,
+    getReference: () => inputRef.value,
+    onReferenceHidden: ({ isFocusInside }) => {
+      closePopover();
+      // the focus back to the field, without a scroll of the page to it
+      if (isFocusInside) {
+        focusByCloseRef.value?.focus?.({ preventScroll: true });
+      }
+    },
+  });
 
   const setEventCloseClick = () => {
     document.addEventListener("click", onClickEvent);
@@ -37,51 +40,15 @@ export default function PopoverAPI(props, {
   };
 
   const openPopoverWithFloatingUi = () => {
-    if (!cleanupPopper.value &&
+    if (!isFloatingStarted() &&
       !disabled.value &&
       inputRef.value &&
       calendarRef.value) {
-      cleanupPopper.value = autoUpdate(
-        inputRef.value,
-        calendarRef.value,
-        () => {
-          if (calendarRef.value && inputRef.value) {
-            computePosition(
-              inputRef.value,
-              calendarRef.value,
-              {
-                placement: placement.value,
-                middleware: [
-                  flip(),
-                  shift({ limiter: limitShift() }),
-                ],
-              },
-            ).then(({ x, y }) => {
-              // the calendar can be closed while the position is computed
-              if (!calendarRef.value) {
-                return;
-              }
-              if (isCloseByButtonInvisibleInViewport.value && isReferenceHidden(inputRef.value, calendarRef.value)) {
-                const IS_FOCUS_INSIDE = calendarRef.value.contains(document.activeElement);
-                closePopover();
-                // the focus back to the field, without a scroll of the page to it
-                if (IS_FOCUS_INSIDE) {
-                  focusByCloseRef.value?.focus?.({ preventScroll: true });
-                }
-                return;
-              }
-              Object.assign(calendarRef.value.style, {
-                left: `${ x }px`,
-                top: `${ y }px`,
-              });
-            });
-          }
-        },
-      );
+      startFloating();
 
       setTimeout(() => {
         // the calendar can be closed in these 300ms (e.g. by Enter in the field)
-        if (cleanupPopper.value) {
+        if (isFloatingStarted()) {
           setEventCloseClick();
         }
       }, 300);
@@ -95,10 +62,7 @@ export default function PopoverAPI(props, {
   };
 
   const destroyPopover = () => {
-    if (cleanupPopper.value) {
-      cleanupPopper.value();
-      cleanupPopper.value = undefined;
-    }
+    stopFloating();
   };
 
   function closePopover(isSetFocusByClose) {

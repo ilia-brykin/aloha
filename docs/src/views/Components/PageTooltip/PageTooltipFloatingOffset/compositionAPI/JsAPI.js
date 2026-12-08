@@ -4,7 +4,7 @@ export default function JsAPI() {
 } from "aloha-vue";
     
 export default {
-  name: "PageTooltipOffsetSkidding",
+  name: "PageTooltipFloatingOffset",
   components: {
     ATooltip,
   },

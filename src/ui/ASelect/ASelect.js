@@ -49,8 +49,10 @@ import UiLabelClickEventBusAPI from "../compositionApi/UiLabelClickEventBusAPI";
 import UiLoadingAPI from "../compositionApi/UiLoadingAPI";
 import UiSearchAPI from "../compositionApi/UiSearchAPI";
 import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
+import {
+  getFloatingProps,
+} from "../../compositionAPI/AFloatingAPI";
 
-import APlacements from "../../const/placements";
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
 import Close from "../../AIcon/Icons/Close";
 import {
@@ -243,16 +245,7 @@ export default {
       required: false,
       default: () => getPropDefault({ componentName: "ASelect", propName: "inBody", defaultValue: true }),
     },
-    // the popup closes when the button / the field is scrolled out of the view
-    isCloseByButtonInvisibleInViewport: {
-      type: Boolean,
-      required: false,
-      default: () => getPropDefault({
-        componentName: "ASelect",
-        propName: "isCloseByButtonInvisibleInViewport",
-        defaultValue: true,
-      }),
-    },
+    ...getFloatingProps({ componentName: "ASelect", placement: "bottom-end" }),
     isCloseByClick: {
       type: Boolean,
       required: false,
@@ -434,12 +427,6 @@ export default {
       type: String,
       required: false,
       default: undefined,
-    },
-    placement: {
-      type: String,
-      required: false,
-      default: () => getPropDefault({ componentName: "ASelect", propName: "placement", defaultValue: "bottom-end" }),
-      validator: placement => APlacements.indexOf(placement) !== -1,
     },
     popperContainerId: {
       type: String,

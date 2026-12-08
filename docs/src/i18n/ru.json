@@ -67,5 +67,9 @@
   "_A_DOCS_THEME_DARK_": "Тёмная",
   "_A_DOCS_THEME_AUTO_": "Системная",
   "_A_DOCS_LANGUAGE_": "Язык",
-  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "Всплывающее окно закрывается, когда кнопка / поле прокручены за пределы видимой области (окна или прокручиваемого родителя). Окно, которое на маленьком экране закрывает поле или выше окна браузера, остаётся открытым."
+  "_A_GLOBAL_PROPS_IS_CLOSE_BY_BUTTON_INVISIBLE_IN_VIEWPORT_DESCRIPTION_": "Всплывающее окно закрывается, когда кнопка / поле прокручены за пределы видимой области (окна или прокручиваемого родителя). Окно, которое на маленьком экране закрывает поле или выше окна браузера, остаётся открытым.",
+  "_A_GLOBAL_PROPS_FLOATING_FLIP_DESCRIPTION_": "Опции <strong lang=\"en\">flip()</strong> из <strong lang=\"en\">floating-ui</strong>: попап переходит на другую сторону, если не хватает места. <strong lang=\"en\">{ use: false }</strong> отключает это.",
+  "_A_GLOBAL_PROPS_FLOATING_OFFSET_DESCRIPTION_": "Расстояние в px между попапом и его элементом (<strong lang=\"en\">offset()</strong> из <strong lang=\"en\">floating-ui</strong>): число или объект <strong lang=\"en\">{ mainAxis, crossAxis, alignmentAxis }</strong>, например <strong lang=\"en\">{ crossAxis: 20 }</strong> сдвигает попап вдоль элемента.",
+  "_A_GLOBAL_PROPS_FLOATING_SHIFT_DESCRIPTION_": "Опции <strong lang=\"en\">shift()</strong> из <strong lang=\"en\">floating-ui</strong>: попап сдвигается в видимую область. <strong lang=\"en\">limiter: true</strong> использует <strong lang=\"en\">limitShift()</strong>, <strong lang=\"en\">{ use: false }</strong> отключает это.",
+  "_A_GLOBAL_PROPS_PLACEMENT_DESCRIPTION_": "Положение попапа относительно его элемента, например <strong lang=\"en\">bottom-start</strong>, <strong lang=\"en\">top</strong>, <strong lang=\"en\">right-end</strong>. <strong lang=\"en\">auto</strong>, <strong lang=\"en\">auto-start</strong>, <strong lang=\"en\">auto-end</strong> выбирают сторону с наибольшим местом."
 }
