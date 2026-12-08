@@ -49,7 +49,16 @@ export default function CountAPI(props, {
     return data.value.length || 0;
   });
 
+  // Only the top-level rows of a tree can be selected for the multiple actions
+  const countAllRowsSelectable = computed(() => {
+    if (isNil(countAllRows.value) && isTree.value && isDataArray.value) {
+      return data.value.length;
+    }
+    return countAllRowsLocal.value;
+  });
+
   return {
     countAllRowsLocal,
+    countAllRowsSelectable,
   };
 }

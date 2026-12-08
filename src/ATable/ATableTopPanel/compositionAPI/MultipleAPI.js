@@ -13,7 +13,7 @@ import AFiltersAPI from "../../../compositionAPI/AFiltersAPI";
 export default function MultipleAPI(props, { emit }) {
   const areAllRowsSelected = toRef(props, "areAllRowsSelected");
   const areSomeRowsSelected = toRef(props, "areSomeRowsSelected");
-  const countAllRows = toRef(props, "countAllRows");
+  const countAllRows = toRef(props, "countAllRowsSelectable");
   const isLoadingMultipleActions = toRef(props, "isLoadingMultipleActions");
   const selectedRows = toRef(props, "selectedRows");
 

@@ -15,6 +15,16 @@ import RowsAPI from "../compositionAPI/RowsAPI";
 import VariablesAPI from "../compositionAPI/VariablesAPI";
 
 describe("ATable multiple action row filtering", () => {
+  it("counts only the top-level rows of a tree as selectable", () => {
+    const data = [{ id: 1, children: [{ id: 11 }, { id: 12 }] }, { id: 2 }];
+    const props = { data, isTree: true, keyChildren: "children" };
+    const { countAllRowsLocal, countAllRowsSelectable } = CountAPI(props);
+
+    expect(countAllRowsLocal.value).toBe(4);
+    expect(countAllRowsSelectable.value).toBe(2);
+    expect(CountAPI({ ...props, countAllRows: 10 }).countAllRowsSelectable.value).toBe(10);
+  });
+
   it("filters before pagination, updates counts and selection, and restores rows on close", async() => {
     const data = [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }];
     const callback = vi.fn(({ row }) => row.id === 2);

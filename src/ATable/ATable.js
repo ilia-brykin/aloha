@@ -640,6 +640,7 @@ export default {
 
     const {
       countAllRowsLocal,
+      countAllRowsSelectable,
     } = CountAPI(props, {
       data: dataFiltered,
     });
@@ -859,6 +860,7 @@ export default {
       columnsFilteredForRender,
       columnsOrdered,
       countAllRowsLocal,
+      countAllRowsSelectable,
       deleteRow,
       emptyText,
       hasMultipleActions,
@@ -947,6 +949,7 @@ export default {
           areSomeRowsSelected: this.areSomeRowsSelected,
           closeMultipleActionsActive: this.closeMultipleActionsActive,
           countAllRows: this.countAllRowsLocal,
+          countAllRowsSelectable: this.countAllRowsSelectable,
           disabledActions: this.disabledActions,
           disabledMultipleActions: this.disabledMultipleActions,
           disabledSort: this.disabledSort,

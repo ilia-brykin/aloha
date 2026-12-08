@@ -53,6 +53,10 @@ export default {
       type: Number,
       required: true,
     },
+    countAllRowsSelectable: {
+      type: Number,
+      required: true,
+    },
     disabledActions: {
       type: Boolean,
       required: true,
