@@ -366,10 +366,9 @@ export default {
       onModelValueChange,
       parse,
       selectDate,
-      selectEndDate,
-      selectEndTime,
-      selectStartDate,
-      selectStartTime,
+      rangeTarget,
+      selectRangeDate,
+      selectRangeTime,
       selectTime,
       stringify,
       text,
@@ -450,10 +449,9 @@ export default {
       openPopoverWithFloatingUi,
       popupVisible,
       selectDate,
-      selectEndDate,
-      selectEndTime,
-      selectStartDate,
-      selectStartTime,
+      rangeTarget,
+      selectRangeDate,
+      selectRangeTime,
       selectTime,
       dialogLabel,
       setCloseFocus,
@@ -463,6 +461,11 @@ export default {
     };
   },
   computed: {
+    // range: the value of the time panel and of the month and year panels (the start or the end)
+    rangePanelValue() {
+      return this.currentValue?.[this.rangeTarget] || this.currentValue?.[0] || null;
+    },
+
     transform() {
       const type = this.valueType;
       if (isPlainObject(type)) {
@@ -535,6 +538,7 @@ export default {
   watch: {
     popupVisible(val) {
       if (val) {
+        this.rangeTarget = 0;
         this.initCalendar();
       } else {
         this.userInput = null;
@@ -758,50 +762,29 @@ export default {
                   h("div", {
                     class: "a_datepicker__range_wrapper",
                   }, [
-                    h(ADatepickerCalendarPanel, {
-                      ref: "calendarPanelRef",
-                      id: this.idsForPanelRange[0],
+                    [0, 1].map(index => h(ADatepickerCalendarPanel, {
+                      ref: index === 0 ? "calendarPanelRef" : "calendarPanel2Ref",
+                      id: this.idsForPanelRange[index],
                       currentLanguage: this.currentLanguage,
                       dateFormat: this.innerDateFormat,
                       locale: this.locale,
-                      endAt: this.currentValue[1],
                       firstDayOfWeek: this.firstDayOfWeek,
                       focusStartDate: this.focusStartDate,
-                      index: 0,
+                      index,
                       maxDate: this.maxDate,
                       minDate: this.minDate,
                       minuteStep: this.minuteStep,
-                      startAt: null,
+                      range: this.currentValue,
                       startDate: this.startDate,
                       timePrecision: this.timePrecision,
-                      style: "box-shadow: 1px 0 rgba(0, 0, 0, .1);",
+                      style: index === 0 ? "box-shadow: 1px 0 rgba(0, 0, 0, .1);" : undefined,
                       type: this.innerType,
-                      value: this.currentValue[0],
+                      value: this.rangePanelValue,
                       visible: this.popupVisible,
-                      onSelectDate: this.selectStartDate,
-                      onSelectTime: this.selectStartTime,
+                      onSelectDate: this.selectRangeDate,
+                      onSelectTime: this.selectRangeTime,
                       onClosePopup: this.closePopover,
-                    }),
-                    h(ADatepickerCalendarPanel, {
-                      ref: "calendarPanel2Ref",
-                      id: this.idsForPanelRange[1],
-                      currentLanguage: this.currentLanguage,
-                      dateFormat: this.innerDateFormat,
-                      locale: this.locale,
-                      endAt: null,
-                      firstDayOfWeek: this.firstDayOfWeek,
-                      index: 1,
-                      minuteStep: this.minuteStep,
-                      startAt: this.currentValue[0],
-                      startDate: this.currentValue[0],
-                      timePrecision: this.timePrecision,
-                      type: this.innerType,
-                      value: this.currentValue[1],
-                      visible: this.popupVisible,
-                      onSelectDate: this.selectEndDate,
-                      onSelectTime: this.selectEndTime,
-                      onClosePopup: this.closePopover,
-                    }),
+                    })),
                   ]),
                 this.confirm && h("div", {
                   class: "a_datepicker__footer",

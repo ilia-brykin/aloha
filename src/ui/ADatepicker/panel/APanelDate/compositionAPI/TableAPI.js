@@ -19,6 +19,7 @@ export default function TableAPI(props, {
   const endAt = toRef(props, "endAt");
   const firstDayOfWeek = toRef(props, "firstDayOfWeek");
   const id = toRef(props, "id");
+  const range = toRef(props, "range");
   const startAt = toRef(props, "startAt");
   const value = toRef(props, "value");
 
@@ -39,6 +40,20 @@ export default function TableAPI(props, {
     return CELL_TIME === TODAY;
   };
 
+
+  const getDayTime = date => (date ? new Date(date).setHours(0, 0, 0, 0) : undefined);
+
+  const getRangeClass = cellTime => {
+    const START = getDayTime(range.value[0]);
+    const END = getDayTime(range.value[1]);
+    if (cellTime === START || cellTime === END) {
+      return "actived";
+    }
+    if (START && END && cellTime > START && cellTime < END) {
+      return "inrange";
+    }
+    return undefined;
+  };
 
   const getCellClasses = ({ cellTime, isToday, month }) => {
     const CLASSES = [];
@@ -62,7 +77,13 @@ export default function TableAPI(props, {
       CLASSES.push("disabled");
     }
 
-    if (CURRENT_TIME) {
+    // range: only the days of the own month (the other days are in the other panel)
+    if (range.value) {
+      const RANGE_CLASS = month === calendarMonth.value ? getRangeClass(cellTime) : undefined;
+      if (RANGE_CLASS) {
+        CLASSES.push(RANGE_CLASS);
+      }
+    } else if (CURRENT_TIME) {
       if (cellTime === CURRENT_TIME) {
         CLASSES.push("actived");
       } else if (START_TIME && cellTime <= CURRENT_TIME) {

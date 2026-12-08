@@ -54,7 +54,7 @@
   "_PAGE_DATEPICKER_LBL_TYPE_TIME_": "Час",
   "_PAGE_DATEPICKER_LBL_TYPE_DATETIME_": "Дата й час",
   "_PAGE_DATEPICKER_RANGE_HEADER_": "Період",
-  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "З <strong lang=\"en\">range</strong> датапікер вибирає період у двох календарях: початок у лівому, кінець у правому. Модель — масив <code>[початок, кінець]</code> у форматі <strong lang=\"en\">format-save</strong>, порожній період — <code>[]</code>. Період можна також ввести з клавіатури, початок і кінець розділяються <strong lang=\"en\">range-separator</strong> (за замовчуванням <code>~</code>). Кінець раніше за початок не приймається.",
+  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "З <strong lang=\"en\">range</strong> датапікер показує два місяці поспіль: перший клік вибирає початок, другий — кінець, день раніше за початок починає вибір заново. Стрілки гортають обидва місяці. Модель — масив <code>[початок, кінець]</code> у форматі <strong lang=\"en\">format-save</strong>, порожній період — <code>[]</code>. Період можна також ввести з клавіатури, початок і кінець розділяються <strong lang=\"en\">range-separator</strong> (за замовчуванням <code>~</code>). Кінець раніше за початок не приймається.",
   "_PAGE_DATEPICKER_LBL_RANGE_DATE_": "Період",
   "_PAGE_DATEPICKER_LBL_RANGE_DATETIME_": "Період з часом і власним роздільником",
   "_PAGE_DATEPICKER_RANGE_SHORTCUTS_HEADER_": "Швидкий вибір періоду",

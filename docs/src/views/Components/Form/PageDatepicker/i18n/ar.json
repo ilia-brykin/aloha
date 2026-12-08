@@ -54,7 +54,7 @@
   "_PAGE_DATEPICKER_LBL_TYPE_TIME_": "الوقت",
   "_PAGE_DATEPICKER_LBL_TYPE_DATETIME_": "التاريخ والوقت",
   "_PAGE_DATEPICKER_RANGE_HEADER_": "فترة",
-  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "مع <strong lang=\"en\">range</strong> يختار منتقي التاريخ فترة في تقويمين: البداية في الأيسر والنهاية في الأيمن. النموذج مصفوفة <code>[البداية, النهاية]</code> بتنسيق <strong lang=\"en\">format-save</strong>، والفترة الفارغة هي <code>[]</code>. يمكن أيضًا كتابة الفترة، ويُفصل بين البداية والنهاية بـ <strong lang=\"en\">range-separator</strong> (الافتراضي <code>~</code>). لا تُقبل نهاية قبل البداية.",
+  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "مع <strong lang=\"en\">range</strong> يعرض منتقي التاريخ شهرين متتاليين: النقرة الأولى تختار البداية والثانية النهاية، ويوم قبل البداية يبدأ الاختيار من جديد. الأسهم تقلب الشهرين معًا. النموذج مصفوفة <code>[البداية, النهاية]</code> بتنسيق <strong lang=\"en\">format-save</strong>، والفترة الفارغة هي <code>[]</code>. يمكن أيضًا كتابة الفترة، ويُفصل بين البداية والنهاية بـ <strong lang=\"en\">range-separator</strong> (الافتراضي <code>~</code>). لا تُقبل نهاية قبل البداية.",
   "_PAGE_DATEPICKER_LBL_RANGE_DATE_": "فترة",
   "_PAGE_DATEPICKER_LBL_RANGE_DATETIME_": "فترة مع الوقت وفاصل خاص",
   "_PAGE_DATEPICKER_RANGE_SHORTCUTS_HEADER_": "الاختيار السريع للفترات",

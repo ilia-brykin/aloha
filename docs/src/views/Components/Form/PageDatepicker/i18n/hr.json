@@ -54,7 +54,7 @@
   "_PAGE_DATEPICKER_LBL_TYPE_TIME_": "Vrijeme",
   "_PAGE_DATEPICKER_LBL_TYPE_DATETIME_": "Datum i vrijeme",
   "_PAGE_DATEPICKER_RANGE_HEADER_": "Razdoblje",
-  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "S <strong lang=\"en\">range</strong> datepicker odabire razdoblje u dva kalendara: početak u lijevom, kraj u desnom. Model je niz <code>[početak, kraj]</code> u formatu <strong lang=\"en\">format-save</strong>, prazno razdoblje je <code>[]</code>. Razdoblje se može i upisati, početak i kraj odvajaju se s <strong lang=\"en\">range-separator</strong> (zadano <code>~</code>). Kraj prije početka se ne prihvaća.",
+  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "S <strong lang=\"en\">range</strong> datepicker prikazuje dva uzastopna mjeseca: prvi klik odabire početak, drugi kraj, dan prije početka počinje ispočetka. Strelice listaju oba mjeseca. Model je niz <code>[početak, kraj]</code> u formatu <strong lang=\"en\">format-save</strong>, prazno razdoblje je <code>[]</code>. Razdoblje se može i upisati, početak i kraj odvajaju se s <strong lang=\"en\">range-separator</strong> (zadano <code>~</code>). Kraj prije početka se ne prihvaća.",
   "_PAGE_DATEPICKER_LBL_RANGE_DATE_": "Razdoblje",
   "_PAGE_DATEPICKER_LBL_RANGE_DATETIME_": "Razdoblje s vremenom i vlastitim razdjelnikom",
   "_PAGE_DATEPICKER_RANGE_SHORTCUTS_HEADER_": "Brzi odabir razdoblja",

@@ -54,6 +54,12 @@ export default {
       type: String,
       required: true,
     },
+    // range: [start, end], the days between are marked
+    range: {
+      type: Array,
+      required: false,
+      default: undefined,
+    },
     startAt: {
       type: [String, Number, Boolean, Array, Object, Date, Function, Symbol],
       required: false,

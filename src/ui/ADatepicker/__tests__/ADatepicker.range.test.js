@@ -63,6 +63,18 @@ const clickDay = async(panelIndex, date) => {
   BUTTON.click();
   await flush();
 };
+const panels = () => popup().querySelectorAll(".a_datepicker__range_wrapper > .a_datepicker__calendar");
+// "year-month" of the panels (month from 0) by the day 10 (15 is today with more text)
+const months = () => [...panels()].map(panel => {
+  const [, , MONTH, YEAR] = [...panel.querySelectorAll(".a_datepicker__panel__button")]
+    .map(button => button.textContent.match(/(\d\d)\.(\d\d)\.(\d{4})$/))
+    .find(match => match && match[1] === "10");
+  return `${ YEAR }-${ Number(MONTH) - 1 }`;
+});
+const dayClasses = (panelIndex, date) => {
+  const BUTTON = [...panels()[panelIndex].querySelectorAll(".a_datepicker__panel__button")].find(button => button.textContent.endsWith(date));
+  return BUTTON.closest("td").className;
+};
 const lastModel = wrapper => wrapper.emitted("update:modelValue")?.at(-1)?.[0];
 
 describe("ADatepicker range", () => {
@@ -103,17 +115,72 @@ describe("ADatepicker range", () => {
     expect(input(wrapper).value).toBe("");
   });
 
-  it("selects the start in the first panel and the end in the second one", async() => {
+  it("shows two following months, « ‹ only left, › » only right, the months go together", async() => {
     const wrapper = mountDatepicker();
     await flush();
     await open(wrapper);
-    expect(popup().querySelectorAll(".a_datepicker__range_wrapper > .a_datepicker__calendar")).toHaveLength(2);
+    expect(panels()).toHaveLength(2);
+    expect(months()).toEqual(["2025-2", "2025-3"]);
+    expect(panels()[0].querySelector(".a_datepicker__icon_next_month")).toBeNull();
+    expect(panels()[0].querySelector(".a_datepicker__icon_next_year")).toBeNull();
+    expect(panels()[1].querySelector(".a_datepicker__icon_last_month")).toBeNull();
+    expect(panels()[1].querySelector(".a_datepicker__icon_last_year")).toBeNull();
+
+    panels()[1].querySelector(".a_datepicker__icon_next_month").click();
+    await flush();
+    expect(months()).toEqual(["2025-3", "2025-4"]);
+
+    panels()[0].querySelector(".a_datepicker__icon_last_year").click();
+    await flush();
+    expect(months()).toEqual(["2024-3", "2024-4"]);
+  });
+
+  it("the first click is the start, the second the end (also in the same month), the popup closes", async() => {
+    const wrapper = mountDatepicker();
+    await flush();
+    await open(wrapper);
 
     await clickDay(0, "10.03.2025");
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(dayClasses(0, "10.03.2025")).toContain("actived");
 
-    await clickDay(1, "20.03.2025");
+    await clickDay(0, "20.03.2025");
     expect(lastModel(wrapper)).toEqual(["2025-03-10", "2025-03-20"]);
+    expect(popup()).toBeNull();
+  });
+
+  it("marks the range in both months and takes the end in the right month", async() => {
+    const wrapper = mountDatepicker();
+    await flush();
+    await open(wrapper);
+
+    await clickDay(0, "28.03.2025");
+    await clickDay(1, "03.04.2025");
+    expect(lastModel(wrapper)).toEqual(["2025-03-28", "2025-04-03"]);
+
+    await open(wrapper);
+    expect(dayClasses(0, "28.03.2025")).toContain("actived");
+    expect(dayClasses(0, "31.03.2025")).toContain("inrange");
+    expect(dayClasses(1, "02.04.2025")).toContain("inrange");
+    expect(dayClasses(1, "03.04.2025")).toContain("actived");
+    expect(dayClasses(1, "04.04.2025")).not.toContain("inrange");
+    // the days of the other month are not marked (they are in the other panel)
+    expect(dayClasses(0, "01.04.2025")).not.toContain("inrange");
+    expect(dayClasses(1, "31.03.2025")).not.toContain("inrange");
+  });
+
+  it("a day before the start starts again, a click after a complete range too", async() => {
+    const wrapper = mountDatepicker({ modelValue: ["2025-03-01", "2025-03-05"] });
+    await flush();
+    await open(wrapper);
+
+    await clickDay(0, "20.03.2025");
+    await clickDay(0, "12.03.2025");
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(dayClasses(0, "20.03.2025")).not.toContain("actived");
+
+    await clickDay(1, "02.04.2025");
+    expect(lastModel(wrapper)).toEqual(["2025-03-12", "2025-04-02"]);
   });
 
   it("takes a typed range and rejects a range with the end before the start", async() => {

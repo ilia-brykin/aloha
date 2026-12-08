@@ -54,7 +54,7 @@
   "_PAGE_DATEPICKER_LBL_TYPE_TIME_": "Uhrzeit",
   "_PAGE_DATEPICKER_LBL_TYPE_DATETIME_": "Datum und Uhrzeit",
   "_PAGE_DATEPICKER_RANGE_HEADER_": "Zeitraum",
-  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Mit <strong lang=\"en\">range</strong> wählt der Datepicker einen Zeitraum in zwei Kalendern aus: den Beginn im linken, das Ende im rechten. Das Modell ist ein Array <code>[Beginn, Ende]</code> im Format <strong lang=\"en\">format-save</strong>, ein leerer Zeitraum ist <code>[]</code>. Der Zeitraum kann auch eingetippt werden, Beginn und Ende werden durch <strong lang=\"en\">range-separator</strong> getrennt (Standard <code>~</code>). Ein Ende vor dem Beginn wird nicht übernommen.",
+  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Mit <strong lang=\"en\">range</strong> zeigt der Datepicker zwei aufeinanderfolgende Monate: Der erste Klick wählt den Beginn, der zweite das Ende, ein Tag vor dem Beginn fängt neu an. Die Pfeile blättern beide Monate. Das Modell ist ein Array <code>[Beginn, Ende]</code> im Format <strong lang=\"en\">format-save</strong>, ein leerer Zeitraum ist <code>[]</code>. Der Zeitraum kann auch eingetippt werden, Beginn und Ende werden durch <strong lang=\"en\">range-separator</strong> getrennt (Standard <code>~</code>). Ein Ende vor dem Beginn wird nicht übernommen.",
   "_PAGE_DATEPICKER_LBL_RANGE_DATE_": "Zeitraum",
   "_PAGE_DATEPICKER_LBL_RANGE_DATETIME_": "Zeitraum mit Uhrzeit und eigenem Trennzeichen",
   "_PAGE_DATEPICKER_RANGE_SHORTCUTS_HEADER_": "Schnellauswahl für Zeiträume",

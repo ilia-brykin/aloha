@@ -54,7 +54,7 @@
   "_PAGE_DATEPICKER_LBL_TYPE_TIME_": "Godzina",
   "_PAGE_DATEPICKER_LBL_TYPE_DATETIME_": "Data i godzina",
   "_PAGE_DATEPICKER_RANGE_HEADER_": "Okres",
-  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Z <strong lang=\"en\">range</strong> datepicker wybiera okres w dwóch kalendarzach: początek w lewym, koniec w prawym. Model to tablica <code>[początek, koniec]</code> w formacie <strong lang=\"en\">format-save</strong>, pusty okres to <code>[]</code>. Okres można też wpisać, początek i koniec oddziela <strong lang=\"en\">range-separator</strong> (domyślnie <code>~</code>). Koniec przed początkiem nie jest przyjmowany.",
+  "_PAGE_DATEPICKER_RANGE_DESCRIPTION_": "Z <strong lang=\"en\">range</strong> datepicker pokazuje dwa kolejne miesiące: pierwsze kliknięcie wybiera początek, drugie koniec, dzień przed początkiem zaczyna od nowa. Strzałki przewijają oba miesiące. Model to tablica <code>[początek, koniec]</code> w formacie <strong lang=\"en\">format-save</strong>, pusty okres to <code>[]</code>. Okres można też wpisać, początek i koniec oddziela <strong lang=\"en\">range-separator</strong> (domyślnie <code>~</code>). Koniec przed początkiem nie jest przyjmowany.",
   "_PAGE_DATEPICKER_LBL_RANGE_DATE_": "Okres",
   "_PAGE_DATEPICKER_LBL_RANGE_DATETIME_": "Okres z godziną i własnym separatorem",
   "_PAGE_DATEPICKER_RANGE_SHORTCUTS_HEADER_": "Szybki wybór okresu",

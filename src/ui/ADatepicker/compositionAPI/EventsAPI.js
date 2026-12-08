@@ -154,26 +154,38 @@ export default function EventsAPI(props, { emit }, {
     }
   };
 
-  const selectStartDate = date => {
-    currentValue.value[0] = date;
-    if (currentValue.value[1]) {
-      updateDate();
+  // range: 0 - the next time changes the start, 1 - the end
+  const rangeTarget = ref(0);
+
+  const getDay = date => new Date(date).setHours(0, 0, 0, 0);
+
+  // range: the first click is the start, the second click the end; a day before the start starts again
+  const selectRangeDate = date => {
+    const [START, END] = currentValue.value || [];
+    const IS_END = !!START && !END && getDay(date) >= getDay(START);
+    rangeTarget.value = IS_END ? 1 : 0;
+    currentValue.value = IS_END ? [START, date] : [date, null];
+    if (IS_END && updateDate() && type.value !== "datetime") {
+      closePopover();
+      setCloseFocus();
     }
   };
 
-  const selectEndDate = date => {
-    currentValue.value[1] = date;
-    if (currentValue.value[0]) {
-      updateDate();
+  // range with time: a click on a day (isDateClick) is selectRangeDate, the time panel changes the start or the end
+  const selectRangeTime = (time, close, isDateClick) => {
+    if (isDateClick) {
+      selectRangeDate(time);
+      return;
     }
-  };
-
-  const selectStartTime = time => {
-    selectStartDate(time);
-  };
-
-  const selectEndTime = time => {
-    selectEndDate(time);
+    const VALUE = [...(currentValue.value || [null, null])];
+    VALUE[rangeTarget.value] = time;
+    currentValue.value = VALUE;
+    if (isValidRangeDate(VALUE)) {
+      updateDate() && close && closePopover();
+    }
+    if (close) {
+      setCloseFocus();
+    }
   };
 
   const parse = value => {
@@ -319,10 +331,9 @@ export default function EventsAPI(props, { emit }, {
     onModelValueChange,
     parse,
     selectDate,
-    selectEndDate,
-    selectEndTime,
-    selectStartDate,
-    selectStartTime,
+    rangeTarget,
+    selectRangeDate,
+    selectRangeTime,
     selectTime,
     stringify,
     text,
