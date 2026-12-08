@@ -1,54 +1,77 @@
 import { isBrowser as e } from "../../utils/isBrowser.js";
-import { getElementById as t, getLabel as n, getLevel as r, isElementHidden as i, resolveElement as a, slugify as o } from "../utils/utils.js";
-import { computed as s, onBeforeUnmount as c, onMounted as l, ref as u, toRef as d, watch as f } from "vue";
-import { debounce as p, forEach as m, isArray as h } from "lodash-es";
+import { cleanDividers as t, getElementById as n, getLabel as r, getLevel as i, isElementHidden as a, resolveElement as o, slugify as s } from "../utils/utils.js";
+import { computed as c, onBeforeUnmount as l, onMounted as u, ref as d, toRef as f, watch as p } from "vue";
+import { debounce as m, forEach as h, isArray as g } from "lodash-es";
 //#region src/AScrollMenu/compositionAPI/ItemsAPI.js
-function g(g, { emit: _ }) {
-	let v = d(g, "container"), y = d(g, "debounce"), b = d(g, "items"), x = d(g, "selector"), S = u([]), C, w = s(() => h(b.value) ? b.value.map((e) => ({
-		id: e.id,
-		label: e.label,
-		level: e.level || 2
-	})) : S.value), T = () => a(v.value, e() ? document.body : void 0), E = (t, n) => {
-		let r = o(t) || "section", i = r, a = 2;
+function _(_, { emit: v }) {
+	let y = f(_, "container"), b = f(_, "debounce"), x = f(_, "items"), S = f(_, "selector"), C = f(_, "selectorDivider"), w = d([]), T, E = c(() => {
+		if (g(x.value)) {
+			let e = 0;
+			return t(x.value.map((t) => t.divider ? (e += 1, {
+				id: t.id || `a_scroll_menu_divider_${e}`,
+				divider: !0
+			}) : {
+				id: t.id,
+				label: t.label,
+				level: t.level || 2
+			}));
+		}
+		return w.value;
+	}), D = c(() => E.value.filter((e) => !e.divider)), O = () => o(y.value, e() ? document.body : void 0), k = (t, n) => {
+		let r = s(t) || "section", i = r, a = 2;
 		for (; n.has(i) || e() && document.getElementById(i);) i = `${r}_${a}`, a += 1;
 		return i;
-	}, D = () => {
-		let e = T();
-		if (!e || h(b.value)) return;
-		let t = [], a = /* @__PURE__ */ new Set();
-		m(e.querySelectorAll(x.value), (o) => {
-			let s = n(o);
-			s && !i(o, e) && (o.id ||= E(s, a), a.add(o.id), t.push({
-				id: o.id,
+	}, A = () => {
+		let e = O();
+		if (!e || g(x.value)) return;
+		let n = [], o = /* @__PURE__ */ new Set(), s = C.value ? `${S.value}, ${C.value}` : S.value, c = 0;
+		h(e.querySelectorAll(s), (t) => {
+			if (C.value && t.matches(C.value)) {
+				a(t, e) || (c += 1, n.push({
+					id: `a_scroll_menu_divider_${c}`,
+					divider: !0
+				}));
+				return;
+			}
+			let s = r(t);
+			s && !a(t, e) && (t.id ||= k(s, o), o.add(t.id), n.push({
+				id: t.id,
 				label: s,
-				level: r(o)
+				level: i(t)
 			}));
-		}), JSON.stringify(S.value) !== JSON.stringify(t) && (S.value = t, _("itemsChange", t));
-	}, O = () => {
-		D();
-	}, k = p(D, y.value), A = () => {
-		C?.disconnect(), C = void 0;
+		});
+		let l = t(n);
+		JSON.stringify(w.value) !== JSON.stringify(l) && (w.value = l, v("itemsChange", l));
 	}, j = () => {
 		A();
-		let e = T();
-		e && typeof MutationObserver < "u" && (C = new MutationObserver(k), C.observe(e, {
+	}, M = m(A, b.value), N = () => {
+		T?.disconnect(), T = void 0;
+	}, P = () => {
+		N();
+		let e = O();
+		e && typeof MutationObserver < "u" && (T = new MutationObserver(M), T.observe(e, {
 			childList: !0,
 			subtree: !0,
 			characterData: !0
 		}));
 	};
-	return l(() => {
-		D(), j();
-	}), c(() => {
-		k.cancel(), A();
-	}), f([v, x], () => {
-		D(), j();
+	return u(() => {
+		A(), P();
+	}), l(() => {
+		M.cancel(), N();
+	}), p([
+		y,
+		S,
+		C
+	], () => {
+		A(), P();
 	}), {
-		getContainerElement: T,
-		getElementByItemId: (e) => t(e, T()),
-		itemsLocal: w,
-		refresh: O
+		getContainerElement: O,
+		getElementByItemId: (e) => n(e, O()),
+		itemsLinks: D,
+		itemsLocal: E,
+		refresh: j
 	};
 }
 //#endregion
-export { g as default };
+export { _ as default };

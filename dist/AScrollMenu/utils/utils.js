@@ -21,14 +21,20 @@ function i(e) {
 	}), `${t.textContent}`.replace(/\s+/g, " ").trim();
 }
 function a(e) {
+	let t = [];
+	return e.forEach((e) => {
+		(!e.divider || t.length && !t[t.length - 1].divider) && t.push(e);
+	}), t.length && t[t.length - 1].divider && t.pop(), t;
+}
+function o(e) {
 	let t = /^h([1-6])$/i.exec(e.tagName);
 	return t ? Number(t[1]) : 2;
 }
-function o(t, n) {
+function s(t, n) {
 	if (e() && t) return (n || document).querySelector(`[id="${`${t}`.replace(/["\\]/g, "\\$&")}"]`) || document.getElementById(t);
 }
-function s() {
+function c() {
 	return e() && typeof globalThis.matchMedia == "function" && globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 //#endregion
-export { o as getElementById, i as getLabel, a as getLevel, r as isElementHidden, s as isReducedMotion, t as resolveElement, n as slugify };
+export { a as cleanDividers, s as getElementById, i as getLabel, o as getLevel, r as isElementHidden, c as isReducedMotion, t as resolveElement, n as slugify };

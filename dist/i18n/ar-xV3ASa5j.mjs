@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "إظهار المزيد - يمكن تجاهل زر لأن جميع المحتويات قابلة للقراءة بواسطة قارئات الشاشة بالفعل"
 }, x = { _A_SKELETON_LOADING_: "جارٍ التحميل" }, S = { _A_SKIP_LINK_TEXT_: "انتقل إلى المحتوى الرئيسي" }, C = { _A_SPINNER_LOADING_: "تحميل" }, w = {
 	_A_TABLE_ACTIONS_: "إجراءات",
+	_A_TABLE_COLUMNS_SEARCH_: "البحث في الأعمدة",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "إظهار الكل",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "إخفاء الكل",
+	_A_TABLE_COLUMNS_RESET_: "إعادة التعيين",
+	_A_TABLE_COMPACT_VIEW_: "عرض مضغوط",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "إجمالي عدد الإدخالات: {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "إلغاء تحديد جميع الصفوف ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "إلغاء تحديد جميع الصفوف المحددة",
@@ -674,8 +679,18 @@ var e = {
 	_A_RATE_TEXT_4_: "جيد",
 	_A_RATE_TEXT_5_: "ممتاز"
 }, Z = { _A_REQUIRED_TEXT_: "الحقول المميزة بعلامة النجمة * مطلوبة." }, Q = {
-	_A_INPUT_SHOW_PASSWORD_: "عرض كلمة المرور",
-	_A_INPUT_HIDE_PASSWORD_: "إخفاء كلمة المرور"
+	_A_ROUTER_LINK_CONFIG_HELP_TEXT_PARAM_: "تُستخدم المعاملات الديناميكية في المسارات لتمرير البيانات داخل المسار. يُشار إليها بنقطتين <code>:</code> قبل اسم المعامل، مثل: <code>/user/:id</code>. عند التنقل يُستبدل هذا المعامل بقيمة محددة، مثل: <code>/user/123</code>.",
+	_A_ROUTER_LINK_CONFIG_HELP_TEXT_QUERY_: "تتيح معاملات <span lang=\"en\">URL</span> تمرير معلومات إضافية في الطلب. تُضاف بعد الرمز <code>?</code> في شريط العنوان وتُكتب بالصيغة «مفتاح=قيمة». مثال: <code>?limit=10&sort=asc</code>.",
+	_A_ROUTER_LINK_CONFIG_HELP_TEXT_ROUTE_: "يحدد العنوان إلى أين سينتقل الرابط. يمكن أن يكون ثابتًا (مثل <code>/home</code>) أو يحتوي على معاملات ديناميكية (مثل <code>/user/:id</code>). اختر عنوان التنقل.",
+	_A_ROUTER_LINK_CONFIG_HELP_TEXT_TARGET_: "يحدد أين سيُفتح الرابط. الخيارات المتاحة: في النافذة نفسها (<code>_self</code>)، في نافذة أو علامة تبويب جديدة (<code>_blank</code>)، في الإطار الأب (<code>_parent</code>)، أو في الإطار الخارجي (<code>_top</code>).",
+	_A_ROUTER_LINK_CONFIG_LABEL_PARAM_: "المعاملات الديناميكية",
+	_A_ROUTER_LINK_CONFIG_LABEL_QUERY_: "معاملات <span lang=\"en\">URL</span>",
+	_A_ROUTER_LINK_CONFIG_LABEL_ROUTE_: "اختر العنوان",
+	_A_ROUTER_LINK_CONFIG_LABEL_TARGET_: "السمة <span lang=\"en\">target</span>",
+	_A_TARGET_BLANK_: "فتح في علامة تبويب جديدة <strong lang=\"en\">_blank</strong>",
+	_A_TARGET_PARENT_: "فتح في الإطار الأب <strong lang=\"en\">_parent</strong>",
+	_A_TARGET_SELF_: "فتح في النافذة نفسها <strong lang=\"en\">_self</strong>",
+	_A_TARGET_TOP_: "فتح في الإطار الخارجي <strong lang=\"en\">_top</strong>"
 }, $ = {
 	_A_SELECT_LABEL_NOT_FOUND_: "[لم يتم العثور على التحديد]",
 	_A_SELECT_EXCLUSIVE_: "اختر هذا الخيار فقط",
@@ -981,13 +996,36 @@ var e = {
 	_A_SELECT_STYLES_VALUE_BADGE_DARK_: "داكن",
 	_A_SELECT_STYLES_GROUP_BORDER_: "الحدود <code>border</code>",
 	_A_SELECT_STYLES_VALUE_PILL_ROUNDED_: "كبسولة مستديرة"
-}, te = {}, ne = {
+}, te = {
+	"_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "شريط تمرير النطاق بين {{ min }} و {{ max }}",
+	_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_: "اختر قيمة البداية",
+	_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_: "اختر قيمة النهاية"
+}, ne = {
 	_A_SWITCH_DEFAULT_LABEL_: "غير محدد",
 	_A_SWITCH_FALSE_LABEL_: "لا",
 	_A_SWITCH_TRUE_LABEL_: "نعم"
 }, re = {
-	_A_FIELDSET_COLLAPSE_OPEN_: "افتح",
-	_A_FIELDSET_COLLAPSE_CLOSE_: "اغلق"
+	_A_VALIDATED_JSON_BTN_DETAILS_HIDE_: "إخفاء التفاصيل",
+	_A_VALIDATED_JSON_BTN_DETAILS_SHOW_: "عرض التفاصيل",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_: "هل أنت متأكد من حذف هذا العنصر؟",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_: "إزالة",
+	"_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "حذف {{ elementLabel }}",
+	_A_VALIDATED_JSON_ELEMENT_REMOVE_: "إزالة",
+	_A_VALIDATED_JSON_ELEMENT_UPDATE_: "تعديل",
+	_A_VALIDATED_JSON_ELEMENTS_: "عنصر",
+	_A_VALIDATED_JSON_ERROR_FIELDSET_: "يرجى التحقق من المدخلات.",
+	_A_VALIDATED_JSON_ID_HELP_TEXT_: "حقل المعرّف للعنصر. يجب أن يكون فريدًا.",
+	_A_VALIDATED_JSON_ID_LABEL_: "المعرّف",
+	"_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "إضافة {{ elementLabel }}",
+	_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_: "يجب أن تكون القيمة فريدة. القيمة المختارة مستخدمة بالفعل في عنصر آخر.",
+	"_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "إنشاء {{ elementLabel }}",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "تطبيق التغييرات",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "تعديل {{ elementLabel }}",
+	_A_VALIDATED_JSON_MOVE_DOWN_: "نقل للأسفل",
+	_A_VALIDATED_JSON_MOVE_UP_: "نقل للأعلى",
+	_A_VALIDATED_JSON_NO_ELEMENTS_: "[لا توجد بيانات]",
+	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "إضافة {{ elementLabel }}",
+	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "ملء النموذج الاختياري"
 }, ie = {
 	...e,
 	...t,

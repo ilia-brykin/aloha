@@ -27,11 +27,11 @@ function u(u, d, { aTableRef: f = o({}), isMobile: p = o(void 0), previewBoxWidt
 			typeToggle: "close"
 		}), A.value = k.value, k.value = void 0, S();
 	}, L = () => {
-		D("togglePreview", {
+		c(k.value) || (D("togglePreview", {
 			row: h.value[k.value],
 			rowIndex: k.value,
 			typeToggle: "close"
-		}), A.value = void 0, k.value = void 0, S();
+		}), A.value = void 0, k.value = void 0, S());
 	}, R = a(() => T.value === "down"), z = ({ rowIndex: e, row: t }) => {
 		let n = r({
 			row: t,
@@ -43,20 +43,30 @@ function u(u, d, { aTableRef: f = o({}), isMobile: p = o(void 0), previewBoxWidt
 		O.value = {};
 	}, V = () => {
 		L(), B();
-	}, H = ({ rowIndex: e, row: t } = {}) => {
+	}, H = ({ oldRows: e = [], newRows: t = [] } = {}) => {
+		let n = k.value;
+		c(n) || (!w.value || c(t[n]) || r({
+			row: e[n],
+			keyId: w.value
+		}) !== r({
+			row: t[n],
+			keyId: w.value
+		})) && L(), w.value || B();
+	}, U = ({ rowIndex: e, row: t } = {}) => {
 		P.value ? I() : R.value && z({
 			rowIndex: e,
 			row: t
 		});
-	}, U = ({ rowIndex: e }) => {
+	}, W = ({ rowIndex: e }) => {
+		let t = !c(k.value);
 		!p.value && l(k.value) && v(), D("togglePreview", {
 			row: h.value[e],
 			rowIndex: e,
 			typeToggle: "open"
-		}), k.value = e, A.value = void 0, N();
-	}, W = ({ rowIndex: e }) => {
-		k.value === e ? I() : U({ rowIndex: e });
-	}, G = ({ rowIndex: e, row: t }) => {
+		}), k.value = e, A.value = void 0, t || N();
+	}, G = ({ rowIndex: e }) => {
+		k.value === e ? I() : W({ rowIndex: e });
+	}, K = ({ rowIndex: e, row: t }) => {
 		let n = r({
 			row: t,
 			rowIndex: e,
@@ -65,15 +75,17 @@ function u(u, d, { aTableRef: f = o({}), isMobile: p = o(void 0), previewBoxWidt
 		O.value[n] ? delete O.value[n] : O.value[n] = !0;
 	};
 	return {
-		closePreview: H,
+		closePreview: U,
 		closePreviewAll: V,
+		closePreviewOnDataChange: H,
 		hasPreview: j,
+		isPreviewDown: R,
 		isPreviewRightOpen: F,
 		mousedownResizePreviewRight: y,
 		mousemoveResizePreviewRight: b,
 		mouseupResizePreviewRight: x,
 		onTogglePreview: ({ row: e, rowIndex: t }) => {
-			_.value || (P.value ? W({ rowIndex: t }) : R.value && G({
+			_.value || (P.value ? G({ rowIndex: t }) : R.value && K({
 				row: e,
 				rowIndex: t
 			}));

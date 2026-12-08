@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "Meer tonen - Knop kan worden genegeerd, aangezien alle inhoud al door schermlezers kan worden gelezen"
 }, x = { _A_SKELETON_LOADING_: "Bezig met laden" }, S = { _A_SKIP_LINK_TEXT_: "Naar de hoofdinhoud" }, C = { _A_SPINNER_LOADING_: "Laden" }, w = {
 	_A_TABLE_ACTIONS_: "Acties",
+	_A_TABLE_COLUMNS_SEARCH_: "Kolommen zoeken",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "Alles tonen",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "Alles verbergen",
+	_A_TABLE_COLUMNS_RESET_: "Herstellen",
+	_A_TABLE_COMPACT_VIEW_: "Compacte weergave",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "Totaal aantal items: {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Alle rijen deselecteren ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "Alle geselecteerde rijen deselecteren",
@@ -1020,9 +1025,7 @@ var e = {
 	_A_VALIDATED_JSON_MOVE_UP_: "Omhoog verplaatsen",
 	_A_VALIDATED_JSON_NO_ELEMENTS_: "[Geen gegevens opgeslagen]",
 	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "{{ elementLabel }} toevoegen",
-	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Optioneel formulier invullen",
-	_A_FIELDSET_COLLAPSE_OPEN_: "Openen",
-	_A_FIELDSET_COLLAPSE_CLOSE_: "Sluiten"
+	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Optioneel formulier invullen"
 }, ie = {
 	...e,
 	...t,

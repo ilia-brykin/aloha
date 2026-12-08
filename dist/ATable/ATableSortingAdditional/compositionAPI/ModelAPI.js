@@ -5,7 +5,6 @@ import { cloneDeep as o, forEach as s, startsWith as c } from "lodash-es";
 //#region src/ATable/ATableSortingAdditional/compositionAPI/ModelAPI.js
 function l(l, { closeDropdown: u = () => {}, countColumnsAll: d = n(() => 0), initDataForForm: f = () => {}, unappliedModelSort: p = i([]), wasOpenDropdown: m = i(!1) }) {
 	let h = a(l, "isSortingMultiColumn"), g = a(l, "modelSort"), _ = r("changeModelSort"), v = r("tableId"), y = ({ model: e } = {}) => {
-		if (m.value && !e) return;
 		m.value = !0;
 		let t = e || o(g.value);
 		t.length < d.value && t.push(void 0), h.value || t.length > 1 && (t.length = 1);

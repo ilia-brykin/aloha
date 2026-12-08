@@ -1,7 +1,7 @@
 import e from "../AIcon/AIcon.js";
-import t from "../ATooltip/compositionAPI/PopperContainerAPI.js";
-import n from "../directives/AOnHooks.js";
-import r from "../const/placements.js";
+import { getFloatingProps as t } from "../compositionAPI/AFloatingAPI.js";
+import n from "../ATooltip/compositionAPI/PopperContainerAPI.js";
+import r from "../directives/AOnHooks.js";
 import i from "../AElement/AElement.js";
 import { focusableSelector as a } from "../const/AFocusableElements.js";
 import o from "../compositionAPI/APopupAPI.js";
@@ -205,20 +205,15 @@ var E = {
 			required: !1,
 			default: void 0
 		},
-		floatingFlip: {
-			type: Object,
-			required: !1,
-			default: () => ({})
-		},
-		floatingShift: {
-			type: Object,
-			required: !1,
-			default: () => ({
+		...t({
+			componentName: "ADropdown",
+			floatingFlip: {},
+			floatingShift: {
 				use: !0,
 				crossAxis: !0,
 				padding: 20
-			})
-		},
+			}
+		}),
 		hasCaret: {
 			type: Boolean,
 			required: !1,
@@ -240,11 +235,6 @@ var E = {
 			default: !0
 		},
 		isCloseByClickOutside: {
-			type: Boolean,
-			required: !1,
-			default: !0
-		},
-		isCloseByButtonInvisibleInViewport: {
 			type: Boolean,
 			required: !1,
 			default: !0
@@ -277,12 +267,6 @@ var E = {
 			type: Boolean,
 			required: !1,
 			default: !0
-		},
-		placement: {
-			type: String,
-			required: !1,
-			default: "bottom-start",
-			validator: (e) => r.indexOf(e) !== -1
 		},
 		popperContainerId: {
 			type: String,
@@ -322,15 +306,15 @@ var E = {
 		}
 	},
 	emits: ["open", "close"],
-	setup(e, n) {
-		let r = S(e, "elementsForArrows"), i = S(e, "id"), a = x(!1), { closePopup: h, openPopup: g } = o(), { dropdownButtonRef: v, dropdownRef: C } = p(), { actionsFiltered: w, hasActions: T, hasTemplateActions: E } = s(e), D = _(() => T.value && !n.slots.dropdown && !E.value), O = _(() => D.value ? "[role=\"menuitem\"]:not([disabled]):not([aria-disabled=\"true\"])" : r.value), { getElementsForArrows: k, setFocusToFirstElement: A, setFocusToLastElement: j } = d(e, {
+	setup(e, t) {
+		let r = S(e, "elementsForArrows"), i = S(e, "id"), a = x(!1), { closePopup: h, openPopup: g } = o(), { dropdownButtonRef: v, dropdownRef: C } = p(), { actionsFiltered: w, hasActions: T, hasTemplateActions: E } = s(e), D = _(() => T.value && !t.slots.dropdown && !E.value), O = _(() => D.value ? "[role=\"menuitem\"]:not([disabled]):not([aria-disabled=\"true\"])" : r.value), { getElementsForArrows: k, setFocusToFirstElement: A, setFocusToLastElement: j } = d(e, {
 			arrowsSelector: O,
 			dropdownRef: C
 		}), { destroyPopover: M, startPopper: N } = f(e, {
 			dropdownButtonRef: v,
 			dropdownRef: C,
 			onReferenceHidden: ie
-		}), { buttonWidth: P, destroyEventCloseClick: F, destroyEventPressArrows: I, initWasOpened: ee, onClose: L, onKeydown: R, onOpen: z, onToggle: B, statusExpanded: V, timerCloseHover: H, triggerOpen: U, wasOpened: W } = m(e, n, {
+		}), { buttonWidth: P, destroyEventCloseClick: F, destroyEventPressArrows: I, initWasOpened: ee, onClose: L, onKeydown: R, onOpen: z, onToggle: B, statusExpanded: V, timerCloseHover: H, triggerOpen: U, wasOpened: W } = m(e, t, {
 			closePopup: h,
 			destroyPopover: M,
 			dropdownButtonRef: v,
@@ -352,7 +336,7 @@ var E = {
 			isMenu: D,
 			statusExpanded: V,
 			wasOpened: W
-		}), { addPopperContainerInBody: te, popperContainerIdSelector: ne } = t(e), { buttonClassLocal: re } = l(e);
+		}), { addPopperContainerInBody: te, popperContainerIdSelector: ne } = n(e), { buttonClassLocal: re } = l(e);
 		function ie() {
 			L({
 				isFocusButton: !1,
@@ -439,7 +423,7 @@ var E = {
 			alwaysTranslate: this.alwaysTranslate,
 			dropdownId: this.idLocal,
 			isMenu: this.isMenu
-		}, this.$slots)])]), [[n, { mounted: this.startPopper }]])])];
+		}, this.$slots)])]), [[r, { mounted: this.startPopper }]])])];
 	}
 };
 //#endregion

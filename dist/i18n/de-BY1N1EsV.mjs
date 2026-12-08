@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "Mehr anzeigen - Button kann ignoriert werden, da der gesamte Inhalt für ScreenReader bereits lesbar ist"
 }, x = { _A_SKELETON_LOADING_: "Wird geladen" }, S = { _A_SKIP_LINK_TEXT_: "Zum Hauptinhalt springen" }, C = { _A_SPINNER_LOADING_: "Wird geladen" }, w = {
 	_A_TABLE_ACTIONS_: "Aktionen",
+	_A_TABLE_COLUMNS_SEARCH_: "Spalten suchen",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "Alle einblenden",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "Alle ausblenden",
+	_A_TABLE_COLUMNS_RESET_: "Zurücksetzen",
+	_A_TABLE_COMPACT_VIEW_: "Kompakte Ansicht",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "Gesamtanzahl der Einträge: {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Alle Zeilen abwählen ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "Alle ausgewählten Zeilen abwählen",
@@ -991,7 +996,11 @@ var e = {
 	_A_SELECT_STYLES_VALUE_BADGE_DARK_: "Dunkel",
 	_A_SELECT_STYLES_GROUP_BORDER_: "Rahmen <code>border</code>",
 	_A_SELECT_STYLES_VALUE_PILL_ROUNDED_: "Abgerundete Pillenform"
-}, te = {}, ne = {
+}, te = {
+	"_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "Bereichsregler von {{ min }} bis {{ max }}",
+	_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_: "Startwert wählen",
+	_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_: "Endwert wählen"
+}, ne = {
 	_A_SWITCH_DEFAULT_LABEL_: "Nicht ausgewählt",
 	_A_SWITCH_FALSE_LABEL_: "Nein",
 	_A_SWITCH_TRUE_LABEL_: "Ja"

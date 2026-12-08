@@ -1,6 +1,6 @@
 import e from "../../AIcon/AIcon.js";
 import t from "../../ATranslation/ATranslation.js";
-import n from "../../const/placements.js";
+import { getFloatingProps as n } from "../../compositionAPI/AFloatingAPI.js";
 import ee from "../compositionApi/UIExcludeRenderAttributesAPI.js";
 import r from "../../AButton/AButton.js";
 import i from "../AErrorsText/AErrorsText.js";
@@ -192,17 +192,15 @@ var O = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 			required: !1,
 			default: "#ff0000"
 		},
-		isCloseByButtonInvisibleInViewport: {
-			type: Boolean,
-			required: !1,
-			default: !0
-		},
-		placement: {
-			type: String,
-			required: !1,
-			default: "bottom-start",
-			validator: (e) => n.indexOf(e) !== -1
-		},
+		...n({
+			componentName: "AColorPicker",
+			floatingOffset: 4,
+			floatingShift: {
+				use: !0,
+				limiter: !0,
+				padding: 8
+			}
+		}),
 		predefine: {
 			type: Array,
 			required: !1,

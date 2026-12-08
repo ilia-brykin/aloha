@@ -1,58 +1,48 @@
 import e from "../../../compositionAPI/AMobileAPI.js";
-import { isReferenceHidden as t } from "../../../utils/isReferenceHidden.js";
+import t from "../../../compositionAPI/AFloatingAPI.js";
 import { computed as n, nextTick as r, onBeforeUnmount as i, ref as a, toRef as o, watch as s } from "vue";
-import { autoUpdate as c, computePosition as l, flip as u, offset as d, shift as f, size as p } from "@floating-ui/vue";
+import { size as c } from "@floating-ui/vue";
 //#region src/ui/ACombobox/compositionAPI/PopupAPI.js
-function m(m, { inputRef: h = a(void 0), isMounted: g = a(!1), isPopupVisible: _ = n(() => !1), onReferenceHidden: v = () => {}, popupRef: y = a(void 0) }) {
-	let b = o(m, "inBody"), x = o(m, "isCloseByButtonInvisibleInViewport"), S = o(m, "isBottomSheetOnMobile"), { isMobileWidth: C } = e(), w = n(() => !!(S.value && C.value)), T = n(() => g.value && (b.value || w.value)), E = a(0), D, O, k = () => {
-		let e = h.value, t = y.value;
-		if (!w.value || !e || !t) return;
+function l(l, { inputRef: u = a(void 0), isMounted: d = a(!1), isPopupVisible: f = n(() => !1), onReferenceHidden: p = () => {}, popupRef: m = a(void 0) }) {
+	let h = o(l, "inBody"), g = o(l, "isBottomSheetOnMobile"), { isMobileWidth: _ } = e(), v = n(() => !!(g.value && _.value)), y = n(() => d.value && (h.value || v.value)), b = a(0), x, { startFloating: S, stopFloating: C } = t(l, {}, {
+		floatingRef: m,
+		getReference: () => u.value,
+		getMiddlewareAppend: () => [c({ apply({ availableHeight: e, elements: t, rects: n }) {
+			Object.assign(t.floating.style, {
+				width: `${n.reference.width}px`,
+				maxHeight: `${Math.max(e - 8, 120)}px`
+			});
+		} })],
+		onReferenceHidden: () => p()
+	}), w = () => {
+		let e = u.value, t = m.value;
+		if (!v.value || !e || !t) return;
 		let n = e.getBoundingClientRect().bottom - t.getBoundingClientRect().top + 8;
 		n > 0 && window.scrollBy({ top: n });
-	}, A = () => {
+	}, T = () => {
 		let e = window.visualViewport;
-		E.value = e ? Math.max(window.innerHeight - e.height - e.offsetTop, 0) : 0, r(k);
-	}, j = () => {
-		D?.(), D = void 0, window.visualViewport?.removeEventListener("resize", A), window.visualViewport?.removeEventListener("scroll", A), O?.disconnect(), O = void 0;
+		b.value = e ? Math.max(window.innerHeight - e.height - e.offsetTop, 0) : 0, r(w);
+	}, E = () => {
+		C(), window.visualViewport?.removeEventListener("resize", T), window.visualViewport?.removeEventListener("scroll", T), x?.disconnect(), x = void 0;
 	};
 	return s([
-		_,
-		w,
-		T
+		f,
+		v,
+		y
 	], () => {
-		j();
-		let e = h.value, n = y.value;
-		_.value && e && n && (Object.assign(n.style, {
+		E();
+		let e = u.value, t = m.value;
+		f.value && e && t && (Object.assign(t.style, {
 			left: "",
 			top: "",
 			width: "",
 			maxHeight: ""
-		}), w.value ? (A(), window.visualViewport?.addEventListener("resize", A), window.visualViewport?.addEventListener("scroll", A), typeof ResizeObserver < "u" && (O = new ResizeObserver(k), O.observe(n))) : T.value && (D = c(e, n, () => {
-			l(e, n, {
-				placement: "bottom-start",
-				middleware: [
-					d(4),
-					u(),
-					f({ padding: 8 }),
-					p({ apply({ availableHeight: e, elements: t, rects: n }) {
-						Object.assign(t.floating.style, {
-							width: `${n.reference.width}px`,
-							maxHeight: `${Math.max(e - 8, 120)}px`
-						});
-					} })
-				]
-			}).then(({ x: r, y: i }) => {
-				y.value && (x.value && t(e, n) ? v() : Object.assign(y.value.style, {
-					left: `${r}px`,
-					top: `${i}px`
-				}));
-			});
-		})));
-	}, { flush: "post" }), i(j), {
-		isSheet: w,
-		isTeleported: T,
-		sheetBottom: E
+		}), v.value ? (T(), window.visualViewport?.addEventListener("resize", T), window.visualViewport?.addEventListener("scroll", T), typeof ResizeObserver < "u" && (x = new ResizeObserver(w), x.observe(t))) : y.value && S());
+	}, { flush: "post" }), i(E), {
+		isSheet: v,
+		isTeleported: y,
+		sheetBottom: b
 	};
 }
 //#endregion
-export { m as default };
+export { l as default };

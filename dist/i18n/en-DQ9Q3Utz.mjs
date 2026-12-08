@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "Show more - Button can be ignored since all content is already readable by screen readers"
 }, x = { _A_SKELETON_LOADING_: "Loading" }, S = { _A_SKIP_LINK_TEXT_: "Skip to main content" }, C = { _A_SPINNER_LOADING_: "Loading" }, w = {
 	_A_TABLE_ACTIONS_: "Actions",
+	_A_TABLE_COLUMNS_SEARCH_: "Search columns",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "Show all",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "Hide all",
+	_A_TABLE_COLUMNS_RESET_: "Reset",
+	_A_TABLE_COMPACT_VIEW_: "Compact view",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "Total number of entries: {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Deselect all rows ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "Deselect all selected rows",
@@ -1000,8 +1005,27 @@ var e = {
 	_A_SWITCH_FALSE_LABEL_: "No",
 	_A_SWITCH_TRUE_LABEL_: "Yes"
 }, re = {
-	_A_FIELDSET_COLLAPSE_OPEN_: "Open",
-	_A_FIELDSET_COLLAPSE_CLOSE_: "Close"
+	_A_VALIDATED_JSON_BTN_DETAILS_HIDE_: "Hide details",
+	_A_VALIDATED_JSON_BTN_DETAILS_SHOW_: "Show details",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_: "Are you sure you want to delete this element?",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_: "Remove",
+	"_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "Delete {{ elementLabel }}",
+	_A_VALIDATED_JSON_ELEMENT_REMOVE_: "Remove",
+	_A_VALIDATED_JSON_ELEMENT_UPDATE_: "Edit",
+	_A_VALIDATED_JSON_ELEMENTS_: "Element",
+	_A_VALIDATED_JSON_ERROR_FIELDSET_: "Please check your input.",
+	_A_VALIDATED_JSON_ID_HELP_TEXT_: "ID field of the element. It must be unique.",
+	_A_VALIDATED_JSON_ID_LABEL_: "ID",
+	"_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "Add {{ elementLabel }}",
+	_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_: "The value must be unique. The selected value is already used in another element.",
+	"_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "Create {{ elementLabel }}",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "Apply changes",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "Edit {{ elementLabel }}",
+	_A_VALIDATED_JSON_MOVE_DOWN_: "Move down",
+	_A_VALIDATED_JSON_MOVE_UP_: "Move up",
+	_A_VALIDATED_JSON_NO_ELEMENTS_: "[No data]",
+	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Add {{ elementLabel }}",
+	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Fill in the optional form"
 }, ie = {
 	...e,
 	...t,

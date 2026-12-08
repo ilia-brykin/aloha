@@ -1,55 +1,45 @@
-import { isReferenceHidden as e } from "../../../utils/isReferenceHidden.js";
+import e from "../../../compositionAPI/AFloatingAPI.js";
 import { onUnmounted as t, ref as n, toRef as r } from "vue";
-import { autoUpdate as i, computePosition as a, flip as o, limitShift as s, shift as c } from "@floating-ui/vue";
 //#region src/ui/ADatepicker/compositionAPI/PopoverAPI.js
-function l(l, { calendarRef: u = n(void 0), focusByCloseRef: d = n(void 0), inputRef: f = n(void 0) }) {
-	let p = r(l, "placement"), m = r(l, "disabled"), h = r(l, "isCloseByButtonInvisibleInViewport"), g = n(void 0), _ = n(void 0), v = () => {
-		document.addEventListener("click", T);
-	}, y = () => {
-		document.removeEventListener("click", T);
-	}, b = () => {
-		!g.value && !m.value && f.value && u.value && (g.value = i(f.value, u.value, () => {
-			u.value && f.value && a(f.value, u.value, {
-				placement: p.value,
-				middleware: [o(), c({ limiter: s() })]
-			}).then(({ x: t, y: n }) => {
-				if (u.value) {
-					if (h.value && e(f.value, u.value)) {
-						let e = u.value.contains(document.activeElement);
-						C(), e && d.value?.focus?.({ preventScroll: !0 });
-					} else Object.assign(u.value.style, {
-						left: `${t}px`,
-						top: `${n}px`
-					});
-				}
-			});
-		}), setTimeout(() => {
-			v();
+function i(i, { calendarRef: a = n(void 0), focusByCloseRef: o = n(void 0), inputRef: s = n(void 0) }) {
+	let c = r(i, "disabled"), l = n(void 0), { isFloatingStarted: u, startFloating: d, stopFloating: f } = e(i, {}, {
+		floatingRef: a,
+		getReference: () => s.value,
+		onReferenceHidden: ({ isFocusInside: e }) => {
+			v(), e && o.value?.focus?.({ preventScroll: !0 });
+		}
+	}), p = () => {
+		document.addEventListener("click", b);
+	}, m = () => {
+		document.removeEventListener("click", b);
+	}, h = () => {
+		!u() && !c.value && s.value && a.value && (d(), setTimeout(() => {
+			u() && p();
 		}, 300));
-	}, x = () => {
-		d.value && d.value.focus && d.value.focus();
-	}, S = () => {
-		g.value &&= (g.value(), void 0);
+	}, g = () => {
+		o.value && o.value.focus && o.value.focus();
+	}, _ = () => {
+		f();
 	};
-	function C(e) {
-		y(), S(), _.value = !1, e && x();
+	function v(e) {
+		m(), _(), l.value = !1, e && g();
 	}
-	let w = () => {
-		_.value = !0;
+	let y = () => {
+		l.value = !0;
 	};
-	function T(e) {
-		u.value.contains(e.target) || C();
+	function b(e) {
+		a.value.contains(e.target) || v();
 	}
 	return t(() => {
-		S(), y();
+		_(), m();
 	}), {
-		closePopover: C,
-		destroyPopover: S,
-		initCalendar: w,
-		openPopoverWithFloatingUi: b,
-		popupVisible: _,
-		setCloseFocus: x
+		closePopover: v,
+		destroyPopover: _,
+		initCalendar: y,
+		openPopoverWithFloatingUi: h,
+		popupVisible: l,
+		setCloseFocus: g
 	};
 }
 //#endregion
-export { l as default };
+export { i as default };

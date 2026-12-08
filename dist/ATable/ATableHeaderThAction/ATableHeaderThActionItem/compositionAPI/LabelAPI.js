@@ -5,7 +5,10 @@ import { computed as r, toRef as i } from "vue";
 function a(a) {
 	let o = i(a, "column"), s = i(a, "searchColumnModel"), { filterSearchHighlight: c } = n(), l = r(() => t(o.value.label) ? e({ placeholder: o.value.label }) : o.value.label);
 	return {
-		labelLocal: r(() => c(l.value, { searchModel: s.value })),
+		labelLocal: r(() => c(l.value, {
+			searchModel: s.value,
+			isHtml: !0
+		})),
 		labelTranslated: l
 	};
 }

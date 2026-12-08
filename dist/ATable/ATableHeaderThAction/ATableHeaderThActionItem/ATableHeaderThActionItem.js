@@ -88,7 +88,7 @@ var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				c(t, {
 					tag: "span",
 					class: "a_table__th__text",
-					safeHtml: this.labelLocal
+					html: this.labelLocal
 				}),
 				this.column.title && c(t, {
 					title: this.column.title,

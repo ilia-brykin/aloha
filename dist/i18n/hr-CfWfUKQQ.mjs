@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "Prikaži više - Ovo dugme se može zanemariti jer je cjelokupan sadržaj već vidljiv čitaču zaslona."
 }, x = { _A_SKELETON_LOADING_: "Učitavanje" }, S = { _A_SKIP_LINK_TEXT_: "Prijeđi na glavni sadržaj" }, C = { _A_SPINNER_LOADING_: "Učitavam" }, w = {
 	_A_TABLE_ACTIONS_: "Akcije",
+	_A_TABLE_COLUMNS_SEARCH_: "Pretraži stupce",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "Prikaži sve",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "Sakrij sve",
+	_A_TABLE_COLUMNS_RESET_: "Vrati zadano",
+	_A_TABLE_COMPACT_VIEW_: "Kompaktni prikaz",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "Ukupan broj unosa: {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Poništi odabir svih redaka ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "Poništi odabir svih odabranih redaka",
@@ -991,13 +996,36 @@ var e = {
 	_A_SELECT_STYLES_VALUE_BADGE_DARK_: "Tamni",
 	_A_SELECT_STYLES_GROUP_BORDER_: "Obrub <code>border</code>",
 	_A_SELECT_STYLES_VALUE_PILL_ROUNDED_: "Zaobljena kapsula"
-}, te = {}, ne = {
+}, te = {
+	"_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "Klizač raspona od {{ min }} do {{ max }}",
+	_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_: "Odaberite početnu vrijednost",
+	_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_: "Odaberite završnu vrijednost"
+}, ne = {
 	_A_SWITCH_DEFAULT_LABEL_: "Nije odabrano",
 	_A_SWITCH_FALSE_LABEL_: "Ne",
 	_A_SWITCH_TRUE_LABEL_: "Da"
 }, re = {
-	_A_FIELDSET_COLLAPSE_OPEN_: "Otvori",
-	_A_FIELDSET_COLLAPSE_CLOSE_: "Zatvori"
+	_A_VALIDATED_JSON_BTN_DETAILS_HIDE_: "Sakrij detalje",
+	_A_VALIDATED_JSON_BTN_DETAILS_SHOW_: "Prikaži detalje",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_: "Jeste li sigurni da želite izbrisati ovaj element?",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_: "Ukloni",
+	"_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "Izbriši {{ elementLabel }}",
+	_A_VALIDATED_JSON_ELEMENT_REMOVE_: "Ukloni",
+	_A_VALIDATED_JSON_ELEMENT_UPDATE_: "Uredi",
+	_A_VALIDATED_JSON_ELEMENTS_: "Element",
+	_A_VALIDATED_JSON_ERROR_FIELDSET_: "Provjerite unesene podatke.",
+	_A_VALIDATED_JSON_ID_HELP_TEXT_: "ID polje elementa. Mora biti jedinstveno.",
+	_A_VALIDATED_JSON_ID_LABEL_: "ID",
+	"_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "Dodaj {{ elementLabel }}",
+	_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_: "Vrijednost mora biti jedinstvena. Odabrana vrijednost već se koristi u drugom elementu.",
+	"_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "Stvori {{ elementLabel }}",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "Primijeni promjene",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "Uredi {{ elementLabel }}",
+	_A_VALIDATED_JSON_MOVE_DOWN_: "Pomakni dolje",
+	_A_VALIDATED_JSON_MOVE_UP_: "Pomakni gore",
+	_A_VALIDATED_JSON_NO_ELEMENTS_: "[Nema podataka]",
+	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Dodaj {{ elementLabel }}",
+	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Ispuni neobavezni obrazac"
 }, ie = {
 	...e,
 	...t,

@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "Afficher plus - Le bouton peut être ignoré car tout le contenu est déjà lisible par les lecteurs d'écran"
 }, x = { _A_SKELETON_LOADING_: "Chargement" }, S = { _A_SKIP_LINK_TEXT_: "Aller au contenu principal" }, C = { _A_SPINNER_LOADING_: "Chargement" }, w = {
 	_A_TABLE_ACTIONS_: "Actions",
+	_A_TABLE_COLUMNS_SEARCH_: "Rechercher des colonnes",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "Tout afficher",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "Tout masquer",
+	_A_TABLE_COLUMNS_RESET_: "Réinitialiser",
+	_A_TABLE_COMPACT_VIEW_: "Vue compacte",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "Nombre total d'entrées : {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Désélectionner toutes les lignes ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "Désélectionner toutes les lignes sélectionnées",
@@ -991,13 +996,36 @@ var e = {
 	_A_SELECT_STYLES_VALUE_BADGE_DARK_: "Foncé",
 	_A_SELECT_STYLES_GROUP_BORDER_: "Bordure <code>border</code>",
 	_A_SELECT_STYLES_VALUE_PILL_ROUNDED_: "Pilule arrondie"
-}, te = {}, ne = {
+}, te = {
+	"_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "Curseur de plage entre {{ min }} et {{ max }}",
+	_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_: "Choisir la valeur de début",
+	_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_: "Choisir la valeur de fin"
+}, ne = {
 	_A_SWITCH_DEFAULT_LABEL_: "Non sélectionné",
 	_A_SWITCH_FALSE_LABEL_: "Non",
 	_A_SWITCH_TRUE_LABEL_: "Oui"
 }, re = {
-	_A_FIELDSET_COLLAPSE_OPEN_: "Ouvrir",
-	_A_FIELDSET_COLLAPSE_CLOSE_: "Fermer"
+	_A_VALIDATED_JSON_BTN_DETAILS_HIDE_: "Masquer les détails",
+	_A_VALIDATED_JSON_BTN_DETAILS_SHOW_: "Afficher les détails",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_: "Voulez-vous vraiment supprimer cet élément ?",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_: "Supprimer",
+	"_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "Supprimer {{ elementLabel }}",
+	_A_VALIDATED_JSON_ELEMENT_REMOVE_: "Supprimer",
+	_A_VALIDATED_JSON_ELEMENT_UPDATE_: "Modifier",
+	_A_VALIDATED_JSON_ELEMENTS_: "Élément",
+	_A_VALIDATED_JSON_ERROR_FIELDSET_: "Veuillez vérifier vos saisies.",
+	_A_VALIDATED_JSON_ID_HELP_TEXT_: "Champ ID de l’élément. Il doit être unique.",
+	_A_VALIDATED_JSON_ID_LABEL_: "ID",
+	"_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "Ajouter {{ elementLabel }}",
+	_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_: "La valeur doit être unique. La valeur choisie est déjà utilisée dans un autre élément.",
+	"_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "Créer {{ elementLabel }}",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "Appliquer les modifications",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "Modifier {{ elementLabel }}",
+	_A_VALIDATED_JSON_MOVE_DOWN_: "Déplacer vers le bas",
+	_A_VALIDATED_JSON_MOVE_UP_: "Déplacer vers le haut",
+	_A_VALIDATED_JSON_NO_ELEMENTS_: "[Aucune donnée]",
+	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Ajouter {{ elementLabel }}",
+	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Remplir le formulaire facultatif"
 }, ie = {
 	...e,
 	...t,

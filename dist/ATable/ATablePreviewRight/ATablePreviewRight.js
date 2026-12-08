@@ -1,20 +1,21 @@
 import e from "../../ATranslation/ATranslation.js";
 import { getPropDefault as t } from "../../plugins/AComponentsPlugin.js";
 import { mergeSkeleton as n } from "../../ASkeleton/utils/renderSkeleton.js";
-import r from "../../AButton/AButton.js";
-import i from "../../AIcon/Icons/Close.js";
-import a from "../../ACloak/ACloak.js";
-import o from "../../AModal/AModal.js";
-import s from "../../AResizer/AResizer.js";
-import { warnPreviewSlotMissing as c } from "../utils/utils.js";
-import l from "./compositionAPI/ArrowsAPI.js";
-import u from "./compositionAPI/IdAPI.js";
-import d from "./compositionAPI/MouseEventsAPI.js";
-import f from "../compositionAPI/PreviewRightRewAPI.js";
-import p from "./compositionAPI/RowAPI.js";
-import { h as m, onBeforeUnmount as h, onMounted as g, toRef as _ } from "vue";
+import r from "../../const/AKeysCode.js";
+import i from "../../AButton/AButton.js";
+import a from "../../AIcon/Icons/Close.js";
+import o from "../../ACloak/ACloak.js";
+import s from "../../AModal/AModal.js";
+import c from "../../AResizer/AResizer.js";
+import { warnPreviewSlotMissing as l } from "../utils/utils.js";
+import u from "./compositionAPI/ArrowsAPI.js";
+import d from "./compositionAPI/IdAPI.js";
+import f from "./compositionAPI/MouseEventsAPI.js";
+import p from "../compositionAPI/PreviewRightRewAPI.js";
+import m from "./compositionAPI/RowAPI.js";
+import { h, onBeforeUnmount as g, onMounted as _, toRef as v } from "vue";
 //#region src/ATable/ATablePreviewRight/ATablePreviewRight.js
-var v = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-arrow-left\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8\"/>\n</svg>", y = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-arrow-right\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8\"/>\n</svg>", b = {
+var y = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-arrow-left\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8\"/>\n</svg>", b = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-arrow-right\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8\"/>\n</svg>", x = {
 	name: "ATablePreviewRight",
 	props: {
 		countAllRows: {
@@ -82,42 +83,45 @@ var v = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	],
 	inject: ["isLoadingOptions"],
 	setup(e, t) {
-		let n = _(e, "isMobile"), { previewRef: r } = f(), { idLocal: i } = u(), { mousedown: a, mousemove: o, mouseup: s } = d(t, { previewRef: r }), { countAllRowsFormatted: c, currentRow: m, nextAvailableRowIndex: v, previousAvailableRowIndex: y, rowNumber: b, rowNumberFormatted: x } = p(e), { disabledBtnArrowLeft: S, disabledBtnArrowRight: C, toNextRow: w, toPreviousRow: T } = l(e, t, {
-			nextAvailableRowIndex: v,
-			previousAvailableRowIndex: y,
-			rowNumber: b
+		let n = v(e, "isMobile"), { previewRef: i } = p(), { idLocal: a } = d(), { mousedown: o, mousemove: s, mouseup: c } = f(t, { previewRef: i }), { countAllRowsFormatted: l, currentRow: h, nextAvailableRowIndex: y, previousAvailableRowIndex: b, rowNumber: x, rowNumberFormatted: S } = m(e), { disabledBtnArrowLeft: C, disabledBtnArrowRight: w, toNextRow: T, toPreviousRow: E } = u(e, t, {
+			nextAvailableRowIndex: y,
+			previousAvailableRowIndex: b,
+			rowNumber: x
 		});
-		return g(() => {
+		return _(() => {
 			n.value || t.emit("togglePreviewResize", {
 				isOpen: !0,
-				previewRef: r.value
+				previewRef: i.value
 			});
-		}), h(() => {
+		}), g(() => {
 			n.value || t.emit("togglePreviewResize", {
 				isOpen: !1,
-				previewRef: r.value
+				previewRef: i.value
 			});
 		}), {
-			countAllRowsFormatted: c,
-			currentRow: m,
-			disabledBtnArrowLeft: S,
-			disabledBtnArrowRight: C,
-			idLocal: i,
-			mousedown: a,
-			mousemove: o,
-			mouseup: s,
-			previewRef: r,
-			rowNumber: b,
-			rowNumberFormatted: x,
-			toNextRow: w,
-			toPreviousRow: T
+			countAllRowsFormatted: l,
+			currentRow: h,
+			disabledBtnArrowLeft: C,
+			disabledBtnArrowRight: w,
+			idLocal: a,
+			mousedown: o,
+			mousemove: s,
+			mouseup: c,
+			onKeydown: (e) => {
+				e.keyCode === r.escape && (e.stopPropagation(), t.emit("closePreview"));
+			},
+			previewRef: i,
+			rowNumber: x,
+			rowNumberFormatted: S,
+			toNextRow: T,
+			toPreviousRow: E
 		};
 	},
 	render() {
-		let t = [this.isLoadingTable ? m(a, { skeleton: n(this.skeleton, {
+		let t = [this.isLoadingTable ? h(o, { skeleton: n(this.skeleton, {
 			title: !1,
 			rows: 6
-		}) }) : m("div", {}, [m(e, {
+		}) }) : h("div", {}, [h(e, {
 			class: "a_table__preview_right__header__text",
 			tag: "span",
 			text: "_A_TABLE_PREVIEW_RIGHT_HEADER_{{rowNumber}}_{{rowNumberFormatted}}_{{countAllRows}}_{{countAllRowsFormatted}}_",
@@ -127,51 +131,52 @@ var v = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				countAllRows: this.countAllRows,
 				countAllRowsFormatted: this.countAllRowsFormatted
 			}
-		}), m("div", { class: "a_table__preview_right__header__icons" }, [m(r, {
+		}), h("div", { class: "a_table__preview_right__header__icons" }, [h(i, {
 			class: "a_btn a_btn_transparent_dark a_btn_small",
 			disabled: this.disabledBtnArrowLeft,
-			iconLeft: v,
+			iconLeft: y,
 			title: "_A_TABLE_PREVIEW_RIGHT_PREVIOUS_ROW_",
 			textScreenReader: "_A_TABLE_PREVIEW_RIGHT_PREVIOUS_ROW_",
 			onClick: this.toPreviousRow
-		}), m(r, {
+		}), h(i, {
 			class: "a_btn a_btn_transparent_dark a_btn_small",
 			disabled: this.disabledBtnArrowRight,
-			iconLeft: y,
+			iconLeft: b,
 			title: "_A_TABLE_PREVIEW_RIGHT_NEXT_ROW_",
 			textScreenReader: "_A_TABLE_PREVIEW_RIGHT_NEXT_ROW_",
 			onClick: this.toNextRow
-		})])]), this.isMobile ? "" : m(r, {
+		})])]), this.isMobile ? "" : h(i, {
 			class: "a_btn a_btn_transparent_dark a_table__preview_right__btn_close",
-			iconLeft: i,
+			iconLeft: a,
 			iconClass: "a_table__preview_right__btn_close__icon",
 			title: "_A_TABLE_PREVIEW_RIGHT_CLOSE_",
 			textScreenReader: "_A_TABLE_PREVIEW_RIGHT_CLOSE_",
 			onClick: () => this.$emit("closePreview")
-		})], l;
-		this.isLoadingTable ? l = m(a, { skeleton: n(this.skeleton, {
+		})], r;
+		this.isLoadingTable ? r = h(o, { skeleton: n(this.skeleton, {
 			title: !1,
 			rows: 6
-		}) }) : this.$slots.preview ? l = this.$slots.preview({
+		}) }) : this.$slots.preview ? r = this.$slots.preview({
 			row: this.currentRow,
 			rowIndex: this.rowIndex
-		}) : c();
-		let u = [l];
-		return this.isMobile ? m(o, {
+		}) : l();
+		let u = [r];
+		return this.isMobile ? h(s, {
 			hideFooter: !0,
 			close: () => this.$emit("closePreview"),
 			size: "xxl"
 		}, {
 			modalHeader: () => t,
 			modalBody: () => u
-		}) : m("div", {
+		}) : h("div", {
 			ref: "previewRef",
 			id: this.idLocal,
 			class: "a_table__preview_right",
 			style: this.previewStyles,
-			tabindex: -1
+			tabindex: -1,
+			onKeydown: this.onKeydown
 		}, [
-			m(s, {
+			h(c, {
 				class: "a_table__preview_right__resizer",
 				direction: "x",
 				disabled: this.isLoadingOptions,
@@ -180,14 +185,14 @@ var v = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				onMouseup: this.mouseup,
 				onMouseoutDocument: this.mouseup
 			}),
-			m(e, {
+			h(e, {
 				class: "a_sr_only",
 				text: "_A_TABLE_PREVIEW_RIGHT_ARIA_LABEL_"
 			}),
-			m("div", { class: "a_table__preview_right__header" }, t),
-			m("div", { class: "a_table__preview_right__body" }, u)
+			h("div", { class: "a_table__preview_right__header" }, t),
+			h("div", { class: "a_table__preview_right__body" }, u)
 		]);
 	}
 };
 //#endregion
-export { b as default };
+export { x as default };

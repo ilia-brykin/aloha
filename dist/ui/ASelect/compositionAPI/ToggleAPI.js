@@ -1,21 +1,20 @@
-import { isReferenceHidden as e } from "../../../utils/isReferenceHidden.js";
+import e from "../../../compositionAPI/AFloatingAPI.js";
 import t from "../../../compositionAPI/AEventOutsideAPI.js";
 import { computed as n, onBeforeUnmount as r, ref as i, toRef as a } from "vue";
-import { autoUpdate as o, computePosition as s, flip as c, limitShift as l, shift as u } from "@floating-ui/vue";
 //#region src/ui/ASelect/compositionAPI/ToggleAPI.js
-var d = ".a_select__element_clickable:not([disabled]):not([data-hide])";
-function f(f, { emit: p }, { closePopup: m = () => {}, htmlIdLocal: h = n(() => ""), openPopup: g = () => {} }) {
-	let _ = a(f, "disabled"), v = a(f, "isCloseByButtonInvisibleInViewport"), y = a(f, "menuWidthType"), b = i(void 0), x = i(void 0), S = () => x.value || b.value, C = i(void 0), w = i(!1), T = i(void 0), E = i(void 0), D = a(f, "placement"), O = i(void 0), k = n(() => [
-		x.value,
-		b.value,
-		T.value
-	]), A = n(() => {
-		if (y.value === "as_button") return S().clientWidth;
-	}), { setEventClickOutside: j, destroyEventClickOutside: M } = t({
-		$elements: k,
-		clickOutsideCallback: Y
-	}), N = () => Array.from(E.value?.querySelectorAll(d) || []), P = ({ key: e }) => {
-		let t = N();
+var o = ".a_select__element_clickable:not([disabled]):not([data-hide])";
+function s(s, { emit: c }, { closePopup: l = () => {}, htmlIdLocal: u = n(() => ""), openPopup: d = () => {} }) {
+	let f = a(s, "disabled"), p = a(s, "menuWidthType"), m = i(void 0), h = i(void 0), g = () => h.value || m.value, _ = i(!1), v = i(void 0), y = i(void 0), b = i(void 0), x = n(() => [
+		h.value,
+		m.value,
+		v.value
+	]), S = n(() => {
+		if (p.value === "as_button") return g().clientWidth;
+	}), { setEventClickOutside: C, destroyEventClickOutside: w } = t({
+		$elements: x,
+		clickOutsideCallback: W
+	}), T = () => Array.from(y.value?.querySelectorAll(o) || []), E = ({ key: e }) => {
+		let t = T();
 		if (t.length === 0) return !1;
 		let n = t.indexOf(document.activeElement), r = t.length, i;
 		if (e === "ArrowDown") i = n === -1 ? t[0] : t[(n + 1) % r];
@@ -33,78 +32,69 @@ function f(f, { emit: p }, { closePopup: m = () => {}, htmlIdLocal: h = n(() => 
 			}
 		}
 		return i ? (i.focus(), !0) : !1;
-	}, F = () => {
-		b.value?.focus();
-	}, I = () => {
+	}, D = () => {
+		m.value?.focus();
+	}, O = () => {
 		let e = document.activeElement;
-		return !!e && (!!S()?.contains(e) || !!T.value?.contains(e));
-	}, L = (e) => e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey, R = (e) => {
+		return !!e && (!!g()?.contains(e) || !!v.value?.contains(e));
+	}, k = (e) => e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey, A = (e) => {
 		if (e.key === "Escape") {
-			Y(), F(), e.preventDefault(), e.stopPropagation();
+			W(), D(), e.preventDefault(), e.stopPropagation();
 			return;
 		}
-		if (!I()) return;
+		if (!O()) return;
 		let t = ["INPUT", "TEXTAREA"].indexOf(document.activeElement?.tagName) !== -1;
-		["ArrowDown", "ArrowUp"].indexOf(e.key) !== -1 || !t && (["Home", "End"].indexOf(e.key) !== -1 || L(e)) ? P({ key: e.key }) && e.preventDefault() : e.key === "Tab" && (Y(), F());
-	}, z = () => {
-		C.value &&= (C.value(), void 0);
-	}, B = () => {
-		g({ id: h.value }), p("open");
-	}, V = () => {
-		let e = E.value.querySelector(d);
+		["ArrowDown", "ArrowUp"].indexOf(e.key) !== -1 || !t && (["Home", "End"].indexOf(e.key) !== -1 || k(e)) ? E({ key: e.key }) && e.preventDefault() : e.key === "Tab" && (W(), D());
+	}, { isFloatingStarted: j, startFloating: M, stopFloating: N } = e(s, {}, {
+		floatingRef: y,
+		getReference: g,
+		onPositioned: () => {
+			g()?.clientWidth ? S.value && Object.assign(y.value.style, {
+				maxWidth: `${S.value}px`,
+				minWidth: `${S.value}px`
+			}) : W();
+		},
+		onReferenceHidden: ({ isFocusInside: e }) => {
+			W(), e && m.value?.focus({ preventScroll: !0 });
+		}
+	}), P = () => {
+		N();
+	}, F = () => {
+		d({ id: u.value }), c("open");
+	}, I = () => {
+		let e = y.value.querySelector(o);
 		e && e.focus();
-	}, H = () => {
-		O.value || (O.value = !0, document.addEventListener("keydown", R));
-	}, U = () => {
-		B(), setTimeout(() => {
-			V(), H();
+	}, L = () => {
+		b.value || (b.value = !0, document.addEventListener("keydown", A));
+	}, R = () => {
+		F(), setTimeout(() => {
+			I(), L();
 		});
-	}, W = () => {
-		!C.value && b.value && E.value && (C.value = o(S(), E.value, () => {
-			S() && E.value && s(S(), E.value, {
-				placement: D.value,
-				middleware: [c(), u({ limiter: l() })]
-			}).then(({ x: t, y: n }) => {
-				if (!E.value) return;
-				if (v.value && e(S(), E.value)) {
-					let e = E.value.contains(document.activeElement);
-					Y(), e && b.value?.focus({ preventScroll: !0 });
-					return;
-				}
-				if (!S()?.clientWidth) {
-					Y();
-					return;
-				}
-				let r = {
-					left: `${t}px`,
-					top: `${n}px`
-				};
-				A.value && (r.maxWidth = `${A.value}px`, r.minWidth = `${A.value}px`), Object.assign(E.value.style, r);
-			});
-		}), U());
-	}, G = () => {
-		_.value || (w.value = !0, W(), setTimeout(() => {
-			j();
+	}, z = () => {
+		!j() && m.value && y.value && (M(), R());
+	}, B = () => {
+		f.value || (_.value = !0, z(), setTimeout(() => {
+			C();
 		}, 100));
-	}, K = () => {
-		w.value ? (Y(), F()) : G();
-	}, q = (e) => {
-		e.key === "Enter" || e.key === " " ? (K(), e.preventDefault()) : !w.value && (e.key === "ArrowUp" || e.key === "ArrowDown") && (G(), e.preventDefault(), e.stopPropagation());
-	}, J = () => {
-		O.value && (O.value = !1, document.removeEventListener("keydown", R));
+	}, V = () => {
+		_.value ? (W(), D()) : B();
+	}, H = (e) => {
+		e.key === "Enter" || e.key === " " ? (V(), e.preventDefault()) : !_.value && (e.key === "ArrowUp" || e.key === "ArrowDown") && (B(), e.preventDefault(), e.stopPropagation());
+	}, U = () => {
+		b.value && (b.value = !1, document.removeEventListener("keydown", A));
 	};
-	function Y() {
-		w.value = !1, z(), M(), J(), m({ id: h.value });
+	function W() {
+		_.value = !1, P(), w(), U(), l({ id: u.value });
 	}
-	return r(() => J()), {
-		buttonRef: b,
-		handleKeydown: q,
-		isOpen: w,
-		menuParentRef: T,
-		menuRef: E,
-		togglePopover: K,
-		toggleRef: x
+	return r(() => U()), {
+		buttonRef: m,
+		handleKeydown: H,
+		isOpen: _,
+		menuParentRef: v,
+		menuRef: y,
+		togglePopover: V,
+		toggleRef: h
 	};
 }
 //#endregion
-export { f as default };
+export { s as default };

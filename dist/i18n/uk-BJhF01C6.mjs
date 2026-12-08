@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "Показати більше – кнопку можна ігнорувати, оскільки весь вміст уже доступний для програм зчитування з екрана"
 }, x = { _A_SKELETON_LOADING_: "Завантаження" }, S = { _A_SKIP_LINK_TEXT_: "Перейти до основного вмісту" }, C = { _A_SPINNER_LOADING_: "Завантаження" }, w = {
 	_A_TABLE_ACTIONS_: "Дії",
+	_A_TABLE_COLUMNS_SEARCH_: "Пошук стовпців",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "Показати всі",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "Сховати всі",
+	_A_TABLE_COLUMNS_RESET_: "Скинути",
+	_A_TABLE_COMPACT_VIEW_: "Компактний вигляд",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "Загальна кількість записів: {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Скасувати вибір усіх рядків ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "Скасувати вибір усіх вибраних рядків",
@@ -1000,8 +1005,27 @@ var e = {
 	_A_SWITCH_FALSE_LABEL_: "Ні",
 	_A_SWITCH_TRUE_LABEL_: "Так"
 }, re = {
-	_A_FIELDSET_COLLAPSE_OPEN_: "Відкрити",
-	_A_FIELDSET_COLLAPSE_CLOSE_: "Закрити"
+	_A_VALIDATED_JSON_BTN_DETAILS_HIDE_: "Сховати подробиці",
+	_A_VALIDATED_JSON_BTN_DETAILS_SHOW_: "Показати подробиці",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_: "Ви впевнені, що хочете видалити цей елемент?",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_: "Видалити",
+	"_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "Видалити {{ elementLabel }}",
+	_A_VALIDATED_JSON_ELEMENT_REMOVE_: "Видалити",
+	_A_VALIDATED_JSON_ELEMENT_UPDATE_: "Редагувати",
+	_A_VALIDATED_JSON_ELEMENTS_: "Елемент",
+	_A_VALIDATED_JSON_ERROR_FIELDSET_: "Будь ласка, перевірте введені дані.",
+	_A_VALIDATED_JSON_ID_HELP_TEXT_: "Поле ID елемента. Має бути унікальним.",
+	_A_VALIDATED_JSON_ID_LABEL_: "ID",
+	"_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "Додати {{ elementLabel }}",
+	_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_: "Значення має бути унікальним. Вибране значення вже використовується в іншому елементі.",
+	"_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "Створити {{ elementLabel }}",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "Застосувати зміни",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "Редагувати {{ elementLabel }}",
+	_A_VALIDATED_JSON_MOVE_DOWN_: "Перемістити вниз",
+	_A_VALIDATED_JSON_MOVE_UP_: "Перемістити вгору",
+	_A_VALIDATED_JSON_NO_ELEMENTS_: "[Немає даних]",
+	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Додати {{ elementLabel }}",
+	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Заповнити необов’язкову форму"
 }, ie = {
 	...e,
 	...t,

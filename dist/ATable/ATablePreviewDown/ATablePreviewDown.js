@@ -17,18 +17,22 @@ var s = {
 			required: !0
 		}
 	},
-	inject: ["onTogglePreview"],
-	setup() {
-		let { componentRef: e, setFocusToComponent: t } = i();
+	setup(e) {
+		let { closePreview: t, componentRef: n, onKeydown: r, setFocusToComponent: a } = i(e);
 		return o(() => {
-			t();
-		}), { componentRef: e };
+			a();
+		}), {
+			closePreview: t,
+			componentRef: n,
+			onKeydown: r
+		};
 	},
 	render() {
 		return this.$slots.preview || r(), a("div", {
 			ref: "componentRef",
 			class: "a_table__preview_down",
-			tabindex: -1
+			tabindex: -1,
+			onKeydown: this.onKeydown
 		}, [
 			a(e, {
 				class: "a_sr_only",
@@ -44,10 +48,7 @@ var s = {
 				iconClass: "a_table__preview_down__btn_close__icon",
 				title: "_A_TABLE_PREVIEW_DOWN_CLOSE_",
 				textScreenReader: "_A_TABLE_PREVIEW_DOWN_CLOSE_",
-				onClick: () => this.onTogglePreview({
-					row: this.row,
-					rowIndex: this.rowIndex
-				})
+				onClick: this.closePreview
 			})
 		]);
 	}

@@ -3,27 +3,28 @@ import t from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
 import { AKeyId as n, AKeyLabel as r } from "../../const/AKeys.js";
 import { getPropDefault as i } from "../../plugins/AComponentsPlugin.js";
 import a from "../../ASpinner/ASpinner.js";
-import o from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import s from "../../AIcon/Icons/Close.js";
-import c from "../AErrorsText/AErrorsText.js";
-import l from "../AFormHelpText/AFormHelpText.js";
-import u from "../AFormLabelDescription/AFormLabelDescription.js";
-import d from "../ALabel/ALabel.js";
-import f from "../AFormReadonly/AFormReadonly.js";
-import p from "../AFormElementBtnClear/AFormElementBtnClear.js";
-import m from "../compositionApi/UiAPI.js";
-import h from "../compositionApi/UiDisabledAPI.js";
-import g from "../compositionApi/UiStyleHideAPI.js";
-import _ from "../../compositionAPI/AHttpAPI.js";
-import v from "../compositionApi/UiUrlAPI.js";
+import { getFloatingProps as o } from "../../compositionAPI/AFloatingAPI.js";
+import s from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import c from "../../AIcon/Icons/Close.js";
+import l from "../AErrorsText/AErrorsText.js";
+import u from "../AFormHelpText/AFormHelpText.js";
+import d from "../AFormLabelDescription/AFormLabelDescription.js";
+import f from "../ALabel/ALabel.js";
+import p from "../AFormReadonly/AFormReadonly.js";
+import m from "../AFormElementBtnClear/AFormElementBtnClear.js";
+import h from "../compositionApi/UiAPI.js";
+import g from "../compositionApi/UiDisabledAPI.js";
+import _ from "../compositionApi/UiStyleHideAPI.js";
+import v from "../../compositionAPI/AHttpAPI.js";
+import ee from "../compositionApi/UiUrlAPI.js";
 import { foldText as y } from "../ACombobox/utils/text.js";
-import ee, { TEXTS_SUGGESTIONS_DEFAULT as b } from "../ACombobox/compositionAPI/ComboboxAPI.js";
-import { renderListboxPopup as x, renderListboxStatus as S } from "../ACombobox/utils/render.js";
-import te from "./compositionAPI/TagsAPI.js";
-import { computed as C, h as w, ref as T, shallowRef as E, watch as ne } from "vue";
-import { get as D, isFunction as O, uniqueId as k } from "lodash-es";
+import b, { TEXTS_SUGGESTIONS_DEFAULT as x } from "../ACombobox/compositionAPI/ComboboxAPI.js";
+import { renderListboxPopup as S, renderListboxStatus as C } from "../ACombobox/utils/render.js";
+import w from "./compositionAPI/TagsAPI.js";
+import { computed as T, h as E, ref as D, shallowRef as O, watch as te } from "vue";
+import { get as k, isFunction as A, uniqueId as j } from "lodash-es";
 //#region src/ui/AInputTags/AInputTags.js
-var A = {
+var M = {
 	addAll: "_A_INPUT_TAGS_ADD_ALL_",
 	added: "_A_INPUT_TAGS_ADDED_",
 	counter: "_A_INPUT_TAGS_COUNTER_",
@@ -43,8 +44,8 @@ var A = {
 	removedAll: "_A_INPUT_TAGS_REMOVED_ALL_",
 	showLess: "_A_INPUT_TAGS_SHOW_LESS_",
 	showMore: "_A_INPUT_TAGS_SHOW_MORE_",
-	...b
-}, j = (e, t, n) => ({
+	...x
+}, N = (e, t, n) => ({
 	type: e,
 	required: !1,
 	default: () => i({
@@ -52,11 +53,11 @@ var A = {
 		propName: t,
 		defaultValue: n
 	})
-}), M = {
+}), P = {
 	name: "AInputTags",
 	inheritAttrs: !1,
 	props: {
-		addOnBlur: j(Boolean, "addOnBlur", !0),
+		addOnBlur: N(Boolean, "addOnBlur", !0),
 		allowDuplicates: {
 			type: Boolean,
 			required: !1
@@ -142,7 +143,7 @@ var A = {
 		id: {
 			type: [String, Number],
 			required: !1,
-			default: () => k("a_input_tags_")
+			default: () => j("a_input_tags_")
 		},
 		idPrefix: {
 			type: String,
@@ -159,10 +160,17 @@ var A = {
 			required: !1,
 			default: void 0
 		},
-		ignoreDiacritics: j(Boolean, "ignoreDiacritics", !0),
-		inBody: j(Boolean, "inBody", !0),
-		isCloseByButtonInvisibleInViewport: j(Boolean, "isCloseByButtonInvisibleInViewport", !0),
-		inlineAutocomplete: j(Boolean, "inlineAutocomplete", !1),
+		ignoreDiacritics: N(Boolean, "ignoreDiacritics", !0),
+		inBody: N(Boolean, "inBody", !0),
+		...o({
+			componentName: "AInputTags",
+			floatingOffset: 4,
+			floatingShift: {
+				use: !0,
+				padding: 8
+			}
+		}),
+		inlineAutocomplete: N(Boolean, "inlineAutocomplete", !1),
 		inputAttributes: {
 			type: Object,
 			required: !1,
@@ -173,9 +181,9 @@ var A = {
 			required: !1,
 			default: void 0
 		},
-		isAddAll: j(Boolean, "isAddAll", !1),
-		isBottomSheetOnMobile: j(Boolean, "isBottomSheetOnMobile", !0),
-		isClearButton: j(Boolean, "isClearButton", !0),
+		isAddAll: N(Boolean, "isAddAll", !1),
+		isBottomSheetOnMobile: N(Boolean, "isBottomSheetOnMobile", !0),
+		isClearButton: N(Boolean, "isClearButton", !0),
 		isDataSimpleArray: {
 			type: Boolean,
 			required: !1
@@ -193,13 +201,13 @@ var A = {
 			type: Boolean,
 			required: !1
 		},
-		isRemoveAll: j(Boolean, "isRemoveAll", !1),
+		isRemoveAll: N(Boolean, "isRemoveAll", !1),
 		isRender: {
 			type: Boolean,
 			required: !1,
 			default: !0
 		},
-		isSortable: j(Boolean, "isSortable", !1),
+		isSortable: N(Boolean, "isSortable", !1),
 		keyDisabled: {
 			type: String,
 			required: !1,
@@ -260,7 +268,7 @@ var A = {
 			required: !1,
 			default: void 0
 		},
-		maxItems: j(Number, "maxItems", 10),
+		maxItems: N(Number, "maxItems", 10),
 		maxTags: {
 			type: Number,
 			required: !1,
@@ -271,8 +279,8 @@ var A = {
 			required: !1,
 			default: void 0
 		},
-		maxVisibleTags: j(Number, "maxVisibleTags", void 0),
-		minLength: j(Number, "minLength", 1),
+		maxVisibleTags: N(Number, "maxVisibleTags", void 0),
+		minLength: N(Number, "minLength", 1),
 		modelDependencies: {
 			type: Object,
 			required: !1,
@@ -298,7 +306,7 @@ var A = {
 			required: !1,
 			default: void 0
 		},
-		openOnFocus: j(Boolean, "openOnFocus", !1),
+		openOnFocus: N(Boolean, "openOnFocus", !1),
 		placeholder: {
 			type: String,
 			required: !1,
@@ -332,7 +340,7 @@ var A = {
 			required: !1,
 			default: !1
 		},
-		searchApiKey: j(String, "searchApiKey", "search"),
+		searchApiKey: N(String, "searchApiKey", "search"),
 		size: {
 			type: String,
 			required: !1,
@@ -357,13 +365,13 @@ var A = {
 			required: !1,
 			default: void 0
 		},
-		searchTimeout: j(Number, "searchTimeout", 300),
+		searchTimeout: N(Number, "searchTimeout", 300),
 		separators: {
 			type: Array,
 			required: !1,
 			default: () => ["Enter", ","]
 		},
-		texts: j(Object, "texts", {}),
+		texts: N(Object, "texts", {}),
 		transform: {
 			type: Function,
 			required: !1,
@@ -403,33 +411,33 @@ var A = {
 			required: !1,
 			default: void 0
 		},
-		zIndex: j([Number, String], "zIndex", void 0)
+		zIndex: N([Number, String], "zIndex", void 0)
 	},
 	emits: ["select", "update:modelValue"],
 	setup(e, i) {
-		let { disabledAttribut: a } = h(e), { placeholderAttributes: s } = t(e), { attributesToExcludeFromRender: c } = o(e), { componentStyleHide: l } = g(e), { ariaDescribedbyLocal: u, changeModel: d, errorsId: f, helpTextId: p, htmlIdLocal: b, isErrors: x, isLabelFloatLocal: S, isLabelInset: w, labelDescriptionId: k } = m(e, i), j = C(() => ({
-			...A,
+		let { disabledAttribut: a } = g(e), { placeholderAttributes: o } = t(e), { attributesToExcludeFromRender: c } = s(e), { componentStyleHide: l } = _(e), { ariaDescribedbyLocal: u, changeModel: d, errorsId: f, helpTextId: p, htmlIdLocal: m, isErrors: x, isLabelFloatLocal: S, isLabelInset: C, labelDescriptionId: E } = h(e, i), j = T(() => ({
+			...M,
 			...e.texts
-		})), M = C(() => !!(e.url || e.data?.length)), N = T(void 0), P = T(!1), F = E(void 0), I = () => F.value?.value || [], L = (t) => {
+		})), N = T(() => !!(e.url || e.data?.length)), P = D(void 0), F = D(!1), I = O(void 0), L = () => I.value?.value || [], R = (t) => {
 			let n = y(t, { ignoreDiacritics: e.ignoreDiacritics }).folded;
-			return I().find((t) => y(t[r], { ignoreDiacritics: e.ignoreDiacritics }).folded === n);
-		}, R = (e) => !!L(e), z = C(() => e.modelKey === "id"), B = E({}), V = (e) => {
+			return L().find((t) => y(t[r], { ignoreDiacritics: e.ignoreDiacritics }).folded === n);
+		}, ne = (e) => !!R(e), z = T(() => e.modelKey === "id"), B = O({}), V = (e) => {
 			if (!z.value) return String(e);
-			let t = I().find((t) => String(t[n]) === String(e));
+			let t = L().find((t) => String(t[n]) === String(e));
 			return t ? String(t[r]) : B.value[String(e)] ?? String(e);
-		}, H = te(e, {
+		}, H = w(e, {
 			changeModel: d,
 			getLabel: V,
-			isInData: R,
+			isInData: ne,
 			textsLocal: j,
 			toValue: (e) => {
 				if (!z.value) return e;
-				let t = L(e);
+				let t = R(e);
 				return t ? t[n] : e;
 			}
-		}), { addTags: U, inputRef: W, inputValue: G, tags: K } = H, q = ee(e, i, {
+		}), { addTags: U, inputRef: W, inputValue: G, tags: K } = H, q = b(e, i, {
 			changeModel: d,
-			htmlIdLocal: b,
+			htmlIdLocal: m,
 			inputRef: W,
 			isExcluded: (t) => {
 				let i = String(z.value ? t[n] : t[r]).toLowerCase();
@@ -441,18 +449,18 @@ var A = {
 					[String(e)]: t
 				}, G.value = t, H.addInputValue(), G.value = "";
 			},
-			referenceRef: N,
+			referenceRef: P,
 			setText: (e) => {
 				G.value = e;
 			},
 			text: G,
 			textsLocal: j
 		});
-		F.value = q.dataLocal;
-		let { urlLocal: J } = v(e), { getListHttp: Y } = _();
-		ne([K, z], () => {
+		I.value = q.dataLocal;
+		let { urlLocal: J } = ee(e), { getListHttp: Y } = v();
+		te([K, z], () => {
 			if (!z.value || !(e.urlRetrieve || J.value)) return;
-			let t = K.value.filter((e) => V(e) === String(e) && !L(String(e)));
+			let t = K.value.filter((e) => V(e) === String(e) && !R(String(e)));
 			t.length && Y({
 				url: e.urlRetrieve || J.value,
 				urlParams: {
@@ -463,20 +471,20 @@ var A = {
 			}).then((t) => {
 				let n = { ...B.value };
 				(t || []).forEach((t) => {
-					n[String(D(t, e.keyId))] = O(e.keyLabelCallback) ? e.keyLabelCallback({ item: t }) : D(t, e.keyLabel);
+					n[String(k(t, e.keyId))] = A(e.keyLabelCallback) ? e.keyLabelCallback({ item: t }) : k(t, e.keyLabel);
 				}), B.value = n;
 			}, () => {});
 		}, { immediate: !0 });
-		let X = C(() => q.suggestions.value.filter((e) => !q.isItemDisabled(e))), Z = () => {
+		let X = T(() => q.suggestions.value.filter((e) => !q.isItemDisabled(e))), Z = () => {
 			U(X.value.map((e) => e[r])), G.value = "", q.close();
 		}, re = (e) => {
-			H.onInput(e), M.value && q.onInput(e);
+			H.onInput(e), N.value && q.onInput(e);
 		}, ie = (t) => {
 			if (t.key === "Escape" && H.editIndex.value !== -1) {
 				q.close(), H.onKeydown(t);
 				return;
 			}
-			if (M.value) {
+			if (N.value) {
 				if (e.isAddAll && q.isOpen.value && t.key === "Enter" && (t.ctrlKey || t.metaKey)) {
 					t.preventDefault(), Z();
 					return;
@@ -484,24 +492,24 @@ var A = {
 				if (q.onKeydown(t), t.defaultPrevented) return;
 			}
 			let n = G.value;
-			H.onKeydown(t), M.value && n && !G.value && q.close();
+			H.onKeydown(t), N.value && n && !G.value && q.close();
 		}, ae = () => {
-			M.value && q.onBlur(), H.onBlur();
+			N.value && q.onBlur(), H.onBlur();
 		}, oe = () => {
-			M.value && q.onFocus();
-		}, Q = C(() => !e.maxVisibleTags || P.value ? K.value : K.value.slice(0, e.maxVisibleTags)), $ = C(() => K.value.length - Q.value.length), se = C(() => !!e.maxVisibleTags && K.value.length > e.maxVisibleTags), ce = C(() => !!(e.isClearButton && G.value && !e.disabled)), le = () => {
+			N.value && q.onFocus();
+		}, Q = T(() => !e.maxVisibleTags || F.value ? K.value : K.value.slice(0, e.maxVisibleTags)), se = T(() => K.value.length - Q.value.length), $ = T(() => !!e.maxVisibleTags && K.value.length > e.maxVisibleTags), ce = T(() => !!(e.isClearButton && G.value && !e.disabled)), le = () => {
 			G.value = "", q.close(), W.value?.focus();
-		}, ue = C(() => ({
+		}, ue = T(() => ({
 			small: "a_form_control_small",
 			large: "a_form_control_large"
-		})[e.size]), de = (t, n) => O(e.tagClass) ? e.tagClass({
+		})[e.size]), de = (t, n) => A(e.tagClass) ? e.tagClass({
 			tag: t,
 			label: V(t),
 			index: n
 		}) : e.tagClass;
 		return i.expose({ focus: H.focus }), {
 			...q,
-			placeholderAttributes: s,
+			placeholderAttributes: o,
 			addableSuggestions: X,
 			addAllFound: Z,
 			announcement: H.announcement,
@@ -513,7 +521,7 @@ var A = {
 			getTagClass: de,
 			isClearButtonLocal: ce,
 			isLabelFloatLocal: S,
-			isLabelInset: w,
+			isLabelInset: C,
 			onDragover: H.onDragover,
 			onDragstart: H.onDragstart,
 			onDrop: H.onDrop,
@@ -522,20 +530,20 @@ var A = {
 			ariaDescribedbyLocal: u,
 			attributesToExcludeFromRender: c,
 			componentStyleHide: l,
-			controlRef: N,
+			controlRef: P,
 			disabledAttribut: a,
 			errorsId: f,
-			hasSuggestions: M,
+			hasSuggestions: N,
 			helpTextId: p,
-			hiddenTagsCount: $,
-			htmlIdLocal: b,
+			hiddenTagsCount: se,
+			htmlIdLocal: m,
 			inputRef: W,
 			inputValueTags: G,
 			isErrors: x,
-			isExpanded: P,
+			isExpanded: F,
 			isMaxReached: H.isMaxReached,
-			isMoreButton: se,
-			labelDescriptionId: k,
+			isMoreButton: $,
+			labelDescriptionId: E,
 			listRef: H.listRef,
 			onBlur: ae,
 			onFocus: oe,
@@ -552,7 +560,7 @@ var A = {
 	},
 	render() {
 		if (!this.isRender) return null;
-		if (this.readonly) return w(f, {
+		if (this.readonly) return E(p, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -569,7 +577,7 @@ var A = {
 			required: this.required,
 			style: this.componentStyleHide
 		});
-		let t = `${this.htmlIdLocal}_hint`, n = `${this.htmlIdLocal}_counter`, r = `${this.htmlIdLocal}_tags`, i = `${this.htmlIdLocal}_listbox`, o = !!(this.label || this.labelScreenReader), m = this.isAddAll && this.hasSuggestions, h = !!(this.isErrors && this.errorIcon), g = [
+		let t = `${this.htmlIdLocal}_hint`, n = `${this.htmlIdLocal}_counter`, r = `${this.htmlIdLocal}_tags`, i = `${this.htmlIdLocal}_listbox`, o = !!(this.label || this.labelScreenReader), s = this.isAddAll && this.hasSuggestions, h = !!(this.isErrors && this.errorIcon), g = [
 			this.iconAppend,
 			this.isClearButtonLocal,
 			this.loading
@@ -585,11 +593,11 @@ var A = {
 			"aria-controls": i,
 			"aria-expanded": this.isListVisible ? "true" : "false"
 		} : {};
-		return w("div", {
+		return E("div", {
 			...this.$attrs,
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
-		}, [w("div", { class: ["a_form_element__parent", {
+		}, [E("div", { class: ["a_form_element__parent", {
 			a_form_element__parent_float: this.isLabelFloatLocal,
 			a_form_element__parent_inset: this.isLabelInset,
 			a_form_element__parent_float_has_error_icon: h,
@@ -597,7 +605,7 @@ var A = {
 			a_form_element__parent_float_has_icon_prepend: this.iconPrepend,
 			a_form_element__parent_float_has_two_icons_prepend: this.iconPrepend && h
 		}] }, [
-			o && w(d, {
+			o && E(f, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -608,7 +616,7 @@ var A = {
 				labelScreenReader: this.labelScreenReader,
 				required: this.required
 			}),
-			w(u, {
+			E(d, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -616,16 +624,16 @@ var A = {
 				extra: this.extra,
 				isLabelFloat: this.isLabelFloatLocal
 			}),
-			w("div", { class: "a_form_element a_combobox" }, [
-				h && w(e, {
+			E("div", { class: "a_form_element a_combobox" }, [
+				h && E(e, {
 					icon: this.errorIcon,
 					class: "a_input__icon_error"
 				}),
-				this.iconPrepend && w(e, {
+				this.iconPrepend && E(e, {
 					icon: this.iconPrepend,
 					class: "a_input__icon_prepend"
 				}),
-				w("div", {
+				E("div", {
 					ref: "controlRef",
 					class: [
 						"a_form_control a_input_tags",
@@ -637,14 +645,14 @@ var A = {
 						}
 					]
 				}, [
-					this.visibleTags.length > 0 && w("ul", {
+					this.visibleTags.length > 0 && E("ul", {
 						ref: "listRef",
 						id: r,
 						class: "a_input_tags__list",
 						role: "list"
 					}, this.visibleTags.map((t, n) => {
 						let r = this.getLabel(t), i = this.translate("remove", { tag: r });
-						return w("li", {
+						return E("li", {
 							key: `${t}_${n}`,
 							class: [
 								"a_input_tags__tag",
@@ -658,10 +666,10 @@ var A = {
 							onDragstart: this.isSortable ? (e) => this.onDragstart(e, n) : void 0,
 							onDragover: this.isSortable ? this.onDragover : void 0,
 							onDrop: this.isSortable ? (e) => this.onDrop(e, n) : void 0
-						}, [w("span", {
+						}, [E("span", {
 							class: "a_input_tags__text",
 							onDblclick: () => this.startEdit(n)
-						}, r), w("button", {
+						}, r), E("button", {
 							type: "button",
 							class: "a_input_tags__remove",
 							disabled: this.disabledAttribut,
@@ -669,12 +677,12 @@ var A = {
 							title: i,
 							onClick: () => this.removeTag(n),
 							onKeydown: (e) => this.onTagKeydown(e, n)
-						}, [w(e, {
-							icon: s,
+						}, [E(e, {
+							icon: c,
 							class: "a_input_tags__remove__icon"
 						})])]);
 					})),
-					this.isMoreButton && w("button", {
+					this.isMoreButton && E("button", {
 						type: "button",
 						class: "a_input_tags__more",
 						"aria-controls": r,
@@ -682,8 +690,8 @@ var A = {
 						onClick: () => {
 							this.isExpanded = !this.isExpanded;
 						}
-					}, this.isExpanded ? this.translate("showLess") : [`+${this.hiddenTagsCount}`, w("span", { class: "a_sr_only" }, ` ${this.translate("showMore", { count: this.hiddenTagsCount })}`)]),
-					w("input", {
+					}, this.isExpanded ? this.translate("showLess") : [`+${this.hiddenTagsCount}`, E("span", { class: "a_sr_only" }, ` ${this.translate("showMore", { count: this.hiddenTagsCount })}`)]),
+					E("input", {
 						ref: "inputRef",
 						id: this.htmlIdLocal,
 						type: "text",
@@ -707,75 +715,75 @@ var A = {
 						onKeydown: this.onKeydown,
 						onPaste: this.onPaste
 					}),
-					this.maxTags && w("span", {
+					this.maxTags && E("span", {
 						"aria-hidden": "true",
 						class: "a_input_tags__counter"
 					}, `${this.tags.length} / ${this.maxTags}`)
 				]),
-				g > 0 && w("div", { class: "a_form_control__actions a_input_tags__actions" }, [
-					this.loading && w(a, {
+				g > 0 && E("div", { class: "a_form_control__actions a_input_tags__actions" }, [
+					this.loading && E(a, {
 						class: "a_spinner_small",
 						"aria-hidden": "true"
 					}),
-					this.iconAppend && w(e, {
+					this.iconAppend && E(e, {
 						icon: this.iconAppend,
 						class: "a_input__icon_append"
 					}),
-					this.isClearButtonLocal && w(p, {
+					this.isClearButtonLocal && E(m, {
 						alwaysTranslate: this.alwaysTranslate,
 						disabled: this.disabled,
 						onClear: this.clearText
 					})
 				]),
-				this.hasSuggestions && x(this, {
+				this.hasSuggestions && S(this, {
 					listboxId: i,
 					hasLabel: o,
-					footer: m && this.isListVisible && this.addableSuggestions.length > 0 ? w("div", { class: "a_input_tags__add_all" }, [w("button", {
+					footer: s && this.isListVisible && this.addableSuggestions.length > 0 ? E("div", { class: "a_input_tags__add_all" }, [E("button", {
 						type: "button",
 						class: "a_btn a_btn_link a_btn_small",
 						tabindex: -1,
 						onClick: this.addAllFound
 					}, this.translate("addAll", { count: this.addableSuggestions.length }))]) : null
 				}),
-				w("span", {
+				E("span", {
 					id: t,
 					class: "a_sr_only"
 				}, [
 					this.translate("hint"),
-					m ? ` ${this.translate("hintAddAll")}` : "",
+					s ? ` ${this.translate("hintAddAll")}` : "",
 					this.isSortable ? ` ${this.translate("hintSortable")}` : ""
 				]),
-				this.feedback && w("div", {
+				this.feedback && E("div", {
 					"aria-hidden": "true",
 					class: "a_input_tags__feedback"
 				}, this.feedback),
-				this.maxTags && w("span", {
+				this.maxTags && E("span", {
 					id: n,
 					class: "a_sr_only"
 				}, this.translate("counter", {
 					count: this.tags.length,
 					max: this.maxTags
 				})),
-				w("span", {
+				E("span", {
 					class: "a_sr_only",
 					role: "status"
 				}, this.announcement),
-				this.hasSuggestions && S(this)
+				this.hasSuggestions && C(this)
 			]),
-			this.isRemoveAll && this.tags.length > 0 && w("button", {
+			this.isRemoveAll && this.tags.length > 0 && E("button", {
 				type: "button",
 				class: "a_btn a_btn_link a_btn_small a_input_tags__remove_all",
 				disabled: this.disabledAttribut,
 				onClick: this.removeAll
 			}, this.translate("removeAll")),
-			w(l, {
+			E(u, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && w(c, {
+			this.isErrors && E(l, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -785,4 +793,4 @@ var A = {
 	}
 };
 //#endregion
-export { A as TEXTS_DEFAULT, M as default };
+export { M as TEXTS_DEFAULT, P as default };

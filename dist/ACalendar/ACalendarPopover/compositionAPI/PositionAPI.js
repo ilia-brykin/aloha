@@ -1,35 +1,39 @@
-import { isReferenceHidden as e } from "../../../utils/isReferenceHidden.js";
+import { startFloatingPosition as e } from "../../../compositionAPI/AFloatingAPI.js";
 import { onBeforeUnmount as t, onMounted as n, ref as r, toRef as i } from "vue";
-import { autoUpdate as a, computePosition as o, flip as s, offset as c, shift as l } from "@floating-ui/vue";
 //#region src/ACalendar/ACalendarPopover/compositionAPI/PositionAPI.js
-function u(u, { onReferenceHidden: d = () => {} } = {}) {
-	let f = i(u, "anchor"), p = r(void 0), m = r({
+function a(a, { onReferenceHidden: o = () => {} } = {}) {
+	let s = i(a, "anchor"), c = r(void 0), l = r({
 		left: "0px",
 		top: "0px"
-	}), h, g = async () => {
-		if (!f.value?.isConnected || !p.value) return;
-		let { x: t, y: n } = await o(f.value, p.value, {
-			placement: "bottom-start",
-			strategy: "absolute",
-			middleware: [
-				c(6),
-				s(),
-				l({ padding: 8 })
-			]
-		});
-		e(f.value, p.value) ? d() : m.value = {
-			left: `${t}px`,
-			top: `${n}px`
-		};
-	};
+	}), u;
 	return n(() => {
-		f.value && p.value && (typeof ResizeObserver > "u" ? g() : h = a(f.value, p.value, g));
+		u = e({
+			getFloating: () => c.value,
+			getOptions: () => ({
+				floatingFlip: { use: !0 },
+				floatingOffset: 6,
+				floatingShift: {
+					use: !0,
+					padding: 8
+				},
+				placement: "bottom-start"
+			}),
+			getReference: () => s.value?.isConnected ? s.value : void 0,
+			isCloseByReferenceHidden: () => !0,
+			onPositioned: ({ x: e, y: t }) => {
+				l.value = {
+					left: `${e}px`,
+					top: `${t}px`
+				};
+			},
+			onReferenceHidden: () => o()
+		});
 	}), t(() => {
-		h?.();
+		u?.();
 	}), {
-		popoverRef: p,
-		position: m
+		popoverRef: c,
+		position: l
 	};
 }
 //#endregion
-export { u as default };
+export { a as default };

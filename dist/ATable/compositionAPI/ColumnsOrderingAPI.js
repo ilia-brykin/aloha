@@ -12,17 +12,17 @@ function a(a, { emit: o }, { checkVisibleColumns: s = () => {}, columnIdsGroupBy
 	let u = t(a, "columns"), d = t(a, "modelColumnsOrdering"), f = ({ columnIndexDraggable: e, columnIndexOver: t, reset: n, inHeader: i }) => {
 		if (e === t && !n) return;
 		i && (e = l.value[e], t = l.value[t]);
-		let a;
-		if (n) a = [...c.value.true, ...c.value.false];
+		let a = [...c.value.true, ...c.value.false], u;
+		if (n) u = a;
 		else {
-			a = r(d.value);
-			let n = a[e];
-			a.splice(e, 1), a.splice(t, 0, n);
+			u = d.value?.length ? r(d.value) : a;
+			let n = u[e];
+			u.splice(e, 1), u.splice(t, 0, n);
 		}
 		o("changeColumnsOrdering", {
 			columnIndexDraggable: e,
 			columnIndexOver: t,
-			modelColumnsOrdering: a
+			modelColumnsOrdering: u
 		}), setTimeout(() => {
 			s();
 		});

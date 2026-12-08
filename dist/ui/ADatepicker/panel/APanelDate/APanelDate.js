@@ -74,6 +74,16 @@ var c = {
 			type: String,
 			required: !0
 		},
+		range: {
+			type: Array,
+			required: !1,
+			default: void 0
+		},
+		rangeHover: {
+			type: Number,
+			required: !1,
+			default: void 0
+		},
 		startAt: {
 			type: [
 				String,
@@ -117,7 +127,11 @@ var c = {
 			default: void 0
 		}
 	},
-	emits: ["handleIconMonth", "select"],
+	emits: [
+		"handleIconMonth",
+		"hoverDate",
+		"select"
+	],
 	setup(o, c) {
 		let { selectDate: l } = i(o, c), { dates: u, dayFromValue: d, dayFromValueOrToday: f } = e(o), { ths: p, trsWithTds: m } = a(o, { dates: u }), { idForFocus: h, pressButton: g, setDefaultDayForFocusButton: _ } = t(o, c, { dayFromValueOrToday: f }), { attributesForMainElement: v, destroyEventBus: y, destroyListenerForPressButtons: b, idForHeader: x, setEventBus: S, setListenerForPressButtons: C } = r(o, {
 			idForFocus: h,
@@ -148,7 +162,8 @@ var c = {
 			role: "grid",
 			"aria-readonly": !0,
 			"aria-labelledby": this.idForHeader,
-			...this.attributesForMainElement
+			...this.attributesForMainElement,
+			onMouseleave: this.range ? () => this.$emit("hoverDate", void 0) : void 0
 		}, [o("thead", null, [o("tr", null, [this.ths.map((e, t) => o("th", {
 			key: t,
 			"aria-label": e.longName
@@ -159,7 +174,8 @@ var c = {
 				e.class,
 				{ a_datepicker__panel__cell_focus: e.id === this.idForFocus }
 			],
-			"aria-selected": e.isCurrentMonth && e.label === this.dayFromValue ? "true" : "false"
+			"aria-selected": e.isCurrentMonth && e.label === this.dayFromValue ? "true" : "false",
+			onMouseenter: this.range ? () => this.$emit("hoverDate", e.time) : void 0
 		}, [o("button", {
 			id: e.id,
 			class: "a_datepicker__panel__button",

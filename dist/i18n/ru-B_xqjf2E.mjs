@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "Показать больше - Кнопку можно проигнорировать, так как весь контент уже доступен для чтения с помощью скринридера"
 }, x = { _A_SKELETON_LOADING_: "Загрузка" }, S = { _A_SKIP_LINK_TEXT_: "Перейти к основному содержимому" }, C = { _A_SPINNER_LOADING_: "Загрузка" }, w = {
 	_A_TABLE_ACTIONS_: "Действия",
+	_A_TABLE_COLUMNS_SEARCH_: "Поиск по столбцам",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "Показать все",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "Скрыть все",
+	_A_TABLE_COLUMNS_RESET_: "Сбросить",
+	_A_TABLE_COMPACT_VIEW_: "Компактный вид",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "Общее количество записей: {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Отменить выбор всех строк ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "Отменить выбор всех выбранных строк",
@@ -991,15 +996,36 @@ var e = {
 	_A_SELECT_STYLES_VALUE_BADGE_DARK_: "Темный",
 	_A_SELECT_STYLES_GROUP_BORDER_: "Граница <code>border</code>",
 	_A_SELECT_STYLES_VALUE_PILL_ROUNDED_: "Скруглённая плашка"
-}, te = {}, ne = {
+}, te = {
+	"_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "Ползунок диапазона от {{ min }} до {{ max }}",
+	_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_: "Выберите начальное значение",
+	_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_: "Выберите конечное значение"
+}, ne = {
 	_A_SWITCH_DEFAULT_LABEL_: "Не выбрано",
 	_A_SWITCH_FALSE_LABEL_: "Нет",
 	_A_SWITCH_TRUE_LABEL_: "Да"
 }, re = {
-	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_",
-	_A_VALIDATED_JSON_NO_ELEMENTS_: "_A_VALIDATED_JSON_NO_ELEMENTS_",
-	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "_A_VALIDATED_JSON_NO_ELEMENTS_",
-	_A_VALIDATED_JSON_ELEMENTS_: "_A_VALIDATED_JSON_ELEMENTS_"
+	_A_VALIDATED_JSON_BTN_DETAILS_HIDE_: "Скрыть подробности",
+	_A_VALIDATED_JSON_BTN_DETAILS_SHOW_: "Показать подробности",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_: "Вы уверены, что хотите удалить этот элемент?",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_: "Удалить",
+	"_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "Удалить {{ elementLabel }}",
+	_A_VALIDATED_JSON_ELEMENT_REMOVE_: "Удалить",
+	_A_VALIDATED_JSON_ELEMENT_UPDATE_: "Редактировать",
+	_A_VALIDATED_JSON_ELEMENTS_: "Элемент",
+	_A_VALIDATED_JSON_ERROR_FIELDSET_: "Пожалуйста, проверьте введённые данные.",
+	_A_VALIDATED_JSON_ID_HELP_TEXT_: "Поле ID элемента. Должно быть уникальным.",
+	_A_VALIDATED_JSON_ID_LABEL_: "ID",
+	"_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "Добавить {{ elementLabel }}",
+	_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_: "Значение должно быть уникальным. Выбранное значение уже используется в другом элементе.",
+	"_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "Создать {{ elementLabel }}",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "Применить изменения",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "Редактировать {{ elementLabel }}",
+	_A_VALIDATED_JSON_MOVE_DOWN_: "Переместить вниз",
+	_A_VALIDATED_JSON_MOVE_UP_: "Переместить вверх",
+	_A_VALIDATED_JSON_NO_ELEMENTS_: "[Нет данных]",
+	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Добавить {{ elementLabel }}",
+	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Заполнить необязательную форму"
 }, ie = {
 	...e,
 	...t,

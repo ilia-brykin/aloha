@@ -1,14 +1,15 @@
 import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import t from "../../../compositionAPI/AConfirmAPI.js";
-import { computed as n, inject as r, toRef as i } from "vue";
-import { cloneDeep as a, forEach as o, isFunction as s } from "lodash-es";
+import { getMultipleButtonId as n } from "../../utils/utils.js";
+import { computed as r, inject as i, toRef as a } from "vue";
+import { cloneDeep as o, forEach as s, isFunction as c } from "lodash-es";
 //#region src/ATable/ATableTopPanel/compositionAPI/ActionsAPI.js
-function c(c, { emit: l }) {
-	let u = i(c, "areAllRowsSelected"), d = i(c, "closeMultipleActionsActive"), f = i(c, "multipleActions"), p = i(c, "selectedRows"), m = i(c, "tableActions"), h = r("tableId"), g = r("currentMultipleActions"), _ = r("rowsLocalAll"), { closeConfirm: v, openConfirm: y } = t(), b = n(() => `${h.value}_btn_multiple`), x = n(() => {
+function l(l, { emit: u }) {
+	let d = a(l, "areAllRowsSelected"), f = a(l, "closeMultipleActionsActive"), p = a(l, "multipleActions"), m = a(l, "selectedRows"), h = a(l, "tableActions"), g = i("tableId"), _ = i("currentMultipleActions"), v = i("rowsLocalAll"), { changeConfirmOptions: y, closeConfirm: b, openConfirm: x } = t(), S = !1, C = r(() => n({ tableId: g.value })), w = r(() => {
 		let e = [];
-		return o(a(m.value), (t) => {
+		return s(o(h.value), (t) => {
 			if (!t.isHidden) {
-				if (s(t.callback)) {
+				if (c(t.callback)) {
 					let e = t.callback;
 					t.callback = () => e({
 						id: t.id,
@@ -18,61 +19,77 @@ function c(c, { emit: l }) {
 				e.push(t);
 			}
 		}), e;
-	}), S = ({ action: e, callbackDefault: t }) => {
-		let n = a(e);
-		n.callback = t, l("toggleMultipleActionsActive", {
+	}), T = ({ action: e, callbackDefault: t }) => {
+		let n = o(e);
+		n.callback = t, u("toggleMultipleActionsActive", {
 			isActive: !0,
 			action: n
 		});
-	}, C = () => {
-		l("toggleMultipleActionsActive", { action: g.value });
-	}, w = n(() => {
-		let e = a(f.value);
-		return o(e, (e) => {
-			if (s(e.callback)) {
+	}, E = () => {
+		u("toggleMultipleActionsActive", { action: _.value });
+	}, D = r(() => {
+		let e = o(p.value);
+		return s(e, (e) => {
+			if (c(e.callback)) {
 				let t = e.callback;
-				e.callback = () => S({
+				e.callback = () => T({
 					action: e,
 					callbackDefault: t
 				});
 			}
 		}), e;
-	}), T = async () => {
-		await g.value.callback({
-			close: d.value,
-			rows: p.value,
-			rowsVisible: _.value,
-			id: b.value,
-			areAllRowsSelected: u.value,
-			action: g.value
-		}), v(), C();
+	}), O = async () => {
+		if (!S) {
+			S = !0, y({
+				disabledSave: !0,
+				loading: !0
+			});
+			try {
+				await _.value.callback({
+					close: f.value,
+					rows: m.value,
+					rowsVisible: v.value,
+					id: C.value,
+					areAllRowsSelected: d.value,
+					action: _.value
+				});
+			} catch (e) {
+				throw y({
+					disabledSave: !1,
+					loading: !1
+				}), e;
+			} finally {
+				S = !1;
+			}
+			b(), E();
+		}
 	};
 	return {
-		buttonMultipleId: b,
-		currentMultipleActions: g,
-		multipleActionsFiltered: w,
-		onCancelMultipleActions: C,
+		buttonMultipleId: C,
+		currentMultipleActions: _,
+		multipleActionsFiltered: D,
+		onCancelMultipleActions: E,
 		onOpenModalMultipleActions: () => {
-			g.value.isConfirm ? y({
+			_.value.isConfirm ? x({
 				headerText: "_A_TABLE_EXECUTE_MULTIPLE_ACTION_",
 				bodyHtml: "_A_TABLE_EXECUTE_MULTIPLE_ACTION_BODY_HTML_{{action}}_{{selectedRows}}_",
 				saveButtonText: "_A_TABLE_EXECUTE_MULTIPLE_ACTION_BTN_SAVE_",
 				extra: {
-					action: e({ placeholder: g.value.text }),
-					selectedRows: p.value.length
+					action: e({ placeholder: _.value.text }),
+					selectedRows: m.value.length
 				},
-				save: T
-			}) : g.value.callback({
-				close: d.value,
-				rows: p.value,
-				rowsVisible: _.value,
-				id: b.value,
-				areAllRowsSelected: u.value,
-				action: g.value
+				save: O
+			}) : _.value.callback({
+				close: f.value,
+				rows: m.value,
+				rowsVisible: v.value,
+				id: C.value,
+				areAllRowsSelected: d.value,
+				action: _.value
 			});
 		},
-		tableActionsFiltered: x
+		tableActionsFiltered: w
 	};
 }
 //#endregion
-export { c as default };
+export { l as default };

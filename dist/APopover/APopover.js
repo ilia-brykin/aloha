@@ -2,8 +2,8 @@ import e from "../compositionAPI/AMobileAPI.js";
 import t from "../ATranslation/ATranslation.js";
 import { isDev as n } from "../utils/isDev.js";
 import { getPropDefault as r } from "../plugins/AComponentsPlugin.js";
-import i from "../ATooltip/compositionAPI/PopperContainerAPI.js";
-import a from "../const/placements.js";
+import { getFloatingProps as i } from "../compositionAPI/AFloatingAPI.js";
+import a from "../ATooltip/compositionAPI/PopperContainerAPI.js";
 import o from "../AElement/AElement.js";
 import s from "../AIcon/Icons/Close.js";
 import c from "./compositionAPI/FloatingAPI.js";
@@ -89,6 +89,16 @@ var w = (e, t, n) => ({
 				"none"
 			].indexOf(e) !== -1
 		},
+		arrowPadding: w([Number, Function], "arrowPadding", 8),
+		...i({
+			componentName: "APopover",
+			floatingOffset: 8,
+			floatingShift: {
+				use: !0,
+				padding: 8
+			},
+			placement: "bottom"
+		}),
 		hasArrow: w(Boolean, "hasArrow", !0),
 		hasCloseButton: w(Boolean, "hasCloseButton", !0),
 		header: {
@@ -103,25 +113,13 @@ var w = (e, t, n) => ({
 			default: () => C("a_popover_")
 		},
 		inBody: w(Boolean, "inBody", !0),
-		isCloseByButtonInvisibleInViewport: w(Boolean, "isCloseByButtonInvisibleInViewport", !0),
 		isBottomSheetOnMobile: w(Boolean, "isBottomSheetOnMobile", !0),
 		modelValue: {
 			type: Boolean,
 			required: !1,
 			default: void 0
 		},
-		offset: w(Number, "offset", 8),
 		openDelay: w(Number, "openDelay", 100),
-		placement: {
-			type: String,
-			required: !1,
-			default: () => r({
-				componentName: "APopover",
-				propName: "placement",
-				defaultValue: "bottom"
-			}),
-			validator: (e) => a.indexOf(e) !== -1
-		},
 		popoverAttributes: {
 			type: Object,
 			required: !1,
@@ -160,7 +158,7 @@ var w = (e, t, n) => ({
 		"update:modelValue"
 	],
 	setup(t, r) {
-		let a = b(t, "id"), o = y(void 0), s = y(void 0), d = y(void 0), p = y(!1), C = f(() => `${a.value}_button`), w = () => o.value?.$el || o.value || document.getElementById(C.value), { isMobileWidth: T } = e(), E = f(() => !!(t.isBottomSheetOnMobile && T.value)), D = f(() => `${a.value}_popover`), O = f(() => `${a.value}_header`), { addPopperContainerInBody: ee, popperContainerIdSelector: k } = i(t), { placementCurrent: A, startFloating: j, stopFloating: M } = c(t, {
+		let i = b(t, "id"), o = y(void 0), s = y(void 0), d = y(void 0), p = y(!1), C = f(() => `${i.value}_button`), w = () => o.value?.$el || o.value || document.getElementById(C.value), { isMobileWidth: T } = e(), E = f(() => !!(t.isBottomSheetOnMobile && T.value)), D = f(() => `${i.value}_popover`), O = f(() => `${i.value}_header`), { addPopperContainerInBody: ee, popperContainerIdSelector: k } = a(t), { placementCurrent: A, startFloating: j, stopFloating: M } = c(t, {
 			arrowRef: d,
 			getButtonElement: w,
 			isSheet: E,
@@ -205,7 +203,7 @@ var w = (e, t, n) => ({
 		})), $ = () => {
 			if (!r.slots.trigger) return;
 			let e = document.getElementById(C.value);
-			e && e.tagName !== "BUTTON" && !e.hasAttribute("data-a-popover-trigger") && (e.setAttribute("data-a-popover-trigger", ""), Q(e) ? n() && console.warn(`APopover "${a.value}": the trigger is a link, use a button (a link goes to another page).`) : (e.hasAttribute("role") || e.setAttribute("role", "button"), e.hasAttribute("tabindex") || e.setAttribute("tabindex", "0"), n() && console.warn(`APopover "${a.value}": the trigger <${e.tagName.toLowerCase()}> got role="button" and tabindex="0", use a <button>.`)));
+			e && e.tagName !== "BUTTON" && !e.hasAttribute("data-a-popover-trigger") && (e.setAttribute("data-a-popover-trigger", ""), Q(e) ? n() && console.warn(`APopover "${i.value}": the trigger is a link, use a button (a link goes to another page).`) : (e.hasAttribute("role") || e.setAttribute("role", "button"), e.hasAttribute("tabindex") || e.setAttribute("tabindex", "0"), n() && console.warn(`APopover "${i.value}": the trigger <${e.tagName.toLowerCase()}> got role="button" and tabindex="0", use a <button>.`)));
 		};
 		return g(() => {
 			p.value = !0, ee({ className: "a_popup_container" }), B(), $();

@@ -102,6 +102,16 @@ var p = {
 				"second"
 			].indexOf(e) !== -1
 		},
+		range: {
+			type: Array,
+			required: !1,
+			default: void 0
+		},
+		rangeHover: {
+			type: Number,
+			required: !1,
+			default: void 0
+		},
 		startAt: {
 			type: [
 				String,
@@ -147,6 +157,7 @@ var p = {
 	},
 	emits: [
 		"closePopup",
+		"hoverDate",
 		"selectDate",
 		"selectTime"
 	],
@@ -228,16 +239,46 @@ var p = {
 		},
 		ariaLabelForButtonToDays() {
 			return this.currentLanguage.buttons.toDaysView;
+		},
+		isRange() {
+			return !!this.range;
+		},
+		isButtonsPrevVisible() {
+			return !(this.isRange && this.index === 1 && this.panel === "DATE");
+		},
+		isButtonsNextVisible() {
+			return !(this.isRange && this.index === 0 && this.panel === "DATE");
+		},
+		isButtonPrevYearVisible() {
+			return this.panel !== "TIME" && this.isButtonsPrevVisible;
+		},
+		isButtonPrevMonthVisible() {
+			return this.panel === "DATE" && this.isButtonsPrevVisible;
+		},
+		isButtonNextYearVisible() {
+			return this.panel !== "TIME" && this.isButtonsNextVisible;
+		},
+		isButtonNextMonthVisible() {
+			return this.panel === "DATE" && this.isButtonsNextVisible;
 		}
 	},
 	watch: {
-		value: { handler: "updateNow" },
+		value: { handler(e) {
+			this.isRange || this.updateNow(e);
+		} },
+		now: { handler: "syncRangeSibling" },
 		defaultValue: { handler: "updateNow" },
 		visible: {
 			immediate: !0,
 			handler: "init"
 		},
 		panel: { handler: "handelPanelChange" }
+	},
+	mounted() {
+		if (this.isRange && this.index === 1) {
+			let e = this.getSibling();
+			e && this.updateNow(new Date(e.calendarYear, e.calendarMonth + 1));
+		}
 	},
 	beforeUnmount() {
 		this.destroyListenerForPressTabButton(), this.destroyListenerForPressEscapeButton();
@@ -261,6 +302,13 @@ var p = {
 		},
 		updateNow(e) {
 			this.now = this.getNow(e);
+		},
+		syncRangeSibling() {
+			if (!this.isRange) return;
+			let e = this.getSibling();
+			if (!e) return;
+			let t = new Date(this.calendarYear, this.calendarMonth + (this.index === 0 ? 1 : -1)).getTime();
+			e.now !== t && e.updateNow(t);
 		},
 		getCriticalTime(e) {
 			if (!e) return null;
@@ -295,7 +343,7 @@ var p = {
 		selectDate(e) {
 			if (this.type === "datetime") {
 				let t = new Date(e);
-				n(this.value) && t.setHours(this.value.getHours(), this.value.getMinutes(), this.value.getSeconds()), t = this.normalizeTimeByPrecision(t), this.isDisabledTime(t) && (t.setHours(0, 0, 0, 0), this.notBefore && t.getTime() < new Date(this.notBefore).getTime() && (t = new Date(this.notBefore)), this.startAt && t.getTime() < new Date(this.startAt).getTime() && (t = new Date(this.startAt))), this.selectTime(t), this.showPanelTime();
+				n(this.value) && t.setHours(this.value.getHours(), this.value.getMinutes(), this.value.getSeconds()), t = this.normalizeTimeByPrecision(t), this.isDisabledTime(t) && (t.setHours(0, 0, 0, 0), this.notBefore && t.getTime() < new Date(this.notBefore).getTime() && (t = new Date(this.notBefore)), this.startAt && t.getTime() < new Date(this.startAt).getTime() && (t = new Date(this.startAt))), this.selectTime(t, !1, !0), this.showPanelTime();
 			} else this.$emit("selectDate", e);
 		},
 		normalizeTimeByPrecision(e) {
@@ -310,8 +358,8 @@ var p = {
 			if (this.changeCalendarMonth(e), this.type.toLowerCase() === "month") return this.selectDate(new Date(this.now));
 			this.showPanelDate(), t && this.setFocusToActivePanel();
 		},
-		selectTime(e, t = !1) {
-			this.$emit("selectTime", e, t);
+		selectTime(e, t = !1, n = !1) {
+			this.$emit("selectTime", e, t, n);
 		},
 		changeCalendarYear(e) {
 			this.updateNow(new Date(e, this.calendarMonth));
@@ -438,7 +486,7 @@ var p = {
 				this.panel === "TIME" && d("span", null, this.timeHeader)
 			]), d("div", null, this.suffixForHeader)]),
 			d("div", { class: "a_datepicker__calendar__header" }, [
-				d("div", null, [this.panel !== "TIME" && d("button", {
+				d("div", null, [this.isButtonPrevYearVisible && d("button", {
 					class: "a_datepicker__icon_last_year a_datepicker__calendar__tab",
 					type: "button",
 					"aria-label": this.ariaLabelForButtonLastYear,
@@ -446,7 +494,7 @@ var p = {
 					onClick: (e) => {
 						e.stopPropagation(), this.handleIconYear(-1);
 					}
-				}), this.panel === "DATE" && d("button", {
+				}), this.isButtonPrevMonthVisible && d("button", {
 					class: "a_datepicker__icon_last_month a_datepicker__calendar__tab",
 					type: "button",
 					"aria-label": this.ariaLabelForButtonLastMonth,
@@ -476,7 +524,7 @@ var p = {
 						onClick: this.handleTimeHeader
 					}, this.timeHeader)])
 				]),
-				d("div", null, [this.panel === "DATE" && d("button", {
+				d("div", null, [this.isButtonNextMonthVisible && d("button", {
 					class: "a_datepicker__icon_next_month a_datepicker__calendar__tab",
 					type: "button",
 					"aria-label": this.ariaLabelForButtonNextMonth,
@@ -484,7 +532,7 @@ var p = {
 					onClick: (e) => {
 						e.stopPropagation(), this.handleIconMonth(1);
 					}
-				}), this.panel !== "TIME" && d("button", {
+				}), this.isButtonNextYearVisible && d("button", {
 					class: "a_datepicker__icon_next_year a_datepicker__calendar__tab",
 					type: "button",
 					"aria-label": this.ariaLabelForButtonNextYear,
@@ -510,13 +558,16 @@ var p = {
 					disabledDate: this.isDisabledDate,
 					endAt: this.endAt,
 					firstDayOfWeek: this.firstDayOfWeek,
+					range: this.range,
+					rangeHover: this.rangeHover,
 					startAt: this.startAt,
 					startDate: this.startDate,
 					style: this.panel === "DATE" ? "" : "display: none;",
 					tabindex: 0,
 					value: this.value,
 					onSelect: this.selectDate,
-					onHandleIconMonth: this.handleIconMonth
+					onHandleIconMonth: this.handleIconMonth,
+					onHoverDate: (e) => this.$emit("hoverDate", e)
 				}),
 				d(s, {
 					ref: "panelYear",

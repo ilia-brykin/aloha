@@ -37,6 +37,10 @@ var m = "<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" 
 			type: Number,
 			required: !0
 		},
+		countAllRowsSelectable: {
+			type: Number,
+			required: !0
+		},
 		disabledActions: {
 			type: Boolean,
 			required: !0

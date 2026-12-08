@@ -3025,6 +3025,7 @@
     width: var(--a_badge_dot_size);
     height: var(--a_badge_dot_size);
     padding: 0;
+    background-color: var(--a_badge_color);
   }
   :where(.a_badge_floating) {
     --a_badge_floating_min_size: 1.6em;
@@ -5044,6 +5045,9 @@
   .a_date_input__field_time {
     width: var(--a_date_input_time_width);
   }
+  .a_date_input__field_range {
+    width: var(--a_date_input_range_width);
+  }
   .a_date_input__sub_label {
     font-size: var(--a_font_size_sm);
   }
@@ -5323,6 +5327,7 @@
     --a_date_input_gap: var(--a_space_sm);
     --a_date_input_date_width: 11rem;
     --a_date_input_time_width: 7rem;
+    --a_date_input_range_width: 17rem;
     --a_date_input_icon_color: var(--a_color_text_muted);
     --a_date_input_hover_color: var(--a_color_link_hover);
     --a_date_input_dialog_bg: var(--a_color_surface_raised);
@@ -8917,6 +8922,10 @@
   .a_scroll_menu__item_level_6 {
     padding-inline-start: calc(var(--a_scroll_menu_indent) * 2);
   }
+  .a_scroll_menu__divider {
+    margin: var(--a_scroll_menu_divider_margin_y) 0;
+    border-top: var(--a_border_width, 1px) solid var(--a_scroll_menu_divider_color);
+  }
   .a_scroll_menu__link {
     display: block;
     padding: var(--a_scroll_menu_link_padding);
@@ -8942,6 +8951,8 @@
     --a_scroll_menu_link_color: inherit;
     --a_scroll_menu_link_active_color: var(--a_color_primary, currentcolor);
     --a_scroll_menu_link_active_border_color: var(--a_color_primary, currentcolor);
+    --a_scroll_menu_divider_margin_y: var(--a_space_sm, 0.5rem);
+    --a_scroll_menu_divider_color: var(--a_border_color, currentcolor);
   }
   @media (prefers-reduced-motion: reduce) {
     .a_scroll_menu {

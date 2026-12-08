@@ -114,6 +114,14 @@ var f = {
 				defaultValue: "h2, h3"
 			})
 		},
+		selectorDivider: {
+			type: String,
+			required: !1,
+			default: () => r({
+				componentName: "AScrollMenu",
+				propName: "selectorDivider"
+			})
+		},
 		title: {
 			type: String,
 			required: !1,
@@ -130,37 +138,38 @@ var f = {
 		"update:modelValue"
 	],
 	setup(t, n) {
-		let { getElementByItemId: r, itemsLocal: s, refresh: f } = o(t, n), { activeId: p, lock: m } = i(t, n, {
+		let { getElementByItemId: r, itemsLinks: s, itemsLocal: f, refresh: p } = o(t, n), { activeId: m, lock: h } = i(t, n, {
 			getElementByItemId: r,
 			itemsLocal: s
-		}), { onClick: h, scrollTo: g } = a(t, n, {
+		}), { onClick: g, scrollTo: _ } = a(t, n, {
 			getElementByItemId: r,
-			lock: m
-		}), _ = !1, v = () => {
-			if (_ || !e() || !s.value.length) return;
+			lock: h
+		}), v = !1, y = () => {
+			if (v || !e() || !f.value.length) return;
 			let t = globalThis.location.hash;
 			if (!t || t.startsWith("#/")) {
-				_ = !0;
+				v = !0;
 				return;
 			}
 			let n = t.slice(1);
 			try {
 				n = decodeURIComponent(n);
 			} catch {}
-			_ = !0, d(s.value, { id: n }) && c(() => g(n, { isInstant: !0 }));
+			v = !0, d(s.value, { id: n }) && c(() => _(n, { isInstant: !0 }));
 		};
-		return l(v), u(s, v), n.expose({
-			activeId: p,
-			refresh: f,
-			scrollTo: g
+		return l(y), u(f, y), n.expose({
+			activeId: m,
+			refresh: p,
+			scrollTo: _
 		}), {
-			activeId: p,
-			itemsLocal: s,
-			onClick: h
+			activeId: m,
+			itemsLinks: s,
+			itemsLocal: f,
+			onClick: g
 		};
 	},
 	render() {
-		return this.itemsLocal.length < this.minItems ? null : s("nav", {
+		return this.itemsLinks.length < this.minItems ? null : s("nav", {
 			class: "a_scroll_menu",
 			"aria-label": this.ariaLabel ? t({ placeholder: this.ariaLabel }) : void 0
 		}, [this.renderTitle(), s("ul", { class: "a_scroll_menu__list" }, this.itemsLocal.map((e) => this.renderItem(e)))]);
@@ -175,6 +184,11 @@ var f = {
 			}) : "";
 		},
 		renderItem(e) {
+			if (e.divider) return s("li", {
+				key: e.id,
+				class: "a_scroll_menu__divider",
+				role: "separator"
+			});
 			let t = e.id === this.activeId;
 			return s("li", {
 				key: e.id,

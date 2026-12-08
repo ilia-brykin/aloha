@@ -1,68 +1,69 @@
-import { getElementId as e } from "../utils/utils.js";
-import { computed as t, ref as n, toRef as r } from "vue";
-import { clone as i, forEach as a } from "lodash-es";
-import { autoUpdate as o, computePosition as s, flip as c, limitShift as l, shift as u } from "@floating-ui/vue";
+import { startFloatingPosition as e } from "../../compositionAPI/AFloatingAPI.js";
+import { getElementId as t } from "../utils/utils.js";
+import { computed as n, ref as r, toRef as i } from "vue";
+import { clone as a, forEach as o } from "lodash-es";
 //#region src/AMenu/compositionAPI/PopoverAPI.js
-function d(d, { menuRef: f = n(void 0), isMenuOpen: p = t(() => !1), panelParentsOpen: m = n([]) }) {
-	let h = r(d, "menuId"), g = n({}), _ = n(!1), v = ({ id: t }) => {
-		let n = e({
-			menuId: h.value,
-			id: t,
+function s(s, { menuRef: c = r(void 0), isMenuOpen: l = n(() => !1), panelParentsOpen: u = r([]) }) {
+	let d = i(s, "menuId"), f = r({}), p = r(!1), m = ({ id: e }) => {
+		let n = t({
+			menuId: d.value,
+			id: e,
 			suffix: "link"
 		});
 		return document.getElementById(n);
-	}, y = ({ id: t }) => {
-		let n = e({
-			menuId: h.value,
-			id: t,
+	}, h = ({ id: e }) => {
+		let n = t({
+			menuId: d.value,
+			id: e,
 			suffix: "panel"
 		});
 		return document.getElementById(n);
-	}, b = (e) => {
-		f.value.contains(e.target) || (m.value = []);
-	}, x = () => {
-		_.value || (_.value = !0, document.addEventListener("click", b));
-	}, S = () => {
-		_.value = !1, document.removeEventListener("click", b);
-	}, C = (e) => {
-		if (g.value[e]) {
-			g.value[e](), delete g.value[e];
-			let t = y({ id: e });
+	}, g = (e) => {
+		c.value.contains(e.target) || (u.value = []);
+	}, _ = () => {
+		p.value || (p.value = !0, document.addEventListener("click", g));
+	}, v = () => {
+		p.value = !1, document.removeEventListener("click", g);
+	}, y = (e) => {
+		if (f.value[e]) {
+			f.value[e](), delete f.value[e];
+			let t = h({ id: e });
 			t?.style.removeProperty("left"), t?.style.removeProperty("top");
 		}
 	};
 	return {
 		destroyPopover: () => {
-			a(g.value, (e, t) => {
-				C(t);
-			}), S();
+			o(f.value, (e, t) => {
+				y(t);
+			}), v();
 		},
 		startPopper: () => {
-			if (p.value) return;
-			x();
-			let e = i(g.value);
-			a(m.value, (t) => {
-				if (g.value[t]) {
-					delete e[t];
+			if (l.value) return;
+			_();
+			let t = a(f.value);
+			o(u.value, (n) => {
+				if (f.value[n]) {
+					delete t[n];
 					return;
 				}
-				let n = v({ id: t }), r = y({ id: t });
-				n && r && (g.value[t] = o(n, r, () => {
-					n && r && s(n, r, {
-						placement: "right",
-						middleware: [c(), u({ limiter: l() })]
-					}).then(({ x: e, y: t }) => {
-						Object.assign(r.style, {
-							left: `${e}px`,
-							top: `${t}px`
-						});
-					});
+				let r = m({ id: n }), i = h({ id: n });
+				r && i && (f.value[n] = e({
+					getFloating: () => i,
+					getOptions: () => ({
+						floatingFlip: { use: !0 },
+						floatingShift: {
+							use: !0,
+							limiter: !0
+						},
+						placement: "right"
+					}),
+					getReference: () => r
 				}));
-			}), a(e, (e, t) => {
-				C(t);
+			}), o(t, (e, t) => {
+				y(t);
 			});
 		}
 	};
 }
 //#endregion
-export { d as default };
+export { s as default };

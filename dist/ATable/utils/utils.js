@@ -54,20 +54,23 @@ function f({ tableId: e }) {
 	return `${e}_multiple_panel`;
 }
 function p({ tableId: e }) {
+	return `${e}_btn_multiple`;
+}
+function m({ tableId: e }) {
 	return `${e}_header_label`;
 }
-function m({ row: e, rowIndex: n, keyId: r }) {
+function h({ row: e, rowIndex: n, keyId: r }) {
 	return r ? t(e, r) : n;
 }
-var h = !1;
-function g() {
-	!h && e() && (h = !0, console.warn("ATable: the prop `preview` is set, but the slot `preview` is missing."));
+var g = !1;
+function _() {
+	!g && e() && (g = !0, console.warn("ATable: the prop `preview` is set, but the slot `preview` is missing."));
 }
-function _({ rowAction: e, row: t, rowIndex: r }) {
+function v({ rowAction: e, row: t, rowIndex: r }) {
 	return e.isHidden ? !1 : !n(e.isHiddenCallback) || !e.isHiddenCallback({
 		row: t,
 		rowIndex: r
 	});
 }
 //#endregion
-export { i as getModelColumnsVisibleDefault, f as getMultiplePanelId, d as getPreviewRightId, m as getRowIdOrIndex, p as getTableLabelId, o as isClickTags, u as isColumnVisible, s as isColumnVisibleFromModel, c as isColumnVisibleWithoutModel, _ as isRowActionVisible, g as warnPreviewSlotMissing };
+export { i as getModelColumnsVisibleDefault, p as getMultipleButtonId, f as getMultiplePanelId, d as getPreviewRightId, h as getRowIdOrIndex, m as getTableLabelId, o as isClickTags, u as isColumnVisible, s as isColumnVisibleFromModel, c as isColumnVisibleWithoutModel, v as isRowActionVisible, _ as warnPreviewSlotMissing };

@@ -3,50 +3,50 @@ import t from "../../ATranslation/ATranslation.js";
 import { AKeyId as n } from "../../const/AKeys.js";
 import { getPropDefault as r } from "../../plugins/AComponentsPlugin.js";
 import { mergeSkeleton as i } from "../../ASkeleton/utils/renderSkeleton.js";
-import a from "../../ATooltip/compositionAPI/PopperContainerAPI.js";
-import o from "../../const/placements.js";
+import { getFloatingProps as a } from "../../compositionAPI/AFloatingAPI.js";
+import o from "../../ATooltip/compositionAPI/PopperContainerAPI.js";
 import s from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import ee from "../../AElement/AElement.js";
-import c from "../../AIcon/Icons/Close.js";
-import l from "./ASelectElement/ASelectElement.js";
-import u from "../ACheckboxRadioGroups/ACheckboxRadioGroups.js";
-import d from "../../ACloak/ACloak.js";
-import f from "../AErrorsText/AErrorsText.js";
-import p from "../AFormHelpText/AFormHelpText.js";
-import m from "../AFormLabelDescription/AFormLabelDescription.js";
-import h from "../ALabel/ALabel.js";
-import g from "../AFormReadonly/AFormReadonly.js";
-import te from "../compositionApi/UiAPI.js";
-import ne from "../compositionApi/UiStyleHideAPI.js";
-import _ from "../AInput/AInput.js";
-import v from "../compositionApi/UIDataGroupAPI.js";
-import re from "../compositionApi/UiDataFromServerAPI.js";
-import ie from "../compositionApi/UiDataSortAPI.js";
-import ae from "../compositionApi/UiDataWatchEmitAPI.js";
-import oe from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
-import se from "../compositionApi/UiLoadingAPI.js";
-import ce from "../compositionApi/UiSearchAPI.js";
-import le from "../compositionApi/UiLabelClickEventBusAPI.js";
-import y from "../../AIcon/Icons/ChevronDown.js";
-import ue from "../../compositionAPI/APopupAPI.js";
-import b from "./ASelectLabelElement/ASelectLabelElement.js";
-import x from "./ASelectValueCloseable/ASelectValueCloseable.js";
-import de from "./compositionAPI/AttributesAPI.js";
-import fe from "./compositionAPI/DisabledAPI.js";
-import pe from "./compositionAPI/DividerAPI.js";
-import me from "./compositionAPI/ExclusiveOptionsAPI.js";
-import he from "./compositionAPI/ModeAPI.js";
-import ge from "./compositionAPI/ModelAPI.js";
-import _e from "./compositionAPI/ModelChangeAPI.js";
-import ve from "./compositionAPI/SearchStatusAPI.js";
-import ye from "./compositionAPI/SelectedFirstAPI.js";
-import be from "./compositionAPI/SelectedTitleAPI.js";
-import S from "./compositionAPI/SelectedVisibleAPI.js";
-import xe from "./compositionAPI/ToggleAPI.js";
-import { Teleport as C, computed as w, h as T, onBeforeUnmount as Se, onMounted as Ce, ref as we, toRef as Te, watch as Ee } from "vue";
-import { take as E, uniqueId as D } from "lodash-es";
+import c from "../../AElement/AElement.js";
+import l from "../../AIcon/Icons/Close.js";
+import u from "./ASelectElement/ASelectElement.js";
+import d from "../ACheckboxRadioGroups/ACheckboxRadioGroups.js";
+import f from "../../ACloak/ACloak.js";
+import p from "../AErrorsText/AErrorsText.js";
+import m from "../AFormHelpText/AFormHelpText.js";
+import h from "../AFormLabelDescription/AFormLabelDescription.js";
+import g from "../ALabel/ALabel.js";
+import _ from "../AFormReadonly/AFormReadonly.js";
+import ee from "../compositionApi/UiAPI.js";
+import te from "../compositionApi/UiStyleHideAPI.js";
+import v from "../AInput/AInput.js";
+import y from "../compositionApi/UIDataGroupAPI.js";
+import ne from "../compositionApi/UiDataFromServerAPI.js";
+import re from "../compositionApi/UiDataSortAPI.js";
+import ie from "../compositionApi/UiDataWatchEmitAPI.js";
+import ae from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
+import oe from "../compositionApi/UiLoadingAPI.js";
+import se from "../compositionApi/UiSearchAPI.js";
+import ce from "../compositionApi/UiLabelClickEventBusAPI.js";
+import b from "../../AIcon/Icons/ChevronDown.js";
+import le from "../../compositionAPI/APopupAPI.js";
+import x from "./ASelectLabelElement/ASelectLabelElement.js";
+import S from "./ASelectValueCloseable/ASelectValueCloseable.js";
+import ue from "./compositionAPI/AttributesAPI.js";
+import de from "./compositionAPI/DisabledAPI.js";
+import fe from "./compositionAPI/DividerAPI.js";
+import pe from "./compositionAPI/ExclusiveOptionsAPI.js";
+import me from "./compositionAPI/ModeAPI.js";
+import he from "./compositionAPI/ModelAPI.js";
+import ge from "./compositionAPI/ModelChangeAPI.js";
+import _e from "./compositionAPI/SearchStatusAPI.js";
+import ve from "./compositionAPI/SelectedFirstAPI.js";
+import ye from "./compositionAPI/SelectedTitleAPI.js";
+import C from "./compositionAPI/SelectedVisibleAPI.js";
+import be from "./compositionAPI/ToggleAPI.js";
+import { Teleport as w, computed as T, h as E, onBeforeUnmount as xe, onMounted as Se, ref as Ce, toRef as we, watch as Te } from "vue";
+import { take as D, uniqueId as O } from "lodash-es";
 //#region src/ui/ASelect/ASelect.js
-var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-check-lg\" viewBox=\"0 0 16 16\">\n  <path d=\"M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z\"/>\n</svg>", k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-search\" viewBox=\"0 0 16 16\">\n  <path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>\n</svg>", A = {
+var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-check-lg\" viewBox=\"0 0 16 16\">\n  <path d=\"M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z\"/>\n</svg>", A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-search\" viewBox=\"0 0 16 16\">\n  <path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>\n</svg>", j = {
 	name: "ASelect",
 	inheritAttrs: !1,
 	props: {
@@ -83,7 +83,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			default: () => r({
 				componentName: "ASelect",
 				propName: "caretIcon",
-				defaultValue: y
+				defaultValue: b
 			})
 		},
 		change: {
@@ -229,7 +229,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		id: {
 			type: [String, Number],
 			required: !1,
-			default: () => D("a_ui_")
+			default: () => O("a_ui_")
 		},
 		idPrefix: {
 			type: String,
@@ -245,15 +245,10 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				defaultValue: !0
 			})
 		},
-		isCloseByButtonInvisibleInViewport: {
-			type: Boolean,
-			required: !1,
-			default: () => r({
-				componentName: "ASelect",
-				propName: "isCloseByButtonInvisibleInViewport",
-				defaultValue: !0
-			})
-		},
+		...a({
+			componentName: "ASelect",
+			placement: "bottom-end"
+		}),
 		isCloseByClick: {
 			type: Boolean,
 			required: !1,
@@ -489,16 +484,6 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			required: !1,
 			default: void 0
 		},
-		placement: {
-			type: String,
-			required: !1,
-			default: () => r({
-				componentName: "ASelect",
-				propName: "placement",
-				defaultValue: "bottom-end"
-			}),
-			validator: (e) => o.indexOf(e) !== -1
-		},
 		popperContainerId: {
 			type: String,
 			required: !1,
@@ -732,52 +717,32 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		"updateData"
 	],
 	setup(e, t) {
-		let n = we(!1), r = Te(e, "errorIcon"), { attributesToExcludeFromRender: i } = s(e), { componentStyleHide: o } = ne(e), { ariaDescribedbyLocal: ee, changeModel: c, clearModel: l, errorsId: u, helpTextId: d, htmlIdLocal: f, isErrors: p, labelDescriptionId: m, onBlur: h, onFocus: g, isLabelFloatLocal: _, isLabelInset: y } = te(e, t), b = w(() => !!(p.value && r.value)), { isModeOnePerGroup: x } = he(e), { closePopup: C, openPopup: T } = ue(), { dataAll: E, dataFromRetrieve: D, dataFromServer: O, dataExtraLocal: k, dataKeyByKeyIdLocal: A, dataLocal: j, hasDataExtra: De } = oe(e), { loadDataFromServer: Oe, loadDataFromServerForRetrieve: ke, loadDataFromServerForSearchAPI: Ae, loadingDataFromServer: je, loadingSearchApi: M, onSearchInApi: Me, searchApiLocal: Ne, updateUrlPropsComputed: Pe, urlPropsComputed: Fe } = re(e, {
-			changeModel: c,
-			dataExtraLocal: k,
-			dataFromRetrieve: D,
-			dataFromServer: O
-		}), { loadingLocal: Ie } = se(e, { loadingDataFromServer: je }), { addPopperContainerInBody: Le, popperContainerIdSelector: Re } = a(e);
-		ae(t, {
-			dataKeyByKeyIdLocal: A,
-			dataLocal: j
+		let n = Ce(!1), r = we(e, "errorIcon"), { attributesToExcludeFromRender: i } = s(e), { componentStyleHide: a } = te(e), { ariaDescribedbyLocal: c, changeModel: l, clearModel: u, errorsId: d, helpTextId: f, htmlIdLocal: p, isErrors: m, labelDescriptionId: h, onBlur: g, onFocus: _, isLabelFloatLocal: v, isLabelInset: b } = ee(e, t), x = T(() => !!(m.value && r.value)), { isModeOnePerGroup: S } = me(e), { closePopup: w, openPopup: E } = le(), { dataAll: D, dataFromRetrieve: O, dataFromServer: k, dataExtraLocal: A, dataKeyByKeyIdLocal: j, dataLocal: M, hasDataExtra: Ee } = ae(e), { loadDataFromServer: De, loadDataFromServerForRetrieve: Oe, loadDataFromServerForSearchAPI: ke, loadingDataFromServer: Ae, loadingSearchApi: N, onSearchInApi: je, searchApiLocal: Me, updateUrlPropsComputed: Ne, urlPropsComputed: Pe } = ne(e, {
+			changeModel: l,
+			dataExtraLocal: A,
+			dataFromRetrieve: O,
+			dataFromServer: k
+		}), { loadingLocal: Fe } = oe(e, { loadingDataFromServer: Ae }), { addPopperContainerInBody: Ie, popperContainerIdSelector: Le } = o(e);
+		ie(t, {
+			dataKeyByKeyIdLocal: j,
+			dataLocal: M
 		});
-		let { disabledAttribut: ze, disabledLocal: N, disabledLocalAttribut: Be, isExclusiveOptionSelected: Ve } = fe(e), { exclusiveOption: P, exclusiveDataKeyByKeyIdLocal: He } = me(e), { isModelLengthLimitExceeded: F, isModelValue: I, isMultiselect: L, limitExceededModelData: Ue, modelValueLength: R, modelValueMultiselectFiltered: z } = ge(e, { dataKeyByKeyIdLocal: A }), { ariaLabelledby: We, containerId: Ge, idForList: Ke, idForListbox: qe, tabindex: Je } = de(e, { htmlIdLocal: f }), { dataSort: B } = ie(e, { data: j }), { dataExtraWithoutSelected: V, dataSelected: H, dataWithoutSelected: U, exclusiveOptionWithoutSelected: W } = ye(e, {
-			data: B,
-			dataExtra: k,
-			exclusiveOption: P
-		}), { dataGrouped: Ye, groupsForLever: Xe, hasKeyGroup: G, keyGroupArray: K } = v(e, { data: U }), { dataGrouped: Ze, groupsForLever: Qe } = v(e, { data: V }), { groupsForLever: $e } = v(e, { data: B }), { groupsForLever: et } = v(e, { data: k }), { dataGrouped: tt } = v(e, { data: E }), q = w(() => U.value.filter((e) => !e.__invalidEntry__)), nt = w(() => U.value.filter((e) => e.__invalidEntry__)), { dataGrouped: rt, groupsForLever: it } = v(e, { data: q }), { hasNotElementsExclusiveWithSearch: at, hasNotElementsExtraWithSearch: ot, hasNotElementsWithSearch: st, idForButtonSearchOutside: ct, modelSearch: lt, modelSearchLowerCase: ut, modelSearchOutside: dt, onSearchOutside: ft, searching: J, searchingElements: Y, searchingElementsExclusive: X, searchingElementsExtra: Z, searchingGroupsWithSearchInGroup: Q, searchOutsideOrApi: pt, searchOutsideRef: mt, updateModelSearch: ht, updateModelSearchOutside: gt } = ce(e, t, {
-			data: B,
-			dataExtra: k,
-			exclusiveOption: P,
+		let { disabledAttribut: Re, disabledLocal: P, disabledLocalAttribut: ze, isExclusiveOptionSelected: Be } = de(e), { exclusiveOption: F, exclusiveDataKeyByKeyIdLocal: Ve } = pe(e), { isModelLengthLimitExceeded: I, isModelValue: L, isMultiselect: R, limitExceededModelData: He, modelValueLength: z, modelValueMultiselectFiltered: B } = he(e, { dataKeyByKeyIdLocal: j }), { ariaLabelledby: Ue, containerId: We, idForList: Ge, idForListbox: Ke, tabindex: qe } = ue(e, { htmlIdLocal: p }), { dataSort: V } = re(e, { data: M }), { dataExtraWithoutSelected: H, dataSelected: U, dataWithoutSelected: W, exclusiveOptionWithoutSelected: G } = ve(e, {
+			data: V,
+			dataExtra: A,
+			exclusiveOption: F
+		}), { dataGrouped: Je, groupsForLever: Ye, hasKeyGroup: Xe, keyGroupArray: K } = y(e, { data: W }), { dataGrouped: Ze, groupsForLever: Qe } = y(e, { data: H }), { groupsForLever: $e } = y(e, { data: V }), { groupsForLever: et } = y(e, { data: A }), { dataGrouped: tt } = y(e, { data: D }), q = T(() => W.value.filter((e) => !e.__invalidEntry__)), nt = T(() => W.value.filter((e) => e.__invalidEntry__)), { dataGrouped: rt, groupsForLever: it } = y(e, { data: q }), { hasNotElementsExclusiveWithSearch: at, hasNotElementsExtraWithSearch: ot, hasNotElementsWithSearch: st, idForButtonSearchOutside: ct, modelSearch: lt, modelSearchLowerCase: ut, modelSearchOutside: dt, onSearchOutside: ft, searching: J, searchingElements: Y, searchingElementsExclusive: X, searchingElementsExtra: Z, searchingGroupsWithSearchInGroup: Q, searchOutsideOrApi: pt, searchOutsideRef: mt, updateModelSearch: ht, updateModelSearchOutside: gt } = se(e, t, {
+			data: V,
+			dataExtra: A,
+			exclusiveOption: F,
 			groupsForLever: $e,
 			groupsForLeverExtra: et,
-			hasKeyGroup: G,
-			htmlIdLocal: f,
+			hasKeyGroup: Xe,
+			htmlIdLocal: p,
 			keyGroupArray: K,
-			onSearchInApi: Me,
-			searchApiLocal: Ne
-		}), { dataSelectedVisible: _t, searchingElementsSelected: vt, searchingGroupsVisible: yt } = S({
-			dataSelected: H,
-			keyGroupArray: K,
-			searching: J,
-			searchingElements: Y,
-			searchingElementsExclusive: X,
-			searchingElementsExtra: Z,
-			searchingGroupsWithSearchInGroup: Q
-		}), bt = w(() => [
-			...V.value,
-			...U.value,
-			W.value
-		].filter(Boolean)), { dataSelectedVisible: xt } = S({
-			dataSelected: bt,
-			keyGroupArray: K,
-			searching: J,
-			searchingElements: Y,
-			searchingElementsExclusive: X,
-			searchingElementsExtra: Z,
-			searchingGroupsWithSearchInGroup: Q
-		}), { dataSelectedVisible: St } = S({
+			onSearchInApi: je,
+			searchApiLocal: Me
+		}), { dataSelectedVisible: _t, searchingElementsSelected: vt, searchingGroupsVisible: yt } = C({
 			dataSelected: U,
 			keyGroupArray: K,
 			searching: J,
@@ -785,15 +750,35 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			searchingElementsExclusive: X,
 			searchingElementsExtra: Z,
 			searchingGroupsWithSearchInGroup: Q
-		}), { searchingGroupsVisible: Ct } = S({
-			dataSelected: V,
+		}), bt = T(() => [
+			...H.value,
+			...W.value,
+			G.value
+		].filter(Boolean)), { dataSelectedVisible: xt } = C({
+			dataSelected: bt,
 			keyGroupArray: K,
 			searching: J,
 			searchingElements: Y,
 			searchingElementsExclusive: X,
 			searchingElementsExtra: Z,
 			searchingGroupsWithSearchInGroup: Q
-		}), { searchingGroupsVisible: wt } = S({
+		}), { dataSelectedVisible: St } = C({
+			dataSelected: W,
+			keyGroupArray: K,
+			searching: J,
+			searchingElements: Y,
+			searchingElementsExclusive: X,
+			searchingElementsExtra: Z,
+			searchingGroupsWithSearchInGroup: Q
+		}), { searchingGroupsVisible: Ct } = C({
+			dataSelected: H,
+			keyGroupArray: K,
+			searching: J,
+			searchingElements: Y,
+			searchingElementsExclusive: X,
+			searchingElementsExtra: Z,
+			searchingGroupsWithSearchInGroup: Q
+		}), { searchingGroupsVisible: wt } = C({
 			dataSelected: q,
 			keyGroupArray: K,
 			searching: J,
@@ -801,123 +786,123 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			searchingElementsExclusive: X,
 			searchingElementsExtra: Z,
 			searchingGroupsWithSearchInGroup: Q
-		}), { dataGrouped: Tt, groupsForLever: Et } = v(e, { data: _t }), { buttonRef: Dt, handleKeydown: Ot, isOpen: kt, menuParentRef: At, menuRef: jt, togglePopover: $, toggleRef: Mt } = xe(e, t, {
-			closePopup: C,
-			htmlIdLocal: f,
-			openPopup: T
-		}), { deleteExceededItems: Nt, onChangeModelValue: Pt, onDeselectAll: Ft, onKeydownDeselectAll: It, onKeydownSelectAll: Lt, onSelectAll: Rt } = _e(e, {
-			changeModel: c,
-			dataAll: E,
+		}), { dataGrouped: Tt, groupsForLever: Et } = y(e, { data: _t }), { buttonRef: Dt, handleKeydown: Ot, isOpen: kt, menuParentRef: At, menuRef: jt, togglePopover: $, toggleRef: Mt } = be(e, t, {
+			closePopup: w,
+			htmlIdLocal: p,
+			openPopup: E
+		}), { deleteExceededItems: Nt, onChangeModelValue: Pt, onDeselectAll: Ft, onKeydownDeselectAll: It, onKeydownSelectAll: Lt, onSelectAll: Rt } = ge(e, {
+			changeModel: l,
+			dataAll: D,
 			dataGrouped: tt,
-			dataKeyByKeyIdLocal: A,
-			disabledLocal: N,
-			isMultiselect: L,
-			isModeOnePerGroup: x,
+			dataKeyByKeyIdLocal: j,
+			disabledLocal: P,
+			isMultiselect: R,
+			isModeOnePerGroup: S,
 			togglePopover: $
-		}), { hasSelectedTitle: zt, selectedTitle: Bt } = be(e, {
-			dataKeyByKeyIdLocal: A,
-			isModelLengthLimitExceeded: F,
-			isModelValue: I,
-			isModeOnePerGroup: x,
-			isMultiselect: L,
-			modelValueLength: R,
-			modelValueMultiselectFiltered: z
-		}), { isDividerSelectDeselectVisible: Vt } = pe(e, { isMultiselect: L }), { destroyEventBusClickLabel: Ht, initEventBusClickLabel: Ut } = le({
-			htmlIdLocal: f,
+		}), { hasSelectedTitle: zt, selectedTitle: Bt } = ye(e, {
+			dataKeyByKeyIdLocal: j,
+			isModelLengthLimitExceeded: I,
+			isModelValue: L,
+			isModeOnePerGroup: S,
+			isMultiselect: R,
+			modelValueLength: z,
+			modelValueMultiselectFiltered: B
+		}), { isDividerSelectDeselectVisible: Vt } = fe(e, { isMultiselect: R }), { destroyEventBusClickLabel: Ht, initEventBusClickLabel: Ut } = ce({
+			htmlIdLocal: p,
 			clickLabel: $
 		});
-		Ee(Fe, Pe), Ut(), Oe(), Ae(), (!e.url || e.searchApi) && ke(), Ce(() => {
-			n.value = !0, Le({ className: "a_select_container" });
-		}), Se(() => {
-			Ht(), C({ id: f.value });
+		Te(Pe, Ne), Ut(), De(), ke(), (!e.url || e.searchApi) && Oe(), Se(() => {
+			n.value = !0, Ie({ className: "a_select_container" });
+		}), xe(() => {
+			Ht(), w({ id: p.value });
 		});
-		let Wt = w(() => !!(L.value && e.isSelectionCloseable)), Gt = (e) => {
+		let Wt = T(() => !!(R.value && e.isSelectionCloseable)), Gt = (e) => {
 			e.target.closest?.(".a_select__ul_closeable__item__btn") || $();
 		}, Kt = (e) => {
 			e.key === "Enter" && e.preventDefault();
-		}, { searchStatusText: qt } = ve({
-			loading: w(() => !!(M.value || e.loading)),
+		}, { searchStatusText: qt } = _e({
+			loading: T(() => !!(N.value || e.loading)),
 			menuRef: jt,
-			modelSearch: w(() => ut.value || dt.value)
+			modelSearch: T(() => ut.value || dt.value)
 		});
 		return {
-			isLabelFloatLocal: _,
-			isLabelInset: y,
-			ariaDescribedbyLocal: ee,
-			ariaLabelledby: We,
+			isLabelFloatLocal: v,
+			isLabelInset: b,
+			ariaDescribedbyLocal: c,
+			ariaLabelledby: Ue,
 			attributesToExcludeFromRender: i,
 			buttonRef: Dt,
-			clearModel: l,
-			componentStyleHide: o,
-			containerId: Ge,
-			dataExtraLocal: k,
+			clearModel: u,
+			componentStyleHide: a,
+			containerId: We,
+			dataExtraLocal: A,
 			dataExtraGrouped: Ze,
-			dataGrouped: Ye,
-			dataSelected: H,
+			dataGrouped: Je,
+			dataSelected: U,
 			dataSelectedGrouped: Tt,
 			dataSelectedVisible: _t,
-			dataWithoutSelected: U,
+			dataWithoutSelected: W,
 			dataWithoutSelectedVisible: St,
 			dataOptionsWithoutSelectedVisible: xt,
 			dataGroupedValid: rt,
-			dataKeyByKeyIdLocal: A,
-			dataLocal: j,
-			dataSort: B,
+			dataKeyByKeyIdLocal: j,
+			dataLocal: M,
+			dataSort: V,
 			deleteExceededItems: Nt,
-			disabledAttribut: ze,
-			disabledLocal: N,
-			disabledLocalAttribut: Be,
-			errorsId: u,
-			hasErrorIcon: b,
-			exclusiveDataKeyByKeyIdLocal: He,
-			exclusiveOption: P,
-			exclusiveOptionWithoutSelected: W,
-			groupsForLever: Xe,
+			disabledAttribut: Re,
+			disabledLocal: P,
+			disabledLocalAttribut: ze,
+			errorsId: d,
+			hasErrorIcon: x,
+			exclusiveDataKeyByKeyIdLocal: Ve,
+			exclusiveOption: F,
+			exclusiveOptionWithoutSelected: G,
+			groupsForLever: Ye,
 			groupsForLeverExtra: Qe,
 			groupsForLeverSelected: Et,
 			groupsForLeverValid: it,
 			handleKeydown: Ot,
-			hasDataExtra: De,
-			dataExtraWithoutSelected: V,
-			hasKeyGroup: G,
+			hasDataExtra: Ee,
+			dataExtraWithoutSelected: H,
+			hasKeyGroup: Xe,
 			invalidDataSort: nt,
 			hasNotElementsExclusiveWithSearch: at,
 			hasNotElementsExtraWithSearch: ot,
 			hasNotElementsWithSearch: st,
 			hasSelectedTitle: zt,
-			helpTextId: d,
-			htmlIdLocal: f,
+			helpTextId: f,
+			htmlIdLocal: p,
 			idForButtonSearchOutside: ct,
-			idForList: Ke,
+			idForList: Ge,
 			isDividerSelectDeselectVisible: Vt,
-			isErrors: p,
-			isExclusiveOptionSelected: Ve,
-			isModelLengthLimitExceeded: F,
-			isModelValue: I,
-			isModeOnePerGroup: x,
+			isErrors: m,
+			isExclusiveOptionSelected: Be,
+			isModelLengthLimitExceeded: I,
+			isModelValue: L,
+			isModeOnePerGroup: S,
 			isMounted: n,
-			isMultiselect: L,
+			isMultiselect: R,
 			isOpen: kt,
-			labelDescriptionId: m,
-			limitExceededModelData: Ue,
-			loadingLocal: Ie,
-			loadingSearchApi: M,
+			labelDescriptionId: h,
+			limitExceededModelData: He,
+			loadingLocal: Fe,
+			loadingSearchApi: N,
 			menuParentRef: At,
 			menuRef: jt,
 			modelSearch: lt,
 			modelSearchLowerCase: ut,
 			modelSearchOutside: dt,
-			modelValueLength: R,
-			modelValueMultiselectFiltered: z,
-			onBlur: h,
+			modelValueLength: z,
+			modelValueMultiselectFiltered: B,
+			onBlur: g,
 			onChangeModelValue: Pt,
 			onDeselectAll: Ft,
-			onFocus: g,
+			onFocus: _,
 			onKeydownDeselectAll: It,
 			onKeydownSelectAll: Lt,
 			onSearchOutside: ft,
 			onSelectAll: Rt,
-			popperContainerIdSelector: Re,
+			popperContainerIdSelector: Le,
 			searching: J,
 			searchingElements: Y,
 			searchingElementsExclusive: X,
@@ -933,10 +918,10 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			isCloseableValues: Wt,
 			onClickToggle: Gt,
 			onKeydownSearch: Kt,
-			tabindex: Je,
+			tabindex: qe,
 			togglePopover: $,
 			toggleRef: Mt,
-			idForListbox: qe,
+			idForListbox: Ke,
 			searchStatusText: qt,
 			updateModelSearch: ht,
 			updateModelSearchOutside: gt,
@@ -945,7 +930,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	render() {
 		if (!this.isRender || !this.isMounted) return null;
-		if (this.readonly) return T(g, {
+		if (this.readonly) return E(_, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -963,7 +948,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			required: this.required,
 			style: this.componentStyleHide,
 			type: this.type
-		}, this.isModelValue ? () => [this.isMultiselect ? this.modelValueMultiselectFiltered.length ? T("ul", {}, [this.modelValueMultiselectFiltered.map((e) => T(b, {
+		}, this.isModelValue ? () => [this.isMultiselect ? this.modelValueMultiselectFiltered.length ? E("ul", {}, [this.modelValueMultiselectFiltered.map((e) => E(x, {
 			key: e,
 			alwaysTranslate: this.alwaysTranslate,
 			data: this.dataKeyByKeyIdLocal[e] || {},
@@ -971,7 +956,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			showNotFound: this.showNotFound,
 			slotName: this.slotName,
 			tag: "li"
-		}, this.$slots))]) : "" : T(b, {
+		}, this.$slots))]) : "" : E(x, {
 			alwaysTranslate: this.alwaysTranslate,
 			data: this.dataKeyByKeyIdLocal[this.modelValue] || {},
 			labelNotFound: this.labelNotFound,
@@ -995,23 +980,23 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			onKeydown: this.handleKeydown,
 			onFocus: this.onFocus,
 			onBlur: this.onBlur
-		}, o = !!(this.validDataSort.length || this.exclusiveOptionWithoutSelected && !this.dataExtraWithoutSelected.length), s = () => r ? T("div", { class: "a_select__invalid_entries" }, [
-			o && T("div", {
+		}, o = !!(this.validDataSort.length || this.exclusiveOptionWithoutSelected && !this.dataExtraWithoutSelected.length), s = () => r ? E("div", { class: "a_select__invalid_entries" }, [
+			o && E("div", {
 				class: "a_select__divider",
 				"aria-hidden": !0
 			}),
-			T(t, {
+			E(t, {
 				id: `${this.htmlIdLocal}_invalid_label`,
 				alwaysTranslate: this.alwaysTranslate,
 				class: "text-muted",
 				tag: "strong",
 				text: "_A_SELECT_GROUP_INVALID_ENTRIES_"
 			}),
-			T("div", {
+			E("div", {
 				class: "text-muted",
 				role: "group",
 				"aria-labelledby": `${this.htmlIdLocal}_invalid_label`
-			}, [...this.invalidDataSort.map((e, t) => T(l, {
+			}, [...this.invalidDataSort.map((e, t) => E(u, {
 				key: e[n],
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
@@ -1030,19 +1015,19 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				onChangeModelValue: this.onChangeModelValue
 			}, this.$slots))])
 		]) : null;
-		return T("div", {
+		return E("div", {
 			...this.$attrs,
 			class: this.class,
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
-		}, [T("div", { class: ["a_form_element__parent", {
+		}, [E("div", { class: ["a_form_element__parent", {
 			a_form_element__parent_float_has_error_icon: this.hasErrorIcon,
 			a_select__parent_has_error_icon: this.hasErrorIcon,
 			a_form_element__parent_float: this.isLabelFloatLocal,
 			a_form_element__parent_inset: this.isLabelInset,
 			a_form_element__parent_not_empty: this.isModelValue || this.isOpen
 		}] }, [
-			this.label && T(h, {
+			this.label && E(g, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -1055,7 +1040,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				type: this.type,
 				isError: this.isErrors
 			}),
-			T(m, {
+			E(h, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -1063,12 +1048,12 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				extra: this.extra,
 				isLabelFloat: this.isLabelFloatLocal
 			}),
-			T("div", { class: "a_form_element" }, [T("div", {
+			E("div", { class: "a_form_element" }, [E("div", {
 				id: this.containerId,
 				ref: "ui_select",
 				class: "a_select"
 			}, [
-				this.isCloseableValues ? T("div", {
+				this.isCloseableValues ? E("div", {
 					ref: "toggleRef",
 					class: [
 						this.buttonClassDefault,
@@ -1082,11 +1067,11 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					],
 					onClick: this.onClickToggle
 				}, [
-					this.hasErrorIcon ? T(e, {
+					this.hasErrorIcon ? E(e, {
 						icon: this.errorIcon,
 						class: "a_input__icon_error a_select__error_icon"
 					}) : "",
-					this.isModelValue && T("ul", { class: "a_select__ul_closeable" }, [E(this.modelValueMultiselectFiltered, this.countMultiselect).map((e, t) => T(x, {
+					this.isModelValue && E("ul", { class: "a_select__ul_closeable" }, [D(this.modelValueMultiselectFiltered, this.countMultiselect).map((e, t) => E(S, {
 						key: t,
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.dataKeyByKeyIdLocal[e] || this.exclusiveDataKeyByKeyIdLocal[e] || {},
@@ -1099,7 +1084,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						slotName: this.slotName,
 						translateGroup: this.translateGroup,
 						onChangeModelValue: this.onChangeModelValue
-					}, this.$slots)), this.isModelLengthLimitExceeded && T(x, {
+					}, this.$slots)), this.isModelLengthLimitExceeded && E(S, {
 						key: this.countMultiselect,
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.limitExceededModelData,
@@ -1111,25 +1096,25 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						translateGroup: this.translateGroup,
 						onChangeModelValue: this.deleteExceededItems
 					})]),
-					T("div", {
+					E("div", {
 						...a,
 						ref: "buttonRef",
 						class: "a_select__combobox"
 					}, [this.$slots.fixedPlaceholder ? this.$slots.fixedPlaceholder({
 						dataKeyByKeyId: this.dataKeyByKeyIdLocal,
 						modelValue: this.modelValue
-					}) : this.isModelValue ? T(t, {
+					}) : this.isModelValue ? E(t, {
 						alwaysTranslate: this.alwaysTranslate,
 						class: "a_sr_only",
 						tag: "span",
 						text: "_A_SELECT_SELECTED_{{count}}_",
 						extra: { count: this.modelValueLength }
-					}) : T(t, {
+					}) : E(t, {
 						tag: "span",
 						text: this.placeholder
 					})]),
-					this.hasCaret ? T("span", { class: "a_caret" }, [T(e, { icon: this.caretIcon })]) : ""
-				]) : T("div", {
+					this.hasCaret ? E("span", { class: "a_caret" }, [E(e, { icon: this.caretIcon })]) : ""
+				]) : E("div", {
 					...a,
 					ref: "buttonRef",
 					class: [
@@ -1143,14 +1128,14 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					],
 					onClick: this.togglePopover
 				}, [
-					this.hasErrorIcon ? T(e, {
+					this.hasErrorIcon ? E(e, {
 						icon: this.errorIcon,
 						class: "a_input__icon_error a_select__error_icon"
 					}) : "",
 					this.$slots.fixedPlaceholder ? this.$slots.fixedPlaceholder({
 						dataKeyByKeyId: this.dataKeyByKeyIdLocal,
 						modelValue: this.modelValue
-					}) : this.isModelValue ? this.isMultiselect ? this.isSelectionCloseable ? T("ul", { class: "a_select__ul_closeable" }, [E(this.modelValueMultiselectFiltered, this.countMultiselect).map((e, t) => T(x, {
+					}) : this.isModelValue ? this.isMultiselect ? this.isSelectionCloseable ? E("ul", { class: "a_select__ul_closeable" }, [D(this.modelValueMultiselectFiltered, this.countMultiselect).map((e, t) => E(S, {
 						key: t,
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.dataKeyByKeyIdLocal[e] || this.exclusiveDataKeyByKeyIdLocal[e] || {},
@@ -1163,7 +1148,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						slotName: this.slotName,
 						translateGroup: this.translateGroup,
 						onChangeModelValue: this.onChangeModelValue
-					}, this.$slots)), this.isModelLengthLimitExceeded && T(x, {
+					}, this.$slots)), this.isModelLengthLimitExceeded && E(S, {
 						key: this.countMultiselect,
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.limitExceededModelData,
@@ -1174,38 +1159,38 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						hideDeleteButton: !this.exceededItemsDeletable,
 						translateGroup: this.translateGroup,
 						onChangeModelValue: this.deleteExceededItems
-					})]) : T("span", { class: "a_select__value__label" }, [this.isModelLengthLimitExceeded ? T(t, {
+					})]) : E("span", { class: "a_select__value__label" }, [this.isModelLengthLimitExceeded ? E(t, {
 						alwaysTranslate: this.alwaysTranslate,
 						text: "_A_SELECT_SELECTED_{{count}}_",
 						extra: { count: this.modelValueLength }
-					}) : this.modelValueMultiselectFiltered.map((e, t) => T("span", { key: t }, [T("span", null, t === 0 ? "" : ", "), T(b, {
+					}) : this.modelValueMultiselectFiltered.map((e, t) => E("span", { key: t }, [E("span", null, t === 0 ? "" : ", "), E(x, {
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.dataKeyByKeyIdLocal[e] || {},
 						labelNotFound: this.labelNotFound,
 						showNotFound: this.showNotFound,
 						slotName: this.slotName
-					}, this.$slots)]))]) : T(b, {
+					}, this.$slots)]))]) : E(x, {
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.dataKeyByKeyIdLocal[this.modelValue] || {},
 						class: "a_select__value__label",
 						labelNotFound: this.labelNotFound,
 						showNotFound: this.showNotFound,
 						slotName: this.slotName
-					}, this.$slots) : T(t, {
+					}, this.$slots) : E(t, {
 						tag: "span",
 						text: this.placeholder
 					}),
-					this.hasCaret ? T("span", { class: "a_caret" }, [T(e, { icon: this.caretIcon })]) : ""
+					this.hasCaret ? E("span", { class: "a_caret" }, [E(e, { icon: this.caretIcon })]) : ""
 				]),
-				T(C, {
+				E(w, {
 					to: this.popperContainerIdSelector,
 					disabled: !this.inBody
-				}, [T("div", {
+				}, [E("div", {
 					ref: "menuParentRef",
 					id: this.idForList,
 					style: this.isOpen ? "" : "display: none;",
 					"aria-hidden": !this.isOpen
-				}, [T("div", {
+				}, [E("div", {
 					ref: "menuRef",
 					class: [
 						"a_select_menu",
@@ -1215,26 +1200,26 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					],
 					onClick: (e) => e.stopPropagation()
 				}, [
-					this.searchOutsideOrApi && T("div", { class: "a_select__search" }, [T("form", { onSubmit: this.onSearchOutside }, [T("div", { class: "a_select__search__group" }, [T(_, {
+					this.searchOutsideOrApi && E("div", { class: "a_select__search" }, [E("form", { onSubmit: this.onSearchOutside }, [E("div", { class: "a_select__search__group" }, [E(v, {
 						alwaysTranslate: this.alwaysTranslate,
 						label: "_A_SELECT_SEARCH_",
 						inputClass: "a_select__element_clickable",
 						modelValue: this.modelSearchOutside,
 						modelUndefined: "",
 						"onUpdate:modelValue": this.updateModelSearchOutside
-					}), T(ee, {
+					}), E(c, {
 						alwaysTranslate: this.alwaysTranslate,
 						"aria-disabled": this.loadingSearchApi,
 						disabled: this.disabledLocal,
 						class: "a_btn a_btn_primary a_select__element_clickable",
 						type: "submit",
-						iconLeft: k,
+						iconLeft: A,
 						loadingAlign: "left"
 					})])])]),
-					this.search && T("div", {
+					this.search && E("div", {
 						class: "a_select__search",
 						onKeydown: this.onKeydownSearch
-					}, [T(_, {
+					}, [E(v, {
 						alwaysTranslate: this.alwaysTranslate,
 						label: "_A_SELECT_SEARCH_",
 						inputClass: "a_select__element_clickable",
@@ -1242,12 +1227,12 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						modelUndefined: "",
 						"onUpdate:modelValue": this.updateModelSearch
 					})]),
-					(this.searchOutsideOrApi || this.search) && T("div", {
+					(this.searchOutsideOrApi || this.search) && E("div", {
 						class: "a_select__divider",
 						"aria-hidden": !0
 					}),
-					T("div", { class: "a_select_menu__child" }, [
-						this.isMultiselect && this.isSelectAll && T("div", {
+					E("div", { class: "a_select_menu__child" }, [
+						this.isMultiselect && this.isSelectAll && E("div", {
 							class: ["a_select__menu__link a_select__menu__link_selected a_select__element_clickable", { a_select__menu__link_disabled: this.disabledLocal }],
 							disabled: this.disabledLocalAttribut,
 							"aria-disabled": this.disabledLocal ? "true" : void 0,
@@ -1255,11 +1240,11 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 							tabindex: "-1",
 							onClick: this.onSelectAll,
 							onKeydown: this.onKeydownSelectAll
-						}, [T("span", { class: "a_select__menu__link__icon_box" }, [T(e, { icon: O })]), T(t, {
+						}, [E("span", { class: "a_select__menu__link__icon_box" }, [E(e, { icon: k })]), E(t, {
 							html: this.textSelectAll,
 							tag: "span"
 						})]),
-						this.isMultiselect && this.isDeselectAll && T("div", {
+						this.isMultiselect && this.isDeselectAll && E("div", {
 							class: ["a_select__menu__link a_select__menu__link_selected a_select__element_clickable", { a_select__menu__link_disabled: this.disabled }],
 							disabled: this.disabledAttribut,
 							"aria-disabled": this.disabled ? "true" : void 0,
@@ -1267,26 +1252,26 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 							tabindex: "-1",
 							onClick: this.onDeselectAll,
 							onKeydown: this.onKeydownDeselectAll
-						}, [T("span", { class: "a_select__menu__link__icon_box" }, [T(e, { icon: c })]), T(t, {
+						}, [E("span", { class: "a_select__menu__link__icon_box" }, [E(e, { icon: l })]), E(t, {
 							html: this.textDeselectAll,
 							tag: "span"
 						})]),
-						this.isDividerSelectDeselectVisible && T("div", {
+						this.isDividerSelectDeselectVisible && E("div", {
 							class: "a_select__divider",
 							"aria-hidden": !0
 						}),
-						this.loadingLocal || this.loadingSearchApi ? T(d, { skeleton: i(this.skeleton, {
+						this.loadingLocal || this.loadingSearchApi ? E(f, { skeleton: i(this.skeleton, {
 							title: !1,
 							rows: 1
 						}) }) : "",
-						T("div", {
+						E("div", {
 							id: this.idForListbox,
 							class: "a_select__listbox",
 							role: "listbox",
 							"aria-labelledby": this.ariaLabelledby,
 							"aria-multiselectable": this.isMultiselect ? "true" : void 0
 						}, [
-							!!this.dataSelectedVisible.length && T("div", { class: "a_select__selected_first" }, [...this.hasKeyGroup ? [T(u, {
+							!!this.dataSelectedVisible.length && E("div", { class: "a_select__selected_first" }, [...this.hasKeyGroup ? [E(d, {
 								id: `${this.htmlIdLocal}_selected_lev_0`,
 								alwaysTranslate: this.alwaysTranslate,
 								dataGrouped: this.dataSelectedGrouped,
@@ -1306,7 +1291,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								slotName: this.slotName,
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
-							}, this.$slots)] : this.dataSelectedVisible.map((e, t) => T(l, {
+							}, this.$slots)] : this.dataSelectedVisible.map((e, t) => E(u, {
 								key: e._a_id,
 								id: this.htmlIdLocal,
 								alwaysTranslate: this.alwaysTranslate,
@@ -1324,11 +1309,11 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
 							}, this.$slots))]),
-							!!this.dataSelectedVisible.length && !!this.dataOptionsWithoutSelectedVisible.length && T("div", {
+							!!this.dataSelectedVisible.length && !!this.dataOptionsWithoutSelectedVisible.length && E("div", {
 								class: "a_select__divider",
 								"aria-hidden": !0
 							}),
-							this.isMultiselect && this.exclusiveOptionWithoutSelected && T("div", {}, [T(l, {
+							this.isMultiselect && this.exclusiveOptionWithoutSelected && E("div", {}, [E(u, {
 								key: this.exclusiveOptionValue,
 								id: this.htmlIdLocal,
 								alwaysTranslate: !0,
@@ -1343,7 +1328,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
 							}, this.$slots)]),
-							!!this.dataExtraWithoutSelected.length && T("div", {}, [...this.hasKeyGroup ? [T(u, {
+							!!this.dataExtraWithoutSelected.length && E("div", {}, [...this.hasKeyGroup ? [E(d, {
 								id: `${this.htmlIdLocal}_extra_lev_0`,
 								alwaysTranslate: this.alwaysTranslate,
 								dataGrouped: this.dataExtraGrouped,
@@ -1363,7 +1348,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								slotName: this.slotName,
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
-							}, this.$slots)] : this.dataExtraWithoutSelected.map((e, t) => T(l, {
+							}, this.$slots)] : this.dataExtraWithoutSelected.map((e, t) => E(u, {
 								key: e._a_id,
 								id: this.htmlIdLocal,
 								alwaysTranslate: this.alwaysTranslate,
@@ -1380,11 +1365,11 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								slotName: this.slotName,
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
-							}, this.$slots)), !!this.dataWithoutSelectedVisible.length && !this.hasNotElementsExtraWithSearch && !this.hasNotElementsExclusiveWithSearch && T("div", {
+							}, this.$slots)), !!this.dataWithoutSelectedVisible.length && !this.hasNotElementsExtraWithSearch && !this.hasNotElementsExclusiveWithSearch && E("div", {
 								class: "a_select__divider",
 								"aria-hidden": !0
 							})]),
-							T("div", {}, this.hasKeyGroup ? [T(u, {
+							E("div", {}, this.hasKeyGroup ? [E(d, {
 								id: `${this.htmlIdLocal}_lev_0`,
 								alwaysTranslate: this.alwaysTranslate,
 								dataGrouped: this.dataGroupedValid,
@@ -1404,7 +1389,7 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								slotName: this.slotName,
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
-							}, this.$slots)] : [T("div", {}, [...this.validDataSort.map((e, t) => T(l, {
+							}, this.$slots)] : [E("div", {}, [...this.validDataSort.map((e, t) => E(u, {
 								key: e[n],
 								id: this.htmlIdLocal,
 								alwaysTranslate: this.alwaysTranslate,
@@ -1424,26 +1409,26 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 							}, this.$slots))])]),
 							s()
 						]),
-						!this.dataWithoutSelected.length && !this.dataExtraWithoutSelected.length && !this.exclusiveOptionWithoutSelected && !this.dataSelected.length || this.hasNotElementsWithSearch ? T(t, {
+						!this.dataWithoutSelected.length && !this.dataExtraWithoutSelected.length && !this.exclusiveOptionWithoutSelected && !this.dataSelected.length || this.hasNotElementsWithSearch ? E(t, {
 							alwaysTranslate: this.alwaysTranslate,
 							class: "a_form__not_elements",
 							text: "_A_SELECT_HAS_NOT_ELEMENTS_WITH_SEARCH_"
 						}) : ""
 					])
 				])])]),
-				T("span", {
+				E("span", {
 					class: "a_sr_only",
 					"aria-live": "polite"
 				}, this.searchStatusText)
 			])]),
-			T(p, {
+			E(m, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && T(f, {
+			this.isErrors && E(p, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -1453,4 +1438,4 @@ var O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	}
 };
 //#endregion
-export { A as default };
+export { j as default };

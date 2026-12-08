@@ -1,8 +1,9 @@
-import e from "../compositionAPI/FloatingAPI.js";
-import { scrollIntoList as t } from "../../../utils/scrollIntoList.js";
-import { h as n, nextTick as r, onMounted as i, ref as a, watch as o } from "vue";
+import { getFloatingProps as e } from "../../../compositionAPI/AFloatingAPI.js";
+import t from "../compositionAPI/FloatingAPI.js";
+import { scrollIntoList as n } from "../../../utils/scrollIntoList.js";
+import { h as r, nextTick as i, onMounted as a, ref as o, watch as s } from "vue";
 //#region src/ui/ADateInput/ADateInputTimeList/ADateInputTimeList.js
-var s = {
+var c = {
 	name: "ADateInputTimeList",
 	props: {
 		getReference: {
@@ -18,10 +19,10 @@ var s = {
 			type: Boolean,
 			required: !1
 		},
-		isCloseByButtonInvisibleInViewport: {
-			type: Boolean,
-			required: !1
-		},
+		...e({
+			componentName: "ADateInput",
+			floatingOffset: 4
+		}),
 		label: {
 			type: String,
 			required: !0
@@ -42,58 +43,58 @@ var s = {
 		}
 	},
 	emits: ["close", "select"],
-	setup(n, { emit: s }) {
-		let c = a(void 0), l = a(void 0);
-		e(n, {
+	setup(e, { emit: r }) {
+		let c = o(void 0), l = o(void 0);
+		t(e, {
 			floatingRef: c,
-			onReferenceHidden: () => s("close", {
+			onReferenceHidden: () => r("close", {
 				focusButton: !0,
 				preventScroll: !0
 			})
 		});
-		let u = () => n.options.findIndex((e) => !e.disabled), d = n.options.findIndex((e) => e.text === n.selected), f = a(d === -1 ? u() : d), p = (e) => `${n.id}_${e}`, m = () => {
-			r(() => {
-				t(document.getElementById(p(f.value)), l.value);
+		let u = () => e.options.findIndex((e) => !e.disabled), d = e.options.findIndex((t) => t.text === e.selected), f = o(d === -1 ? u() : d), p = (t) => `${e.id}_${t}`, m = () => {
+			i(() => {
+				n(document.getElementById(p(f.value)), l.value);
 			});
 		};
-		o(f, m);
-		let h = (e, t) => {
-			let r = e;
+		s(f, m);
+		let h = (t, n) => {
+			let r = t;
 			do
-				r += t;
-			while (r >= 0 && r < n.options.length && n.options[r].disabled);
-			r >= 0 && r < n.options.length && (f.value = r);
-		}, g = (e) => {
-			let t = n.options[e];
-			t && !t.disabled && s("select", t);
+				r += n;
+			while (r >= 0 && r < e.options.length && e.options[r].disabled);
+			r >= 0 && r < e.options.length && (f.value = r);
+		}, g = (t) => {
+			let n = e.options[t];
+			n && !n.disabled && r("select", n);
 		};
-		return i(() => {
+		return a(() => {
 			l.value?.focus({ preventScroll: !0 }), m();
 		}), {
 			activeIndex: f,
 			getOptionId: p,
 			listRef: l,
-			onKeydown: (e) => {
-				let t = {
+			onKeydown: (t) => {
+				let n = {
 					ArrowDown: () => h(f.value, 1),
 					ArrowUp: () => h(f.value, -1),
 					Home: () => h(-1, 1),
-					End: () => h(n.options.length, -1),
+					End: () => h(e.options.length, -1),
 					Enter: () => g(f.value),
 					" ": () => g(f.value)
 				};
-				t[e.key] ? (e.preventDefault(), t[e.key]()) : e.key === "Escape" ? (e.preventDefault(), e.stopPropagation(), s("close", { focusButton: !0 })) : e.key === "Tab" && s("close", { focusButton: !1 });
+				n[t.key] ? (t.preventDefault(), n[t.key]()) : t.key === "Escape" ? (t.preventDefault(), t.stopPropagation(), r("close", { focusButton: !0 })) : t.key === "Tab" && r("close", { focusButton: !1 });
 			},
 			rootRef: c,
 			select: g
 		};
 	},
 	render() {
-		return n("div", {
+		return r("div", {
 			ref: "rootRef",
 			class: ["a_date_input__time_list", { a_date_input__popup_in_body: this.inBody }],
 			"data-owner": this.ownerId
-		}, [n("ul", {
+		}, [r("ul", {
 			ref: "listRef",
 			id: this.id,
 			class: "a_date_input__time_list__ul",
@@ -102,7 +103,7 @@ var s = {
 			"aria-label": this.label,
 			"aria-activedescendant": this.activeIndex === -1 ? void 0 : this.getOptionId(this.activeIndex),
 			onKeydown: this.onKeydown
-		}, this.options.map((e, t) => n("li", {
+		}, this.options.map((e, t) => r("li", {
 			key: e.value,
 			id: this.getOptionId(t),
 			class: ["a_date_input__time_list__option", {
@@ -117,4 +118,4 @@ var s = {
 	}
 };
 //#endregion
-export { s as default };
+export { c as default };

@@ -137,7 +137,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			rowClassLevelChildren: f,
 			rowClassPreview: b,
 			toggleChildren: _
-		}), { countInvisibleMobileColumns: E, isAllColumnsVisibleMobile: D, isBtnToggleAllColumnsVisible: O, textBtnToggleAllColumns: k, toggleAllColumnsVisibleMobile: A } = u(e), { isCheckboxDisabled: j, isRowSelected: M, labelCheckbox: N, toggleCheckbox: P } = s(e, t);
+		}), { countInvisibleMobileColumns: E, isAllColumnsVisibleMobile: D, isBtnToggleAllColumnsVisible: O, textBtnToggleAllColumns: k, toggleAllColumnsVisibleMobile: A } = u(e), { isCheckboxDisabled: j, isCheckboxVisible: M, isRowSelected: N, labelCheckbox: P, toggleCheckbox: F } = s(e, t);
 		return m(), {
 			ariaExpanded: p,
 			ariaTreeAttributes: n,
@@ -149,9 +149,10 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			isAllColumnsVisibleMobile: D,
 			isBtnToggleAllColumnsVisible: O,
 			isCheckboxDisabled: j,
+			isCheckboxVisible: M,
 			isOneOfParentsCloseForChildren: h,
-			isRowSelected: M,
-			labelCheckbox: N,
+			isRowSelected: N,
+			labelCheckbox: P,
 			levelForChildren: a,
 			previewAttributes: y,
 			roleLocal: C,
@@ -159,7 +160,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			rowHtmlId: T,
 			textBtnToggleAllColumns: k,
 			toggleAllColumnsVisibleMobile: A,
-			toggleCheckbox: P,
+			toggleCheckbox: F,
 			toggleChildren: _
 		};
 	},
@@ -240,7 +241,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				this.isMultipleActionsActive && f("div", {
 					class: "a_table__td a_table__cell a_table__cell_checkbox",
 					style: "width: 50px; min-width: 50px; max-width: 50px;"
-				}, [!this.isFooter && f(t, {
+				}, [this.isCheckboxVisible && f(t, {
 					isWidthAuto: !0,
 					modelValue: this.isRowSelected,
 					disabled: this.isCheckboxDisabled,

@@ -1,11 +1,11 @@
 import e from "./compositionAPI/AttributesAPI.js";
 import t from "./compositionAPI/DescribedbyAPI.js";
-import n from "./compositionAPI/PopperAPI.js";
-import r from "./compositionAPI/PopperContainerAPI.js";
-import i from "./compositionAPI/TagAPI.js";
-import a from "./compositionAPI/ToggleAPI.js";
-import o from "../directives/AOnHooks.js";
-import s from "../const/placements.js";
+import { getFloatingProps as n } from "../compositionAPI/AFloatingAPI.js";
+import r from "./compositionAPI/PopperAPI.js";
+import i from "./compositionAPI/PopperContainerAPI.js";
+import a from "./compositionAPI/TagAPI.js";
+import o from "./compositionAPI/ToggleAPI.js";
+import s from "../directives/AOnHooks.js";
 import { Teleport as c, h as l, onBeforeUnmount as u, onMounted as d, ref as f, toRef as p, watch as m, withDirectives as h } from "vue";
 import { uniqueId as g } from "lodash-es";
 //#region src/ATooltip/ATooltip.js
@@ -15,8 +15,13 @@ var _ = {
 		arrowPadding: {
 			type: [Number, Function],
 			required: !1,
-			default: void 0
+			default: 5
 		},
+		...n({
+			componentName: "ATooltip",
+			floatingOffset: 6,
+			placement: "top"
+		}),
 		id: {
 			type: String,
 			required: !1,
@@ -35,22 +40,6 @@ var _ = {
 			type: [Number, String],
 			required: !1,
 			default: void 0
-		},
-		offsetDistance: {
-			type: Number,
-			required: !1,
-			default: 6
-		},
-		offsetSkidding: {
-			type: Number,
-			required: !1,
-			default: 0
-		},
-		placement: {
-			type: String,
-			required: !1,
-			default: "top",
-			validator: (e) => s.indexOf(e) !== -1
 		},
 		popperContainerId: {
 			type: String,
@@ -95,22 +84,22 @@ var _ = {
 			required: !1
 		}
 	},
-	setup(o) {
-		let s = f(!1), { closeTitle: c, closeTitleWithTimer: l, componentRef: h, isTitleVisible: g, mouseEnterTooltip: _, mouseLeaveTooltip: v, showTitle: y, startPopper: b, titleArrowRef: x, titleRef: S } = n(o), { clearTimerOpen: C, focusedElement: w, onFocusin: T, onFocusout: E, onMouseenter: D, onMouseleave: O } = a(o, {
+	setup(n) {
+		let s = f(!1), { closeTitle: c, closeTitleWithTimer: l, componentRef: h, isTitleVisible: g, mouseEnterTooltip: _, mouseLeaveTooltip: v, showTitle: y, startPopper: b, titleArrowRef: x, titleRef: S } = r(n), { clearTimerOpen: C, focusedElement: w, onFocusin: T, onFocusout: E, onMouseenter: D, onMouseleave: O } = o(n, {
 			showTitle: y,
 			closeTitle: c,
 			closeTitleWithTimer: l
-		}), { tagLocal: k } = i(o), { descriptionId: A, titleId: j, tooltipStyles: M } = e(o), { isDescriptionRendered: N } = t(o, {
+		}), { tagLocal: k } = a(n), { descriptionId: A, titleId: j, tooltipStyles: M } = e(n), { isDescriptionRendered: N } = t(n, {
 			componentRef: h,
 			descriptionId: A,
 			focusedElement: w,
 			isTitleVisible: g,
 			titleId: j
-		}), P = p(o, "isHide");
+		}), P = p(n, "isHide");
 		m(P, (e) => {
 			e && (C(), c());
 		});
-		let { addPopperContainerInBody: F, popperContainerIdSelector: I } = r(o);
+		let { addPopperContainerInBody: F, popperContainerIdSelector: I } = i(n);
 		return d(() => {
 			s.value = !0, F();
 		}), u(() => {
@@ -166,7 +155,7 @@ var _ = {
 				id: this.titleId,
 				class: "a_tooltip__wrapper",
 				role: "tooltip"
-			}, this.$slots.title && this.$slots.title())]), [[o, { mounted: this.startPopper }]])])
+			}, this.$slots.title && this.$slots.title())]), [[s, { mounted: this.startPopper }]])])
 		] }) : null;
 	}
 };

@@ -548,15 +548,16 @@ var C = {
 			isMultipleActionsActive: w,
 			limit: z,
 			offset: B,
+			onDataChange: wt,
 			setEmptySelectedRowsIndexes: $,
 			usePaginationLocal: V
-		}), { countAllRowsLocal: Le } = ie(e, { data: Me }), { columnActionsBtnGroupMaxWidthStyle: Re, columnActionsWidthLocal: G, columnActionsWidthMinLocal: K, isColumnActionWide: ze } = ee(e, {
+		}), { countAllRowsLocal: Le, countAllRowsSelectable: Re } = ie(e, { data: Me }), { columnActionsBtnGroupMaxWidthStyle: ze, columnActionsWidthLocal: G, columnActionsWidthMinLocal: K, isColumnActionWide: Be } = ee(e, {
 			columnActionsWidthDefaultsRemLocal: n,
 			columnActionsWidthMinRemLocal: r,
 			columnActionsWidthRemLocal: i,
 			isMobile: d,
 			rowsLocal: H
-		}), { aTableRef: q, changeModelIsTableWithoutScroll: Be, checkVisibleColumns: J, columnsVisibleAdditionalSpaceForOneGrow: Ve, onWatchMobileScrollControl: He } = se(e, t, {
+		}), { aTableRef: q, changeModelIsTableWithoutScroll: Ve, checkVisibleColumns: J, columnsVisibleAdditionalSpaceForOneGrow: He, onWatchMobileScrollControl: Ue } = se(e, t, {
 			columnActionsWidthLocal: G,
 			columnActionsWidthMinLocal: K,
 			columnsOrdered: R,
@@ -568,110 +569,117 @@ var C = {
 			modelColumnsVisibleLocal: T,
 			modelIsTableWithoutScroll: _,
 			modelIsTableWithoutScrollComputed: v
-		}), { changeColumnsOrdering: Ue, checkColumnsOrdering: We } = re(e, t, {
+		}), { changeColumnsOrdering: We, checkColumnsOrdering: Ge } = re(e, t, {
 			checkVisibleColumns: J,
 			columnIdsGroupByLocked: Ce,
 			columnsFilteredForRenderIndexesMapping: we
-		}), { isRowActionsStickyLocal: Ge } = de(e, {
+		}), { isRowActionsStickyLocal: Ke } = de(e, {
 			isMobile: d,
 			modelIsTableWithoutScrollComputed: v
-		}), { areAllRowsSelected: Ke, areAllVisibleRowsSelected: qe, areSomeRowsSelected: Je, closeMultipleActionsActive: Ye, hasMultipleActions: Xe, selectedRows: Ze, selectedRowsIndexes: Qe, setEmptySelectedRowsIndexes: $e, setSelectedRowsIndexes: et, toggleBtnAllRows: tt, toggleMultipleActionsActive: nt } = m(e, t, {
+		}), { areAllRowsSelected: qe, areAllVisibleRowsSelected: Je, areSomeRowsSelected: Ye, closeMultipleActionsActive: Xe, hasMultipleActions: Ze, selectedRows: Qe, selectedRowsIndexes: $e, setEmptySelectedRowsIndexes: et, setSelectedRowsIndexes: tt, toggleBtnAllRows: nt, toggleMultipleActionsActive: rt } = m(e, t, {
 			checkVisibleColumns: J,
 			currentMultipleActions: S,
 			isMultipleActionsActive: w,
 			rowsLocalAll: U,
 			rowsLocalLength: W
-		}), { changeModelColumnsVisible: rt } = pe(e, t, {
+		}), { changeModelColumnsVisible: it } = pe(e, t, {
 			modelColumnsVisibleLocal: T,
 			checkVisibleColumns: J
-		}), { closePreview: it, closePreviewAll: at, hasPreview: ot, isPreviewRightOpen: st, onTogglePreview: Y, mousedownResizePreviewRight: ct, mousemoveResizePreviewRight: lt, mouseupResizePreviewRight: ut, previewDownRowIds: dt, previewRightRowIndex: X, previewRightRowIndexLast: ft, togglePreviewResize: pt } = h(e, t, {
+		}), { closePreview: at, closePreviewAll: ot, closePreviewOnDataChange: st, hasPreview: ct, isPreviewDown: lt, isPreviewRightOpen: ut, onTogglePreview: Y, mousedownResizePreviewRight: dt, mousemoveResizePreviewRight: ft, mouseupResizePreviewRight: pt, previewDownRowIds: mt, previewRightRowIndex: X, previewRightRowIndexLast: Z, togglePreviewResize: ht } = h(e, t, {
 			aTableRef: q,
 			isMobile: d,
 			previewBoxWidthRemLocal: o,
 			rowsLocalAll: U,
 			tableGrandparentRef: E
-		}), { tableChildRole: mt, tableLabelId: Z, tableRoleAttributes: ht } = fe(e, {
+		}), { tableChildRole: gt, tableLabelId: _t, tableRoleAttributes: vt } = fe(e, {
 			countNotHiddenColumns: Te,
 			isMobile: d
-		}), { allVisibleMobileColumns: gt } = p({
+		}), { allVisibleMobileColumns: yt } = p({
 			columnsOrdered: R,
 			isMobile: d,
 			modelColumnsVisibleLocal: T
-		}), { changeModelSort: _t } = ue(e, t, {
+		}), { changeModelSort: bt } = ue(e, t, {
 			modelSortLocal: I,
 			closePreviewAll: Q
-		}), { paginationModes: vt } = ve(e, { isMobile: d }), { initTable: yt } = oe(e, t, {
-			checkColumnsOrdering: We,
+		}), { paginationModes: xt } = ve(e, { isMobile: d }), { initTable: St } = oe(e, t, {
+			checkColumnsOrdering: Ge,
 			checkVisibleColumns: J,
 			modelColumnsVisibleLocal: T
-		}), { emptyText: bt } = me(e);
+		}), { emptyText: Ct } = me(e);
 		function Q() {
-			at();
+			ot();
+		}
+		function wt({ oldRows: e, newRows: t }) {
+			st({
+				oldRows: e,
+				newRows: t
+			});
 		}
 		function $() {
-			$e();
+			et();
 		}
 		return b(d, (e) => {
-			He(e), Q();
-		}), b(ze, (e, t) => {
+			Ue(e), Q();
+		}), b(Be, (e, t) => {
 			e !== t && J();
-		}), y("changeModelIsTableWithoutScroll", Be), y("changeModelSort", _t), y("columnsOrdered", R), y("columnsFilteredForRender", L), y("columnsScrollInvisible", x), y("columnWidthDefault", a), y("columnsVisibleAdditionalSpaceForOneGrow", Ve), y("columnActionsWidthLocal", G), y("columnActionsWidthMinLocal", K), y("currentMultipleActions", S), y("hasPreview", ot), y("indexFirstScrollInvisibleColumn", C), y("isActionColumnVisible", c), y("isActionIconVisible", l), y("isColumnsDnd", u), y("isMobile", d), y("isMultipleActionsActive", w), y("modelIsTableWithoutScroll", v), y("onTogglePreview", Y), y("previewRightRowIndex", X), y("previewRightRowIndexLast", ft), y("rowsLocalAll", U), y("modelColumnsVisibleLocal", T), y("changeColumnsOrdering", Ue), Oe(), s(), j(), yt(), ye(), {
+		}), y("changeModelIsTableWithoutScroll", Ve), y("changeModelSort", bt), y("columnsOrdered", R), y("columnsFilteredForRender", L), y("columnsScrollInvisible", x), y("columnWidthDefault", a), y("columnsVisibleAdditionalSpaceForOneGrow", He), y("columnActionsWidthLocal", G), y("columnActionsWidthMinLocal", K), y("currentMultipleActions", S), y("hasPreview", ct), y("isPreviewDown", lt), y("indexFirstScrollInvisibleColumn", C), y("isActionColumnVisible", c), y("isActionIconVisible", l), y("isColumnsDnd", u), y("isMobile", d), y("isMultipleActionsActive", w), y("modelIsTableWithoutScroll", v), y("onTogglePreview", Y), y("previewRightRowIndex", X), y("previewRightRowIndexLast", Z), y("rowsLocalAll", U), y("modelColumnsVisibleLocal", T), y("changeColumnsOrdering", We), Oe(), s(), j(), St(), ye(), {
 			addRow: je,
-			allVisibleMobileColumns: gt,
-			areAllRowsSelected: Ke,
-			areAllVisibleRowsSelected: qe,
-			areSomeRowsSelected: Je,
+			allVisibleMobileColumns: yt,
+			areAllRowsSelected: qe,
+			areAllVisibleRowsSelected: Je,
+			areSomeRowsSelected: Ye,
 			aTableRef: q,
 			changeLimit: Ee,
-			changeModelColumnsVisible: rt,
+			changeModelColumnsVisible: it,
 			changeOffset: De,
 			checkVisibleColumns: J,
-			closeMultipleActionsActive: Ye,
-			closePreview: it,
+			closeMultipleActionsActive: Xe,
+			closePreview: at,
 			closePreviewAll: Q,
-			columnActionsBtnGroupMaxWidthStyle: Re,
+			columnActionsBtnGroupMaxWidthStyle: ze,
 			columnsFilteredForRender: L,
 			columnsOrdered: R,
 			countAllRowsLocal: Le,
+			countAllRowsSelectable: Re,
 			deleteRow: Ne,
-			emptyText: bt,
-			hasMultipleActions: Xe,
+			emptyText: Ct,
+			hasMultipleActions: Ze,
 			hasRows: Pe,
 			hasViews: A,
 			isMobile: d,
 			isMultipleActionsActive: w,
-			isPreviewRightOpen: st,
-			isRowActionsStickyLocal: Ge,
+			isPreviewRightOpen: ut,
+			isRowActionsStickyLocal: Ke,
 			isViewTableVisible: M,
 			limit: z,
 			modelColumnsVisibleLocal: T,
 			modelIsTableWithoutScrollComputed: v,
 			modelSortLocal: I,
-			mousedownResizePreviewRight: ct,
-			mousemoveResizePreviewRight: lt,
-			mouseupResizePreviewRight: ut,
+			mousedownResizePreviewRight: dt,
+			mousemoveResizePreviewRight: ft,
+			mouseupResizePreviewRight: pt,
 			offset: B,
 			onTogglePreview: Y,
-			paginationModes: vt,
-			previewDownRowIds: dt,
+			paginationModes: xt,
+			previewDownRowIds: mt,
 			previewRightRowIndex: X,
 			renderedGroupedColumns: Se,
 			rowsLocal: H,
 			rowsLocalAll: U,
 			rowsLocalLength: W,
-			selectedRows: Ze,
-			selectedRowsIndexes: Qe,
+			selectedRows: Qe,
+			selectedRowsIndexes: $e,
 			setEmptySelectedRowsIndexes: $,
-			setSelectedRowsIndexes: et,
+			setSelectedRowsIndexes: tt,
 			stopRenderRows: Fe,
-			tableChildRole: mt,
+			tableChildRole: gt,
 			tableGrandparentRef: E,
-			tableLabelId: Z,
+			tableLabelId: _t,
 			tableRef: D,
-			tableRoleAttributes: ht,
-			toggleBtnAllRows: tt,
-			toggleMultipleActionsActive: nt,
-			togglePreviewResize: pt,
+			tableRoleAttributes: vt,
+			toggleBtnAllRows: nt,
+			toggleMultipleActionsActive: rt,
+			togglePreviewResize: ht,
 			updateRow: Ie,
 			updateViewCurrent: N,
 			useAdditionalSortingLocal: be,
@@ -710,6 +718,7 @@ var C = {
 				areSomeRowsSelected: this.areSomeRowsSelected,
 				closeMultipleActionsActive: this.closeMultipleActionsActive,
 				countAllRows: this.countAllRowsLocal,
+				countAllRowsSelectable: this.countAllRowsSelectable,
 				disabledActions: this.disabledActions,
 				disabledMultipleActions: this.disabledMultipleActions,
 				disabledSort: this.disabledSort,

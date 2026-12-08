@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "Pokaż więcej - przycisk można pominąć, ponieważ cała zawartość jest już dostępna dla czytników ekranu"
 }, x = { _A_SKELETON_LOADING_: "Ładowanie" }, S = { _A_SKIP_LINK_TEXT_: "Przejdź do treści głównej" }, C = { _A_SPINNER_LOADING_: "Ładowanie" }, w = {
 	_A_TABLE_ACTIONS_: "Akcje",
+	_A_TABLE_COLUMNS_SEARCH_: "Szukaj kolumn",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "Pokaż wszystkie",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "Ukryj wszystkie",
+	_A_TABLE_COLUMNS_RESET_: "Resetuj",
+	_A_TABLE_COMPACT_VIEW_: "Widok kompaktowy",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "Łączna liczba wpisów: {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Odznacz wszystkie wiersze ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "Odznacz wszystkie zaznaczone wiersze",
@@ -1020,9 +1025,7 @@ var e = {
 	_A_VALIDATED_JSON_MOVE_UP_: "Przesuń w górę",
 	_A_VALIDATED_JSON_NO_ELEMENTS_: "[Brak zapisanych danych]",
 	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Dodaj: {{ elementLabel }}",
-	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Wypełnij formularz opcjonalny",
-	_A_FIELDSET_COLLAPSE_OPEN_: "Otwórz",
-	_A_FIELDSET_COLLAPSE_CLOSE_: "Zamknij"
+	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Wypełnij formularz opcjonalny"
 }, ie = {
 	...e,
 	...t,

@@ -140,6 +140,11 @@ var e = {
 	_A_SHOW_MORE_MORE_SCREEN_READER_: "Mostrar más - El botón se puede ignorar ya que todo el contenido ya es legible para los lectores de pantalla"
 }, x = { _A_SKELETON_LOADING_: "Cargando" }, S = { _A_SKIP_LINK_TEXT_: "Saltar al contenido principal" }, C = { _A_SPINNER_LOADING_: "Cargando" }, w = {
 	_A_TABLE_ACTIONS_: "Acciones",
+	_A_TABLE_COLUMNS_SEARCH_: "Buscar columnas",
+	_A_TABLE_COLUMNS_SHOW_ALL_: "Mostrar todas",
+	_A_TABLE_COLUMNS_HIDE_ALL_: "Ocultar todas",
+	_A_TABLE_COLUMNS_RESET_: "Restablecer",
+	_A_TABLE_COMPACT_VIEW_: "Vista compacta",
 	"_A_TABLE_ALL_ROWS_{{count}}_": "Número total de entradas: {{ count }}",
 	"_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Deseleccionar todas las filas ({{ countAllRowsFiltered }})",
 	_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_: "Deseleccionar todas las filas seleccionadas",
@@ -991,13 +996,36 @@ var e = {
 	_A_SELECT_STYLES_VALUE_BADGE_DARK_: "Oscuro",
 	_A_SELECT_STYLES_GROUP_BORDER_: "Borde <code>border</code>",
 	_A_SELECT_STYLES_VALUE_PILL_ROUNDED_: "Pastilla redondeada"
-}, te = {}, ne = {
+}, te = {
+	"_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "Control deslizante de rango entre {{ min }} y {{ max }}",
+	_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_: "Elegir valor inicial",
+	_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_: "Elegir valor final"
+}, ne = {
 	_A_SWITCH_DEFAULT_LABEL_: "No seleccionado",
 	_A_SWITCH_FALSE_LABEL_: "No",
 	_A_SWITCH_TRUE_LABEL_: "Sí"
 }, re = {
-	_A_FIELDSET_COLLAPSE_OPEN_: "Abrir",
-	_A_FIELDSET_COLLAPSE_CLOSE_: "Cerrar"
+	_A_VALIDATED_JSON_BTN_DETAILS_HIDE_: "Ocultar detalles",
+	_A_VALIDATED_JSON_BTN_DETAILS_SHOW_: "Mostrar detalles",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_: "¿Seguro que quiere eliminar este elemento?",
+	_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_: "Eliminar",
+	"_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "Eliminar {{ elementLabel }}",
+	_A_VALIDATED_JSON_ELEMENT_REMOVE_: "Eliminar",
+	_A_VALIDATED_JSON_ELEMENT_UPDATE_: "Editar",
+	_A_VALIDATED_JSON_ELEMENTS_: "Elemento",
+	_A_VALIDATED_JSON_ERROR_FIELDSET_: "Revise los datos introducidos.",
+	_A_VALIDATED_JSON_ID_HELP_TEXT_: "Campo ID del elemento. Debe ser único.",
+	_A_VALIDATED_JSON_ID_LABEL_: "ID",
+	"_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "Añadir {{ elementLabel }}",
+	_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_: "El valor debe ser único. El valor seleccionado ya se usa en otro elemento.",
+	"_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "Crear {{ elementLabel }}",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "Aplicar cambios",
+	"_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "Editar {{ elementLabel }}",
+	_A_VALIDATED_JSON_MOVE_DOWN_: "Mover abajo",
+	_A_VALIDATED_JSON_MOVE_UP_: "Mover arriba",
+	_A_VALIDATED_JSON_NO_ELEMENTS_: "[Sin datos]",
+	"_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Añadir {{ elementLabel }}",
+	_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_: "Rellenar el formulario opcional"
 }, ie = {
 	...e,
 	...t,

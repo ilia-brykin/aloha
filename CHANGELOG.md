@@ -7,6 +7,48 @@
 ---
 # Versions
 
+## 3.0.0-alpha.7
+
+Migration notes: docs page **Migration 2.x → 3.0**.
+
+### Breaking
+
+- refactor(floating): all popups use the shared `AFloatingAPI` (`src/compositionAPI/AFloatingAPI.js`: `getFloatingProps`, `getFloatingMiddleware`, `startFloatingPosition`). ADatepicker, ASelect, ADropdown, AColorPicker, APopover, ATooltip, ACombobox, AInputTags, ADateInput, AMenu, ANavbar and ACalendar have the same props: `placement`, `floatingOffset`, `floatingFlip`, `floatingShift`, `isCloseByButtonInvisibleInViewport` (defaults per component, can be set with AComponentsPlugin). The `auto` placements use `autoPlacement()`. Renamed: `APopover` `offset` → `floatingOffset`; `ATooltip` `offsetDistance` / `offsetSkidding` → `floatingOffset`.
+- feat(ADateInput): `range` without time (`date`, `week`, `month`, `quarter`, `year`) is **one field** `start – end` with one calendar button, not two fields. The calendar shows at least two months. `open(index)` opens the one calendar. Code that looks for the second field (`id` + `_date1`) must change. `range` with `mode="datetime"` keeps the date and time fields.
+
+### Features
+
+- feat(ADateInput): the range in one field is typed with ` – `, ` - ` or `~`; in the calendar the first click is one end, the second the other one (also backwards), the model changes after the second click and the calendar closes. Until then the days to the day under the mouse are marked, a status announces the start and the range to screen readers. One clear button empties the range, the float label works for a range. Inline range: a second click before the start selects backwards. CSS variable `--a_date_input_range_width`.
+- feat(ADatepicker): `range` shows two following months (« ‹ only on the left, › » only on the right, both months move together). The first click selects the start, the second the end (in any month); a second click before the start selects the range backwards. Until the second click the days to the day under the mouse are marked. The popup closes after the end. `min-date` / `max-date` work in both months.
+- feat(ADatepicker): the text of a shortcut accepts a translation key.
+- feat(AFilters): emits `startSearch({ model })` after a click on the search button (it was declared but never emitted).
+- feat(AScrollMenu): dividers: an item `{ divider: true }` or the new prop `selector-divider`. Dividers at the start, at the end and twice in a row are not shown and do not count for `min-items`. CSS variables `--a_scroll_menu_divider_margin_y`, `--a_scroll_menu_divider_color`.
+
+### Fixes
+
+- fix(ADatepicker): `range`: the model is `[start, end]` in `format-save`, an empty or incomplete range is `[]`; the field shows `start ~ end` (`range-separator`), a typed range is accepted, an end before the start or outside `min-date` / `max-date` gives `inputError`; the calendar starts from the model value. The range is marked only on the days of its own month.
+- fix(ADatepicker): no click-outside listener after the calendar was closed within 300 ms (error `Cannot read properties of null (reading 'contains')`).
+- fix(ATable): the preview closes when the data changes (it stays open if a row with the same `keyId` is still there); Escape closes the preview below and the desktop preview on the right.
+- fix(ATable): the confirm of a multiple action no longer runs twice, Save is enabled again after a rejected callback.
+- fix(ATable): drag and drop of the columns without `modelColumnsOrdering` uses the default order; the inject `isColumnsDnd` in the header cell is fixed.
+- fix(ATable): tree: no checkbox and no preview for child rows, the multiple panel counts only top-level rows.
+- fix(ATable): the sorting dialog starts every opening from the applied `modelSort`.
+- fix(ATable): the column menu: German texts translated (5 new keys in all languages), the label is rendered as sanitized HTML, the search highlight keeps HTML intact.
+- fix(ATable): focus: back to the multiple button after cancel, to the row after closing the preview below, stays on the arrows of the preview on the right, moves to the other arrow when a column reaches the edge. Preview row: `aria-label` and `aria-expanded` in the mode `down`, no wrong `aria-colindex`.
+- fix(ABadge): `.a_badge_dot` uses the strong color (the subtle background was almost invisible).
+
+### Docs
+
+- docs(ADatepicker, ADateInput): examples "Range" and "Quick selection for ranges", descriptions of `range` and `shortcuts`; ATooltip example `floating-offset`; shared descriptions of the floating props; all languages.
+- docs(AFilters): `view="right"` with props, events, slots, translations and CSS variables; event `start-search`, filter option `main`; `modelId` removed from the docs (it was removed from AFilters), examples fixed.
+- docs(ASelect): the real props, events and translations (the props table was copied from AAlert).
+- docs(ABadge): descriptions and props of all examples, all 11 languages.
+- docs(AScrollMenu): example "Divider", a divider in the page menu before the tables; headings inside examples are no longer in the page menu.
+- docs(i18n): untranslated pages translated (AScrollMenu, AGet, ABackToTop, AInView, AScrollIntoView, ATrapFocus, tables), missing keys added, ru/uk "скелетон".
+- docs: the translation visibility example is after the examples on all pages; spacing between stacked fields in the examples.
+- test(ATable): preview, multiple actions, tree, column menu, i18n, mobile view, drag and drop of the columns.
+- llms: regenerated.
+
 ## 3.0.0-alpha.6
 
 Migration notes: docs page **Migration 2.x → 3.0**, section **Translations**.

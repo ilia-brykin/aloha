@@ -1,61 +1,63 @@
 import { setFocusToElement as e } from "../../utils/utilsDOM.js";
-import { getMultiplePanelId as t } from "../utils/utils.js";
-import { computed as n, ref as r, toRef as i } from "vue";
-import { filter as a, get as o, isFunction as s, size as c, times as l } from "lodash-es";
+import { getMultipleButtonId as t, getMultiplePanelId as n } from "../utils/utils.js";
+import { computed as r, ref as i, toRef as a } from "vue";
+import { filter as o, get as s, isFunction as c, size as l, times as u } from "lodash-es";
 //#region src/ATable/compositionAPI/MultipleActionAPI.js
-function u(u, { emit: d }, { checkVisibleColumns: f = () => {}, currentMultipleActions: p = r(void 0), isMultipleActionsActive: m = r(void 0), rowsLocalAll: h = n(() => []), rowsLocalLength: g = n(() => 0) }) {
-	let _ = i(u, "id"), v = i(u, "multipleActions"), y = r({}), b = r(!1), x = n(() => v.value.length > 0), S = n(() => s(o(p.value, "isHiddenCallback"))), C = n(() => a(h.value, (e, t) => y.value[t])), w = () => {
-		y.value = {};
-	}, T = () => {
-		m.value = !1, p.value = void 0, b.value = !1, w();
+function d(d, { emit: f }, { checkVisibleColumns: p = () => {}, currentMultipleActions: m = i(void 0), isMultipleActionsActive: h = i(void 0), rowsLocalAll: g = r(() => []), rowsLocalLength: _ = r(() => 0) }) {
+	let v = a(d, "id"), y = a(d, "multipleActions"), b = i({}), x = i(!1), S = r(() => y.value.length > 0), C = r(() => c(s(m.value, "isHiddenCallback"))), w = r(() => o(g.value, (e, t) => b.value[t])), T = () => {
+		b.value = {};
 	}, E = () => {
+		h.value = !1, m.value = void 0, x.value = !1, T();
+	}, D = () => {
 		if (window.isScrollDisabled) return;
-		let n = t({ tableId: _.value });
-		e({ selector: `#${n}` });
-	}, D = ({ isActive: e, action: t } = {}) => {
-		e ? (m.value = !0, p.value = t, setTimeout(() => {
-			f(), E();
-		}), d("toggleMultipleActions", {
+		let t = n({ tableId: v.value });
+		e({ selector: `#${t}` });
+	}, O = () => {
+		window.isScrollDisabled || e({ selector: `#${t({ tableId: v.value })}` });
+	}, k = ({ isActive: e, action: t } = {}) => {
+		e ? (h.value = !0, m.value = t, setTimeout(() => {
+			p(), D();
+		}), f("toggleMultipleActions", {
 			isActive: e,
 			action: t
-		})) : (m.value ? T() : m.value = !0, setTimeout(() => {
-			f(), E();
-		}), d("toggleMultipleActions", {
+		})) : (h.value ? E() : h.value = !0, setTimeout(() => {
+			p(), h.value ? D() : O();
+		}), f("toggleMultipleActions", {
 			isActive: e,
 			action: t
 		}));
-	}, O = n(() => c(y.value)), k = n(() => g.value > 0 && g.value === O.value), A = n(() => O.value > 0);
+	}, A = r(() => l(b.value)), j = r(() => _.value > 0 && _.value === A.value), M = r(() => A.value > 0);
 	return {
-		areAllRowsSelected: b,
-		areAllVisibleRowsSelected: k,
-		areSomeRowsSelected: A,
-		closeMultipleActionsActive: T,
-		currentMultipleActions: p,
-		hasMultipleActions: x,
-		selectedRows: C,
-		selectedRowsIndexes: y,
-		setEmptySelectedRowsIndexes: w,
+		areAllRowsSelected: x,
+		areAllVisibleRowsSelected: j,
+		areSomeRowsSelected: M,
+		closeMultipleActionsActive: E,
+		currentMultipleActions: m,
+		hasMultipleActions: S,
+		selectedRows: w,
+		selectedRowsIndexes: b,
+		setEmptySelectedRowsIndexes: T,
 		setSelectedRowsIndexes: ({ rowIndex: e, isAll: t }) => {
 			if (t) {
-				if (A.value) w();
+				if (M.value) T();
 				else {
 					let e = {};
-					S.value ? l(g.value, (t) => {
-						p.value.isHiddenCallback({
-							row: h.value[t],
+					C.value ? u(_.value, (t) => {
+						m.value.isHiddenCallback({
+							row: g.value[t],
 							rowIndex: t
 						}) || (e[t] = !0);
-					}) : l(g.value, (t) => {
+					}) : u(_.value, (t) => {
 						e[t] = !0;
-					}), y.value = e;
+					}), b.value = e;
 				}
-			} else y.value[e] ? delete y.value[e] : y.value[e] = !0;
+			} else b.value[e] ? delete b.value[e] : b.value[e] = !0;
 		},
 		toggleBtnAllRows: () => {
-			b.value = !b.value, b.value && w();
+			x.value = !x.value, x.value && T();
 		},
-		toggleMultipleActionsActive: D
+		toggleMultipleActionsActive: k
 	};
 }
 //#endregion
-export { u as default };
+export { d as default };
