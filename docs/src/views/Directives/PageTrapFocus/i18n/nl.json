@@ -1,11 +1,11 @@
 {
-  "_A_TRAP_FOCUS_DIRECTIVE_NAME_": "Focus trap",
-  "_A_TRAP_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"nl\">ATrapFocus</strong> keeps the keyboard focus inside the element. Tab on the last element goes to the first one and Shift+Tab on the first goes to the last one. When the trap is switched off, the focus returns to the previous element. Use it for dialogs and panels.</p>",
-  "_A_TRAP_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"nl\">true / false</code></td><td>Switches the trap on and off. Without a value the trap is on while the element exists.</td></tr><tr><td><code lang=\"nl\">selector</code></td><td>A CSS selector of the element that gets the focus at the start. The same as <code lang=\"nl\">initialFocus</code>.</td></tr><tr><td><code lang=\"nl\">enabled</code></td><td>The same as <code>true / false</code> inside an object.</td></tr><tr><td><code lang=\"nl\">initialFocus</code></td><td>A CSS selector, or <code lang=\"nl\">false</code> to leave the focus where it is. By default the first focusable element gets the focus.</td></tr><tr><td><code lang=\"nl\">restoreFocus</code></td><td><code lang=\"nl\">false</code> keeps the focus where it is when the trap is switched off (default <code lang=\"nl\">true</code>).</td></tr><tr><td><code lang=\"nl\">delay</code></td><td>Delay in milliseconds before the first focus.</td></tr></tbody></table>",
-  "_A_TRAP_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Basic usage",
-  "_A_TRAP_FOCUS_DIRECTIVE_HINT_": "Open the panel and press Tab. The focus stays inside the panel.",
-  "_A_TRAP_FOCUS_DIRECTIVE_OPEN_": "Open the panel",
-  "_A_TRAP_FOCUS_DIRECTIVE_CLOSE_": "Close",
-  "_A_TRAP_FOCUS_DIRECTIVE_NAME_FIELD_": "Name",
-  "_A_TRAP_FOCUS_DIRECTIVE_EMAIL_FIELD_": "Email"
+  "_A_TRAP_FOCUS_DIRECTIVE_NAME_": "Focusval",
+  "_A_TRAP_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">ATrapFocus</strong> houdt de toetsenbordfocus binnen het element. Tab op het laatste element gaat naar het eerste en Shift+Tab op het eerste gaat naar het laatste. Als de val uitgaat, keert de focus terug naar het vorige element. Gebruik het voor dialogen en panelen.</p>",
+  "_A_TRAP_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Waarde</th><th scope=\"col\">Beschrijving</th></tr></thead><tbody><tr><td><code lang=\"en\">true / false</code></td><td>Zet de val aan en uit. Zonder waarde is de val aan zolang het element bestaat.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>Een CSS-selector van het element dat aan het begin de focus krijgt. Hetzelfde als <code lang=\"en\">initialFocus</code>.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td>Hetzelfde als <code lang=\"en\">true / false</code> in een object.</td></tr><tr><td><code lang=\"en\">initialFocus</code></td><td>Een CSS-selector, of <code lang=\"en\">false</code> om de focus te laten waar hij is. Standaard krijgt het eerste focusbare element de focus.</td></tr><tr><td><code lang=\"en\">restoreFocus</code></td><td><code lang=\"en\">false</code> laat de focus waar hij is als de val uitgaat (standaard <code lang=\"en\">true</code>).</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Vertraging in milliseconden voor de eerste focus.</td></tr></tbody></table>",
+  "_A_TRAP_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Basisgebruik",
+  "_A_TRAP_FOCUS_DIRECTIVE_HINT_": "Open het paneel en druk op Tab. De focus blijft in het paneel.",
+  "_A_TRAP_FOCUS_DIRECTIVE_OPEN_": "Paneel openen",
+  "_A_TRAP_FOCUS_DIRECTIVE_CLOSE_": "Sluiten",
+  "_A_TRAP_FOCUS_DIRECTIVE_NAME_FIELD_": "Naam",
+  "_A_TRAP_FOCUS_DIRECTIVE_EMAIL_FIELD_": "E-mail"
 }

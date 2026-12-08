@@ -1,8 +1,8 @@
 {
   "_A_TABLE_FILTERS_": "Tabelle mit Filtern",
-  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "_A_TABLE_GROUP_FILTERS_DESCRIPTION_",
+  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "<code lang=\"en\">filter.filters</code> beschreibt die Filter über der Tabelle. Jeder Filter hat eine <code lang=\"en\">id</code>, einen <code lang=\"en\">type</code> (z. B. Text oder Datum) und ein <code lang=\"en\">label</code>.",
   "_A_TABLE_GROUP_FILTERS_LABEL_": "Tabelle mit Filtern",
-  "_A_TABLE_GROUP_FILTERS_HEADER_": "_A_TABLE_GROUP_FILTERS_HEADER_",
+  "_A_TABLE_GROUP_FILTERS_HEADER_": "Filter",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_HEADER_": "Sichtbare und ausgeblendete Filter",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_DESCRIPTION_": "Filter mit <code>main: true</code> oder <code>alwaysVisible: true</code> werden immer angezeigt. Die übrigen Filter sind ausgeblendet, bis der Benutzer sie öffnet.",
   "_A_TABLE_GROUP_FILTERS_INITIAL_MODEL_HEADER_": "Anfangswerte der Filter",

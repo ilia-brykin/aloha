@@ -89,6 +89,7 @@
   "_A_UI_PROPS_DISABLED_DESCRIPTION_": "يحدد ما إذا كان المكون معطلاً. إذا تم تعيينه على <strong lang=\"en\">true</strong>، يصبح المكون غير نشط ولا يمكن للمستخدم التفاعل معه.",
   "_A_UI_PROPS_ERRORS_ALL_DESCRIPTION_": "كائن يحتوي على أخطاء لجميع العناصر الفرعية المرسلة عبر <strong lang=\"en\">children</strong>. يجب تحديد كل خطأ للعنصر المقابل باستخدام <strong lang=\"en\">id</strong>.",
   "_A_UI_PROPS_ERRORS_DESCRIPTION_": "يحتوي على نص أو مجموعة من الأخطاء التي يجب عرضها للمستخدم. إذا كانت هناك أخطاء، يتم عرضها أسفل المكون.",
+  "_A_UI_PROPS_ERRORS_CLASS_DESCRIPTION_": "فئة CSS إضافية لنص الخطأ.",
   "_A_UI_PROPS_EXCLUDE_RENDER_ATTRIBUTES_DESCRIPTION_": "مجموعة من السمات التي لا ينبغي أن يتم عرضها لهذا المكون. مفيد لاستبعاد السمات غير الضرورية من <strong lang=\"en\">DOM</strong> النهائي.",
   "_A_UI_PROPS_HAS_BORDER_DESCRIPTION_": "يشير إلى ما إذا كان العنصر يجب أن يحتوي على حد. إذا تم تعيينه على <strong lang=\"en\">true</strong>، سيتم عرض حد حول العنصر.",
   "_A_UI_PROPS_HELP_TEXT_DESCRIPTION_": "نص المساعدة الذي يتم عرضه أسفل المكون. يوفر للمستخدم معلومات أو تعليمات إضافية.",

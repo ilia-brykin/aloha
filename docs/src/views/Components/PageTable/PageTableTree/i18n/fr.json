@@ -1,3 +1,6 @@
 {
-
+  "_A_TABLE_GROUP_TREE_DESCRIPTION_": "Cet exemple présente un tableau arborescent interactif pour représenter des structures de données hiérarchiques. Les utilisateurs voient les informations structurées dans un format clair et peuvent déplier ou replier les sous-niveaux selon les besoins. Il convient aux structures de données complexes comme les organigrammes, les catégories de produits ou les listes hiérarchiques, et permet d'explorer et d'analyser les données de façon flexible.",
+  "_A_TABLE_GROUP_TREE_HEADER_": "Exemple simple",
+  "_A_TABLE_GROUP_TREE_LABEL_": "Hiérarchie des données",
+  "_A_TABLE_TREE_COMPONENT_NAME_": "(Tableau arborescent)"
 }

@@ -1,1 +1,5 @@
-{}
+{
+  "_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "شريط تمرير النطاق بين {{ min }} و {{ max }}",
+  "_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_": "اختر قيمة البداية",
+  "_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_": "اختر قيمة النهاية"
+}

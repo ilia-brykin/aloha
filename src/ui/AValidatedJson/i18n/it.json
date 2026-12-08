@@ -1,4 +1,23 @@
 {
-  "_A_FIELDSET_COLLAPSE_OPEN_": "Apri",
-  "_A_FIELDSET_COLLAPSE_CLOSE_": "Chiudi"
+  "_A_VALIDATED_JSON_BTN_DETAILS_HIDE_": "Nascondi dettagli",
+  "_A_VALIDATED_JSON_BTN_DETAILS_SHOW_": "Mostra dettagli",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_": "Eliminare davvero questo elemento?",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_": "Rimuovi",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "Elimina {{ elementLabel }}",
+  "_A_VALIDATED_JSON_ELEMENT_REMOVE_": "Rimuovi",
+  "_A_VALIDATED_JSON_ELEMENT_UPDATE_": "Modifica",
+  "_A_VALIDATED_JSON_ELEMENTS_": "Elemento",
+  "_A_VALIDATED_JSON_ERROR_FIELDSET_": "Controlla i dati inseriti.",
+  "_A_VALIDATED_JSON_ID_HELP_TEXT_": "Campo ID dell’elemento. Deve essere univoco.",
+  "_A_VALIDATED_JSON_ID_LABEL_": "ID",
+  "_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "Aggiungi {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_": "Il valore deve essere univoco. Il valore scelto è già usato in un altro elemento.",
+  "_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "Crea {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "Applica modifiche",
+  "_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "Modifica {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MOVE_DOWN_": "Sposta giù",
+  "_A_VALIDATED_JSON_MOVE_UP_": "Sposta su",
+  "_A_VALIDATED_JSON_NO_ELEMENTS_": "[Nessun dato]",
+  "_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Aggiungi {{ elementLabel }}",
+  "_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_": "Compila il modulo facoltativo"
 }

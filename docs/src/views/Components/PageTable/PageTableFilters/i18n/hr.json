@@ -1,8 +1,8 @@
 {
-  "_A_TABLE_FILTERS_": "_A_TABLE_FILTERS_",
-  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "_A_TABLE_GROUP_FILTERS_DESCRIPTION_",
-  "_A_TABLE_GROUP_FILTERS_LABEL_": "_A_TABLE_GROUP_FILTERS_LABEL_",
-  "_A_TABLE_GROUP_FILTERS_HEADER_": "_A_TABLE_GROUP_FILTERS_HEADER_",
+  "_A_TABLE_FILTERS_": "Tablica s filtrima",
+  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "<code lang=\"en\">filter.filters</code> opisuje filtre iznad tablice. Svaki filtar ima <code lang=\"en\">id</code>, <code lang=\"en\">type</code> (na primjer tekst ili datum) i <code lang=\"en\">label</code>.",
+  "_A_TABLE_GROUP_FILTERS_LABEL_": "Tablica s filtrima",
+  "_A_TABLE_GROUP_FILTERS_HEADER_": "Filtri",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_HEADER_": "Vidljivi i skriveni filtri",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_DESCRIPTION_": "Filtri s <code>main: true</code> ili <code>alwaysVisible: true</code> uvijek su prikazani. Ostali su skriveni dok ih korisnik ne otvori.",
   "_A_TABLE_GROUP_FILTERS_INITIAL_MODEL_HEADER_": "Početne vrijednosti filtara",

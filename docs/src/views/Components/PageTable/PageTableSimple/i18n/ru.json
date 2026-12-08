@@ -1,4 +1,8 @@
 {
+  "_A_TABLE_GROUP_SIMPLE_DESCRIPTION_": "Компонент для простого отображения данных в виде таблицы, без расширенных функций, таких как сортировка, фильтрация или другие действия.",
+  "_A_TABLE_GROUP_SIMPLE_HEADER_": "Простая таблица",
+  "_A_TABLE_GROUP_SIMPLE_LABEL_": "Простая таблица",
+  "_A_TABLE_SIMPLE_": "Таблица",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_HEADER_": "Сгруппированные колонки",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_DESCRIPTION_": "Колонки с <code>children</code> получают общий заголовок над подколонками. <code>:has-mobile=\"false\"</code> сохраняет вид таблицы на маленьких экранах.",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_LABEL_": "Таблица со сгруппированными колонками",

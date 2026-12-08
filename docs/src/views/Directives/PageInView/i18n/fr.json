@@ -1,9 +1,9 @@
 {
-  "_A_IN_VIEW_DIRECTIVE_NAME_": "Visibility observer",
-  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"fr\">AInView</strong> calls a function when the element enters or leaves the visible area. It uses <strong lang=\"fr\">IntersectionObserver</strong>. The function receives <code lang=\"fr\">{ isIntersecting, ratio, entry, el }</code>.</p>",
-  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"fr\">function</code></td><td>The function that is called with the information about the element.</td></tr><tr><td><code lang=\"fr\">handler</code></td><td>The same function inside an object.</td></tr><tr><td><code lang=\"fr\">once</code></td><td>Stops observing after the first enter. The modifier <code lang=\"fr\">.once</code> does the same.</td></tr><tr><td><code lang=\"fr\">threshold</code></td><td>Share of the element (0 to 1 or an array) at which the function is called. Default 0.</td></tr><tr><td><code lang=\"fr\">rootMargin</code></td><td>Margin around the root, for example <code lang=\"fr\">100px</code>. Default 0px.</td></tr><tr><td><code lang=\"fr\">root</code></td><td>Scrolling element instead of the window.</td></tr></tbody></table>",
-  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Basic usage",
-  "_A_IN_VIEW_DIRECTIVE_HINT_": "Scroll the box. The marker shows whether the element is visible.",
+  "_A_IN_VIEW_DIRECTIVE_NAME_": "Observateur de visibilité",
+  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AInView</strong> appelle une fonction quand l'élément entre dans la zone visible ou en sort. Il utilise <strong lang=\"en\">IntersectionObserver</strong>. La fonction reçoit <code lang=\"en\">{ isIntersecting, ratio, entry, el }</code>.</p>",
+  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Valeur</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>La fonction appelée avec les informations sur l'élément.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>La même fonction dans un objet.</td></tr><tr><td><code lang=\"en\">once</code></td><td>Arrête l'observation après la première entrée. Le modificateur <code lang=\"en\">.once</code> fait la même chose.</td></tr><tr><td><code lang=\"en\">threshold</code></td><td>Part de l'élément (de 0 à 1 ou un tableau) à laquelle la fonction est appelée. Par défaut 0.</td></tr><tr><td><code lang=\"en\">rootMargin</code></td><td>Marge autour de la racine, par exemple <code lang=\"en\">100px</code>. Par défaut 0px.</td></tr><tr><td><code lang=\"en\">root</code></td><td>Élément défilant à la place de la fenêtre.</td></tr></tbody></table>",
+  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Utilisation de base",
+  "_A_IN_VIEW_DIRECTIVE_HINT_": "Faites défiler la boîte. Le repère indique si l'élément est visible.",
   "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Visible",
-  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Hidden"
+  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Masqué"
 }

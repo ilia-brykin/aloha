@@ -1,8 +1,8 @@
 {
-  "_A_TABLE_FILTERS_": "_A_TABLE_FILTERS_",
-  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "_A_TABLE_GROUP_FILTERS_DESCRIPTION_",
-  "_A_TABLE_GROUP_FILTERS_LABEL_": "_A_TABLE_GROUP_FILTERS_LABEL_",
-  "_A_TABLE_GROUP_FILTERS_HEADER_": "_A_TABLE_GROUP_FILTERS_HEADER_",
+  "_A_TABLE_FILTERS_": "Таблица с фильтрами",
+  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "<code lang=\"en\">filter.filters</code> описывает фильтры над таблицей. У каждого фильтра есть <code lang=\"en\">id</code>, <code lang=\"en\">type</code> (например, текст или дата) и <code lang=\"en\">label</code>.",
+  "_A_TABLE_GROUP_FILTERS_LABEL_": "Таблица с фильтрами",
+  "_A_TABLE_GROUP_FILTERS_HEADER_": "Фильтры",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_HEADER_": "Видимые и скрытые фильтры",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_DESCRIPTION_": "Фильтры с <code>main: true</code> или <code>alwaysVisible: true</code> видны всегда. Остальные скрыты, пока пользователь их не откроет.",
   "_A_TABLE_GROUP_FILTERS_INITIAL_MODEL_HEADER_": "Начальные значения фильтров",

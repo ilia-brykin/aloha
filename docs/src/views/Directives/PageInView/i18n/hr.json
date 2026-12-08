@@ -1,9 +1,9 @@
 {
-  "_A_IN_VIEW_DIRECTIVE_NAME_": "Visibility observer",
-  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"hr\">AInView</strong> calls a function when the element enters or leaves the visible area. It uses <strong lang=\"hr\">IntersectionObserver</strong>. The function receives <code lang=\"hr\">{ isIntersecting, ratio, entry, el }</code>.</p>",
-  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"hr\">function</code></td><td>The function that is called with the information about the element.</td></tr><tr><td><code lang=\"hr\">handler</code></td><td>The same function inside an object.</td></tr><tr><td><code lang=\"hr\">once</code></td><td>Stops observing after the first enter. The modifier <code lang=\"hr\">.once</code> does the same.</td></tr><tr><td><code lang=\"hr\">threshold</code></td><td>Share of the element (0 to 1 or an array) at which the function is called. Default 0.</td></tr><tr><td><code lang=\"hr\">rootMargin</code></td><td>Margin around the root, for example <code lang=\"hr\">100px</code>. Default 0px.</td></tr><tr><td><code lang=\"hr\">root</code></td><td>Scrolling element instead of the window.</td></tr></tbody></table>",
-  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Basic usage",
-  "_A_IN_VIEW_DIRECTIVE_HINT_": "Scroll the box. The marker shows whether the element is visible.",
-  "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Visible",
-  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Hidden"
+  "_A_IN_VIEW_DIRECTIVE_NAME_": "Promatrač vidljivosti",
+  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AInView</strong> poziva funkciju kada element uđe u vidljivo područje ili izađe iz njega. Koristi <strong lang=\"en\">IntersectionObserver</strong>. Funkcija dobiva <code lang=\"en\">{ isIntersecting, ratio, entry, el }</code>.</p>",
+  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Vrijednost</th><th scope=\"col\">Opis</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Funkcija koja se poziva s informacijama o elementu.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Ista funkcija unutar objekta.</td></tr><tr><td><code lang=\"en\">once</code></td><td>Prestaje promatrati nakon prvog ulaska. Modifikator <code lang=\"en\">.once</code> radi isto.</td></tr><tr><td><code lang=\"en\">threshold</code></td><td>Udio elementa (od 0 do 1 ili polje) pri kojem se poziva funkcija. Zadano 0.</td></tr><tr><td><code lang=\"en\">rootMargin</code></td><td>Margina oko korijena, na primjer <code lang=\"en\">100px</code>. Zadano 0px.</td></tr><tr><td><code lang=\"en\">root</code></td><td>Element s pomicanjem umjesto prozora.</td></tr></tbody></table>",
+  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Osnovna upotreba",
+  "_A_IN_VIEW_DIRECTIVE_HINT_": "Pomičite okvir. Oznaka pokazuje je li element vidljiv.",
+  "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Vidljiv",
+  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Skriven"
 }

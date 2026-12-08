@@ -1,8 +1,8 @@
 {
-  "_A_TABLE_FILTERS_": "_A_TABLE_FILTERS_",
-  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "_A_TABLE_GROUP_FILTERS_DESCRIPTION_",
-  "_A_TABLE_GROUP_FILTERS_LABEL_": "_A_TABLE_GROUP_FILTERS_LABEL_",
-  "_A_TABLE_GROUP_FILTERS_HEADER_": "_A_TABLE_GROUP_FILTERS_HEADER_",
+  "_A_TABLE_FILTERS_": "Таблиця з фільтрами",
+  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "<code lang=\"en\">filter.filters</code> описує фільтри над таблицею. Кожен фільтр має <code lang=\"en\">id</code>, <code lang=\"en\">type</code> (наприклад, текст або дата) і <code lang=\"en\">label</code>.",
+  "_A_TABLE_GROUP_FILTERS_LABEL_": "Таблиця з фільтрами",
+  "_A_TABLE_GROUP_FILTERS_HEADER_": "Фільтри",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_HEADER_": "Видимі та приховані фільтри",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_DESCRIPTION_": "Фільтри з <code>main: true</code> або <code>alwaysVisible: true</code> видно завжди. Решта приховані, доки користувач їх не відкриє.",
   "_A_TABLE_GROUP_FILTERS_INITIAL_MODEL_HEADER_": "Початкові значення фільтрів",

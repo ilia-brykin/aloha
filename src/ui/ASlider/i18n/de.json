@@ -1,1 +1,5 @@
-{}
+{
+  "_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "Bereichsregler von {{ min }} bis {{ max }}",
+  "_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_": "Startwert wählen",
+  "_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_": "Endwert wählen"
+}

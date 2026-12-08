@@ -1,8 +1,8 @@
 {
-  "_A_TABLE_FILTERS_": "_A_TABLE_FILTERS_",
-  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "_A_TABLE_GROUP_FILTERS_DESCRIPTION_",
-  "_A_TABLE_GROUP_FILTERS_LABEL_": "_A_TABLE_GROUP_FILTERS_LABEL_",
-  "_A_TABLE_GROUP_FILTERS_HEADER_": "_A_TABLE_GROUP_FILTERS_HEADER_",
+  "_A_TABLE_FILTERS_": "Table with filters",
+  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "<code lang=\"en\">filter.filters</code> describes the filters above the table. Every filter has an <code lang=\"en\">id</code>, a <code lang=\"en\">type</code> (e.g. text or date) and a <code lang=\"en\">label</code>.",
+  "_A_TABLE_GROUP_FILTERS_LABEL_": "Table with filters",
+  "_A_TABLE_GROUP_FILTERS_HEADER_": "Filters",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_HEADER_": "Visible and hidden filters",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_DESCRIPTION_": "Filters with <code>main: true</code> or <code>alwaysVisible: true</code> are always shown. The other filters are hidden until the user opens them.",
   "_A_TABLE_GROUP_FILTERS_INITIAL_MODEL_HEADER_": "Initial values of the filters",

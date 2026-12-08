@@ -89,6 +89,7 @@
   "_A_UI_PROPS_DISABLED_DESCRIPTION_": "Determina se la componente è disabilitata. Se impostato su <strong lang=\"en\">true</strong>, la componente diventa inattiva e l'utente non può interagire con essa.",
   "_A_UI_PROPS_ERRORS_ALL_DESCRIPTION_": "Un oggetto che contiene errori per tutti gli elementi figli passati tramite <strong lang=\"en\">children</strong>. Ogni errore deve essere associato all'elemento corrispondente utilizzando il suo <strong lang=\"en\">id</strong>.",
   "_A_UI_PROPS_ERRORS_DESCRIPTION_": "Contiene il testo o un array di errori che devono essere visualizzati all'utente. Se ci sono errori, vengono visualizzati sotto la componente.",
+  "_A_UI_PROPS_ERRORS_CLASS_DESCRIPTION_": "Classe CSS aggiuntiva del testo di errore.",
   "_A_UI_PROPS_EXCLUDE_RENDER_ATTRIBUTES_DESCRIPTION_": "Array di attributi che non dovrebbero essere resi per questa componente. Utile per escludere attributi non necessari dal <strong lang=\"en\">DOM</strong> finale.",
   "_A_UI_PROPS_HAS_BORDER_DESCRIPTION_": "Indica se l'elemento avrà un bordo. Se impostato su <strong lang=\"en\">true</strong>, verrà visualizzato un bordo attorno all'elemento.",
   "_A_UI_PROPS_HELP_TEXT_DESCRIPTION_": "Testo di aiuto visualizzato sotto la componente. Fornisce all'utente informazioni o istruzioni aggiuntive.",

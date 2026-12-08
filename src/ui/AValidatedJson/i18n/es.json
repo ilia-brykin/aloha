@@ -1,4 +1,23 @@
 {
-  "_A_FIELDSET_COLLAPSE_OPEN_": "Abrir",
-  "_A_FIELDSET_COLLAPSE_CLOSE_": "Cerrar"
+  "_A_VALIDATED_JSON_BTN_DETAILS_HIDE_": "Ocultar detalles",
+  "_A_VALIDATED_JSON_BTN_DETAILS_SHOW_": "Mostrar detalles",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_": "¿Seguro que quiere eliminar este elemento?",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_": "Eliminar",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "Eliminar {{ elementLabel }}",
+  "_A_VALIDATED_JSON_ELEMENT_REMOVE_": "Eliminar",
+  "_A_VALIDATED_JSON_ELEMENT_UPDATE_": "Editar",
+  "_A_VALIDATED_JSON_ELEMENTS_": "Elemento",
+  "_A_VALIDATED_JSON_ERROR_FIELDSET_": "Revise los datos introducidos.",
+  "_A_VALIDATED_JSON_ID_HELP_TEXT_": "Campo ID del elemento. Debe ser único.",
+  "_A_VALIDATED_JSON_ID_LABEL_": "ID",
+  "_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "Añadir {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_": "El valor debe ser único. El valor seleccionado ya se usa en otro elemento.",
+  "_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "Crear {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "Aplicar cambios",
+  "_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "Editar {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MOVE_DOWN_": "Mover abajo",
+  "_A_VALIDATED_JSON_MOVE_UP_": "Mover arriba",
+  "_A_VALIDATED_JSON_NO_ELEMENTS_": "[Sin datos]",
+  "_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Añadir {{ elementLabel }}",
+  "_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_": "Rellenar el formulario opcional"
 }

@@ -89,6 +89,7 @@
   "_A_UI_PROPS_DISABLED_DESCRIPTION_": "Određuje je li komponenta onemogućena. Ako je postavljeno na <strong lang=\"en\">true</strong>, komponenta postaje neaktivna i korisnik ne može komunicirati s njom.",
   "_A_UI_PROPS_ERRORS_ALL_DESCRIPTION_": "Objekt koji sadrži pogreške za sve podređene elemente proslijeđene putem <strong lang=\"en\">children</strong>. Svaka pogreška mora biti povezana s odgovarajućim elementom putem njegove <strong lang=\"en\">id</strong> vrijednosti.",
   "_A_UI_PROPS_ERRORS_DESCRIPTION_": "Sadrži tekst ili niz pogrešaka koje treba prikazati korisniku. Ako postoje pogreške, one se prikazuju ispod komponente.",
+  "_A_UI_PROPS_ERRORS_CLASS_DESCRIPTION_": "Dodatna CSS klasa teksta pogreške.",
   "_A_UI_PROPS_EXCLUDE_RENDER_ATTRIBUTES_DESCRIPTION_": "Niz atributa koji se ne bi trebali prikazivati za ovu komponentu. Korisno za isključivanje nepotrebnih atributa iz konačnog <strong lang=\"en\">DOM-a</strong>.",
   "_A_UI_PROPS_HAS_BORDER_DESCRIPTION_": "Naznačuje hoće li element imati obrub. Ako je postavljeno na <strong lang=\"en\">true</strong>, oko elementa će se prikazati obrub.",
   "_A_UI_PROPS_HELP_TEXT_DESCRIPTION_": "Pomoćni tekst prikazan ispod komponente. Korisniku pruža dodatne informacije ili upute.",

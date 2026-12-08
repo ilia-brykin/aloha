@@ -1,4 +1,8 @@
 {
+  "_A_TABLE_GROUP_SIMPLE_DESCRIPTION_": "Componente para mostrar datos de forma sencilla en una tabla, sin funciones avanzadas como ordenación, filtrado u otras acciones.",
+  "_A_TABLE_GROUP_SIMPLE_HEADER_": "Tabla simple",
+  "_A_TABLE_GROUP_SIMPLE_LABEL_": "Tabla simple",
+  "_A_TABLE_SIMPLE_": "Tabla",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_HEADER_": "Columnas agrupadas",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_DESCRIPTION_": "Las columnas con <code>children</code> reciben un encabezado común sobre sus subcolumnas. <code>:has-mobile=\"false\"</code> mantiene la vista de tabla en pantallas pequeñas.",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_LABEL_": "Tabla con columnas agrupadas",

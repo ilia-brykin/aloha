@@ -1,9 +1,9 @@
 {
-  "_A_IN_VIEW_DIRECTIVE_NAME_": "Visibility observer",
-  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"pl\">AInView</strong> calls a function when the element enters or leaves the visible area. It uses <strong lang=\"pl\">IntersectionObserver</strong>. The function receives <code lang=\"pl\">{ isIntersecting, ratio, entry, el }</code>.</p>",
-  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"pl\">function</code></td><td>The function that is called with the information about the element.</td></tr><tr><td><code lang=\"pl\">handler</code></td><td>The same function inside an object.</td></tr><tr><td><code lang=\"pl\">once</code></td><td>Stops observing after the first enter. The modifier <code lang=\"pl\">.once</code> does the same.</td></tr><tr><td><code lang=\"pl\">threshold</code></td><td>Share of the element (0 to 1 or an array) at which the function is called. Default 0.</td></tr><tr><td><code lang=\"pl\">rootMargin</code></td><td>Margin around the root, for example <code lang=\"pl\">100px</code>. Default 0px.</td></tr><tr><td><code lang=\"pl\">root</code></td><td>Scrolling element instead of the window.</td></tr></tbody></table>",
-  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Basic usage",
-  "_A_IN_VIEW_DIRECTIVE_HINT_": "Scroll the box. The marker shows whether the element is visible.",
-  "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Visible",
-  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Hidden"
+  "_A_IN_VIEW_DIRECTIVE_NAME_": "Obserwator widoczności",
+  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AInView</strong> wywołuje funkcję, gdy element wchodzi do widocznego obszaru lub z niego wychodzi. Używa <strong lang=\"en\">IntersectionObserver</strong>. Funkcja otrzymuje <code lang=\"en\">{ isIntersecting, ratio, entry, el }</code>.</p>",
+  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Wartość</th><th scope=\"col\">Opis</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Funkcja wywoływana z informacjami o elemencie.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Ta sama funkcja wewnątrz obiektu.</td></tr><tr><td><code lang=\"en\">once</code></td><td>Kończy obserwację po pierwszym wejściu. Modyfikator <code lang=\"en\">.once</code> działa tak samo.</td></tr><tr><td><code lang=\"en\">threshold</code></td><td>Część elementu (od 0 do 1 lub tablica), przy której wywoływana jest funkcja. Domyślnie 0.</td></tr><tr><td><code lang=\"en\">rootMargin</code></td><td>Margines wokół korzenia, na przykład <code lang=\"en\">100px</code>. Domyślnie 0px.</td></tr><tr><td><code lang=\"en\">root</code></td><td>Przewijany element zamiast okna.</td></tr></tbody></table>",
+  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Podstawowe użycie",
+  "_A_IN_VIEW_DIRECTIVE_HINT_": "Przewiń pole. Znacznik pokazuje, czy element jest widoczny.",
+  "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Widoczny",
+  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Ukryty"
 }

@@ -1,8 +1,8 @@
 {
   "_A_TABLE_FILTERS_": "Tabel met filters",
-  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "_A_TABLE_GROUP_FILTERS_DESCRIPTION_",
+  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "<code lang=\"en\">filter.filters</code> beschrijft de filters boven de tabel. Elke filter heeft een <code lang=\"en\">id</code>, een <code lang=\"en\">type</code> (bijvoorbeeld tekst of datum) en een <code lang=\"en\">label</code>.",
   "_A_TABLE_GROUP_FILTERS_LABEL_": "Tabel met filters",
-  "_A_TABLE_GROUP_FILTERS_HEADER_": "_A_TABLE_GROUP_FILTERS_HEADER_",
+  "_A_TABLE_GROUP_FILTERS_HEADER_": "Filters",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_HEADER_": "Zichtbare en verborgen filters",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_DESCRIPTION_": "Filters met <code>main: true</code> of <code>alwaysVisible: true</code> worden altijd getoond. De andere zijn verborgen tot de gebruiker ze opent.",
   "_A_TABLE_GROUP_FILTERS_INITIAL_MODEL_HEADER_": "Beginwaarden van de filters",

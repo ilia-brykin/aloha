@@ -1,4 +1,14 @@
 {
-  "_A_INPUT_SHOW_PASSWORD_": "عرض كلمة المرور",
-  "_A_INPUT_HIDE_PASSWORD_": "إخفاء كلمة المرور"
+  "_A_ROUTER_LINK_CONFIG_HELP_TEXT_PARAM_": "تُستخدم المعاملات الديناميكية في المسارات لتمرير البيانات داخل المسار. يُشار إليها بنقطتين <code>:</code> قبل اسم المعامل، مثل: <code>/user/:id</code>. عند التنقل يُستبدل هذا المعامل بقيمة محددة، مثل: <code>/user/123</code>.",
+  "_A_ROUTER_LINK_CONFIG_HELP_TEXT_QUERY_": "تتيح معاملات <span lang=\"en\">URL</span> تمرير معلومات إضافية في الطلب. تُضاف بعد الرمز <code>?</code> في شريط العنوان وتُكتب بالصيغة «مفتاح=قيمة». مثال: <code>?limit=10&sort=asc</code>.",
+  "_A_ROUTER_LINK_CONFIG_HELP_TEXT_ROUTE_": "يحدد العنوان إلى أين سينتقل الرابط. يمكن أن يكون ثابتًا (مثل <code>/home</code>) أو يحتوي على معاملات ديناميكية (مثل <code>/user/:id</code>). اختر عنوان التنقل.",
+  "_A_ROUTER_LINK_CONFIG_HELP_TEXT_TARGET_": "يحدد أين سيُفتح الرابط. الخيارات المتاحة: في النافذة نفسها (<code>_self</code>)، في نافذة أو علامة تبويب جديدة (<code>_blank</code>)، في الإطار الأب (<code>_parent</code>)، أو في الإطار الخارجي (<code>_top</code>).",
+  "_A_ROUTER_LINK_CONFIG_LABEL_PARAM_": "المعاملات الديناميكية",
+  "_A_ROUTER_LINK_CONFIG_LABEL_QUERY_": "معاملات <span lang=\"en\">URL</span>",
+  "_A_ROUTER_LINK_CONFIG_LABEL_ROUTE_": "اختر العنوان",
+  "_A_ROUTER_LINK_CONFIG_LABEL_TARGET_": "السمة <span lang=\"en\">target</span>",
+  "_A_TARGET_BLANK_": "فتح في علامة تبويب جديدة <strong lang=\"en\">_blank</strong>",
+  "_A_TARGET_PARENT_": "فتح في الإطار الأب <strong lang=\"en\">_parent</strong>",
+  "_A_TARGET_SELF_": "فتح في النافذة نفسها <strong lang=\"en\">_self</strong>",
+  "_A_TARGET_TOP_": "فتح في الإطار الخارجي <strong lang=\"en\">_top</strong>"
 }

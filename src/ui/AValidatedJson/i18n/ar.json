@@ -1,4 +1,23 @@
 {
-  "_A_FIELDSET_COLLAPSE_OPEN_": "افتح",
-  "_A_FIELDSET_COLLAPSE_CLOSE_": "اغلق"
+  "_A_VALIDATED_JSON_BTN_DETAILS_HIDE_": "إخفاء التفاصيل",
+  "_A_VALIDATED_JSON_BTN_DETAILS_SHOW_": "عرض التفاصيل",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_": "هل أنت متأكد من حذف هذا العنصر؟",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_": "إزالة",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "حذف {{ elementLabel }}",
+  "_A_VALIDATED_JSON_ELEMENT_REMOVE_": "إزالة",
+  "_A_VALIDATED_JSON_ELEMENT_UPDATE_": "تعديل",
+  "_A_VALIDATED_JSON_ELEMENTS_": "عنصر",
+  "_A_VALIDATED_JSON_ERROR_FIELDSET_": "يرجى التحقق من المدخلات.",
+  "_A_VALIDATED_JSON_ID_HELP_TEXT_": "حقل المعرّف للعنصر. يجب أن يكون فريدًا.",
+  "_A_VALIDATED_JSON_ID_LABEL_": "المعرّف",
+  "_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "إضافة {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_": "يجب أن تكون القيمة فريدة. القيمة المختارة مستخدمة بالفعل في عنصر آخر.",
+  "_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "إنشاء {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "تطبيق التغييرات",
+  "_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "تعديل {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MOVE_DOWN_": "نقل للأسفل",
+  "_A_VALIDATED_JSON_MOVE_UP_": "نقل للأعلى",
+  "_A_VALIDATED_JSON_NO_ELEMENTS_": "[لا توجد بيانات]",
+  "_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "إضافة {{ elementLabel }}",
+  "_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_": "ملء النموذج الاختياري"
 }

@@ -1,4 +1,8 @@
 {
+  "_A_TABLE_GROUP_SIMPLE_DESCRIPTION_": "مكوّن لعرض البيانات ببساطة في شكل جدول، دون ميزات متقدمة مثل الفرز أو التصفية أو إجراءات أخرى.",
+  "_A_TABLE_GROUP_SIMPLE_HEADER_": "جدول بسيط",
+  "_A_TABLE_GROUP_SIMPLE_LABEL_": "جدول بسيط",
+  "_A_TABLE_SIMPLE_": "جدول",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_HEADER_": "أعمدة مجمّعة",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_DESCRIPTION_": "تحصل الأعمدة ذات <code>children</code> على عنوان مشترك فوق أعمدتها الفرعية. يحافظ <code>:has-mobile=\"false\"</code> على عرض الجدول في الشاشات الصغيرة.",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_LABEL_": "جدول بأعمدة مجمّعة",

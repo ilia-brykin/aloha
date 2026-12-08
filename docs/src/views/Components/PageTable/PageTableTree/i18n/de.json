@@ -1,3 +1,6 @@
 {
-
+  "_A_TABLE_GROUP_TREE_DESCRIPTION_": "Dieses Beispiel zeigt eine interaktive Baumtabelle für hierarchische Datenstrukturen. Benutzer sehen strukturierte Informationen in einem übersichtlichen Format und können Unterebenen nach Bedarf auf- und zuklappen. Sie eignet sich für komplexe Datenstrukturen wie Organigramme, Produktkategorien oder hierarchische Listen und erlaubt eine flexible Erkundung und Analyse der Daten.",
+  "_A_TABLE_GROUP_TREE_HEADER_": "Einfaches Beispiel",
+  "_A_TABLE_GROUP_TREE_LABEL_": "Datenhierarchie",
+  "_A_TABLE_TREE_COMPONENT_NAME_": "(Baumtabelle)"
 }

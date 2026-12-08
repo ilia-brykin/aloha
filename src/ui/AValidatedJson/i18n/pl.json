@@ -19,7 +19,5 @@
   "_A_VALIDATED_JSON_MOVE_UP_": "Przesuń w górę",
   "_A_VALIDATED_JSON_NO_ELEMENTS_": "[Brak zapisanych danych]",
   "_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Dodaj: {{ elementLabel }}",
-  "_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_": "Wypełnij formularz opcjonalny",
-  "_A_FIELDSET_COLLAPSE_OPEN_": "Otwórz",
-  "_A_FIELDSET_COLLAPSE_CLOSE_": "Zamknij"
+  "_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_": "Wypełnij formularz opcjonalny"
 }

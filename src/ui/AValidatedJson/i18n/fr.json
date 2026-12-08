@@ -1,4 +1,23 @@
 {
-  "_A_FIELDSET_COLLAPSE_OPEN_": "Ouvrir",
-  "_A_FIELDSET_COLLAPSE_CLOSE_": "Fermer"
+  "_A_VALIDATED_JSON_BTN_DETAILS_HIDE_": "Masquer les détails",
+  "_A_VALIDATED_JSON_BTN_DETAILS_SHOW_": "Afficher les détails",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_BODY_": "Voulez-vous vraiment supprimer cet élément ?",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_BTN_": "Supprimer",
+  "_A_VALIDATED_JSON_CONFIRM_DELETE_HEADER_{{elementLabel}}_": "Supprimer {{ elementLabel }}",
+  "_A_VALIDATED_JSON_ELEMENT_REMOVE_": "Supprimer",
+  "_A_VALIDATED_JSON_ELEMENT_UPDATE_": "Modifier",
+  "_A_VALIDATED_JSON_ELEMENTS_": "Élément",
+  "_A_VALIDATED_JSON_ERROR_FIELDSET_": "Veuillez vérifier vos saisies.",
+  "_A_VALIDATED_JSON_ID_HELP_TEXT_": "Champ ID de l’élément. Il doit être unique.",
+  "_A_VALIDATED_JSON_ID_LABEL_": "ID",
+  "_A_VALIDATED_JSON_MODAL_CREATE_BTN_SAVE_{{elementLabel}}_": "Ajouter {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MODAL_CREATE_ERROR_ID_UNIQUE_": "La valeur doit être unique. La valeur choisie est déjà utilisée dans un autre élément.",
+  "_A_VALIDATED_JSON_MODAL_CREATE_HEADER_{{elementLabel}}_": "Créer {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MODAL_UPDATE_BTN_SAVE_{{elementLabel}}_": "Appliquer les modifications",
+  "_A_VALIDATED_JSON_MODAL_UPDATE_HEADER_{{elementLabel}}_": "Modifier {{ elementLabel }}",
+  "_A_VALIDATED_JSON_MOVE_DOWN_": "Déplacer vers le bas",
+  "_A_VALIDATED_JSON_MOVE_UP_": "Déplacer vers le haut",
+  "_A_VALIDATED_JSON_NO_ELEMENTS_": "[Aucune donnée]",
+  "_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "Ajouter {{ elementLabel }}",
+  "_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_": "Remplir le formulaire facultatif"
 }

@@ -92,6 +92,7 @@
   "_A_UI_PROPS_DISABLED_DESCRIPTION_": "Bestimmt, ob die Komponente deaktiviert ist. Wenn auf <strong lang=\"en\">true</strong> gesetzt, wird die Komponente inaktiv und der Benutzer kann nicht mit ihr interagieren.",
   "_A_UI_PROPS_ERRORS_ALL_DESCRIPTION_": "Ein Objekt, das Fehler für alle untergeordneten Elemente enthält, die über <strong lang=\"en\">children</strong> übergeben werden. Jeder Fehler muss dem entsprechenden Element anhand seiner <strong lang=\"en\">id</strong> zugewiesen werden.",
   "_A_UI_PROPS_ERRORS_DESCRIPTION_": "Enthält Text oder ein Array von Fehlern, die dem Benutzer angezeigt werden sollen. Wenn Fehler vorhanden sind, werden sie unter der Komponente angezeigt.",
+  "_A_UI_PROPS_ERRORS_CLASS_DESCRIPTION_": "Zusätzliche CSS-Klasse des Fehlertextes.",
   "_A_UI_PROPS_EXCLUDE_RENDER_ATTRIBUTES_DESCRIPTION_": "Array von Attributen, die für diese Komponente nicht gerendert werden sollen. Nützlich, um unnötige Attribute aus dem endgültigen <strong lang=\"en\">DOM</strong> auszuschließen.",
   "_A_UI_PROPS_HAS_BORDER_DESCRIPTION_": "Gibt an, ob das Element einen Rahmen haben soll. Wenn auf <strong lang=\"en\">true</strong> gesetzt, wird um das Element ein Rahmen angezeigt.",
   "_A_UI_PROPS_HELP_TEXT_DESCRIPTION_": "Hilfetext, der unter der Komponente angezeigt wird. Bietet dem Benutzer zusätzliche Informationen oder Anweisungen.",

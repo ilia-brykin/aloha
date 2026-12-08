@@ -1,11 +1,11 @@
 {
-  "_A_TRAP_FOCUS_DIRECTIVE_NAME_": "Ловушка фокуса",
-  "_A_TRAP_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"uk\">ATrapFocus</strong> удерживает фокус клавиатуры внутри элемента. Tab на последнем элементе переходит к первому, а Shift+Tab на первом — к последнему. При выключении ловушки фокус возвращается на предыдущий элемент. Подходит для диалогов и панелей.</p>",
-  "_A_TRAP_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Значение</th><th scope=\"col\">Описание</th></tr></thead><tbody><tr><td><code lang=\"uk\">true / false</code></td><td>Включает и выключает ловушку. Без значения ловушка работает, пока элемент существует.</td></tr><tr><td><code lang=\"uk\">selector</code></td><td>CSS-селектор элемента, который получает фокус при старте. То же, что <code lang=\"uk\">initialFocus</code>.</td></tr><tr><td><code lang=\"uk\">enabled</code></td><td>То же, что <code>true / false</code>, внутри объекта.</td></tr><tr><td><code lang=\"uk\">initialFocus</code></td><td>CSS-селектор или <code lang=\"uk\">false</code>, чтобы оставить фокус где он есть. По умолчанию фокус получает первый фокусируемый элемент.</td></tr><tr><td><code lang=\"uk\">restoreFocus</code></td><td><code lang=\"uk\">false</code> оставляет фокус на месте при выключении ловушки (по умолчанию <code lang=\"uk\">true</code>).</td></tr><tr><td><code lang=\"uk\">delay</code></td><td>Задержка в миллисекундах перед первым фокусом.</td></tr></tbody></table>",
-  "_A_TRAP_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Базовое использование",
-  "_A_TRAP_FOCUS_DIRECTIVE_HINT_": "Откройте панель и нажимайте Tab. Фокус остаётся внутри панели.",
-  "_A_TRAP_FOCUS_DIRECTIVE_OPEN_": "Открыть панель",
-  "_A_TRAP_FOCUS_DIRECTIVE_CLOSE_": "Закрыть",
-  "_A_TRAP_FOCUS_DIRECTIVE_NAME_FIELD_": "Имя",
+  "_A_TRAP_FOCUS_DIRECTIVE_NAME_": "Пастка фокусу",
+  "_A_TRAP_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">ATrapFocus</strong> утримує фокус клавіатури всередині елемента. Tab на останньому елементі переходить до першого, а Shift+Tab на першому — до останнього. Коли пастку вимкнено, фокус повертається на попередній елемент. Підходить для діалогів і панелей.</p>",
+  "_A_TRAP_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Значення</th><th scope=\"col\">Опис</th></tr></thead><tbody><tr><td><code lang=\"en\">true / false</code></td><td>Вмикає і вимикає пастку. Без значення пастка працює, поки елемент існує.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>CSS-селектор елемента, який отримує фокус на початку. Те саме, що <code lang=\"en\">initialFocus</code>.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td>Те саме, що <code lang=\"en\">true / false</code>, всередині об'єкта.</td></tr><tr><td><code lang=\"en\">initialFocus</code></td><td>CSS-селектор або <code lang=\"en\">false</code>, щоб залишити фокус там, де він є. За замовчуванням фокус отримує перший елемент, що може мати фокус.</td></tr><tr><td><code lang=\"en\">restoreFocus</code></td><td><code lang=\"en\">false</code> залишає фокус на місці, коли пастку вимкнено (за замовчуванням <code lang=\"en\">true</code>).</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Затримка в мілісекундах перед першим фокусом.</td></tr></tbody></table>",
+  "_A_TRAP_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Базове використання",
+  "_A_TRAP_FOCUS_DIRECTIVE_HINT_": "Відкрийте панель і натискайте Tab. Фокус залишається всередині панелі.",
+  "_A_TRAP_FOCUS_DIRECTIVE_OPEN_": "Відкрити панель",
+  "_A_TRAP_FOCUS_DIRECTIVE_CLOSE_": "Закрити",
+  "_A_TRAP_FOCUS_DIRECTIVE_NAME_FIELD_": "Ім'я",
   "_A_TRAP_FOCUS_DIRECTIVE_EMAIL_FIELD_": "Email"
 }

@@ -1,4 +1,8 @@
 {
+  "_A_TABLE_GROUP_SIMPLE_DESCRIPTION_": "Composant pour afficher simplement des données sous forme de tableau, sans fonctions avancées comme le tri, le filtrage ou d'autres actions.",
+  "_A_TABLE_GROUP_SIMPLE_HEADER_": "Tableau simple",
+  "_A_TABLE_GROUP_SIMPLE_LABEL_": "Tableau simple",
+  "_A_TABLE_SIMPLE_": "Tableau",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_HEADER_": "Colonnes groupées",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_DESCRIPTION_": "Les colonnes avec <code>children</code> reçoivent un en-tête commun au-dessus de leurs sous-colonnes. <code>:has-mobile=\"false\"</code> conserve la vue tableau sur les petits écrans.",
   "_A_TABLE_GROUP_SIMPLE_COLUMNS_GROUPED_LABEL_": "Tableau avec colonnes groupées",

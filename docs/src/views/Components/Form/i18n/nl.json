@@ -89,6 +89,7 @@
   "_A_UI_PROPS_DISABLED_DESCRIPTION_": "Bepaalt of de component is uitgeschakeld. Als de waarde op <strong lang=\"en\">true</strong> staat, wordt de component inactief en kan de gebruiker er niet mee werken.",
   "_A_UI_PROPS_ERRORS_ALL_DESCRIPTION_": "Een object met fouten voor alle onderliggende elementen die via <strong lang=\"en\">children</strong> zijn doorgegeven. Elke fout moet worden opgegeven voor het bijbehorende element via de <strong lang=\"en\">id</strong> ervan.",
   "_A_UI_PROPS_ERRORS_DESCRIPTION_": "Bevat tekst of een array van fouten die aan de gebruiker moeten worden getoond. Als er fouten zijn, worden deze onder de component weergegeven.",
+  "_A_UI_PROPS_ERRORS_CLASS_DESCRIPTION_": "Extra CSS-klasse van de fouttekst.",
   "_A_UI_PROPS_EXCLUDE_RENDER_ATTRIBUTES_DESCRIPTION_": "Array van attributen die niet voor deze component moeten worden gerenderd. Handig om onnodige attributen uit de uiteindelijke <strong lang=\"en\">DOM</strong> te weren.",
   "_A_UI_PROPS_HAS_BORDER_DESCRIPTION_": "Geeft aan of het item een rand moet hebben. Als de waarde op <strong lang=\"en\">true</strong> staat, wordt er een rand rond het item weergegeven.",
   "_A_UI_PROPS_HELP_TEXT_DESCRIPTION_": "Hulptekst die onder de component wordt weergegeven. Geeft de gebruiker aanvullende informatie of instructies.",

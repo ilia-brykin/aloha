@@ -19,7 +19,5 @@
   "_A_VALIDATED_JSON_MOVE_UP_": "Omhoog verplaatsen",
   "_A_VALIDATED_JSON_NO_ELEMENTS_": "[Geen gegevens opgeslagen]",
   "_A_VALIDATED_JSON_NO_ELEMENTS_ADD_ELEMENT_{{elementLabel}}_": "{{ elementLabel }} toevoegen",
-  "_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_": "Optioneel formulier invullen",
-  "_A_FIELDSET_COLLAPSE_OPEN_": "Openen",
-  "_A_FIELDSET_COLLAPSE_CLOSE_": "Sluiten"
+  "_A_VALIDATED_JSON_SINGLE_LABEL_CHECKBOX_": "Optioneel formulier invullen"
 }

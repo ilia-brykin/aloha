@@ -1,11 +1,11 @@
 {
-  "_A_TRAP_FOCUS_DIRECTIVE_NAME_": "Focus trap",
-  "_A_TRAP_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"hr\">ATrapFocus</strong> keeps the keyboard focus inside the element. Tab on the last element goes to the first one and Shift+Tab on the first goes to the last one. When the trap is switched off, the focus returns to the previous element. Use it for dialogs and panels.</p>",
-  "_A_TRAP_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"hr\">true / false</code></td><td>Switches the trap on and off. Without a value the trap is on while the element exists.</td></tr><tr><td><code lang=\"hr\">selector</code></td><td>A CSS selector of the element that gets the focus at the start. The same as <code lang=\"hr\">initialFocus</code>.</td></tr><tr><td><code lang=\"hr\">enabled</code></td><td>The same as <code>true / false</code> inside an object.</td></tr><tr><td><code lang=\"hr\">initialFocus</code></td><td>A CSS selector, or <code lang=\"hr\">false</code> to leave the focus where it is. By default the first focusable element gets the focus.</td></tr><tr><td><code lang=\"hr\">restoreFocus</code></td><td><code lang=\"hr\">false</code> keeps the focus where it is when the trap is switched off (default <code lang=\"hr\">true</code>).</td></tr><tr><td><code lang=\"hr\">delay</code></td><td>Delay in milliseconds before the first focus.</td></tr></tbody></table>",
-  "_A_TRAP_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Basic usage",
-  "_A_TRAP_FOCUS_DIRECTIVE_HINT_": "Open the panel and press Tab. The focus stays inside the panel.",
-  "_A_TRAP_FOCUS_DIRECTIVE_OPEN_": "Open the panel",
-  "_A_TRAP_FOCUS_DIRECTIVE_CLOSE_": "Close",
-  "_A_TRAP_FOCUS_DIRECTIVE_NAME_FIELD_": "Name",
-  "_A_TRAP_FOCUS_DIRECTIVE_EMAIL_FIELD_": "Email"
+  "_A_TRAP_FOCUS_DIRECTIVE_NAME_": "Zamka fokusa",
+  "_A_TRAP_FOCUS_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">ATrapFocus</strong> drži fokus tipkovnice unutar elementa. Tab na zadnjem elementu ide na prvi, a Shift+Tab na prvom ide na zadnji. Kada se zamka isključi, fokus se vraća na prethodni element. Koristite je za dijaloge i ploče.</p>",
+  "_A_TRAP_FOCUS_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Vrijednost</th><th scope=\"col\">Opis</th></tr></thead><tbody><tr><td><code lang=\"en\">true / false</code></td><td>Uključuje i isključuje zamku. Bez vrijednosti zamka je uključena dok element postoji.</td></tr><tr><td><code lang=\"en\">selector</code></td><td>CSS selektor elementa koji dobiva fokus na početku. Isto kao <code lang=\"en\">initialFocus</code>.</td></tr><tr><td><code lang=\"en\">enabled</code></td><td>Isto kao <code lang=\"en\">true / false</code> unutar objekta.</td></tr><tr><td><code lang=\"en\">initialFocus</code></td><td>CSS selektor ili <code lang=\"en\">false</code> da fokus ostane gdje jest. Zadano fokus dobiva prvi element koji se može fokusirati.</td></tr><tr><td><code lang=\"en\">restoreFocus</code></td><td><code lang=\"en\">false</code> ostavlja fokus gdje jest kada se zamka isključi (zadano <code lang=\"en\">true</code>).</td></tr><tr><td><code lang=\"en\">delay</code></td><td>Odgoda u milisekundama prije prvog fokusa.</td></tr></tbody></table>",
+  "_A_TRAP_FOCUS_DIRECTIVE_EXAMPLE_BASIC_": "Osnovna upotreba",
+  "_A_TRAP_FOCUS_DIRECTIVE_HINT_": "Otvorite ploču i pritisnite Tab. Fokus ostaje unutar ploče.",
+  "_A_TRAP_FOCUS_DIRECTIVE_OPEN_": "Otvori ploču",
+  "_A_TRAP_FOCUS_DIRECTIVE_CLOSE_": "Zatvori",
+  "_A_TRAP_FOCUS_DIRECTIVE_NAME_FIELD_": "Ime",
+  "_A_TRAP_FOCUS_DIRECTIVE_EMAIL_FIELD_": "E-pošta"
 }

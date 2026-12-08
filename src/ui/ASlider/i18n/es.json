@@ -1,1 +1,5 @@
-{}
+{
+  "_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "Control deslizante de rango entre {{ min }} y {{ max }}",
+  "_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_": "Elegir valor inicial",
+  "_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_": "Elegir valor final"
+}

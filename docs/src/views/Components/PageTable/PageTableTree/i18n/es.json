@@ -1,3 +1,6 @@
 {
-
+  "_A_TABLE_GROUP_TREE_DESCRIPTION_": "Este ejemplo muestra una tabla en árbol interactiva para representar estructuras de datos jerárquicas. Los usuarios ven la información estructurada en un formato claro y pueden expandir o contraer los subniveles según sea necesario. Es ideal para estructuras de datos complejas como organigramas, categorías de productos o listas jerárquicas, y permite explorar y analizar los datos de forma flexible.",
+  "_A_TABLE_GROUP_TREE_HEADER_": "Ejemplo simple",
+  "_A_TABLE_GROUP_TREE_LABEL_": "Jerarquía de datos",
+  "_A_TABLE_TREE_COMPONENT_NAME_": "(Tabla en árbol)"
 }

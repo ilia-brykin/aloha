@@ -1,8 +1,8 @@
 {
-  "_A_TABLE_FILTERS_": "_A_TABLE_FILTERS_",
-  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "_A_TABLE_GROUP_FILTERS_DESCRIPTION_",
-  "_A_TABLE_GROUP_FILTERS_LABEL_": "_A_TABLE_GROUP_FILTERS_LABEL_",
-  "_A_TABLE_GROUP_FILTERS_HEADER_": "_A_TABLE_GROUP_FILTERS_HEADER_",
+  "_A_TABLE_FILTERS_": "جدول مع فلاتر",
+  "_A_TABLE_GROUP_FILTERS_DESCRIPTION_": "يصف <code lang=\"en\">filter.filters</code> الفلاتر فوق الجدول. لكل فلتر <code lang=\"en\">id</code> و<code lang=\"en\">type</code> (مثل نص أو تاريخ) و<code lang=\"en\">label</code>.",
+  "_A_TABLE_GROUP_FILTERS_LABEL_": "جدول مع فلاتر",
+  "_A_TABLE_GROUP_FILTERS_HEADER_": "الفلاتر",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_HEADER_": "فلاتر ظاهرة ومخفية",
   "_A_TABLE_GROUP_FILTERS_DEFAULT_HIDE_DESCRIPTION_": "تُعرض الفلاتر ذات <code>main: true</code> أو <code>alwaysVisible: true</code> دائمًا. أما الباقية فتبقى مخفية حتى يفتحها المستخدم.",
   "_A_TABLE_GROUP_FILTERS_INITIAL_MODEL_HEADER_": "القيم الأولية للفلاتر",

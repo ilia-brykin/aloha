@@ -1,9 +1,9 @@
 {
-  "_A_IN_VIEW_DIRECTIVE_NAME_": "Наблюдатель видимости",
-  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"uk\">AInView</strong> вызывает функцию, когда элемент входит в видимую область или выходит из неё. Использует <strong lang=\"uk\">IntersectionObserver</strong>. Функция получает <code lang=\"uk\">{ isIntersecting, ratio, entry, el }</code>.</p>",
-  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Значение</th><th scope=\"col\">Описание</th></tr></thead><tbody><tr><td><code lang=\"uk\">function</code></td><td>Функция, которая вызывается с информацией об элементе.</td></tr><tr><td><code lang=\"uk\">handler</code></td><td>Та же функция внутри объекта.</td></tr><tr><td><code lang=\"uk\">once</code></td><td>Прекращает наблюдение после первого появления. Модификатор <code lang=\"uk\">.once</code> делает то же самое.</td></tr><tr><td><code lang=\"uk\">threshold</code></td><td>Доля элемента (от 0 до 1 или массив), при которой вызывается функция. По умолчанию 0.</td></tr><tr><td><code lang=\"uk\">rootMargin</code></td><td>Отступ вокруг области, например <code lang=\"uk\">100px</code>. По умолчанию 0px.</td></tr><tr><td><code lang=\"uk\">root</code></td><td>Прокручиваемый элемент вместо окна.</td></tr></tbody></table>",
-  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Базовое использование",
-  "_A_IN_VIEW_DIRECTIVE_HINT_": "Прокрутите блок. Метка показывает, виден ли элемент.",
-  "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Виден",
-  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Не виден"
+  "_A_IN_VIEW_DIRECTIVE_NAME_": "Спостерігач видимості",
+  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AInView</strong> викликає функцію, коли елемент входить у видиму область або виходить з неї. Використовує <strong lang=\"en\">IntersectionObserver</strong>. Функція отримує <code lang=\"en\">{ isIntersecting, ratio, entry, el }</code>.</p>",
+  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Значення</th><th scope=\"col\">Опис</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>Функція, яка викликається з інформацією про елемент.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Та сама функція всередині об'єкта.</td></tr><tr><td><code lang=\"en\">once</code></td><td>Припиняє спостереження після першої появи. Модифікатор <code lang=\"en\">.once</code> робить те саме.</td></tr><tr><td><code lang=\"en\">threshold</code></td><td>Частка елемента (від 0 до 1 або масив), за якої викликається функція. За замовчуванням 0.</td></tr><tr><td><code lang=\"en\">rootMargin</code></td><td>Відступ навколо кореня, наприклад <code lang=\"en\">100px</code>. За замовчуванням 0px.</td></tr><tr><td><code lang=\"en\">root</code></td><td>Елемент із прокручуванням замість вікна.</td></tr></tbody></table>",
+  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Базове використання",
+  "_A_IN_VIEW_DIRECTIVE_HINT_": "Прокрутіть блок. Мітка показує, чи видно елемент.",
+  "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Видно",
+  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Не видно"
 }

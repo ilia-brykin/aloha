@@ -1,1 +1,5 @@
-{}
+{
+  "_A_SLIDER_RANGE_ARIA_LABEL_{{min}}_{{max}}_": "Curseur de plage entre {{ min }} et {{ max }}",
+  "_A_SLIDER_RANGE_FIRST_BUTTON_ARIA_LABEL_": "Choisir la valeur de début",
+  "_A_SLIDER_RANGE_SECOND_BUTTON_ARIA_LABEL_": "Choisir la valeur de fin"
+}

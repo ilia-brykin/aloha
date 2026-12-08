@@ -1,3 +1,6 @@
 {
-
+  "_A_TABLE_GROUP_TREE_DESCRIPTION_": "Questo esempio mostra una tabella ad albero interattiva per rappresentare strutture di dati gerarchiche. Gli utenti vedono le informazioni strutturate in un formato chiaro e possono espandere o comprimere i sottolivelli secondo necessità. È ideale per strutture di dati complesse come organigrammi, categorie di prodotti o elenchi gerarchici e consente di esplorare e analizzare i dati in modo flessibile.",
+  "_A_TABLE_GROUP_TREE_HEADER_": "Esempio semplice",
+  "_A_TABLE_GROUP_TREE_LABEL_": "Gerarchia dei dati",
+  "_A_TABLE_TREE_COMPONENT_NAME_": "(Tabella ad albero)"
 }

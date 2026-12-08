@@ -1,6 +1,6 @@
 {
-  "_A_TABLE_GROUP_SIMPLE_DESCRIPTION_": "Komponenta za direktan prikaz podataka u tabelarnom obliku bez složenih značajki kao što su sortiranje, filtriranje ili akcije redaka.",
-  "_A_TABLE_GROUP_SIMPLE_HEADER_": "Jednostavna tablica",
-  "_A_TABLE_GROUP_SIMPLE_LABEL_": "Jednostavna tablica",
-  "_A_TABLE_SIMPLE_": "Tablica"
+  "_A_TABLE_GROUP_TREE_DESCRIPTION_": "Ovaj primjer prikazuje interaktivnu stablastu tablicu za prikaz hijerarhijskih struktura podataka. Korisnici vide strukturirane informacije u preglednom obliku i mogu po potrebi proširiti ili sažeti podrazine. Prikladna je za složene strukture podataka kao što su organizacijske sheme, kategorije proizvoda ili hijerarhijski popisi te omogućuje fleksibilno istraživanje i analizu podataka.",
+  "_A_TABLE_GROUP_TREE_HEADER_": "Jednostavan primjer",
+  "_A_TABLE_GROUP_TREE_LABEL_": "Hijerarhija podataka",
+  "_A_TABLE_TREE_COMPONENT_NAME_": "(Stablasta tablica)"
 }

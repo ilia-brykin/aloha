@@ -1,9 +1,9 @@
 {
-  "_A_IN_VIEW_DIRECTIVE_NAME_": "Visibility observer",
-  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"nl\">AInView</strong> calls a function when the element enters or leaves the visible area. It uses <strong lang=\"nl\">IntersectionObserver</strong>. The function receives <code lang=\"nl\">{ isIntersecting, ratio, entry, el }</code>.</p>",
-  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Description</th></tr></thead><tbody><tr><td><code lang=\"nl\">function</code></td><td>The function that is called with the information about the element.</td></tr><tr><td><code lang=\"nl\">handler</code></td><td>The same function inside an object.</td></tr><tr><td><code lang=\"nl\">once</code></td><td>Stops observing after the first enter. The modifier <code lang=\"nl\">.once</code> does the same.</td></tr><tr><td><code lang=\"nl\">threshold</code></td><td>Share of the element (0 to 1 or an array) at which the function is called. Default 0.</td></tr><tr><td><code lang=\"nl\">rootMargin</code></td><td>Margin around the root, for example <code lang=\"nl\">100px</code>. Default 0px.</td></tr><tr><td><code lang=\"nl\">root</code></td><td>Scrolling element instead of the window.</td></tr></tbody></table>",
-  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Basic usage",
-  "_A_IN_VIEW_DIRECTIVE_HINT_": "Scroll the box. The marker shows whether the element is visible.",
-  "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Visible",
-  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Hidden"
+  "_A_IN_VIEW_DIRECTIVE_NAME_": "Zichtbaarheidsobserver",
+  "_A_IN_VIEW_DIRECTIVE_DESCRIPTION_": "<p><strong lang=\"en\">AInView</strong> roept een functie aan wanneer het element het zichtbare gebied binnenkomt of verlaat. Het gebruikt <strong lang=\"en\">IntersectionObserver</strong>. De functie krijgt <code lang=\"en\">{ isIntersecting, ratio, entry, el }</code>.</p>",
+  "_A_IN_VIEW_DIRECTIVE_OPTIONS_": "<table class=\"aloha_table_properties\"><thead><tr><th scope=\"col\">Waarde</th><th scope=\"col\">Beschrijving</th></tr></thead><tbody><tr><td><code lang=\"en\">function</code></td><td>De functie die met de informatie over het element wordt aangeroepen.</td></tr><tr><td><code lang=\"en\">handler</code></td><td>Dezelfde functie in een object.</td></tr><tr><td><code lang=\"en\">once</code></td><td>Stopt met observeren na de eerste keer binnenkomen. De modifier <code lang=\"en\">.once</code> doet hetzelfde.</td></tr><tr><td><code lang=\"en\">threshold</code></td><td>Deel van het element (0 tot 1 of een array) waarbij de functie wordt aangeroepen. Standaard 0.</td></tr><tr><td><code lang=\"en\">rootMargin</code></td><td>Marge rond de root, bijvoorbeeld <code lang=\"en\">100px</code>. Standaard 0px.</td></tr><tr><td><code lang=\"en\">root</code></td><td>Scrollend element in plaats van het venster.</td></tr></tbody></table>",
+  "_A_IN_VIEW_DIRECTIVE_EXAMPLE_BASIC_": "Basisgebruik",
+  "_A_IN_VIEW_DIRECTIVE_HINT_": "Scroll in het vak. De markering toont of het element zichtbaar is.",
+  "_A_IN_VIEW_DIRECTIVE_VISIBLE_": "Zichtbaar",
+  "_A_IN_VIEW_DIRECTIVE_HIDDEN_": "Verborgen"
 }

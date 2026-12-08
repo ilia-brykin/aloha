@@ -349,7 +349,7 @@ export default function PropsAPI() {
       name: "steps-progressbar-text",
       description: "_A_WIZARD_PROPS_STEP_PROGRESSBAR_TEXT_DESCRIPTION_",
       type: "String",
-      default: "_A_WIZARD_STEPS_PROGRESSBAR_TEXT_{{stepActive}}_{{stepsCount}}_{{stepActiveLabel}}_",
+      default: "_A_WIZARD_STEPS_PROGRESSBAR_TEXT_{{stepActive}}_{{stepsCount}}_",
       required: false,
     },
     {

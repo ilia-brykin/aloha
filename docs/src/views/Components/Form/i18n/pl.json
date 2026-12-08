@@ -89,6 +89,7 @@
   "_A_UI_PROPS_DISABLED_DESCRIPTION_": "Określa, czy komponent jest wyłączony. Jeśli ustawiono <strong lang=\"en\">true</strong>, komponent staje się nieaktywny i użytkownik nie może z nim wchodzić w interakcję.",
   "_A_UI_PROPS_ERRORS_ALL_DESCRIPTION_": "Obiekt zawierający błędy dla wszystkich elementów podrzędnych przekazanych przez <strong lang=\"en\">children</strong>. Każdy błąd należy przypisać do odpowiedniego elementu za pomocą jego <strong lang=\"en\">id</strong>.",
   "_A_UI_PROPS_ERRORS_DESCRIPTION_": "Zawiera tekst lub tablicę błędów, które mają zostać wyświetlone użytkownikowi. Jeśli wystąpiły błędy, są wyświetlane pod komponentem.",
+  "_A_UI_PROPS_ERRORS_CLASS_DESCRIPTION_": "Dodatkowa klasa CSS tekstu błędu.",
   "_A_UI_PROPS_EXCLUDE_RENDER_ATTRIBUTES_DESCRIPTION_": "Tablica atrybutów, które nie powinny być renderowane dla tego komponentu. Przydatna do wykluczania zbędnych atrybutów z końcowego <strong lang=\"en\">DOM</strong>.",
   "_A_UI_PROPS_HAS_BORDER_DESCRIPTION_": "Określa, czy element ma mieć obramowanie. Jeśli ustawiono <strong lang=\"en\">true</strong>, wokół elementu zostanie wyświetlone obramowanie.",
   "_A_UI_PROPS_HELP_TEXT_DESCRIPTION_": "Tekst pomocniczy wyświetlany pod komponentem. Dostarcza użytkownikowi dodatkowych informacji lub wskazówek.",
