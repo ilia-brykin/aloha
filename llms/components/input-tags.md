@@ -11,52 +11,6 @@ Accessibility:
 
 Keyboard on the values: ArrowLeft at the start of the field goes to the values, the arrows go between them, Home / End to the first / last one, Delete or Backspace removes the value and the focus stays on the values, ArrowRight after the last one goes back to the field. With data or url the field is a combobox like **ACombobox** (`role="combobox"`, the suggestions in a listbox). "+N" (max-visible-tags) has aria-expanded, its name contains the visible text. The counter of max-tags is read with the field.
 
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-input-tags
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-tags
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-tags
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 Type a value and press Enter or a comma. The text that is still in the field is added when the field loses the focus.
@@ -411,6 +365,52 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-input-tags
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-tags
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-tags
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props

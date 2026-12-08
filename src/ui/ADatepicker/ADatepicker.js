@@ -17,6 +17,7 @@ import AFormLabelDescription from "../AFormLabelDescription/AFormLabelDescriptio
 import AFormReadonly from "../AFormReadonly/AFormReadonly";
 import AIcon from "../../AIcon/AIcon";
 import ALabel from "../ALabel/ALabel";
+import ATranslation from "../../ATranslation/ATranslation";
 
 import AttributesAPI from "./compositionAPI/AttributesAPI";
 import EventsAPI from "./compositionAPI/EventsAPI";
@@ -741,7 +742,12 @@ export default {
                       class: "a_datepicker__shortcuts_wrapper__shortcuts",
                       type: "button",
                       onClick: () => this.selectRange(range),
-                    }, range.text);
+                    }, [
+                      h(ATranslation, {
+                        tag: "span",
+                        text: range.text,
+                      }),
+                    ]);
                   }),
                 ]),
                 !this.range ?

@@ -8,6 +8,8 @@ import PageDatepickerLabelDescription from "./PageDatepickerLabelDescription/Pag
 import PageDatepickerLabelPosition from "./PageDatepickerLabelPosition/PageDatepickerLabelPosition.vue";
 import PageDatepickerMaxMinDate from "./PageDatepickerMaxMinDate/PageDatepickerMaxMinDate.vue";
 import PageDatepickerPlaceholderDefault from "./PageDatepickerPlaceholderDefault/PageDatepickerPlaceholderDefault.vue";
+import PageDatepickerRange from "./PageDatepickerRange/PageDatepickerRange.vue";
+import PageDatepickerRangeShortcuts from "./PageDatepickerRangeShortcuts/PageDatepickerRangeShortcuts.vue";
 import PageDatepickerReadonly from "./PageDatepickerReadonly/PageDatepickerReadonly.vue";
 import PageDatepickerStartDate from "./PageDatepickerStartDate/PageDatepickerStartDate.vue";
 import PageDatepickerTimePrecision from "./PageDatepickerTimePrecision/PageDatepickerTimePrecision.vue";
@@ -35,6 +37,8 @@ export default {
     PageDatepickerLabelDescription,
     PageDatepickerMaxMinDate,
     PageDatepickerPlaceholderDefault,
+    PageDatepickerRange,
+    PageDatepickerRangeShortcuts,
     PageDatepickerReadonly,
     PageDatepickerStartDate,
     PageDatepickerTimePrecision,

@@ -377,7 +377,7 @@ export default {
 | steps-icon-warning | String | AlertWarning |  | Icon displayed in case of a warning in the step |
 | steps-icon-warning-text | String | _A_WIZARD_STEP_WARNING_ |  | Text and title for the screen reader for the warning icon |
 | steps | Array | () => [] |  | An array of objects containing information about each step in a wizard. |
-| steps-progressbar-text | String | _A_WIZARD_STEPS_PROGRESSBAR_TEXT_{{stepActive}}_{{stepsCount}}_{{stepActiveLabel}}_ |  | Text indicating the user's progress within the wizard. Variables available inside placeholder are **stepActive** (currently active step), **stepsCount** (total number of steps) **stepActiveLabel** (label of the currently active step). |
+| steps-progressbar-text | String | _A_WIZARD_STEPS_PROGRESSBAR_TEXT_{{stepActive}}_{{stepsCount}}_ |  | Text indicating the user's progress within the wizard. Variables available inside placeholder are **stepActive** (currently active step), **stepsCount** (total number of steps) **stepActiveLabel** (label of the currently active step). |
 | sub-type | String |  |  | The **subType** property is used to define the style of active steps in the **line** type. It allows choosing between square and round shapes, with or without an additional border. |
 | steps-visited | Object |  |  | Represents an object where each key corresponds to a step index, and the associated boolean value indicates whether the respective step has been visited or not. |
 | type | String | basic |  | Customizes visual representation of steps in header. |

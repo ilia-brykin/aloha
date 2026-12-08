@@ -2,43 +2,6 @@
 
 Provides a connection to an internal or external source that the user can access by clicking or keyboard tapping.
 
-## Hiding content without a translation
-
-Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
-
-*props: `hide-without-translation`*
-
-```html
-<a-link
-  text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-without-translation
-  to="/"
-/>
-<a-link
-  text="_DOCS_TRANSLATION_MISSING_"
-  hide-without-translation
-  to="/"
-/>
-<a-link
-  text="_DOCS_TRANSLATION_EMPTY_"
-  hide-without-translation
-  to="/"
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 *props: `text`, `href`, `to`*
@@ -1224,6 +1187,43 @@ An example of a more complex usage of  ALink component.
   href="https://github.com/"
 >
 </a-link>
+```
+
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-link
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+  to="/"
+/>
+<a-link
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+  to="/"
+/>
+<a-link
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+  to="/"
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props

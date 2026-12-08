@@ -2,40 +2,6 @@
 
 The **AButton** component is a versatile button with extensive customization options via props. It integrates with [AElement](element.md) for rendering and allows customization of accessibility, classes, identifiers, loading states, and other parameters. It supports customization of appearance, text, icons, and event handling such as clicks, making it a powerful tool for UI design.
 
-## Hiding content without a translation
-
-Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
-
-*props: `hide-without-translation`*
-
-```html
-<a-button
-  text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-without-translation
-/>
-<a-button
-  text="_DOCS_TRANSLATION_MISSING_"
-  hide-without-translation
-/>
-<a-button
-  text="_DOCS_TRANSLATION_EMPTY_"
-  hide-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 *props: `class`*
@@ -1689,6 +1655,40 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-button
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+/>
+<a-button
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+/>
+<a-button
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props

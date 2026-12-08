@@ -4,52 +4,6 @@ ASelect is a component that allows users to make one or more choices from a pred
 
 The field is a `role="combobox"` with `aria-controls` to the `role="listbox"`; in the listbox are only the options (and groups), the search and "Select all" are above it. Keyboard: Enter, Space or ArrowDown open the list, the arrows go round, Home and End go to the first and last option, a letter to the next option that starts with it, Escape closes and gives the focus back to the field. The search tells a screen reader how many options it found. With `type="multiselect"` the list has `aria-multiselectable="true"`.
 
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-select
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-select
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-select
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 *props: `model-value`, `data`, `key-id`, `key-label`, `label`, `type`*
@@ -1708,12 +1662,13 @@ The value of `file` replaces `{{ file }}` in `url`. Choose another data source t
   v-model="modelBasic"
   :url="urlBasic"
   :url-template-data="templateDataBasic"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
   type="select"
 />
-<div>model: {{ modelBasic }}</div>
+<div class="a_mt_3">model: {{ modelBasic }}</div>
 ```
 
 ```js
@@ -1766,18 +1721,20 @@ A placeholder such as `{{ source.file }}` supports nested object paths. Changing
 />
 <a-input
   v-model="templateDataReactive.note"
+  class="a_mt_3"
   label="_A_UI_URL_TEMPLATE_NOTE_"
 />
 <a-select
   v-model="modelReactive"
   :url="urlReactive"
   :url-template-data="templateDataReactive"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
   type="select"
 />
-<div>model: {{ modelReactive }}</div>
+<div class="a_mt_3">model: {{ modelReactive }}</div>
 ```
 
 ```js
@@ -1814,11 +1771,181 @@ export default {
 };
 ```
 
-model: {{ model }}
+## Hiding content without a translation
 
-modelArr: {{ modelArr }}
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
 
-modelArr2: {{ modelArr2 }}
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-select
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
+## Props
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
+| hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
+| always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
+| api-save-id | String |  |  | A unique identifier for saving data retrieved from the **API**. This can be useful for caching or reusing data within a session. |
+| autocomplete | String |  |  | Specifies whether the field should support autocomplete, similar to the **autocomplete** attribute in **HTML**. |
+| button-class | String |  |  | Additional CSS class of the button that opens the list. |
+| button-class-default | String / Object | a_form_control a_select_toggle |  | Default CSS classes of the button that opens the list. Replace them to change the look completely. |
+| caret-icon | String / Object | ChevronDown |  | Icon next to the button that opens the list. The default is a downward arrow. |
+| change | Function | () => {} |  | Function called when the model changes. It accepts the new model value and additional parameters for processing the change. |
+| class | String / Object |  |  | CSS class or class object of the outer container of the component. |
+| class-menu-search | String / Object | a_select_menu_with_search |  | CSS class of the list when it has a search field (search, search-outside or search-api). |
+| count-multiselect | Number | 4 |  | Multiselect: how many selected items are shown in the button. The others are summarized as "+N more". |
+| data | Array |  |  | An array of data used to generate the items. |
+| data-extra | Array | () => [] |  | An additional array of items not included in the main data array. Its items support the same grouping configuration as **data** through **key-group** and the related group props. |
+| dependencies | Array / Object |  |  | Specifies dependencies that may affect the visibility or behavior of the component based on the values of other elements. |
+| deselectable | Boolean | true |  | Select: the selected item can be deselected by clicking it again. |
+| disabled | Boolean |  |  | Determines whether the component is disabled. If set to **true**, the component becomes inactive and the user cannot interact with it. |
+| error-icon | String / Object |  |  | Specifies the icon displayed when the component has validation errors. If the component has an input field, the icon is shown inside it; otherwise, it is displayed next to the control. The icon is shown only when **errors** is present. |
+| errors | String / Array |  |  | Contains text or an array of errors that should be displayed to the user. If there are errors, they are displayed below the component. |
+| errors-class | String / Object |  |  | Additional CSS class of the error text. |
+| exceeded-items-deletable | Boolean | true |  | Multiselect: shows a button that removes the selected items beyond count-multiselect. |
+| exclude-render-attributes | Array | () => [] |  | Array of attributes that should not be rendered for this component. Useful for excluding unnecessary attributes from the final **DOM**. |
+| exclusive-option-label | String | _A_SELECT_EXCLUSIVE_ |  | Multiselect: label of the exclusive option (text or translation key). |
+| exclusive-option-value | String / Number / Boolean | _exclusive_ |  | Multiselect: value of the exclusive option in the model. |
+| extra | Object |  |  | An object that contains variables for substitution in the translation template. It is used for dynamically replacing values in translation strings. For example, if the translation string has placeholders like **"_WELCOME_{{foo}}_{{bar}}_"**, which is translated as **"Welcome {{ foo }}: {{ bar }}"**, you can pass an object like **{ foo: "abc", bar: "123" }**, and the result will be the translation **"Welcome abc: 123"**. |
+| has-caret | Boolean | true |  | Shows the icon next to the button that opens the list. |
+| help-text | String |  |  | Help text displayed below the component. Provides the user with additional information or instruction. |
+| html-id | String |  |  | Sets the **HTML ID** of the element. Can be used to uniquely identify the component on the page. |
+| id | String / Number | () => uniqueId("a_ui_") |  | The identifier of the component, which can be used to track or refer to the component in the code. |
+| id-prefix | String |  |  | Prefix for the component's **ID**. Used to create a unique identifier based on the specified prefix. |
+| in-body | Boolean | true |  | The list is rendered in the container popper-container-id at the end of the body, otherwise directly after the button. |
+| is-close-by-button-invisible-in-viewport | Boolean | true |  | The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open. |
+| is-close-by-click | Boolean |  |  | Closes the list after an item is chosen. By default: yes for select, no for multiselect. |
+| is-data-simple-array | Boolean | false |  | Determines whether the data array is a simple array of values. If set to **true**, each element of the array will be treated as a simple value without keys. |
+| is-deselect-all | Boolean | false |  | Display the button. Clicking it will deselect all items in the list. |
+| is-exclusive-option-enabled | Boolean | false |  | Multiselect: adds an exclusive option at the top of the list. When it is selected, the model contains only this value and the other options are disabled. Only with type="multiselect". |
+| is-hide | Boolean |  |  | Determines whether the component should be hidden. If set to **true**, the component is not displayed on the page. |
+| is-label-float | Boolean |  |  | Deprecated, use label-position. true → "float", false → "top". |
+| is-render | Boolean | true |  | Indicates whether the component should be rendered. If set to **false**, the component will not be created in the **DOM**. |
+| is-select-all | Boolean | false |  | Display the button. Clicking it will automatically select all items from the list. |
+| is-selection-closeable | Boolean | true |  | Multiselect: all selected items are shown in the button. If false, only the count is shown when there are more than count-multiselect. The values are next to the field (not in it), their remove buttons can be reached with Tab. |
+| key-disabled | String |  |  | Specifies the key in the data object that determines whether the item will be disabled (unselectable). |
+| key-disabled-callback | Function |  |  | A function to determine whether an item should be disabled. Returns `true` to disable a specific item. Accepts an object with item data: `{ item }`. |
+| key-group | String / Number / Array |  |  | A key or array of keys used to group data by specific categories. This property allows grouping items into groups. |
+| key-group-label-callback | Function |  |  | A callback function that takes two arguments **({ group, item })** and returns the group name. It is used to dynamically determine group names based on the provided data. |
+| key-id | String | value |  | The key in the data object that will be used as the identifier for each item. |
+| key-label | String | label |  | The key in the data object that specifies the label text for each item. |
+| key-label-callback | Function |  |  | A callback function used to generate the label text based on the item data. This allows dynamically creating labels based on complex logic. |
+| key-title | String |  |  | The key in the data object that specifies the title for each item. |
+| key-title-callback | Function |  |  | A callback function used to generate the title based on the item data. This allows dynamically creating titles based on complex logic. |
+| label | String / Number |  |  | Label text displayed next to the component. Typically used to describe the purpose of the input element. |
+| label-class | String / Object |  |  | **CSS** class(es) applied to the label. Allows customizing the label's style. |
+| label-description | String |  |  | Additional description displayed next to the component label. Helps the user better understand the purpose of the field. |
+| label-not-found | String | _A_SELECT_LABEL_NOT_FOUND_ |  | Text shown instead of a selected value that is not in data (with show-not-found). |
+| label-position | "float" / "inset" / "top" | "float" |  | Position of the label: "float", "inset" or "top". The default comes from the component plugin or AFormPlugin (labelPosition). |
+| label-screen-reader | String |  |  | Label intended for screen readers. Useful for improving accessibility. |
+| loading | Boolean | false |  | Indicates whether the item is in a loading state. If set to **true**, the item displays a loading indicator. |
+| max-count-multiselect | Number |  |  | Multiselect: maximum number of items that can be selected. |
+| menu-width-type | "as_button" / "by_content" | "as_button" |  | Width of the list: "as_button" (as wide as the button) or "by_content" (as wide as its content). |
+| merge-data | Boolean | false |  | Determines whether internally loaded data is merged with the **data** prop. Items are merged by their ID; when both sources contain the same ID, the internally loaded item takes precedence. If set to **false**, internally loaded data replaces the **data** prop. |
+| mode | "default" / "one_per_group" | "default" |  | "default" or "one_per_group". With "one_per_group" and key-group a multiselect allows only one option per group. |
+| model-dependencies | Object | () => ({}) |  | Determines model dependencies that may affect the visibility or behavior of the component. |
+| model-undefined | Any | null |  | The value used to reset the model to an undefined state. Useful for clearing the model value. |
+| model-value | String / Number / Boolean / Array |  |  | The current model value associated with the component. Used to manage the data displayed in the component. |
+| options | Object | () => ({}) |  | Additional data object available within the component, in slots, or custom logic. |
+| placeholder | String |  |  | Text in the button when nothing is selected. |
+| placement | String | "bottom-end" |  | Position of the list relative to the button. |
+| popper-container-id | String | a_select_container |  | ID of the container at the end of the body in which the list is rendered (with in-body). |
+| readonly | Boolean |  |  | Enables read-only mode, where the value is displayed as text without the possibility of editing. |
+| readonly-default | String |  |  | The default text that is shown if the value is missing in read-only mode. |
+| readonly-value-parent-class | String / Object / Array |  |  | CSS class of the value container in readonly mode. |
+| required | Boolean | false |  | Indicates whether the component is required. If set to **true**, the component requires user input. |
+| search | Boolean | false |  | Determines whether the search feature is supported. If set to **true**, users will be able to search within the group. |
+| search-api | Boolean | false |  | Specifies whether item searches will be performed using an **API**. If set to **true**, data will be loaded from the server as the query is entered. |
+| search-api-key | String |  |  | The key used to perform the search via **API**. Typically, this is a parameter passed in the server request to filter the data. |
+| search-in-group | Boolean |  |  | Enables additional search by group names. |
+| search-outside | Boolean | false |  | Determines whether the search will be performed outside the component, for example, via **API** or another external data source. |
+| search-text-in-html | Boolean | false |  | If set to `true`, the search will be performed on the text extracted from the rendered **HTML**. This allows searching only visible text shown to the user, ignoring tags and attributes. |
+| search-timeout | Number | 0 |  | Specifies the delay time in milliseconds before performing the search. Useful for preventing excessive requests during fast text input by the user. |
+| select-menu-class | String / Object |  |  | Additional CSS class of the list. |
+| show-not-found | Boolean | true |  | Shows label-not-found for selected values that are not in data. With false such values are not shown. |
+| show-selected-first | Boolean | false |  | Displays selected options before the remaining options and removes their duplicates from the main list. Grouping is preserved. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
+| slot-name | String |  |  | The name of the main slot used to insert custom content into the component. |
+| sort-order | "asc" / "desc" |  |  | Specifies the sort order of items. Possible values: **asc** (ascending) or **desc** (descending). |
+| sort-order-group | "asc" / "desc" |  |  | Specifies the sort order of groups if the items are grouped. Possible values: **asc** (ascending) or **desc** (descending). |
+| text-deselect-all | String | _A_SELECT_DESELECT_ALL_ |  | Text of the “Deselect all” button. |
+| text-select-all | String | _A_SELECT_SELECT_ALL_ |  | Text of the “Select all” button. |
+| translate-data | Boolean | false |  | Indicates whether the data should be translated before display. If set to **true**, text values will be translated according to the current language settings. |
+| translate-group | Boolean | false |  | Translates the group labels (key-group) if they are translation keys. |
+| type | "select" / "multiselect" | "select" |  | "select" (one value) or "multiselect" (several values, the model is an array). |
+| url | String |  |  | URL used to load the component’s options. Supports `{{ path }}` placeholders resolved from `url-template-data`. |
+| url-params | Object |  |  | Parameters that will be added to the **URL** request when loading data from the server. These parameters allow filtering or modifying the data retrieved from the **API**. |
+| url-retrieve | String |  |  | An optional **URL** used specifically to retrieve already selected values that are missing from the main loaded list. |
+| url-retrieve-params | Object |  |  | Optional parameters that will be added only to the retrieve request used for loading missing selected values. |
+| url-template-data | Object |  |  | Object with values for `{{ path }}` placeholders in `url`, including nested paths such as `{{ source.file }}`. Uses the same placeholder syntax as translations. Changing these values reloads the options and clears the selection only when the resolved URL changes. Does not affect URLs without placeholders; query parameters are passed separately via `url-params`. |
+
+## Events
+
+| name | type | description |
+| --- | --- | --- |
+| update:model-value | Function | Event triggered when the component's model value is updated. Used to synchronize data between the component and the parent component. |
+| focus | Function | Event triggered when the component gains focus. Useful for tracking user interaction with the element. |
+| blur | Function | Event triggered when the component loses focus. Used to validate or save data when the user leaves the field. |
+| open | Function | Emitted when the list is opened. |
+| on-search-outside | Function | An event triggered when the user performs a search outside the component, for example, via **API** or another external data source. This event allows handling the search result and updating the component data. |
+| update-data | Function | An event triggered when the component data is updated. It can be used to perform actions after the data has been changed or updated, such as re-sorting or filtering items. |
+
+## Translations
+
+| key | en |
+| --- | --- |
+| `_A_SELECT_DESELECT_ALL_` | Deselect all |
+| `_A_SELECT_EXCLUSIVE_` | Select only this option |
+| `_A_SELECT_GROUP_INVALID_ENTRIES_` | Invalid entries |
+| `_A_SELECT_HAS_NOT_ELEMENTS_WITH_SEARCH_` | [No choices] |
+| `_A_SELECT_LABEL_NOT_FOUND_` | [Selection not found] |
+| `_A_SELECT_MORE_SELECTED_{{count}}_` | + {{count}} selected |
+| `_A_SELECT_REMOVE_` | Remove |
+| `_A_SELECT_REMOVE_{{label}}_` | Remove {{label}} |
+| `_A_SELECT_SEARCH_` | Search |
+| `_A_SELECT_SEARCH_NO_RESULTS_` | No results |
+| `_A_SELECT_SEARCH_RESULTS_{{count}}_` | Results: {{count}} |
+| `_A_SELECT_SELECT_ALL_` | Select all |
+| `_A_SELECT_SELECTED_{{count}}_` | {{count}} selected |
 
 ## CSS variables (`scss/components/ui/ASelect.scss`)
 

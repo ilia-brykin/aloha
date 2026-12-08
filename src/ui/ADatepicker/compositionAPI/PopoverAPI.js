@@ -80,7 +80,10 @@ export default function PopoverAPI(props, {
       );
 
       setTimeout(() => {
-        setEventCloseClick();
+        // the calendar can be closed in these 300ms (e.g. by Enter in the field)
+        if (cleanupPopper.value) {
+          setEventCloseClick();
+        }
       }, 300);
     }
   };

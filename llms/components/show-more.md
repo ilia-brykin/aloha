@@ -4,40 +4,6 @@ The 'AShowMore' component makes it possible to hide part of the content of a web
 
 With `text-length` the rest of the text is not in the page: the button has `aria-expanded` and `aria-controls`. With `height` the whole content is in the page and a screen reader reads it anyway: the button tells that it can be ignored. A link or button in the cut part opens the content when it gets the focus. After the click the focus stays on the button; only if the button disappears (`show-less="false"`), it goes to the content.
 
-## Hiding content without a translation
-
-Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
-
-*props: `hide-without-translation`*
-
-```html
-<a-show-more
-  text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-without-translation
-/>
-<a-show-more
-  text="_DOCS_TRANSLATION_MISSING_"
-  hide-without-translation
-/>
-<a-show-more
-  text="_DOCS_TRANSLATION_EMPTY_"
-  hide-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 *slots: `default`*
@@ -1029,6 +995,40 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-show-more
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+/>
+<a-show-more
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+/>
+<a-show-more
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props

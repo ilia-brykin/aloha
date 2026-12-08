@@ -29,6 +29,7 @@ export default function EventsAPI(props, { emit }, {
   setCloseFocus = () => {},
 }) {
   const range = toRef(props, "range");
+  const rangeSeparator = toRef(props, "rangeSeparator");
   const confirm = toRef(props, "confirm");
   const disabled = toRef(props, "disabled");
   const modelValue = toRef(props, "modelValue");
@@ -67,6 +68,13 @@ export default function EventsAPI(props, { emit }, {
     }
   };
 
+  const isValidRangeModelValue = value => {
+    return Array.isArray(value) &&
+      value.length === 2 &&
+      isValidModelValue(value[0]) &&
+      isValidModelValue(value[1]);
+  };
+
   const stringify = date => {
     return (isPlainObject(formatLocal.value) && typeof formatLocal.value.stringify === "function")
       ? formatLocal.value.stringify(date)
@@ -85,12 +93,10 @@ export default function EventsAPI(props, { emit }, {
       return "";
     }
 
-    /*
-     * return this.isValidRangeValue(this.modelValue)
-     *   ? `${ this.stringify(value2date(this.modelValue[0])) } ${ this.rangeSeparator } ${ this.stringify(value2date(this.modelValue[1])) }`
-     *   : "";
-     */
-    return ""; // TODO: range
+    if (isValidRangeModelValue(modelValue.value)) {
+      return `${ valueToText(modelValue.value[0]) } ${ rangeSeparator.value } ${ valueToText(modelValue.value[1]) }`;
+    }
+    return "";
   });
 
   const isDatesEqual = (a, b) => {
@@ -102,8 +108,9 @@ export default function EventsAPI(props, { emit }, {
   };
 
   const emitDate = eventName => {
+    // an incomplete range (only the start or only the end) is empty
     const value = range.value ?
-      "" : // TODO: range this.currentValue.map(date2value)
+      (isValidRangeDate(currentValue.value) ? currentValue.value.map(date => formatDate(date, formatSaveLocal.value)) : []) :
       formatDate(currentValue.value, formatSaveLocal.value);
     changeModel({
       model: value,
@@ -225,19 +232,18 @@ export default function EventsAPI(props, { emit }, {
         return;
       }
       if (range.value) {
-        /*
-         * const range = value.split(` ${ this.rangeSeparator } `); // TODO: range
-         * if (range.length === 2) {
-         *   const start = this.parse(range[0]);
-         *   const end = this.parse(range[1]);
-         *   if (start && end && !checkDate(start, null, end) && !checkDate(end, start, null)) {
-         *     this.currentValue = [start, end];
-         *     this.updateDate(true);
-         *     this.closePopover();
-         *     return;
-         *   }
-         * }
-         */
+        const VALUES = value.split(rangeSeparator.value).map(item => item.trim());
+        if (VALUES.length === 2) {
+          const START = fromValueToDate(VALUES[0]);
+          const END = fromValueToDate(VALUES[1]);
+          if (isValidRangeDate([START, END]) && !checkDate(START, null, END) && !checkDate(END, START, null)) {
+            currentValue.value = [START, END];
+            updateDate(true);
+            closePopover();
+            return;
+          }
+        }
+        emit("inputError", value);
         return;
       }
       if (type.value === "time") {
@@ -295,7 +301,7 @@ export default function EventsAPI(props, { emit }, {
 
   const onModelValueChange = value => {
     if (range.value) {
-      currentValue.value = [null, null]; // TODO: range this.isValidRangeValue(value) ? value.map(value2date) : [null, null];
+      currentValue.value = isValidRangeModelValue(value) ? value.map(fromModalValueToDate) : [null, null];
     } else {
       currentValue.value = isValidModelValue(value) ? fromModalValueToDate(value) : null;
     }

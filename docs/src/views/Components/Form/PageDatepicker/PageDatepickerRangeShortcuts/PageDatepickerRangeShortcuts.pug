@@ -1,0 +1,35 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_PAGE_DATEPICKER_RANGE_SHORTCUTS_HEADER_"
+  description="_PAGE_DATEPICKER_RANGE_SHORTCUTS_DESCRIPTION_"
+  :props="['shortcuts']"
+)
+  .a_columns.a_columns_count_12
+    .a_column.a_column_6.a_columns_count_12_touch
+      a-datepicker(
+        v-model="model1"
+        label="_PAGE_DATEPICKER_LBL_RANGE_SHORTCUTS_DEFAULT_"
+        :range="true"
+      )
+      div model1: {{ model1 }}
+  .a_columns.a_columns_count_12
+    .a_column.a_column_6.a_columns_count_12_touch
+      a-datepicker(
+        v-model="model2"
+        class="a_mt_3"
+        label="_PAGE_DATEPICKER_LBL_RANGE_SHORTCUTS_CUSTOM_"
+        :range="true"
+        :shortcuts="shortcuts"
+      )
+      div model2: {{ model2 }}
+  .a_columns.a_columns_count_12
+    .a_column.a_column_6.a_columns_count_12_touch
+      a-datepicker(
+        v-model="model3"
+        class="a_mt_3"
+        label="_PAGE_DATEPICKER_LBL_RANGE_SHORTCUTS_NONE_"
+        :range="true"
+        :shortcuts="false"
+      )
+      div model3: {{ model3 }}

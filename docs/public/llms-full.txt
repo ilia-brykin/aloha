@@ -147,7 +147,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [Accordion](https://ilia-brykin.github.io/aloha/llms/components/accordion.md) — **AAccordion** shows sections that can be opened and closed, e.g.
 - [Alert](https://ilia-brykin.github.io/aloha/llms/components/alert.md) — Displays important alert messages.
 - [Avatar](https://ilia-brykin.github.io/aloha/llms/components/avatar.md) — The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.
-- [Badge](https://ilia-brykin.github.io/aloha/llms/components/abadge.md) — The **ABadge** component shows a short label or a counter.
+- [Badge](https://ilia-brykin.github.io/aloha/llms/components/abadge.md) — The `ABadge` component shows a short label or a counter.
 - [Get](https://ilia-brykin.github.io/aloha/llms/components/aget.md) — The **AGet** component shows a value from an object or an array by a path, like **get** of Lodash.
 - [BackToTop](https://ilia-brykin.github.io/aloha/llms/components/aback-to-top.md) — The **ABackToTop** component shows a button in the corner of the window after the page has been scrolled down by **offset** pixels.
 - [Breadcrumb](https://ilia-brykin.github.io/aloha/llms/components/breadcrumb.md) — **ABreadcrumb** shows the path to the current page in a navigation landmark with an ordered list.
@@ -1708,43 +1708,6 @@ export default {
 
 Displays important alert messages.
 
-## Hiding content without a translation
-
-Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
-
-*props: `hide-without-translation`*
-
-```html
-<a-alert
-  text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-without-translation
-  :is-visible="true"
-/>
-<a-alert
-  text="_DOCS_TRANSLATION_MISSING_"
-  hide-without-translation
-  :is-visible="true"
-/>
-<a-alert
-  text="_DOCS_TRANSLATION_EMPTY_"
-  hide-without-translation
-  :is-visible="true"
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 *props: `is-visible`*
@@ -2358,6 +2321,43 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-alert
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+  :is-visible="true"
+/>
+<a-alert
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+  :is-visible="true"
+/>
+<a-alert
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+  :is-visible="true"
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -2685,9 +2685,13 @@ If the name is written next to the avatar, set `decorative`. The avatar is then 
 
 # ABadge (Badge)
 
-The **ABadge** component shows a short label or a counter. It can stand alone or sit on the corner of another element, for example a button. A count above **max** is shown as **99+**, and a count of 0 is hidden by default.
+The `ABadge` component shows a short label or a counter. It can stand alone or sit on the corner of another element, for example a button. A count above `max` is shown as `99+`, and a count of 0 is hidden by default.
 
 ## Basic usage
+
+Without other props the badge shows the text of `text` in the default color.
+
+*props: `text`*
 
 ```html
 <a-badge text="New"></a-badge>
@@ -2695,13 +2699,19 @@ The **ABadge** component shows a short label or a counter. It can stand alone or
 
 ## Colors
 
+The prop `color` sets the color of the badge.
+
+*props: `color`, `text`*
+
 ```html
-<a-badge
-  v-for="color in colors"
-  :key="color"
-  :color="color"
-  :text="color"
-></a-badge>
+<div class="a_d_flex a_flex_wrap a_align_items_center a_gap_2">
+  <a-badge
+    v-for="color in colors"
+    :key="color"
+    :color="color"
+    :text="color"
+  ></a-badge>
+</div>
 ```
 
 ```js
@@ -2726,35 +2736,60 @@ export default {
 
 ## Pill
 
+With `is-pill` the badge gets fully rounded corners.
+
+*props: `is-pill`*
+
 ```html
 <a-badge
   color="primary"
-  is-pill
+  :is-pill="true"
   text="New"
 ></a-badge>
 ```
 
 ## Count and max
 
+`count` shows a number. A number above `max` (99 by default) is shown as max with a plus, for example `99+`. A count of 0 is hidden unless `show-zero` is set.
+
+*props: `count`, `max`, `show-zero`*
+
 ```html
-<a-badge color="danger" :count="5"></a-badge>
-<a-badge color="danger" :count="120"></a-badge>
-<a-badge color="danger" :count="120" :max="999"></a-badge>
-<a-badge color="danger" :count="0" show-zero></a-badge>
+<div class="a_d_flex a_flex_wrap a_align_items_center a_gap_2">
+  <a-badge color="danger" :count="5"></a-badge>
+  <a-badge color="danger" :count="120"></a-badge>
+  <a-badge color="danger" :count="120" :max="999"></a-badge>
+  <a-badge color="danger" :count="0" :show-zero="true"></a-badge>
+</div>
 ```
 
 ## Badge on another element
 
+With content in the default slot the badge sits on its corner, `placement` chooses the corner.
+
+*props: `placement`, `text-screen-reader`; slots: `default`*
+
 ```html
-<a-badge color="danger" :count="3">
-  <a-button class="a_btn a_btn_secondary" text="Mail"></a-button>
-</a-badge>
-<a-badge color="success" is-dot placement="top-start">
-  <a-button class="a_btn a_btn_secondary" text="Online"></a-button>
-</a-badge>
+<div class="a_d_flex a_flex_wrap a_align_items_center a_gap_4">
+  <a-badge
+    color="success"
+    :count="2"
+    placement="top-start"
+    text-screen-reader="_A_BADGE_EXAMPLE_UNREAD_{{count}}_"
+  >
+    <a-button class="a_btn a_btn_secondary" text="Chat"></a-button>
+  </a-badge>
+  <a-badge color="danger" :count="3">
+    <a-button class="a_btn a_btn_secondary" text="Mail"></a-button>
+  </a-badge>
+</div>
 ```
 
 ## Text for screen readers
+
+Screen readers read `text-screen-reader` instead of the visible number, for example 3 unread messages. The text can use the count as a placeholder, other values come from `extra`.
+
+*props: `text-screen-reader`, `extra`*
 
 ```html
 <a-badge
@@ -2769,15 +2804,15 @@ export default {
 | name | type | default | required | description |
 | --- | --- | --- | --- | --- |
 | always-translate | Boolean |  |  | Translates the texts even if they do not start and end with an underscore. |
-| color | String |  |  | Color of the badge: **primary**, **secondary**, **success**, **danger**, **warning**, **info**, **light** or **dark**. |
-| count | Number / String |  |  | Counter. A value above **max** is shown as **max+**. **text** has priority. |
-| extra | Object |  |  | Values for the placeholders of the translations. **count** is added automatically. |
+| color | String |  |  | Color of the badge: `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light` or `dark`. |
+| count | Number / String |  |  | Counter. A value above `max` is shown as `max+`. `text` has priority. |
+| extra | Object |  |  | Values for the placeholders of the translations. `count` is added automatically. |
 | is-dot | Boolean | false |  | Shows a small round badge without text. |
 | is-pill | Boolean | false |  | Makes the badge fully round. |
 | max | Number | 99 |  | The biggest number that is shown as it is. |
-| placement | String | top-end |  | Corner of the content with the default slot: **top-end**, **top-start**, **bottom-end** or **bottom-start**. |
-| show-zero | Boolean | false |  | Shows the badge when **count** is 0. |
-| tag | String | span |  | The **HTML** tag of the badge. |
+| placement | String | top-end |  | Corner of the content with the default slot: `top-end`, `top-start`, `bottom-end` or `bottom-start`. |
+| show-zero | Boolean | false |  | Shows the badge when `count` is 0. |
+| tag | String | span |  | The `HTML` tag of the badge. |
 | text | String |  |  | Text of the badge. |
 | text-screen-reader | String |  |  | Text for screen readers. The visible text is hidden from them then. |
 
@@ -2786,7 +2821,7 @@ export default {
 | name | description |
 | --- | --- |
 | default | The element the badge sits on. Without this slot the badge is inline. |
-| badge | Content of the badge. Receives **label** and **count**. |
+| badge | Content of the badge. Receives `label` and `count`. |
 
 
 ---
@@ -3407,40 +3442,6 @@ export default {
 # AButton (Button)
 
 The **AButton** component is a versatile button with extensive customization options via props. It integrates with [AElement](https://ilia-brykin.github.io/aloha/llms/components/element.md) for rendering and allows customization of accessibility, classes, identifiers, loading states, and other parameters. It supports customization of appearance, text, icons, and event handling such as clicks, making it a powerful tool for UI design.
-
-## Hiding content without a translation
-
-Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
-
-*props: `hide-without-translation`*
-
-```html
-<a-button
-  text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-without-translation
-/>
-<a-button
-  text="_DOCS_TRANSLATION_MISSING_"
-  hide-without-translation
-/>
-<a-button
-  text="_DOCS_TRANSLATION_EMPTY_"
-  hide-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -5095,6 +5096,40 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-button
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+/>
+<a-button
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+/>
+<a-button
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props
@@ -7584,11 +7619,15 @@ export default {
 
 With **direction="vertical"** the slides change from the bottom to the top, the arrows are at the top and at the bottom, the tabs in a column. In the tabs the keys **ArrowUp** and **ArrowDown** change the slide. **height** sets a fixed height of the slides, without it the height is the height of the active slide.
 
-*props: `direction`, `height`*
+*props: `direction`, `height`, `motion-blur`*
 
 ```html
 <div class="a_columns a_columns_count_12">
   <div class="a_column a_column_12_touch a_column_4">
+    <a-translation
+      tag="h3"
+      html="_A_CAROUSEL_COMPONENT_VERTICAL_"
+    ></a-translation>
     <a-carousel
       :data="data"
       aria-label="_A_CAROUSEL_COMPONENT_BALLS_ARIA_LABEL_"
@@ -8927,6 +8966,68 @@ The **AScrollMenu** component builds a table of contents from the headings of a 
 </a-scroll-menu>
 ```
 
+## Divider
+
+A divider separates groups of items. With **selector-divider** the elements of the page become dividers, in **items** an item **{ divider: true }** is a divider. Dividers at the start, at the end and twice in a row are not shown.
+
+*props: `selector-divider`, `items`*
+
+```html
+<div
+  id="scroll_menu_divider"
+  style="height: 14rem; overflow: auto; position: relative;"
+>
+  <h4 id="scroll_menu_divider_1">Section 1</h4>
+  <p>…</p>
+  <h4 id="scroll_menu_divider_2">Section 2</h4>
+  <p>…</p>
+  <hr>
+  <h4 id="scroll_menu_divider_3">Props</h4>
+  <p>…</p>
+  <h4 id="scroll_menu_divider_4">Events</h4>
+  <p>…</p>
+</div>
+<a-scroll-menu
+  container="#scroll_menu_divider"
+  scroll-container="#scroll_menu_divider"
+  selector="h4"
+  selector-divider="hr"
+></a-scroll-menu>
+
+<a-scroll-menu
+  :items="items"
+  container="#scroll_menu_divider"
+  scroll-container="#scroll_menu_divider"
+  title="items"
+></a-scroll-menu>
+```
+
+```js
+import {
+  AScrollMenu,
+} from "aloha-vue";
+
+export default {
+  name: "PageScrollMenuDivider",
+  components: {
+    AScrollMenu,
+  },
+  setup() {
+    const items = [
+      { id: "scroll_menu_divider_1", label: "Section 1" },
+      { id: "scroll_menu_divider_2", label: "Section 2" },
+      { divider: true },
+      { id: "scroll_menu_divider_3", label: "Props" },
+      { id: "scroll_menu_divider_4", label: "Events" },
+    ];
+
+    return {
+      items,
+    };
+  },
+};
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -8936,13 +9037,14 @@ The **AScrollMenu** component builds a table of contents from the headings of a 
 | debounce | Number | 100 |  | Delay in milliseconds before the headings are collected again after the DOM has changed. |
 | is-focus-after-click | Boolean | true |  | Moves the focus to the target heading after a click. |
 | is-hash-update | Boolean | true |  | Updates the URL hash after a click. It is skipped when a hash router is used. |
-| items | Array |  |  | Manual list of items **{ id, label, level }**. If set, headings are not collected. |
+| items | Array |  |  | Manual list of items **{ id, label, level }**. An item **{ divider: true }** is a divider. If set, headings are not collected. |
 | min-items | Number | 2 |  | Minimum number of items. With fewer items the menu is not rendered. |
 | model-value | String |  |  | The **id** of the active item. Use it with **v-model**. |
 | offset | Number | 0 |  | Distance in pixels from the top of the scroll area, for example the height of a fixed header. |
 | scroll-behavior | String | smooth |  | Scroll behavior after a click: **smooth** or **auto**. Reduced motion is respected. |
 | scroll-container | String / Object |  |  | Selector or element that scrolls. By default the window is used. |
 | selector | String | h2, h3 |  | CSS selector of the headings that become items. |
+| selector-divider | String |  |  | CSS selector of the elements in the container that become a divider in the menu, e.g. **hr**. |
 | title | String | _A_SCROLL_MENU_TITLE_ |  | Title above the list. Can be a translation placeholder. |
 
 ## Events
@@ -9068,7 +9170,7 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 
 ## Skeleton without loading
 
-The cloak shows a skeleton all the time: `true` is one row, an object sets the props of ASkeleton (`rows`, `title`, `avatar` …).
+**ACloak** shows a skeleton all the time: `true` is one row, an object sets the props of ASkeleton (`rows`, `title`, `avatar` …).
 
 *props: `skeleton`*
 
@@ -9458,43 +9560,6 @@ export default {
 The component allows users to show or hide text content by clicking on a button. The button toggles between "Show More" and "Show Less," depending on whether the full text content is already displayed or not.
 
 The button has `aria-expanded` and `aria-controls`: a screen reader tells whether the content is open. After the click the focus stays on the button; only if the button disappears (`show-less="false"`), it goes to the content.
-
-## Hiding content without a translation
-
-Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
-
-*props: `hide-without-translation`*
-
-```html
-<a-disclosure
-  text-less="_DOCS_TRANSLATION_AVAILABLE_"
-  text-more="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-without-translation
-/>
-<a-disclosure
-  text-less="_DOCS_TRANSLATION_MISSING_"
-  text-more="_DOCS_TRANSLATION_MISSING_"
-  hide-without-translation
-/>
-<a-disclosure
-  text-less="_DOCS_TRANSLATION_EMPTY_"
-  text-more="_DOCS_TRANSLATION_EMPTY_"
-  hide-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -10249,6 +10314,43 @@ non dictum mauris. Nulla at tellus sagittis, viverra est a, bibendum metus.`;
 };
 ```
 
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-disclosure
+  text-less="_DOCS_TRANSLATION_AVAILABLE_"
+  text-more="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+/>
+<a-disclosure
+  text-less="_DOCS_TRANSLATION_MISSING_"
+  text-more="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+/>
+<a-disclosure
+  text-less="_DOCS_TRANSLATION_EMPTY_"
+  text-more="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -10324,9 +10426,9 @@ Allows filtering data by various criteria.
 
 ## Filters Component
 
-The Filters component allows users to filter data by various criteria.
+**filter-main** shows a quick search with the search button. Filters with **alwaysVisible** are always shown. With **can-save** the user can save the filter values under a name. The values reach **applied-model** only after a click on the search button.
 
-*props: `filters`, `v-model:applied-model`, `v-model:unapplied-model`*
+*props: `filter-main`, `filters`, `can-save`, `v-model:applied-model`, `v-model:unapplied-model`, `v-model:main-model`*
 
 ```html
 <a-filters
@@ -10387,7 +10489,7 @@ export default {
 
 ## Filters with Default Hidden Filters
 
-Filters can be hidden by default and shown when needed.
+Filters without **alwaysVisible** are hidden. The user adds them with the button "New Filter Criterion" and can remove them again. A filter that has a value is shown from the start.
 
 *props: `filters`*
 
@@ -10542,9 +10644,9 @@ export default {
 };
 ```
 
-## Filters with Model **ID**
+## Filters with checkboxes
 
-Filters can be configured with a model **ID** to control filtering.
+Filters with **type: "checkbox"** and **data**: the selected values are shown with their labels in the list of the applied filters, every value can be removed there separately.
 
 *props: `filters`*
 
@@ -10567,7 +10669,7 @@ import {
 } from "aloha-vue";
     
 export default {
-  name: "PageFiltersDefaultHide",
+  name: "PageFiltersCheckbox",
   components: {
     AFilters,
   },
@@ -10618,6 +10720,93 @@ export default {
 };
 ```
 
+## Props
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| applied-model | Object | () => ({}) |  | Model of the applied filters: the values after a click on the search button. Use it with v-model:applied-model. |
+| can-save | Boolean | false |  | Shows the saved filters and the buttons to save and delete a set of filter values. |
+| disabled | Boolean | false |  | Determines whether the component is disabled. If set to **true**, the component becomes inactive and the user cannot interact with it. |
+| exclude-render-attributes | Array | () => [] |  | Array of attributes that should not be rendered for this component. Useful for excluding unnecessary attributes from the final **DOM**. |
+| filter-center-btn-close-all-class | String / Object | a_btn a_btn_link a_btn_small |  | CSS class of the button that resets all filters in the list of the applied filters. |
+| filter-center-btn-close-class | String / Object | a_btn a_btn_secondary |  | CSS class of the button that removes one value in the list of the applied filters. |
+| filter-center-btn-go-to-class | String / Object | a_btn a_btn_secondary |  | CSS class of the button with a value in the list of the applied filters. A click opens the filter. |
+| filter-center-btn-not-close-class | String / Object | a_btn a_btn_secondary |  | CSS class of the pin icon of a value that cannot be removed (filter with **hasNotClose**). |
+| filter-main | Object |  |  | The main filter: one form element (e.g. a quick search) above the other filters, with the search button. Its value is in main-model. |
+| filters | Array | () => [] |  | The filters: an array of form elements. The options of one filter are in the table Filter. |
+| filters-saved | Array | () => [] |  | Saved sets of filter values **{ label, data }** (with can-save). data is a copy of unapplied-model. |
+| id | String | () => uniqueId("a_filters_") |  | The identifier of the component, which can be used to track or refer to the component in the code. |
+| main-model | Object |  |  | Model of the main filter (filter-main). Use it with v-model:main-model. |
+| show-add-filter-button-when-empty | Boolean | true |  | Shows the button for a new filter also when there are no hidden filters to add. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
+| unapplied-model | Object | () => ({}) |  | Model of the filters while the user changes them, before the search button. Use it with v-model:unapplied-model. |
+| update-filters-saved | Function |  |  | Is called after a set of filters is saved, updated or deleted, with **{ action, label, model, filtersSaved }**. Save filtersSaved here, e.g. on the server. |
+| view | "top" / "right" | "top" |  | Where the filters are shown: "top" above the content or "right" in a column on the right. |
+| view-right-teleport-selector | String |  |  | With **view="right"**: selector of the element the filters are moved into (Teleport). Without it they stay in place. |
+
+## Filter
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| id | String |  | yes | Unique id of the filter and the key of its value in the models. |
+| type | String |  | yes | Type of the form element, as in AFormElement, e.g. "text", "select", "checkbox", "date", "dateRange", "numberRange". |
+| label | String |  |  | Label of the filter (text or translation key). It is also shown in the list of the applied filters. |
+| alwaysVisible | Boolean | false |  | The filter is always shown. The other filters are hidden until the user adds them with the button for a new filter or they have a value. |
+| children | Array |  |  | Child filters of a container type (e.g. "fieldset"). Their values are in the same model. |
+| hasNotClose | Boolean | false |  | The value cannot be removed in the list of the applied filters: a pin icon is shown instead of the button. |
+| hideFilterCenter | Boolean | false |  | The value of the filter is not shown in the list of the applied filters. |
+| main | Boolean | false |  | The filter is shown directly in the row of the filters, not in a popup. A click on its value in the list of the applied filters does not open a popup. |
+| slotName | String |  |  | Name of the slot that shows the value of the filter. |
+| ... |  |  |  | All other props of the form element of this type, e.g. data, keyId, keyLabel, placeholder. |
+
+## Events
+
+| name | type | description |
+| --- | --- | --- |
+| update:applied-model | Function | Is emitted after a click on the search button and after a value is removed in the list of the applied filters. |
+| update:unapplied-model | Function | Is emitted when the user changes a filter, adds or removes it, or applies a saved filter. |
+| start-search | Function | Is emitted after a click on the search button, after update:applied-model. Receives **{ model }**: the applied values. |
+| update:main-model | Function | Is emitted when the value of the main filter has changed. |
+
+## Slots
+
+| name | description |
+| --- | --- |
+| [filter.slotName] | Slot with the name from **slotName** of a filter: the value of the filter in the form element and in the list of the applied filters. Receives **{ item, label, extra, inFilterCenter }**. |
+
+## Translations
+
+| key | en |
+| --- | --- |
+| `_A_FILTERS_ADD_FILTER_` | New Filter Criterion |
+| `_A_FILTERS_DELETE_FILTER_BODY_{{name}}_` | Are you sure you want to delete this saved filter **{{ name }}**? |
+| `_A_FILTERS_DELETE_FILTER_BTN_DELETE_` | Delete |
+| `_A_FILTERS_DELETE_FILTER_HEADER_{{name}}_` | Delete Saved Filter |
+| `_A_FILTERS_DELETE_FILTER_MSG_ERROR_{{name}}_` | Selected filter **{{ name }}** could not be removed. |
+| `_A_FILTERS_DELETE_FILTER_MSG_SUCCESS_{{name}}_` | Selected filter **{{ name }}** has been removed. |
+| `_A_FILTERS_DELETE_FILTER_SAVED_BTN_` | Delete Selected Filter |
+| `_A_FILTERS_DELETE_FILTER_SAVED_BTN_DISABLED_` | Cannot delete selected filter. (Saved filter not selected) |
+| `_A_FILTERS_DELETE_FILTER_SAVED_BTN_TEXT_` | Delete Filter |
+| `_A_FILTERS_DESELECT_ALL_` | Reset |
+| `_A_FILTERS_FILTER_SAVED_GROUP_MY_` | My Filters |
+| `_A_FILTERS_HOR_CLOSE_DROPDOWN_` | Close |
+| `_A_FILTERS_HOR_CLOSE_TITLE_{{filterLabel}}_{{filterValue}}_` | Clear filter value {{ filterValue }} for filter: {{ filterLabel }} |
+| `_A_FILTERS_HOR_FILTER_HEADER_` | Filter: |
+| `_A_FILTERS_HOR_FILTER_NEW_` | New |
+| `_A_FILTERS_HOR_GO_TO_TITLE_{{filterLabel}}_{{filterValue}}_` | Open filter: {{ filterLabel }} with value {{ filterValue }} |
+| `_A_FILTERS_SAVE_FILTER_SAVED_BTN_TEXT_` | Save Filter |
+| `_A_FILTERS_SAVE_LABEL_NAME_` | Name |
+| `_A_FILTERS_SAVE_MODAL_BODY_PREPEND_` | Please enter a name for the filter to be saved. When entering an existing name, the already saved filter will be updated. When entering a new name, a new filter will be saved. |
+| `_A_FILTERS_SAVE_MODAL_HEADER_` | Save Filter |
+| `_A_FILTERS_SAVE_MODAL_NAME_HELP_TEXT_{{name}}_` | The filter with the name **"{{ name }}"** will be updated when saving. |
+| `_A_FILTERS_SAVE_MSG_ERROR_` | Filter could not be saved. |
+| `_A_FILTERS_SAVE_MSG_SUCCESS_CREATE_{{name}}_` | New filter **"{{ name }}"** has been saved. |
+| `_A_FILTERS_SAVE_MSG_SUCCESS_UPDATE_{{name}}_` | Filter **"{{ name }}"** has been updated. |
+| `_A_FILTERS_SAVE_SELECT_` | Saved Filters |
+| `_A_FILTERS_SELECTED_{{count}}_` | {{ count }} selected |
+| `_A_FILTERS_START_SEARCH_` | Search |
+| `_A_FILTERS_TOP_CLOSE_` | Remove Filter Criterion |
+
 ## CSS variables (`scss/components/AFilters.scss`)
 
 | name | value | description |
@@ -10652,19 +10841,21 @@ export default {
 
 With `view="right"` the component **AFilters** shows the filters in a column on the right of the content instead of above it.
 
-## Filters Component
+Differences to **view="top"**: all filters are always shown, there is no search button and no button for a new filter, every change goes directly into **applied-model**. The props **filter-main**, **main-model**, **unapplied-model**, **can-save**, **filters-saved**, **update-filters-saved**, **show-add-filter-button-when-empty** work only with **view="top"**, see [AFilters](https://ilia-brykin.github.io/aloha/llms/components/filters).
 
-The Filters component allows users to filter data by various criteria.
+## Basic usage
 
-*props: `view`*
+Every change of a filter is applied at once: **applied-model** is updated without a search button. Above the filters the applied values are shown, every value can be removed there.
+
+*props: `view`, `filters`, `v-model:applied-model`*
 
 ```html
 <a-filters
-  :filters="filters"
   v-model:applied-model="appliedModel"
-  v-model:unapplied-model="unappliedModel"
->
-</a-filters>
+  :filters="filters"
+  view="right"
+></a-filters>
+<pre class="a_mt_3">appliedModel: {{ appliedModel }}</pre>
 ```
 
 ```js
@@ -10672,12 +10863,12 @@ import {
   ref,
 } from "vue";
 
-import { 
+import {
   AFilters,
 } from "aloha-vue";
-    
+
 export default {
-  name: "PageFiltersExample",
+  name: "PageFiltersRightExample",
   components: {
     AFilters,
   },
@@ -10685,35 +10876,297 @@ export default {
     const filters = [
       {
         type: "text",
-        id: "search",
-        label: "_A_PAGE_FILTER_SEARCH_",
-        main: true,
-      },
-      {
-        type: "text",
         id: "aloha",
         label: "_A_PAGE_FILTER_TEXT_",
-        alwaysVisible: true,
       },
       {
         type: "date",
         id: "date",
         label: "_A_PAGE_FILTER_DATE_",
-        alwaysVisible: true,
+      },
+      {
+        type: "integer",
+        id: "integer",
+        label: "_A_PAGE_FILTER_INTEGER_",
       },
     ];
 
     const appliedModel = ref({});
-    const unappliedModel = ref({});
-    
+
     return {
       appliedModel,
       filters,
-      unappliedModel,
     };
   },
 };
 ```
+
+## Filters next to the content
+
+With **view-right-teleport-selector** the filters are moved into another element, here the column on the right of a list. The list is filtered by **applied-model**. The element must exist before AFilters is rendered, so AFilters is shown after onMounted.
+
+*props: `view`, `view-right-teleport-selector`*
+
+```html
+<a-filters
+  v-if="isMounted"
+  v-model:applied-model="appliedModel"
+  :filters="filters"
+  view="right"
+  view-right-teleport-selector="#filters_right_content_aside"
+></a-filters>
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_8 a_column_12_mobile">
+    <ul
+      v-if="citiesFiltered.length"
+      class="a_mb_0"
+    >
+      <li
+        v-for="city in citiesFiltered"
+        :key="city.name"
+      >{{ city.name }} ({{ city.country }})</li>
+    </ul>
+    <a-translation
+      v-else
+      tag="p"
+      text="_A_FILTERS_RIGHT_EXAMPLE_NOT_FOUND_"
+    ></a-translation>
+  </div>
+  <div class="a_column a_column_4 a_column_12_mobile">
+    <aside id="filters_right_content_aside"></aside>
+  </div>
+</div>
+```
+
+```js
+import {
+  computed,
+  onMounted,
+  ref,
+} from "vue";
+
+import {
+  AFilters,
+  ATranslation,
+} from "aloha-vue";
+
+export default {
+  name: "PageFiltersRightContent",
+  components: {
+    AFilters,
+    ATranslation,
+  },
+  setup() {
+    const filters = [
+      {
+        type: "text",
+        id: "city",
+        label: "_A_FILTERS_RIGHT_EXAMPLE_CITY_",
+      },
+      {
+        type: "checkbox",
+        id: "country",
+        label: "_A_FILTERS_RIGHT_EXAMPLE_COUNTRY_",
+        keyId: "id",
+        keyLabel: "label",
+        data: [
+          { id: "AT", label: "AT" },
+          { id: "CH", label: "CH" },
+          { id: "DE", label: "DE" },
+        ],
+      },
+    ];
+
+    const cities = [
+      { name: "Berlin", country: "DE" },
+      { name: "Bern", country: "CH" },
+      { name: "Graz", country: "AT" },
+      { name: "Hamburg", country: "DE" },
+      { name: "Köln", country: "DE" },
+      { name: "Wien", country: "AT" },
+      { name: "Zürich", country: "CH" },
+    ];
+
+    const appliedModel = ref({});
+    const isMounted = ref(false);
+
+    const citiesFiltered = computed(() => {
+      const CITY = (appliedModel.value.city || "").toLowerCase();
+      const COUNTRIES = appliedModel.value.country || [];
+      return cities.filter(city => {
+        return city.name.toLowerCase().includes(CITY) &&
+          (!COUNTRIES.length || COUNTRIES.includes(city.country));
+      });
+    });
+
+    // The target of the teleport must exist before AFilters is rendered.
+    onMounted(() => {
+      isMounted.value = true;
+    });
+
+    return {
+      appliedModel,
+      citiesFiltered,
+      filters,
+      isMounted,
+    };
+  },
+};
+```
+
+## List of the applied filters
+
+The applied values are shown above the filters. A filter with **hasNotClose** has a pin instead of the button to remove it, a filter with **hideFilterCenter** is not shown in this list.
+
+*props: `filters`, `v-model:applied-model`*
+
+```html
+<a-filters
+  v-model:applied-model="appliedModel"
+  :filters="filters"
+  view="right"
+></a-filters>
+<pre class="a_mt_3">appliedModel: {{ appliedModel }}</pre>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  AFilters,
+} from "aloha-vue";
+
+export default {
+  name: "PageFiltersRightCenter",
+  components: {
+    AFilters,
+  },
+  setup() {
+    const data = [
+      { id: "aloha_1", label: "Aloha 1" },
+      { id: "aloha_2", label: "Aloha 2" },
+      { id: "aloha_3", label: "Aloha 3" },
+    ];
+
+    const filters = [
+      {
+        type: "select",
+        id: "pinned",
+        label: "hasNotClose",
+        hasNotClose: true,
+        keyId: "id",
+        keyLabel: "label",
+        deselectable: false,
+        data,
+      },
+      {
+        type: "text",
+        id: "hidden",
+        label: "hideFilterCenter",
+        hideFilterCenter: true,
+      },
+      {
+        type: "checkbox",
+        id: "checkbox",
+        label: "checkbox",
+        keyId: "id",
+        keyLabel: "label",
+        data,
+      },
+    ];
+
+    const appliedModel = ref({
+      pinned: "aloha_1",
+      hidden: "Aloha",
+      checkbox: ["aloha_2", "aloha_3"],
+    });
+
+    return {
+      appliedModel,
+      filters,
+    };
+  },
+};
+```
+
+## Props
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| applied-model | Object | () => ({}) |  | Model of the filters. With **view="right"** every change of a filter goes into it at once. Use it with v-model:applied-model. |
+| disabled | Boolean | false |  | Determines whether the component is disabled. If set to **true**, the component becomes inactive and the user cannot interact with it. |
+| exclude-render-attributes | Array | () => [] |  | Array of attributes that should not be rendered for this component. Useful for excluding unnecessary attributes from the final **DOM**. |
+| filter-center-btn-close-all-class | String / Object | a_btn a_btn_link a_btn_small |  | CSS class of the button that resets all filters in the list of the applied filters. |
+| filter-center-btn-close-class | String / Object | a_btn a_btn_secondary |  | CSS class of the button that removes one value in the list of the applied filters. |
+| filter-center-btn-go-to-class | String / Object | a_btn a_btn_secondary |  | CSS class of the button with a value in the list of the applied filters. A click opens the filter. |
+| filter-center-btn-not-close-class | String / Object | a_btn a_btn_secondary |  | CSS class of the pin icon of a value that cannot be removed (filter with **hasNotClose**). |
+| filters | Array | () => [] |  | The filters: an array of form elements. The options of one filter are in the table Filter. |
+| id | String | () => uniqueId("a_filters_") |  | The identifier of the component, which can be used to track or refer to the component in the code. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
+| view | "top" / "right" | "top" |  | Where the filters are shown: "top" above the content or "right" in a column on the right. |
+| view-right-teleport-selector | String |  |  | With **view="right"**: selector of the element the filters are moved into (Teleport). Without it they stay in place. |
+
+## Filter
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| id | String |  | yes | Unique id of the filter and the key of its value in the models. |
+| type | String |  | yes | Type of the form element, as in AFormElement, e.g. "text", "select", "checkbox", "date", "dateRange", "numberRange". |
+| label | String |  |  | Label of the filter (text or translation key). It is also shown in the list of the applied filters. |
+| children | Array |  |  | Child filters of a container type (e.g. "fieldset"). Their values are in the same model. |
+| hasNotClose | Boolean | false |  | The value cannot be removed in the list of the applied filters: a pin icon is shown instead of the button. |
+| hideFilterCenter | Boolean | false |  | The value of the filter is not shown in the list of the applied filters. |
+| slotName | String |  |  | Name of the slot that shows the value of the filter. |
+| ... |  |  |  | All other props of the form element of this type, e.g. data, keyId, keyLabel, placeholder. |
+
+## Events
+
+| name | type | description |
+| --- | --- | --- |
+| update:applied-model | Function | Is emitted after every change of a filter and after a value is removed in the list of the applied filters. |
+| update:unapplied-model | Function | Is emitted when a value is removed in the list of the applied filters. |
+
+## Slots
+
+| name | description |
+| --- | --- |
+| [filter.slotName] | Slot with the name from **slotName** of a filter: the value of the filter in the form element and in the list of the applied filters. Receives **{ item, label, extra, inFilterCenter }**. |
+
+## Translations
+
+| key | en |
+| --- | --- |
+| `_A_FILTERS_DESELECT_ALL_` | Reset |
+| `_A_FILTERS_HOR_CLOSE_TITLE_{{filterLabel}}_{{filterValue}}_` | Clear filter value {{ filterValue }} for filter: {{ filterLabel }} |
+| `_A_FILTERS_HOR_GO_TO_TITLE_{{filterLabel}}_{{filterValue}}_` | Open filter: {{ filterLabel }} with value {{ filterValue }} |
+| `_A_FILTERS_SELECTED_{{count}}_` | {{ count }} selected |
+
+## CSS variables (`scss/components/AFilters.scss`)
+
+| name | value | description |
+| --- | --- | --- |
+| `--a_filters_top_padding` |  | Padding of the filter panel above the table. |
+| `--a_filters_top_form_max_width` |  | Maximum width of the filter form. |
+| `--a_filters_top_label_width` |  | Width of the label column of a filter row. |
+| `--a_filters_top_subgroup_width` |  | Width of the field column of a filter row. |
+| `--a_filters_top_always_visible_padding` |  | Padding of the box with the always visible filters. Smaller below 769px. |
+| `--a_filter_hor_divider_border_width` |  | Width of the line under the header and above the footer of the filter dropdown. |
+| `--a_filter_hor_divider_border_color` |  | Color of the line under the header and above the footer of the filter dropdown. |
+| `--a_filter_hor_hr_border_width` |  | Border widths of the separator line in the filter dropdown (top, right, bottom, left). |
+| `--a_filter_hor_hr_border_color` |  | Color of the separator line in the filter dropdown. |
+| `--a_filter_hor_hr_margin_y` |  | Space above and below the separator line. |
+| `--a_filter_hor_header_font_size` |  | Font size of the header of the filter dropdown. |
+| `--a_filter_hor_width` |  | Width of the filter dropdown. |
+| `--a_filter_hor_max_width` |  | Maximum width of the filter dropdown. |
+| `--a_filter_max_height` |  | Maximum height of the filter dropdown. |
+| `--a_filter_hor_padding_x` |  | Horizontal padding inside the filter dropdown. |
+| `--a_filter_hor_padding_y` |  | Vertical padding inside the filter dropdown. |
+| `--a_filter_hor_body_max_height` |  | Maximum height of the scrollable body of the filter dropdown. |
+| `--a_filter_hor_footer_bg` |  | Background of the sticky footer of the filter dropdown (translucent). |
+| `--a_filter_hor_footer_actions_bg` |  | Background behind the footer buttons. |
+| `--a_table_filters_center_padding` |  | Padding of the list of selected filters between the filter panel and the table. |
 
 
 ---
@@ -12254,43 +12707,6 @@ export default {
 # AElement (Element)
 
 The **AElement** component is a universal element with advanced configuration through props, allowing customization of accessibility, classes, IDs, loading state, and other parameters. It supports styling, text, icons, and event handling such as click, making it a powerful tool for building interfaces.
-
-## Hiding content without a translation
-
-Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
-
-*props: `hide-without-translation`*
-
-```html
-<a-element
-  text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-without-translation
-  type="button"
-/>
-<a-element
-  text="_DOCS_TRANSLATION_MISSING_"
-  hide-without-translation
-  type="button"
-/>
-<a-element
-  text="_DOCS_TRANSLATION_EMPTY_"
-  hide-without-translation
-  type="button"
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -14172,6 +14588,43 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-element
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+  type="button"
+/>
+<a-element
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+  type="button"
+/>
+<a-element
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+  type="button"
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -14384,52 +14837,6 @@ export default {
 # ACheckbox (Checkboxes)
 
 The **ACheckbox** component provides an interface for creating a group of checkboxes, allowing users to select multiple options from a list. The component supports various settings such as collapsible groups, button group display, search functionality, and many more.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-checkbox
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-checkbox
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-checkbox
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -15004,11 +15411,12 @@ The value of `file` replaces `{{ file }}` in `url`. Choose another data source t
   v-model="modelBasic"
   :url="urlBasic"
   :url-template-data="templateDataBasic"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
 />
-<div>model: {{ modelBasic }}</div>
+<div class="a_mt_3">model: {{ modelBasic }}</div>
 ```
 
 ```js
@@ -15063,17 +15471,19 @@ A placeholder such as `{{ source.file }}` supports nested object paths. Changing
 />
 <a-input
   v-model="templateDataReactive.note"
+  class="a_mt_3"
   label="_A_UI_URL_TEMPLATE_NOTE_"
 />
 <a-checkbox
   v-model="modelReactive"
   :url="urlReactive"
   :url-template-data="templateDataReactive"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
 />
-<div>model: {{ modelReactive }}</div>
+<div class="a_mt_3">model: {{ modelReactive }}</div>
 ```
 
 ```js
@@ -16017,6 +16427,7 @@ This example demonstrates how to use **inline** to display items inline.
   :data="data"
   :inline="true"
   :key-group="['alohaBR', 'aloha']"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="Aloha group"
@@ -17155,6 +17566,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-checkbox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-checkbox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-checkbox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -17299,52 +17756,6 @@ Accessibility: the field is a button with `aria-haspopup="dialog"`, its name con
 - Hue and opacity: arrows, **Shift** + arrow, **Home** / **End**.
 - Text field: **Enter** applies the typed value.
 - **Escape** closes the dialog without changes.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-color-picker
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-color-picker
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-color-picker
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -17750,6 +18161,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-color-picker
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-color-picker
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-color-picker
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -17851,52 +18308,6 @@ export default {
 Accessibility (WAI-ARIA combobox): the input has `role="combobox"` and the focus stays in it, `aria-activedescendant` shows the active suggestion. ArrowDown and ArrowUp move in the list, Alt+ArrowDown opens it, Enter takes the active suggestion, Escape closes the list and then clears the text, Tab leaves the field. The number of suggestions is read in a live region, the found text is marked.
 
 With an active suggestion Home and End go to the first and the last suggestion (without one they move the caret), PageDown and PageUp go 10 suggestions further. Disabled suggestions (key-disabled) have `aria-disabled` and are skipped. A group has a header, the screen reader reads it with the suggestion. With inline-autocomplete the field has `aria-autocomplete="both"`: the added text is selected, typing replaces it, Backspace removes it, Enter or Tab takes it.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-combobox
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-combobox
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-combobox
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -18237,6 +18648,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-combobox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-combobox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-combobox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -18363,52 +18820,6 @@ Accessibility:
 - The button next to the heading of the calendar goes to the months and the years; a month or a year opens the days of it again. The quick choice buttons are a group with a name, the clear button says which field it empties.
 - Week numbers are row headers, two months are two grids with the name of the month. The period under the mouse is only a visual help; the chosen dates are said by the buttons and the fields. The button "Today" is disabled when today cannot be chosen.
 - The list of times is a `role="listbox"` with the focus on the list and the active option in aria-activedescendant; the arrows skip disabled times, Escape closes it. The inline calendar is a `role="group"` and does not take the focus; after a click a live region says the chosen start and period. With `in-body` the popups are in a container that stays usable in a modal.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-date-input
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-date-input
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-date-input
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -19244,6 +19655,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-date-input
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-date-input
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-date-input
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -19396,46 +19853,6 @@ export default {
 # ADatepicker (Datepicker)
 
 Allows interactive selection of a date and, depending on the configuration, also time. The component supports different display modes such as date, time, or datetime and offers additional options for limiting the selectable range and controlling the initial calendar focus.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`*
-
-```html
-<a-datepicker
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-/>
-<a-datepicker
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-/>
-<a-datepicker
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -20159,6 +20576,200 @@ export default {
 };
 ```
 
+## Range
+
+With **range** the datepicker selects a range in two calendars: the start in the left one, the end in the right one. The model is an array `[start, end]` in the format **format-save**, an empty range is `[]`. The range can also be typed, the start and the end are separated by **range-separator** (default `~`). An end before the start is not accepted.
+
+*props: `range`, `range-separator`*
+
+```html
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model1"
+      label="_PAGE_DATEPICKER_LBL_RANGE_DATE_"
+      :range="true"
+      type="date"
+    ></a-datepicker>
+    <div>model1: {{ model1 }}</div>
+  </div>
+</div>
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model2"
+      class="a_mt_3"
+      label="_PAGE_DATEPICKER_LBL_RANGE_DATETIME_"
+      :range="true"
+      range-separator="–"
+      time-precision="minute"
+      type="datetime"
+    ></a-datepicker>
+    <div>model2: {{ model2 }}</div>
+  </div>
+</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ADatepicker,
+} from "aloha-vue";
+
+export default {
+  name: "PageDatepickerRange",
+  components: {
+    ADatepicker,
+  },
+  setup() {
+    const model1 = ref(undefined);
+    const model2 = ref(["2026-03-02T09:00", "2026-03-06T17:30"]);
+
+    return {
+      model1,
+      model2,
+    };
+  },
+};
+```
+
+## Quick selection for ranges
+
+In the **range** mode the calendar shows a quick selection: by default the next and the last 7 and 30 days. With **shortcuts** own items with **text**, **start** and **end** can be passed, **text** can be a translation key. `:shortcuts="false"` hides the quick selection.
+
+*props: `shortcuts`*
+
+```html
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model1"
+      label="_PAGE_DATEPICKER_LBL_RANGE_SHORTCUTS_DEFAULT_"
+      :range="true"
+    ></a-datepicker>
+    <div>model1: {{ model1 }}</div>
+  </div>
+</div>
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model2"
+      class="a_mt_3"
+      label="_PAGE_DATEPICKER_LBL_RANGE_SHORTCUTS_CUSTOM_"
+      :range="true"
+      :shortcuts="shortcuts"
+    ></a-datepicker>
+    <div>model2: {{ model2 }}</div>
+  </div>
+</div>
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model3"
+      class="a_mt_3"
+      label="_PAGE_DATEPICKER_LBL_RANGE_SHORTCUTS_NONE_"
+      :range="true"
+      :shortcuts="false"
+    ></a-datepicker>
+    <div>model3: {{ model3 }}</div>
+  </div>
+</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ADatepicker,
+} from "aloha-vue";
+
+export default {
+  name: "PageDatepickerRangeShortcuts",
+  components: {
+    ADatepicker,
+  },
+  setup() {
+    const model1 = ref(undefined);
+    const model2 = ref(undefined);
+    const model3 = ref(undefined);
+
+    const NOW = new Date();
+    const YEAR = NOW.getFullYear();
+    const MONTH = NOW.getMonth();
+    // text is a key of the translation or a text, start and end are the range
+    const shortcuts = [
+      {
+        text: "_PAGE_DATEPICKER_SHORTCUT_THIS_MONTH_",
+        start: new Date(YEAR, MONTH, 1),
+        end: new Date(YEAR, MONTH + 1, 0),
+      },
+      {
+        text: "_PAGE_DATEPICKER_SHORTCUT_LAST_MONTH_",
+        start: new Date(YEAR, MONTH - 1, 1),
+        end: new Date(YEAR, MONTH, 0),
+      },
+      {
+        text: "_PAGE_DATEPICKER_SHORTCUT_THIS_YEAR_",
+        start: new Date(YEAR, 0, 1),
+        end: new Date(YEAR, 11, 31),
+      },
+    ];
+
+    return {
+      model1,
+      model2,
+      model3,
+      shortcuts,
+    };
+  },
+};
+```
+
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`*
+
+```html
+<a-datepicker
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+/>
+<a-datepicker
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+/>
+<a-datepicker
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -20211,12 +20822,12 @@ export default {
 | placeholders-default | Object | () => ({ date: '_A_DATEPICKER_PLACEHOLDER_DATE_', dateRange: '_A_DATEPICKER_PLACEHOLDER_DATE_RANGE_', timeHour: '_A_DATEPICKER_PLACEHOLDER_TIME_HOUR_', timeMinute: '_A_DATEPICKER_PLACEHOLDER_TIME_MINUTE_', timeSecond: '_A_DATEPICKER_PLACEHOLDER_TIME_SECOND_', datetimeHour: '_A_DATEPICKER_PLACEHOLDER_DATETIME_HOUR_', datetimeMinute: '_A_DATEPICKER_PLACEHOLDER_DATETIME_MINUTE_', datetimeSecond: '_A_DATEPICKER_PLACEHOLDER_DATETIME_SECOND_' }) |  | Defines default placeholder values for different datepicker scenarios when the regular **placeholder** prop is not provided. Supported keys include **date**, **dateRange**, **timeHour**, **timeMinute**, **timeSecond**, **datetimeHour**, **datetimeMinute**, and **datetimeSecond**. |
 | placement | String | "bottom-start" |  | Placement of the calendar popover relative to the input field. |
 | popup-style | Object | () => ({}) |  | Inline styles applied to the popup calendar container. |
-| range | Boolean | false |  | Enables range selection mode. |
+| range | Boolean | false |  | Selects a range in two calendars. The model is an array `[start, end]` in the format **format-save**, an empty range is `[]`. |
 | range-separator | String | "~" |  | Separator string used between start and end values in range mode. |
 | readonly | Boolean |  |  | Enables read-only mode, where the value is displayed as text without the possibility of editing. |
 | readonly-default | String | "" |  | The default text that is shown if the value is missing in read-only mode. |
 | required | Boolean | false |  | Indicates whether the component is required. If set to **true**, the component requires user input. |
-| shortcuts | Boolean / Array | true |  | Shows shortcut presets in the calendar panel. Can be a boolean or a custom shortcuts array. |
+| shortcuts | Boolean / Array | true |  | Quick selection in the **range** mode. `true` shows the default quick selection, `false` none. An array contains own items with **text** (a text or a translation key) and **start** and **end** or **onClick**. |
 | start-date | String / Date |  |  | Initial date used for the first visible calendar view. |
 | time-precision | String | "minute" |  | Controls which time units are shown in the time panel. Supported values are **hour**, **minute**, and **second**. |
 | type | String | "date" |  | Defines the datepicker mode. Supported values are **date**, **datetime**, **month**, **year**, and **time**. |
@@ -20258,52 +20869,6 @@ export default {
 # ADatepickerRange (Date range)
 
 Allows interactive selection of a date range by providing two date fields to define 'From' and 'To' values.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-datepicker-range
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-datepicker-range
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-datepicker-range
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic Datepicker Range Usage
 
@@ -20620,6 +21185,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-datepicker-range
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-datepicker-range
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-datepicker-range
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -20699,52 +21310,6 @@ export default {
 # AFieldset (Fieldset Group)
 
 The **AFieldset** component is used to group form elements into a logical set. It supports various features, such as error display, help text, content collapse/expand, and customization of styles for child elements.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-fieldset
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-fieldset
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-fieldset
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -21203,6 +21768,52 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-fieldset
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-fieldset
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-fieldset
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props
@@ -22287,55 +22898,6 @@ export default {
 
 A wrapper component for dynamically displaying various form elements based on the provided type. It allows rendering different components (form elements) by passing the required parameters, events, and slots. Simplifies form building based on configuration data.
 
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-form-element
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-  type="text"
-/>
-<a-form-element
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-  type="text"
-/>
-<a-form-element
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-  type="text"
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 *props: `model-value`, `label`, `type`*
@@ -22444,6 +23006,55 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-form-element
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+  type="text"
+/>
+<a-form-element
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+  type="text"
+/>
+<a-form-element
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+  type="text"
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -22488,46 +23099,6 @@ export default {
 # AGroup (Group)
 
 AGroup is a component for displaying and managing grouped form elements or options. It supports labels, help text, errors, grouping, sorting, search, and other settings for flexible data presentation.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`*
-
-```html
-<a-group
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-/>
-<a-group
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-/>
-<a-group
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -22577,45 +23148,30 @@ export default {
 };
 ```
 
-
----
-
-<!-- https://ilia-brykin.github.io/aloha/llms/components/input.md -->
-
-# AInput (Text field)
-
-The **AInput** component provides data input functionality with support for various data types such as **text**, **password**, **number**, **email**, and others. The component supports icon display, a clear button, and the ability to show/hide the password.
-
 ## Hiding content without a translation
 
 These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
 
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+*props: `hide-help-text-without-translation`*
 
 ```html
-<a-input
+<a-group
   label="Field"
   label-position="top"
   help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
   hide-help-text-without-translation
-  hide-label-description-without-translation
 />
-<a-input
+<a-group
   label="Field"
   label-position="top"
   help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
   hide-help-text-without-translation
-  hide-label-description-without-translation
 />
-<a-input
+<a-group
   label="Field"
   label-position="top"
   help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
   hide-help-text-without-translation
-  hide-label-description-without-translation
 />
 ```
 
@@ -22631,6 +23187,15 @@ updateI18nForLanguage({
   },
 });
 ```
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/components/input.md -->
+
+# AInput (Text field)
+
+The **AInput** component provides data input functionality with support for various data types such as **text**, **password**, **number**, **email**, and others. The component supports icon display, a clear button, and the ability to show/hide the password.
 
 ## Basic usage
 
@@ -23101,6 +23666,7 @@ An example of how **password** input fields are displayed in **readonly** mode. 
   :model-value="model"
   :readonly="true"
   :show-password="true"
+  class="a_mt_3"
   label="Input4"
   type="password"
 ></a-input>
@@ -23127,6 +23693,52 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-input
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props
@@ -23227,52 +23839,6 @@ export default {
 # AInputCurrency (Currency input field)
 
 The **AInputCurrency** component provides the ability to input and format currency values. The component supports various options, such as currency symbol management, selection of separators, and automatic rounding of numbers.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-input-currency
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-currency
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-currency
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -24082,6 +24648,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-input-currency
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-currency
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-currency
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -24151,46 +24763,6 @@ export default {
 # ARouterLinkConfig (Router link config)
 
 The **AInputNumber** component is a field for numbers: integers or decimals with a fixed number of digits, a minimum and a maximum and buttons to increase and decrease the value.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`*
-
-```html
-<a-input-number
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-/>
-<a-input-number
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-/>
-<a-input-number
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -24434,6 +25006,46 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`*
+
+```html
+<a-input-number
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+/>
+<a-input-number
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+/>
+<a-input-number
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Events
 
 | name | type | description |
@@ -24487,52 +25099,6 @@ model4: {{ model4 }}
 # AInputNumberRange (Number range)
 
 The **AInputNumberRange** component consists of two number fields "from" and "to". The model is an object with the keys `min` and `max`.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-input-number-range
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-number-range
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-number-range
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -24850,6 +25416,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-input-number-range
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-number-range
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-number-range
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Translations
 
 | key | en |
@@ -24876,46 +25488,6 @@ export default {
 The **AInputFile** component chooses files with a button or a dropzone, checks the type, the size and the number of the files, shows them in a list and shows the upload status of every file. The upload itself is done by your application.
 
 Accessibility: the real file input is focusable, its name is the label and the text of the button, the hint with the allowed files is connected with `aria-describedby`. Added, removed and rejected files are announced (aria-live). Every file has a remove button with the file name, after removing the focus moves to the next file or to the input. The dropzone is an addition for the mouse, everything works with the keyboard as well.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`*
-
-```html
-<a-input-file
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-/>
-<a-input-file
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-/>
-<a-input-file
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -25427,6 +25999,46 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`*
+
+```html
+<a-input-file
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+/>
+<a-input-file
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+/>
+<a-input-file
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -25563,52 +26175,6 @@ Accessibility: the cells are a group (`role="group"`) named by the label, every 
 - **Delete**: deletes the character of the cell.
 - **Arrow left/right**, **Home**, **End**: move between the cells.
 - Pasted text is spread over the cells, a whole code always from the first cell. Characters that are not allowed are skipped.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-input-otp
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-otp
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-otp
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -26279,6 +26845,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-input-otp
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-otp
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-otp
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -26396,52 +27008,6 @@ Accessibility:
 - Pasted text is split into several values.
 
 Keyboard on the values: ArrowLeft at the start of the field goes to the values, the arrows go between them, Home / End to the first / last one, Delete or Backspace removes the value and the focus stays on the values, ArrowRight after the last one goes back to the field. With data or url the field is a combobox like **ACombobox** (`role="combobox"`, the suggestions in a listbox). "+N" (max-visible-tags) has aria-expanded, its name contains the visible text. The counter of max-tags is read with the field.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-input-tags
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-tags
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-input-tags
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -26799,6 +27365,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-input-tags
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-tags
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-input-tags
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -26949,52 +27561,6 @@ export default {
 # AJson (JSON Editor)
 
 **AJson** is a Vue.js component designed for displaying and editing **JSON** data. It includes a text area for **JSON** input, buttons for formatting, resetting, and discarding changes, and an area for displaying the current **JSON** value.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-json
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-json
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-json
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -27318,6 +27884,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-json
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-json
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-json
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -27396,52 +28008,6 @@ Keys in the tree:
 - Shift+F10 actions, Ctrl+Z undo, Ctrl+Y redo, Ctrl+F search, F3 next match, F8 next error; in a text field {{ or Ctrl+Space opens the variables
 - Space select a row, Shift+↑ Shift+↓ more rows, Ctrl+A all, Escape clear the selection; in a text Shift+Enter a new line
 - Ctrl+H search and replace; in the text with an error the button **Repair**
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-json-editor
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-json-editor
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-json-editor
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -28596,6 +29162,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-json-editor
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-json-editor
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-json-editor
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -28630,7 +29242,7 @@ export default {
 | empty-containers | String |  |  | Empty containers in the text: "{}" or "{ }". |
 | error-summary-position | String | "top" |  | Place of the error summary: "top" or "bottom". |
 | errors | String / Array |  |  | Contains text or an array of errors that should be displayed to the user. If there are errors, they are displayed below the component. |
-| errors-class | String / Object |  |  | _A_UI_PROPS_ERRORS_CLASS_DESCRIPTION_ |
+| errors-class | String / Object |  |  | Additional CSS class of the error text. |
 | escape-slashes | Boolean |  |  | Slashes as \/ in the text. |
 | escape-unicode | Boolean |  |  | Characters outside ASCII as ä in the text. |
 | exclude-render-attributes | Array | [] |  | Array of attributes that should not be rendered for this component. Useful for excluding unnecessary attributes from the final **DOM**. |
@@ -29015,52 +29627,6 @@ export default {
 # AMultiselectOrdered (Ordered Multiselect)
 
 The component allows selecting multiple items with the ability to set their order. Supports sorting, deleting, and moving items within the list.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-multiselect-ordered
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-multiselect-ordered
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-multiselect-ordered
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -29521,12 +30087,13 @@ The value of `file` replaces `{{ file }}` in `url`. Choose another data source t
   v-model="modelBasic"
   :url="urlBasic"
   :url-template-data="templateDataBasic"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
   select-label="_A_UI_URL_TEMPLATE_ADD_"
 />
-<div>model: {{ modelBasic }}</div>
+<div class="a_mt_3">model: {{ modelBasic }}</div>
 ```
 
 ```js
@@ -29581,18 +30148,20 @@ A placeholder such as `{{ source.file }}` supports nested object paths. Changing
 />
 <a-input
   v-model="templateDataReactive.note"
+  class="a_mt_3"
   label="_A_UI_URL_TEMPLATE_NOTE_"
 />
 <a-multiselect-ordered
   v-model="modelReactive"
   :url="urlReactive"
   :url-template-data="templateDataReactive"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
   select-label="_A_UI_URL_TEMPLATE_ADD_"
 />
-<div>model: {{ modelReactive }}</div>
+<div class="a_mt_3">model: {{ modelReactive }}</div>
 ```
 
 ```js
@@ -29907,6 +30476,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-multiselect-ordered
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-multiselect-ordered
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-multiselect-ordered
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -30021,46 +30636,6 @@ export default {
 # AOneCheckbox (Single checkbox)
 
 The **AOneCheckbox** component represents a single checkbox with the ability to bind to a data model. The checkbox can display text next to it and supports various states and settings.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`*
-
-```html
-<a-one-checkbox
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-/>
-<a-one-checkbox
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-/>
-<a-one-checkbox
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -30513,6 +31088,46 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`*
+
+```html
+<a-one-checkbox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+/>
+<a-one-checkbox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+/>
+<a-one-checkbox
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -30566,52 +31181,6 @@ export default {
 # ARadio (Radio buttons)
 
 The **ARadio** component represents a set of radio buttons, where the user can select only one item from the given options. The component supports various settings such as group collapsing, button group display, search functionality, and many others.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-radio
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-radio
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-radio
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -31187,11 +31756,12 @@ The value of `file` replaces `{{ file }}` in `url`. Choose another data source t
   v-model="modelBasic"
   :url="urlBasic"
   :url-template-data="templateDataBasic"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
 />
-<div>model: {{ modelBasic }}</div>
+<div class="a_mt_3">model: {{ modelBasic }}</div>
 ```
 
 ```js
@@ -31246,17 +31816,19 @@ A placeholder such as `{{ source.file }}` supports nested object paths. Changing
 />
 <a-input
   v-model="templateDataReactive.note"
+  class="a_mt_3"
   label="_A_UI_URL_TEMPLATE_NOTE_"
 />
 <a-radio
   v-model="modelReactive"
   :url="urlReactive"
   :url-template-data="templateDataReactive"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
 />
-<div>model: {{ modelReactive }}</div>
+<div class="a_mt_3">model: {{ modelReactive }}</div>
 ```
 
 ```js
@@ -32113,6 +32685,7 @@ This example demonstrates how to use **inline** to display items inline.
   :data="data"
   :inline="true"
   :key-group="['alohaBR', 'aloha']"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="Aloha group"
@@ -33238,6 +33811,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-radio
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-radio
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-radio
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -33375,52 +33994,6 @@ Accessibility: the component is one focusable element with `role="slider"`. Its 
 - **Home** / **End**: lowest / highest value.
 - Digit keys: set the value directly.
 - **Delete** / **Backspace**: remove the rating (only with **clearable**).
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-rate
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-rate
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-rate
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -34091,6 +34664,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-rate
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-rate
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-rate
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -34194,52 +34813,6 @@ export default {
 # ARouterLinkConfig (Router link config)
 
 The **ARouterLinkConfig** component provides an interface for configuring navigation links with route, query, params, and target values. It is useful when links need to be built dynamically from form data.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-router-link-config
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-router-link-config
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-router-link-config
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -34460,6 +35033,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-router-link-config
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-router-link-config
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-router-link-config
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Translations
 
 | key | en |
@@ -34483,52 +35102,6 @@ export default {
 ASelect is a component that allows users to make one or more choices from a predefined list of options.
 
 The field is a `role="combobox"` with `aria-controls` to the `role="listbox"`; in the listbox are only the options (and groups), the search and "Select all" are above it. Keyboard: Enter, Space or ArrowDown open the list, the arrows go round, Home and End go to the first and last option, a letter to the next option that starts with it, Escape closes and gives the focus back to the field. The search tells a screen reader how many options it found. With `type="multiselect"` the list has `aria-multiselectable="true"`.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-select
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-select
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-select
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -36188,12 +36761,13 @@ The value of `file` replaces `{{ file }}` in `url`. Choose another data source t
   v-model="modelBasic"
   :url="urlBasic"
   :url-template-data="templateDataBasic"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
   type="select"
 />
-<div>model: {{ modelBasic }}</div>
+<div class="a_mt_3">model: {{ modelBasic }}</div>
 ```
 
 ```js
@@ -36246,18 +36820,20 @@ A placeholder such as `{{ source.file }}` supports nested object paths. Changing
 />
 <a-input
   v-model="templateDataReactive.note"
+  class="a_mt_3"
   label="_A_UI_URL_TEMPLATE_NOTE_"
 />
 <a-select
   v-model="modelReactive"
   :url="urlReactive"
   :url-template-data="templateDataReactive"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
   type="select"
 />
-<div>model: {{ modelReactive }}</div>
+<div class="a_mt_3">model: {{ modelReactive }}</div>
 ```
 
 ```js
@@ -36294,11 +36870,181 @@ export default {
 };
 ```
 
-model: {{ model }}
+## Hiding content without a translation
 
-modelArr: {{ modelArr }}
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
 
-modelArr2: {{ modelArr2 }}
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-select
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
+## Props
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| hide-help-text-without-translation | Boolean | false |  | Hides help-text when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the field. Default: false. |
+| hide-label-description-without-translation | Boolean | false |  | Hides label-description when its translation is missing, null or empty and removes its aria-describedby reference. Does not hide the label or field. Default: false. |
+| always-translate | Boolean |  |  | Forces translation regardless of the `is-translate` flag. |
+| api-save-id | String |  |  | A unique identifier for saving data retrieved from the **API**. This can be useful for caching or reusing data within a session. |
+| autocomplete | String |  |  | Specifies whether the field should support autocomplete, similar to the **autocomplete** attribute in **HTML**. |
+| button-class | String |  |  | Additional CSS class of the button that opens the list. |
+| button-class-default | String / Object | a_form_control a_select_toggle |  | Default CSS classes of the button that opens the list. Replace them to change the look completely. |
+| caret-icon | String / Object | ChevronDown |  | Icon next to the button that opens the list. The default is a downward arrow. |
+| change | Function | () => {} |  | Function called when the model changes. It accepts the new model value and additional parameters for processing the change. |
+| class | String / Object |  |  | CSS class or class object of the outer container of the component. |
+| class-menu-search | String / Object | a_select_menu_with_search |  | CSS class of the list when it has a search field (search, search-outside or search-api). |
+| count-multiselect | Number | 4 |  | Multiselect: how many selected items are shown in the button. The others are summarized as "+N more". |
+| data | Array |  |  | An array of data used to generate the items. |
+| data-extra | Array | () => [] |  | An additional array of items not included in the main data array. Its items support the same grouping configuration as **data** through **key-group** and the related group props. |
+| dependencies | Array / Object |  |  | Specifies dependencies that may affect the visibility or behavior of the component based on the values of other elements. |
+| deselectable | Boolean | true |  | Select: the selected item can be deselected by clicking it again. |
+| disabled | Boolean |  |  | Determines whether the component is disabled. If set to **true**, the component becomes inactive and the user cannot interact with it. |
+| error-icon | String / Object |  |  | Specifies the icon displayed when the component has validation errors. If the component has an input field, the icon is shown inside it; otherwise, it is displayed next to the control. The icon is shown only when **errors** is present. |
+| errors | String / Array |  |  | Contains text or an array of errors that should be displayed to the user. If there are errors, they are displayed below the component. |
+| errors-class | String / Object |  |  | Additional CSS class of the error text. |
+| exceeded-items-deletable | Boolean | true |  | Multiselect: shows a button that removes the selected items beyond count-multiselect. |
+| exclude-render-attributes | Array | () => [] |  | Array of attributes that should not be rendered for this component. Useful for excluding unnecessary attributes from the final **DOM**. |
+| exclusive-option-label | String | _A_SELECT_EXCLUSIVE_ |  | Multiselect: label of the exclusive option (text or translation key). |
+| exclusive-option-value | String / Number / Boolean | _exclusive_ |  | Multiselect: value of the exclusive option in the model. |
+| extra | Object |  |  | An object that contains variables for substitution in the translation template. It is used for dynamically replacing values in translation strings. For example, if the translation string has placeholders like **"_WELCOME_{{foo}}_{{bar}}_"**, which is translated as **"Welcome {{ foo }}: {{ bar }}"**, you can pass an object like **{ foo: "abc", bar: "123" }**, and the result will be the translation **"Welcome abc: 123"**. |
+| has-caret | Boolean | true |  | Shows the icon next to the button that opens the list. |
+| help-text | String |  |  | Help text displayed below the component. Provides the user with additional information or instruction. |
+| html-id | String |  |  | Sets the **HTML ID** of the element. Can be used to uniquely identify the component on the page. |
+| id | String / Number | () => uniqueId("a_ui_") |  | The identifier of the component, which can be used to track or refer to the component in the code. |
+| id-prefix | String |  |  | Prefix for the component's **ID**. Used to create a unique identifier based on the specified prefix. |
+| in-body | Boolean | true |  | The list is rendered in the container popper-container-id at the end of the body, otherwise directly after the button. |
+| is-close-by-button-invisible-in-viewport | Boolean | true |  | The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open. |
+| is-close-by-click | Boolean |  |  | Closes the list after an item is chosen. By default: yes for select, no for multiselect. |
+| is-data-simple-array | Boolean | false |  | Determines whether the data array is a simple array of values. If set to **true**, each element of the array will be treated as a simple value without keys. |
+| is-deselect-all | Boolean | false |  | Display the button. Clicking it will deselect all items in the list. |
+| is-exclusive-option-enabled | Boolean | false |  | Multiselect: adds an exclusive option at the top of the list. When it is selected, the model contains only this value and the other options are disabled. Only with type="multiselect". |
+| is-hide | Boolean |  |  | Determines whether the component should be hidden. If set to **true**, the component is not displayed on the page. |
+| is-label-float | Boolean |  |  | Deprecated, use label-position. true → "float", false → "top". |
+| is-render | Boolean | true |  | Indicates whether the component should be rendered. If set to **false**, the component will not be created in the **DOM**. |
+| is-select-all | Boolean | false |  | Display the button. Clicking it will automatically select all items from the list. |
+| is-selection-closeable | Boolean | true |  | Multiselect: all selected items are shown in the button. If false, only the count is shown when there are more than count-multiselect. The values are next to the field (not in it), their remove buttons can be reached with Tab. |
+| key-disabled | String |  |  | Specifies the key in the data object that determines whether the item will be disabled (unselectable). |
+| key-disabled-callback | Function |  |  | A function to determine whether an item should be disabled. Returns `true` to disable a specific item. Accepts an object with item data: `{ item }`. |
+| key-group | String / Number / Array |  |  | A key or array of keys used to group data by specific categories. This property allows grouping items into groups. |
+| key-group-label-callback | Function |  |  | A callback function that takes two arguments **({ group, item })** and returns the group name. It is used to dynamically determine group names based on the provided data. |
+| key-id | String | value |  | The key in the data object that will be used as the identifier for each item. |
+| key-label | String | label |  | The key in the data object that specifies the label text for each item. |
+| key-label-callback | Function |  |  | A callback function used to generate the label text based on the item data. This allows dynamically creating labels based on complex logic. |
+| key-title | String |  |  | The key in the data object that specifies the title for each item. |
+| key-title-callback | Function |  |  | A callback function used to generate the title based on the item data. This allows dynamically creating titles based on complex logic. |
+| label | String / Number |  |  | Label text displayed next to the component. Typically used to describe the purpose of the input element. |
+| label-class | String / Object |  |  | **CSS** class(es) applied to the label. Allows customizing the label's style. |
+| label-description | String |  |  | Additional description displayed next to the component label. Helps the user better understand the purpose of the field. |
+| label-not-found | String | _A_SELECT_LABEL_NOT_FOUND_ |  | Text shown instead of a selected value that is not in data (with show-not-found). |
+| label-position | "float" / "inset" / "top" | "float" |  | Position of the label: "float", "inset" or "top". The default comes from the component plugin or AFormPlugin (labelPosition). |
+| label-screen-reader | String |  |  | Label intended for screen readers. Useful for improving accessibility. |
+| loading | Boolean | false |  | Indicates whether the item is in a loading state. If set to **true**, the item displays a loading indicator. |
+| max-count-multiselect | Number |  |  | Multiselect: maximum number of items that can be selected. |
+| menu-width-type | "as_button" / "by_content" | "as_button" |  | Width of the list: "as_button" (as wide as the button) or "by_content" (as wide as its content). |
+| merge-data | Boolean | false |  | Determines whether internally loaded data is merged with the **data** prop. Items are merged by their ID; when both sources contain the same ID, the internally loaded item takes precedence. If set to **false**, internally loaded data replaces the **data** prop. |
+| mode | "default" / "one_per_group" | "default" |  | "default" or "one_per_group". With "one_per_group" and key-group a multiselect allows only one option per group. |
+| model-dependencies | Object | () => ({}) |  | Determines model dependencies that may affect the visibility or behavior of the component. |
+| model-undefined | Any | null |  | The value used to reset the model to an undefined state. Useful for clearing the model value. |
+| model-value | String / Number / Boolean / Array |  |  | The current model value associated with the component. Used to manage the data displayed in the component. |
+| options | Object | () => ({}) |  | Additional data object available within the component, in slots, or custom logic. |
+| placeholder | String |  |  | Text in the button when nothing is selected. |
+| placement | String | "bottom-end" |  | Position of the list relative to the button. |
+| popper-container-id | String | a_select_container |  | ID of the container at the end of the body in which the list is rendered (with in-body). |
+| readonly | Boolean |  |  | Enables read-only mode, where the value is displayed as text without the possibility of editing. |
+| readonly-default | String |  |  | The default text that is shown if the value is missing in read-only mode. |
+| readonly-value-parent-class | String / Object / Array |  |  | CSS class of the value container in readonly mode. |
+| required | Boolean | false |  | Indicates whether the component is required. If set to **true**, the component requires user input. |
+| search | Boolean | false |  | Determines whether the search feature is supported. If set to **true**, users will be able to search within the group. |
+| search-api | Boolean | false |  | Specifies whether item searches will be performed using an **API**. If set to **true**, data will be loaded from the server as the query is entered. |
+| search-api-key | String |  |  | The key used to perform the search via **API**. Typically, this is a parameter passed in the server request to filter the data. |
+| search-in-group | Boolean |  |  | Enables additional search by group names. |
+| search-outside | Boolean | false |  | Determines whether the search will be performed outside the component, for example, via **API** or another external data source. |
+| search-text-in-html | Boolean | false |  | If set to `true`, the search will be performed on the text extracted from the rendered **HTML**. This allows searching only visible text shown to the user, ignoring tags and attributes. |
+| search-timeout | Number | 0 |  | Specifies the delay time in milliseconds before performing the search. Useful for preventing excessive requests during fast text input by the user. |
+| select-menu-class | String / Object |  |  | Additional CSS class of the list. |
+| show-not-found | Boolean | true |  | Shows label-not-found for selected values that are not in data. With false such values are not shown. |
+| show-selected-first | Boolean | false |  | Displays selected options before the remaining options and removes their duplicates from the main list. Grouping is preserved. |
+| skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
+| slot-name | String |  |  | The name of the main slot used to insert custom content into the component. |
+| sort-order | "asc" / "desc" |  |  | Specifies the sort order of items. Possible values: **asc** (ascending) or **desc** (descending). |
+| sort-order-group | "asc" / "desc" |  |  | Specifies the sort order of groups if the items are grouped. Possible values: **asc** (ascending) or **desc** (descending). |
+| text-deselect-all | String | _A_SELECT_DESELECT_ALL_ |  | Text of the “Deselect all” button. |
+| text-select-all | String | _A_SELECT_SELECT_ALL_ |  | Text of the “Select all” button. |
+| translate-data | Boolean | false |  | Indicates whether the data should be translated before display. If set to **true**, text values will be translated according to the current language settings. |
+| translate-group | Boolean | false |  | Translates the group labels (key-group) if they are translation keys. |
+| type | "select" / "multiselect" | "select" |  | "select" (one value) or "multiselect" (several values, the model is an array). |
+| url | String |  |  | URL used to load the component’s options. Supports `{{ path }}` placeholders resolved from `url-template-data`. |
+| url-params | Object |  |  | Parameters that will be added to the **URL** request when loading data from the server. These parameters allow filtering or modifying the data retrieved from the **API**. |
+| url-retrieve | String |  |  | An optional **URL** used specifically to retrieve already selected values that are missing from the main loaded list. |
+| url-retrieve-params | Object |  |  | Optional parameters that will be added only to the retrieve request used for loading missing selected values. |
+| url-template-data | Object |  |  | Object with values for `{{ path }}` placeholders in `url`, including nested paths such as `{{ source.file }}`. Uses the same placeholder syntax as translations. Changing these values reloads the options and clears the selection only when the resolved URL changes. Does not affect URLs without placeholders; query parameters are passed separately via `url-params`. |
+
+## Events
+
+| name | type | description |
+| --- | --- | --- |
+| update:model-value | Function | Event triggered when the component's model value is updated. Used to synchronize data between the component and the parent component. |
+| focus | Function | Event triggered when the component gains focus. Useful for tracking user interaction with the element. |
+| blur | Function | Event triggered when the component loses focus. Used to validate or save data when the user leaves the field. |
+| open | Function | Emitted when the list is opened. |
+| on-search-outside | Function | An event triggered when the user performs a search outside the component, for example, via **API** or another external data source. This event allows handling the search result and updating the component data. |
+| update-data | Function | An event triggered when the component data is updated. It can be used to perform actions after the data has been changed or updated, such as re-sorting or filtering items. |
+
+## Translations
+
+| key | en |
+| --- | --- |
+| `_A_SELECT_DESELECT_ALL_` | Deselect all |
+| `_A_SELECT_EXCLUSIVE_` | Select only this option |
+| `_A_SELECT_GROUP_INVALID_ENTRIES_` | Invalid entries |
+| `_A_SELECT_HAS_NOT_ELEMENTS_WITH_SEARCH_` | [No choices] |
+| `_A_SELECT_LABEL_NOT_FOUND_` | [Selection not found] |
+| `_A_SELECT_MORE_SELECTED_{{count}}_` | + {{count}} selected |
+| `_A_SELECT_REMOVE_` | Remove |
+| `_A_SELECT_REMOVE_{{label}}_` | Remove {{label}} |
+| `_A_SELECT_SEARCH_` | Search |
+| `_A_SELECT_SEARCH_NO_RESULTS_` | No results |
+| `_A_SELECT_SEARCH_RESULTS_{{count}}_` | Results: {{count}} |
+| `_A_SELECT_SELECT_ALL_` | Select all |
+| `_A_SELECT_SELECTED_{{count}}_` | {{count}} selected |
 
 ## CSS variables (`scss/components/ui/ASelect.scss`)
 
@@ -36333,52 +37079,6 @@ modelArr2: {{ modelArr2 }}
 # ASelectIcon (Icon selector)
 
 A component based on **ASelect** that allows selecting one or multiple icons available in the system. Supports search, grouping, display customization, and icon management.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-select-icon
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-select-icon
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-select-icon
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -36726,6 +37426,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-select-icon
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select-icon
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select-icon
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -36812,52 +37558,6 @@ export default {
 # ASelectStyle (Style Selection)
 
 Component for selecting styles from a predefined set of styles
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-select-style
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-select-style
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-select-style
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -37306,6 +38006,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-select-style
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select-style
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-select-style
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -37659,52 +38405,6 @@ export default {
 # ASlider (Slider)
 
 ASlider is a component for selecting a numeric value or a range within a specified interval. It supports minimum and maximum limits, step values, ranges, stop markers, and display customization.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-slider
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-slider
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-slider
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -38140,6 +38840,7 @@ This example shows how to use **show-stops** to display intermediate stop marker
   :max="20"
   :min="10"
   :show-stops="true"
+  class="a_mt_3"
   label="_A_SLIDER_LABEL_SHOW_STOPS_"
 ></a-slider>
 ```
@@ -38243,6 +38944,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-slider
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-slider
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-slider
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## CSS variables (`scss/components/ui/ASlider.scss`)
 
 | name | value | description |
@@ -38280,52 +39027,6 @@ export default {
 The **ASwitch** component is a switch with support for various states that can be bound to a data model. The component supports both two-state and three-state modes, as well as the display of custom labels.
 
 Accessibility: the field is a native **checkbox** with **role="switch"**, the screen reader announces the state "on" or "off". The name is the **label**, not the changing text of the state. Space and **Enter** toggle. With **is-three-state** the field stays a **checkbox** with the state "mixed" for the empty value.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-switch
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-switch
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-switch
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -38869,6 +39570,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-switch
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-switch
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-switch
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -39093,52 +39840,6 @@ export default {
 # ATextarea (Multiline text field)
 
 The **ATextarea** component provides the functionality of a text field with various settings such as scalability, a clear button, and the ability to resize. The component also supports labels, help text, and error display.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-textarea
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-textarea
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-textarea
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -39622,6 +40323,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-textarea
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-textarea
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-textarea
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -39681,58 +40428,6 @@ export default {
 # AValidatedJson (Validated JSON)
 
 AValidatedJson is a component for editing structured data with validation rules. It supports single-item, list, and JSON modes and helps users manage complex form data safely.
-
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-validated-json
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-  mode="single"
-  required
-/>
-<a-validated-json
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-  mode="single"
-  required
-/>
-<a-validated-json
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-  mode="single"
-  required
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -39947,6 +40642,58 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-validated-json
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+  mode="single"
+  required
+/>
+<a-validated-json
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+  mode="single"
+  required
+/>
+<a-validated-json
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+  mode="single"
+  required
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 
@@ -40637,43 +41384,6 @@ export default {
 # ALink (Link)
 
 Provides a connection to an internal or external source that the user can access by clicking or keyboard tapping.
-
-## Hiding content without a translation
-
-Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
-
-*props: `hide-without-translation`*
-
-```html
-<a-link
-  text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-without-translation
-  to="/"
-/>
-<a-link
-  text="_DOCS_TRANSLATION_MISSING_"
-  hide-without-translation
-  to="/"
-/>
-<a-link
-  text="_DOCS_TRANSLATION_EMPTY_"
-  hide-without-translation
-  to="/"
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
 
 ## Basic usage
 
@@ -41860,6 +42570,43 @@ An example of a more complex usage of  ALink component.
   href="https://github.com/"
 >
 </a-link>
+```
+
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-link
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+  to="/"
+/>
+<a-link
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+  to="/"
+/>
+<a-link
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+  to="/"
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props
@@ -45976,7 +46723,7 @@ Own content of every item, e.g. a counter. The slot gets item, level, isOpen and
     <span>{{ item.label }}</span>
     <span
       v-if="item.count"
-      class="a_badge a_badge_danger a_ms_2"
+      class="a_badge a_badge_danger a_ml_2"
     >{{ item.count }}</span>
   </template>
 </a-navbar>
@@ -47391,40 +48138,6 @@ The 'AShowMore' component makes it possible to hide part of the content of a web
 
 With `text-length` the rest of the text is not in the page: the button has `aria-expanded` and `aria-controls`. With `height` the whole content is in the page and a screen reader reads it anyway: the button tells that it can be ignored. A link or button in the cut part opens the content when it gets the focus. After the click the focus stays on the button; only if the button disappears (`show-less="false"`), it goes to the content.
 
-## Hiding content without a translation
-
-Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
-
-*props: `hide-without-translation`*
-
-```html
-<a-show-more
-  text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-without-translation
-/>
-<a-show-more
-  text="_DOCS_TRANSLATION_MISSING_"
-  hide-without-translation
-/>
-<a-show-more
-  text="_DOCS_TRANSLATION_EMPTY_"
-  hide-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 *slots: `default`*
@@ -48416,6 +49129,40 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+Toggle the prop to compare an available translation, a missing key and an empty translation. When enabled, the whole component is omitted, including its icons, slots and controls. Slots alone are not inspected. ADisclosure checks the supplied content for both states.
+
+*props: `hide-without-translation`*
+
+```html
+<a-show-more
+  text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-without-translation
+/>
+<a-show-more
+  text="_DOCS_TRANSLATION_MISSING_"
+  hide-without-translation
+/>
+<a-show-more
+  text="_DOCS_TRANSLATION_EMPTY_"
+  hide-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props
@@ -59094,6 +59841,7 @@ Each step of the wizard can contain boolean property "error". For value true, th
     ></a-select>
     <a-switch
       v-model="wizardSteps[0].error"
+      class="a_mt_3"
       label="_A_WIZARD_STEP_1_"
     ></a-switch>
     <a-switch
@@ -59258,6 +60006,7 @@ Each step of the wizard can contain boolean property "warning". For value true, 
     ></a-select>
     <a-switch
       v-model="wizardSteps[0].warning"
+      class="a_mt_3"
       label="_A_WIZARD_STEP_1_"
     ></a-switch>
     <a-switch
@@ -60602,7 +61351,7 @@ export default {
 | steps-icon-warning | String | AlertWarning |  | Icon displayed in case of a warning in the step |
 | steps-icon-warning-text | String | _A_WIZARD_STEP_WARNING_ |  | Text and title for the screen reader for the warning icon |
 | steps | Array | () => [] |  | An array of objects containing information about each step in a wizard. |
-| steps-progressbar-text | String | _A_WIZARD_STEPS_PROGRESSBAR_TEXT_{{stepActive}}_{{stepsCount}}_{{stepActiveLabel}}_ |  | Text indicating the user's progress within the wizard. Variables available inside placeholder are **stepActive** (currently active step), **stepsCount** (total number of steps) **stepActiveLabel** (label of the currently active step). |
+| steps-progressbar-text | String | _A_WIZARD_STEPS_PROGRESSBAR_TEXT_{{stepActive}}_{{stepsCount}}_ |  | Text indicating the user's progress within the wizard. Variables available inside placeholder are **stepActive** (currently active step), **stepsCount** (total number of steps) **stepActiveLabel** (label of the currently active step). |
 | steps-visited | Object |  |  | Represents an object where each key corresponds to a step index, and the associated boolean value indicates whether the respective step has been visited or not. |
 | sub-type | String |  |  | The **subType** property is used to define the style of active steps in the **line** type. It allows choosing between square and round shapes, with or without an additional border. |
 | toolbar-bottom-teleport-id | String |  |  | Id for teleport (dynamic movement) of the navigation toolbar to the bottom of the wizard. |
@@ -61092,7 +61841,7 @@ export default {
 | steps-icon-warning | String | AlertWarning |  | Icon displayed in case of a warning in the step |
 | steps-icon-warning-text | String | _A_WIZARD_STEP_WARNING_ |  | Text and title for the screen reader for the warning icon |
 | steps | Array | () => [] |  | An array of objects containing information about each step in a wizard. |
-| steps-progressbar-text | String | _A_WIZARD_STEPS_PROGRESSBAR_TEXT_{{stepActive}}_{{stepsCount}}_{{stepActiveLabel}}_ |  | Text indicating the user's progress within the wizard. Variables available inside placeholder are **stepActive** (currently active step), **stepsCount** (total number of steps) **stepActiveLabel** (label of the currently active step). |
+| steps-progressbar-text | String | _A_WIZARD_STEPS_PROGRESSBAR_TEXT_{{stepActive}}_{{stepsCount}}_ |  | Text indicating the user's progress within the wizard. Variables available inside placeholder are **stepActive** (currently active step), **stepsCount** (total number of steps) **stepActiveLabel** (label of the currently active step). |
 | sub-type | String |  |  | The **subType** property is used to define the style of active steps in the **line** type. It allows choosing between square and round shapes, with or without an additional border. |
 | steps-visited | Object |  |  | Represents an object where each key corresponds to a step index, and the associated boolean value indicates whether the respective step has been visited or not. |
 | type | String | basic |  | Customizes visual representation of steps in header. |
