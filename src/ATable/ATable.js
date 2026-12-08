@@ -633,6 +633,7 @@ export default {
       isMultipleActionsActive,
       limit,
       offset,
+      onDataChange,
       setEmptySelectedRowsIndexes,
       usePaginationLocal,
     });
@@ -722,7 +723,9 @@ export default {
     const {
       closePreview,
       closePreviewAll: _closePreviewAll,
+      closePreviewOnDataChange,
       hasPreview,
+      isPreviewDown,
       isPreviewRightOpen,
       onTogglePreview,
       mousedownResizePreviewRight,
@@ -786,6 +789,10 @@ export default {
       _closePreviewAll();
     }
 
+    function onDataChange({ oldRows, newRows }) {
+      closePreviewOnDataChange({ oldRows, newRows });
+    }
+
     function setEmptySelectedRowsIndexes() {
       _setEmptySelectedRowsIndexes();
     }
@@ -812,6 +819,7 @@ export default {
     provide("columnActionsWidthMinLocal", columnActionsWidthMinLocal);
     provide("currentMultipleActions", currentMultipleActions);
     provide("hasPreview", hasPreview);
+    provide("isPreviewDown", isPreviewDown);
     provide("indexFirstScrollInvisibleColumn", indexFirstScrollInvisibleColumn);
     provide("isActionColumnVisible", isActionColumnVisibleLocal);
     provide("isActionIconVisible", isActionIconVisibleLocal);

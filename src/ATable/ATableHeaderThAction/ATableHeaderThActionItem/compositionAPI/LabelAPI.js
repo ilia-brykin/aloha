@@ -28,7 +28,11 @@ export default function LabelAPI(props) {
   });
 
   const labelLocal = computed(() => {
-    return filterSearchHighlight(labelTranslated.value, { searchModel: searchColumnModel.value });
+    return filterSearchHighlight(labelTranslated.value, {
+      searchModel: searchColumnModel.value,
+      // The label may contain HTML: only its text is highlighted, not the tags and attributes
+      isHtml: true,
+    });
   });
 
   return {

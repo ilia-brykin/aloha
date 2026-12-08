@@ -34,11 +34,15 @@ export default function ColumnsOrderingAPI(props, { emit }, {
       columnIndexDraggable = columnsFilteredForRenderIndexesMapping.value[columnIndexDraggable];
       columnIndexOver = columnsFilteredForRenderIndexesMapping.value[columnIndexOver];
     }
+    const COLUMNS_ORDERING_DEFAULT = [...columnIdsGroupByLocked.value.true, ...columnIdsGroupByLocked.value.false];
     let modelColumnsOrderingLocal;
     if (reset) {
-      modelColumnsOrderingLocal = [...columnIdsGroupByLocked.value.true, ...columnIdsGroupByLocked.value.false];
+      modelColumnsOrderingLocal = COLUMNS_ORDERING_DEFAULT;
     } else {
-      modelColumnsOrderingLocal = cloneDeep(modelColumnsOrdering.value);
+      // Without a saved order the columns are in the default order: an empty model would give [undefined]
+      modelColumnsOrderingLocal = modelColumnsOrdering.value?.length ?
+        cloneDeep(modelColumnsOrdering.value) :
+        COLUMNS_ORDERING_DEFAULT;
       const ID_DRAGGABLE = modelColumnsOrderingLocal[columnIndexDraggable];
       modelColumnsOrderingLocal.splice(columnIndexDraggable, 1);
       modelColumnsOrderingLocal.splice(columnIndexOver, 0, ID_DRAGGABLE);

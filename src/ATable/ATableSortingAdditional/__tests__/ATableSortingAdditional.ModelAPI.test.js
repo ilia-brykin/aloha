@@ -197,4 +197,32 @@ describe("ATableSortingAdditional ModelAPI", () => {
       { sortId: undefined, sortMode: "asc" },
     ]);
   });
+
+  it("starts every opening from the applied modelSort, not from the last unapplied changes", () => {
+    const modelSort = ref(["name"]);
+    const unappliedModelSort = ref([]);
+    const {
+      initUnappliedModelSort,
+      updateUnappliedModelSort,
+    } = ModelAPI({
+      modelSort,
+      isSortingMultiColumn: ref(true),
+    }, {
+      countColumnsAll: computed(() => 3),
+      unappliedModelSort,
+    });
+
+    initUnappliedModelSort();
+    updateUnappliedModelSort({ fullModel: [{ sortId: "age", sortMode: "desc" }] });
+    // closed without "apply", then opened again
+    initUnappliedModelSort();
+
+    expect(unappliedModelSort.value[0]).toStrictEqual({ sortId: "name", sortMode: "asc" });
+
+    // the sorting was changed outside of the dialog
+    modelSort.value = ["-age"];
+    initUnappliedModelSort();
+
+    expect(unappliedModelSort.value[0]).toStrictEqual({ sortId: "age", sortMode: "desc" });
+  });
 });

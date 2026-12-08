@@ -144,7 +144,7 @@ export default {
             h(ATranslation, {
               tag: "span",
               class: "a_table__th__text",
-              safeHtml: this.labelLocal,
+              html: this.labelLocal,
             }),
             this.column.title && h(ATranslation, {
               title: this.column.title,

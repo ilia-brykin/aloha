@@ -28,10 +28,8 @@ export default function ModelAPI(props, {
   const changeModelSort = inject("changeModelSort");
   const tableId = inject("tableId");
 
+  // Every opening starts from the applied sorting: changes closed without "apply" and outside changes of modelSort are not kept
   const initUnappliedModelSort = ({ model } = {}) => {
-    if (wasOpenDropdown.value && !model) {
-      return;
-    }
     wasOpenDropdown.value = true;
 
     const MODEL_SORT = model ? model : cloneDeep(modelSort.value);

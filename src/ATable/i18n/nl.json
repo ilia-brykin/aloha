@@ -1,5 +1,10 @@
 {
   "_A_TABLE_ACTIONS_": "Acties",
+  "_A_TABLE_COLUMNS_SEARCH_": "Kolommen zoeken",
+  "_A_TABLE_COLUMNS_SHOW_ALL_": "Alles tonen",
+  "_A_TABLE_COLUMNS_HIDE_ALL_": "Alles verbergen",
+  "_A_TABLE_COLUMNS_RESET_": "Herstellen",
+  "_A_TABLE_COMPACT_VIEW_": "Compacte weergave",
   "_A_TABLE_ALL_ROWS_{{count}}_": "Totaal aantal items: {{ count }}",
   "_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Alle rijen deselecteren ({{ countAllRowsFiltered }})",
   "_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_": "Alle geselecteerde rijen deselecteren",

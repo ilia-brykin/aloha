@@ -1,5 +1,10 @@
 {
   "_A_TABLE_ACTIONS_": "إجراءات",
+  "_A_TABLE_COLUMNS_SEARCH_": "البحث في الأعمدة",
+  "_A_TABLE_COLUMNS_SHOW_ALL_": "إظهار الكل",
+  "_A_TABLE_COLUMNS_HIDE_ALL_": "إخفاء الكل",
+  "_A_TABLE_COLUMNS_RESET_": "إعادة التعيين",
+  "_A_TABLE_COMPACT_VIEW_": "عرض مضغوط",
   "_A_TABLE_ALL_ROWS_{{count}}_": "إجمالي عدد الإدخالات: {{ count }}",
   "_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "إلغاء تحديد جميع الصفوف ({{ countAllRowsFiltered }})",
   "_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_": "إلغاء تحديد جميع الصفوف المحددة",

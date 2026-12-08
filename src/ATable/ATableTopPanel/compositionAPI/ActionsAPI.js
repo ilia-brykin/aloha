@@ -6,6 +6,9 @@ import {
 
 import AConfirmAPI from "../../../compositionAPI/AConfirmAPI";
 import {
+  getMultipleButtonId,
+} from "../../utils/utils";
+import {
   getTranslatedText,
 } from "../../../ATranslation/compositionAPI/UtilsAPI";
 
@@ -27,12 +30,15 @@ export default function ActionsAPI(props, { emit }) {
   const rowsLocalAll = inject("rowsLocalAll");
 
   const {
+    changeConfirmOptions,
     closeConfirm,
     openConfirm,
   } = AConfirmAPI();
 
+  let isMultipleActionRunning = false;
+
   const buttonMultipleId = computed(() => {
-    return `${ tableId.value }_btn_multiple`;
+    return getMultipleButtonId({ tableId: tableId.value });
   });
 
   const tableActionsFiltered = computed(() => {
@@ -75,15 +81,35 @@ export default function ActionsAPI(props, { emit }) {
     return ACTIONS;
   });
 
+  // A second click while the callback runs would start the action twice (e.g. delete or send twice)
   const onStartModalMultipleActions = async() => {
-    await currentMultipleActions.value.callback({
-      close: closeMultipleActionsActive.value,
-      rows: selectedRows.value,
-      rowsVisible: rowsLocalAll.value,
-      id: buttonMultipleId.value,
-      areAllRowsSelected: areAllRowsSelected.value,
-      action: currentMultipleActions.value,
+    if (isMultipleActionRunning) {
+      return;
+    }
+    isMultipleActionRunning = true;
+    changeConfirmOptions({
+      disabledSave: true,
+      loading: true,
     });
+    try {
+      await currentMultipleActions.value.callback({
+        close: closeMultipleActionsActive.value,
+        rows: selectedRows.value,
+        rowsVisible: rowsLocalAll.value,
+        id: buttonMultipleId.value,
+        areAllRowsSelected: areAllRowsSelected.value,
+        action: currentMultipleActions.value,
+      });
+    } catch (error) {
+      // The confirm stays open, the user can try again or cancel
+      changeConfirmOptions({
+        disabledSave: false,
+        loading: false,
+      });
+      throw error;
+    } finally {
+      isMultipleActionRunning = false;
+    }
     closeConfirm();
     onCancelMultipleActions();
   };

@@ -90,6 +90,10 @@ export function getMultiplePanelId({ tableId }) {
   return `${ tableId }_multiple_panel`;
 }
 
+export function getMultipleButtonId({ tableId }) {
+  return `${ tableId }_btn_multiple`;
+}
+
 export function getTableLabelId({ tableId }) {
   return `${ tableId }_header_label`;
 }

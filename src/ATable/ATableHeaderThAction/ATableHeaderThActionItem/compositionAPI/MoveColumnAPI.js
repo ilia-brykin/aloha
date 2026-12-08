@@ -19,6 +19,18 @@ export default function MoveColumnAPI(props) {
     return `${ tableId.value }_${ iconKey }_${ columnIndex }`;
   };
 
+  // At the first or last position the arrow in the same direction is not rendered: the focus goes to the other arrow
+  const setFocusToArrowButton = ({ columnIndex, iconKey, iconKeyFallback }) => {
+    if (window.isScrollDisabled) { // for autotests
+      return;
+    }
+    setTimeout(() => {
+      const ELEMENT = document.getElementById(getArrowButtonId({ columnIndex, iconKey })) ||
+        document.getElementById(getArrowButtonId({ columnIndex, iconKey: iconKeyFallback }));
+      setFocusToElement({ element: ELEMENT });
+    });
+  };
+
   const moveColumnUp = ({ $event }) => {
     $event.stopPropagation();
     const columnIndexOver = columnIndex.value - 1;
@@ -26,16 +38,11 @@ export default function MoveColumnAPI(props) {
       columnIndexDraggable: columnIndex.value,
       columnIndexOver: columnIndexOver,
     });
-    if (!window.isScrollDisabled) { // for autotests
-      setTimeout(() => {
-        setFocusToElement({
-          selector: `#${ getArrowButtonId({
-            columnIndex: columnIndexOver,
-            iconKey: "up",
-          }) }`,
-        });
-      });
-    }
+    setFocusToArrowButton({
+      columnIndex: columnIndexOver,
+      iconKey: "up",
+      iconKeyFallback: "down",
+    });
   };
 
   const moveColumnDown = ({ $event }) => {
@@ -45,17 +52,11 @@ export default function MoveColumnAPI(props) {
       columnIndexDraggable: columnIndex.value,
       columnIndexOver: columnIndexOver,
     });
-    if (!window.isScrollDisabled) { // for autotests
-      setTimeout(() => {
-        const NEW_ID = `#${ getArrowButtonId({
-          columnIndex: columnIndexOver,
-          iconKey: "down",
-        }) }`;
-        setFocusToElement({
-          selector: NEW_ID,
-        });
-      });
-    }
+    setFocusToArrowButton({
+      columnIndex: columnIndexOver,
+      iconKey: "down",
+      iconKeyFallback: "up",
+    });
   };
 
   const idButtonArrowUp = computed(() => {

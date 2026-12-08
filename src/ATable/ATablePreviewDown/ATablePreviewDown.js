@@ -26,21 +26,22 @@ export default {
       required: true,
     },
   },
-  inject: [
-    "onTogglePreview",
-  ],
-  setup() {
+  setup(props) {
     const {
+      closePreview,
       componentRef,
+      onKeydown,
       setFocusToComponent,
-    } = FocusAPI();
+    } = FocusAPI(props);
 
     onMounted(() => {
       setFocusToComponent();
     });
 
     return {
+      closePreview,
       componentRef,
+      onKeydown,
     };
   },
   render() {
@@ -53,6 +54,7 @@ export default {
       ref: "componentRef",
       class: "a_table__preview_down",
       tabindex: -1,
+      onKeydown: this.onKeydown,
     }, [
       h(ATranslation, {
         class: "a_sr_only",
@@ -68,10 +70,7 @@ export default {
         iconClass: "a_table__preview_down__btn_close__icon",
         title: "_A_TABLE_PREVIEW_DOWN_CLOSE_",
         textScreenReader: "_A_TABLE_PREVIEW_DOWN_CLOSE_",
-        onClick: () => this.onTogglePreview({
-          row: this.row,
-          rowIndex: this.rowIndex,
-        }),
+        onClick: this.closePreview,
       }),
     ]);
   },

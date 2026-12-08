@@ -1,5 +1,10 @@
 {
   "_A_TABLE_ACTIONS_": "Aktionen",
+  "_A_TABLE_COLUMNS_SEARCH_": "Spalten suchen",
+  "_A_TABLE_COLUMNS_SHOW_ALL_": "Alle einblenden",
+  "_A_TABLE_COLUMNS_HIDE_ALL_": "Alle ausblenden",
+  "_A_TABLE_COLUMNS_RESET_": "Zurücksetzen",
+  "_A_TABLE_COMPACT_VIEW_": "Kompakte Ansicht",
   "_A_TABLE_ALL_ROWS_{{count}}_": "Gesamtanzahl der Einträge: {{ count }}",
   "_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Alle Zeilen abwählen ({{ countAllRowsFiltered }})",
   "_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_": "Alle ausgewählten Zeilen abwählen",

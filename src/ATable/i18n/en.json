@@ -1,5 +1,10 @@
 {
   "_A_TABLE_ACTIONS_": "Actions",
+  "_A_TABLE_COLUMNS_SEARCH_": "Search columns",
+  "_A_TABLE_COLUMNS_SHOW_ALL_": "Show all",
+  "_A_TABLE_COLUMNS_HIDE_ALL_": "Hide all",
+  "_A_TABLE_COLUMNS_RESET_": "Reset",
+  "_A_TABLE_COMPACT_VIEW_": "Compact view",
   "_A_TABLE_ALL_ROWS_{{count}}_": "Total number of entries: {{ count }}",
   "_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Deselect all rows ({{ countAllRowsFiltered }})",
   "_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_": "Deselect all selected rows",

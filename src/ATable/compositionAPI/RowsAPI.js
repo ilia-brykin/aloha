@@ -17,6 +17,7 @@ export default function RowsAPI(props, {
   isMultipleActionsActive = ref(undefined),
   limit = ref(0),
   offset = ref(0),
+  onDataChange = () => {},
   setEmptySelectedRowsIndexes = () => {},
   usePaginationLocal = computed(() => false),
 }) {
@@ -100,9 +101,13 @@ export default function RowsAPI(props, {
     if (isEqual(newValue, prevDataPaginated.value)) {
       return;
     }
+    const OLD_ROWS = prevDataPaginated.value;
     prevDataPaginated.value = [...newValue];
-    if (!firstLoad && clearSelectedRowsOnDataChange.value) {
-      setEmptySelectedRowsIndexes();
+    if (!firstLoad) {
+      if (clearSelectedRowsOnDataChange.value) {
+        setEmptySelectedRowsIndexes();
+      }
+      onDataChange({ oldRows: OLD_ROWS, newRows: newValue });
     }
     firstLoad = false;
 

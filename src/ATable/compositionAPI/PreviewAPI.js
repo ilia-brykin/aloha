@@ -101,6 +101,9 @@ export default function PreviewAPI(props, context, {
   };
 
   const closePreviewRightAll = () => {
+    if (isNil(previewRightRowIndex.value)) {
+      return;
+    }
     emit("togglePreview", {
       row: rowsLocalAll.value[previewRightRowIndex.value],
       rowIndex: previewRightRowIndex.value,
@@ -130,6 +133,22 @@ export default function PreviewAPI(props, context, {
     closePreviewDownAll();
   };
 
+  // The previews remember the index of a row: after new data the same index can be another record
+  const closePreviewOnDataChange = ({ oldRows = [], newRows = [] } = {}) => {
+    const INDEX = previewRightRowIndex.value;
+    if (!isNil(INDEX)) {
+      const IS_SAME_ROW = !!keyId.value &&
+        !isNil(newRows[INDEX]) &&
+        getRowIdOrIndex({ row: oldRows[INDEX], keyId: keyId.value }) === getRowIdOrIndex({ row: newRows[INDEX], keyId: keyId.value });
+      if (!IS_SAME_ROW) {
+        closePreviewRightAll();
+      }
+    }
+    if (!keyId.value) {
+      closePreviewDownAll();
+    }
+  };
+
   const closePreview = ({ rowIndex, row } = {}) => {
     if (isPreviewRight.value) {
       closePreviewRight();
@@ -139,6 +158,7 @@ export default function PreviewAPI(props, context, {
   };
 
   const openPreviewRight = ({ rowIndex }) => {
+    const WAS_OPEN = !isNil(previewRightRowIndex.value);
     if (!isMobile.value && isUndefined(previewRightRowIndex.value)) {
       addEventListenerWindowResize();
     }
@@ -150,7 +170,10 @@ export default function PreviewAPI(props, context, {
     previewRightRowIndex.value = rowIndex;
     previewRightRowIndexLast.value = undefined;
 
-    setFocusToPreviewRight();
+    // Switching rows with the arrows keeps the focus on the arrow button
+    if (!WAS_OPEN) {
+      setFocusToPreviewRight();
+    }
   };
 
   const onTogglePreviewRight = ({ rowIndex }) => {
@@ -187,7 +210,9 @@ export default function PreviewAPI(props, context, {
   return {
     closePreview,
     closePreviewAll,
+    closePreviewOnDataChange,
     hasPreview,
+    isPreviewDown,
     isPreviewRightOpen,
     mousedownResizePreviewRight,
     mousemoveResizePreviewRight,

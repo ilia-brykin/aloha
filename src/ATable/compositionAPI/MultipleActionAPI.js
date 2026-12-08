@@ -5,6 +5,7 @@ import {
 } from "vue";
 
 import {
+  getMultipleButtonId,
   getMultiplePanelId,
 } from "../utils/utils";
 
@@ -68,6 +69,17 @@ export default function MultipleActionAPI(props, { emit }, {
     });
   };
 
+  // The panel disappears on close: the focus goes back to the button that opened it
+  const setFocusToMultipleButton = () => {
+    if (window.isScrollDisabled) { // for autotests
+      return;
+    }
+
+    setFocusToElement({
+      selector: `#${ getMultipleButtonId({ tableId: id.value }) }`,
+    });
+  };
+
   const toggleMultipleActionsActive = ({ isActive, action } = {}) => {
     if (isActive) {
       isMultipleActionsActive.value = true;
@@ -87,7 +99,11 @@ export default function MultipleActionAPI(props, { emit }, {
     }
     setTimeout(() => {
       checkVisibleColumns();
-      setFocusToMultiplePanel();
+      if (isMultipleActionsActive.value) {
+        setFocusToMultiplePanel();
+      } else {
+        setFocusToMultipleButton();
+      }
     });
     emit("toggleMultipleActions", ({ isActive, action }));
   };

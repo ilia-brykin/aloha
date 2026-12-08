@@ -6,6 +6,7 @@ import ADropdown from "../../ADropdown/ADropdown";
 import AIcon from "../../AIcon/AIcon";
 import AInput from "../../ui/AInput/AInput";
 import ASwitch from "../../ui/ASwitch/ASwitch";
+import ATranslation from "../../ATranslation/ATranslation";
 import ATableHeaderThActionItem from "./ATableHeaderThActionItem/ATableHeaderThActionItem";
 import {
   getModelColumnsVisibleDefault,
@@ -127,9 +128,11 @@ export default {
       role: "columnheader",
       ...this.stylesThTd,
     }, [
-      h("span", {
+      h(ATranslation, {
+        tag: "span",
         class: "a_sr_only",
-      }, "Aktionen"),
+        text: "_A_TABLE_ACTIONS_",
+      }),
       this.isActionIconVisible && h(ADropdown, {
         buttonClass: "a_btn a_btn_secondary a_table__cell_action__btn",
         buttonTitle: "_A_TABLE_DROPDOWN_OPTIONS_TITLE_",
@@ -160,7 +163,7 @@ export default {
                 class: "a_dropdown__item_text a_table__th__dropdown__search",
               }, [
                 h(AInput, {
-                  label: "Suchen",
+                  label: "_A_TABLE_COLUMNS_SEARCH_",
                   modelValue: this.searchColumnModel,
                   isClearButton: true,
                   modelUndefined: "",
@@ -183,7 +186,10 @@ export default {
                   icon: CheckLg,
                   class: "a_table__th__dropdown_item__icon",
                 }),
-                h("span", null, "Alle einblenden"),
+                h(ATranslation, {
+                  tag: "span",
+                  text: "_A_TABLE_COLUMNS_SHOW_ALL_",
+                }),
               ]),
             ]),
             h("li", null, [
@@ -197,7 +203,10 @@ export default {
                   icon: Close,
                   class: "a_table__th__dropdown_item__icon",
                 }),
-                h("span", null, "Alle ausblenden"),
+                h(ATranslation, {
+                  tag: "span",
+                  text: "_A_TABLE_COLUMNS_HIDE_ALL_",
+                }),
               ]),
             ]),
             h("li", null, [
@@ -211,7 +220,10 @@ export default {
                   icon: ArrowCounterclockwise,
                   class: "a_table__th__dropdown_item__icon",
                 }),
-                h("span", null, "Zurücksetzen"),
+                h(ATranslation, {
+                  tag: "span",
+                  text: "_A_TABLE_COLUMNS_RESET_",
+                }),
               ]),
             ]),
             h("li", null, [
@@ -219,8 +231,8 @@ export default {
                 class: "a_dropdown__item_text a_text_nowrap",
                 disabled: this.disabledOptions,
                 modelValue: this.modelIsTableWithoutScroll,
-                trueLabel: "Kompakte Ansicht",
-                falseLabel: "Kompakte Ansicht",
+                trueLabel: "_A_TABLE_COMPACT_VIEW_",
+                falseLabel: "_A_TABLE_COMPACT_VIEW_",
                 "onUpdate:modelValue": this.changeModelIsTableWithoutScroll,
               }),
             ]),
@@ -230,6 +242,7 @@ export default {
             }),
             this.columnsOrdered.map((column, columnIndex) => {
               return h(ATableHeaderThActionItem, {
+                key: column.id,
                 column,
                 columnIndex,
                 columnIndexDraggable: this.columnIndexDraggable,

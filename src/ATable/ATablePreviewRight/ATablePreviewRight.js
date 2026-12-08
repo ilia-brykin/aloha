@@ -14,6 +14,7 @@ import {
   warnPreviewSlotMissing,
 } from "../utils/utils";
 
+import AKeysCode from "../../const/AKeysCode";
 import ArrowsAPI from "./compositionAPI/ArrowsAPI";
 import IdAPI from "./compositionAPI/IdAPI";
 import MouseEventsAPI from "./compositionAPI/MouseEventsAPI";
@@ -140,6 +141,14 @@ export default {
       rowNumber,
     });
 
+    // The mobile preview is a modal and closes with Escape by itself
+    const onKeydown = $event => {
+      if ($event.keyCode === AKeysCode.escape) {
+        $event.stopPropagation();
+        context.emit("closePreview");
+      }
+    };
+
     onMounted(() => {
       if (!isMobile.value) {
         context.emit("togglePreviewResize", {
@@ -167,6 +176,7 @@ export default {
       mousedown,
       mousemove,
       mouseup,
+      onKeydown,
       previewRef,
       rowNumber,
       rowNumberFormatted,
@@ -258,6 +268,7 @@ export default {
       class: "a_table__preview_right",
       style: this.previewStyles,
       tabindex: -1,
+      onKeydown: this.onKeydown,
     }, [
       h(AResizer, {
         class: "a_table__preview_right__resizer",

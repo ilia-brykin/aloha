@@ -191,6 +191,7 @@ export default {
 
     const {
       isCheckboxDisabled,
+      isCheckboxVisible,
       isRowSelected,
       labelCheckbox,
       toggleCheckbox,
@@ -209,6 +210,7 @@ export default {
       isAllColumnsVisibleMobile,
       isBtnToggleAllColumnsVisible,
       isCheckboxDisabled,
+      isCheckboxVisible,
       isOneOfParentsCloseForChildren,
       isRowSelected,
       labelCheckbox,
@@ -332,7 +334,7 @@ export default {
           class: "a_table__td a_table__cell a_table__cell_checkbox",
           style: `width: 50px; min-width: 50px; max-width: 50px;`,
         }, [
-          !this.isFooter && h(AOneCheckbox, {
+          this.isCheckboxVisible && h(AOneCheckbox, {
             isWidthAuto: true,
             modelValue: this.isRowSelected,
             disabled: this.isCheckboxDisabled,

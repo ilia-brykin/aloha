@@ -13,10 +13,8 @@ export default function AttributesAPI(props, {
   titlesSort = computed(() => []),
 }) {
   const column = toRef(props, "column");
-  const columnIndex = toRef(props, "columnIndex");
-  const hasMultipleActions = toRef(props, "hasMultipleActions");
 
-  const isColumnsDnd = inject("isLoadingOptions");
+  const isColumnsDnd = inject("isColumnsDnd");
   const isLoadingOptions = inject("isLoadingOptions");
 
 
@@ -43,14 +41,10 @@ export default function AttributesAPI(props, {
   });
 
   const attributesForTh = computed(() => {
-    let ariaColindex = columnIndex.value + 1;
-    if (hasMultipleActions.value) {
-      ariaColindex++;
-    }
+    // No aria-colindex: the body cells have none, and all columns are in the DOM
     return {
       ...ariaSort.value,
       ...attributesForRoot.value,
-      "aria-colindex": ariaColindex,
       ref: "root",
       role: "columnheader",
       class: classForTh.value,

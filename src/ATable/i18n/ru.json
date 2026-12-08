@@ -1,5 +1,10 @@
 {
   "_A_TABLE_ACTIONS_": "Действия",
+  "_A_TABLE_COLUMNS_SEARCH_": "Поиск по столбцам",
+  "_A_TABLE_COLUMNS_SHOW_ALL_": "Показать все",
+  "_A_TABLE_COLUMNS_HIDE_ALL_": "Скрыть все",
+  "_A_TABLE_COLUMNS_RESET_": "Сбросить",
+  "_A_TABLE_COMPACT_VIEW_": "Компактный вид",
   "_A_TABLE_ALL_ROWS_{{count}}_": "Общее количество записей: {{ count }}",
   "_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Отменить выбор всех строк ({{ countAllRowsFiltered }})",
   "_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_": "Отменить выбор всех выбранных строк",

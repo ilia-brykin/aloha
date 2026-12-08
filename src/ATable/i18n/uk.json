@@ -1,5 +1,10 @@
 {
   "_A_TABLE_ACTIONS_": "Дії",
+  "_A_TABLE_COLUMNS_SEARCH_": "Пошук стовпців",
+  "_A_TABLE_COLUMNS_SHOW_ALL_": "Показати всі",
+  "_A_TABLE_COLUMNS_HIDE_ALL_": "Сховати всі",
+  "_A_TABLE_COLUMNS_RESET_": "Скинути",
+  "_A_TABLE_COMPACT_VIEW_": "Компактний вигляд",
   "_A_TABLE_ALL_ROWS_{{count}}_": "Загальна кількість записів: {{ count }}",
   "_A_TABLE_DESELECT_ALL_ROWS_{{countAllRows}}_{{countAllRowsFiltered}}_": "Скасувати вибір усіх рядків ({{ countAllRowsFiltered }})",
   "_A_TABLE_DESELECT_ALL_VISIBLE_POSSIBLE_ROWS_": "Скасувати вибір усіх вибраних рядків",
