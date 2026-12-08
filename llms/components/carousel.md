@@ -588,11 +588,15 @@ export default {
 
 With **direction="vertical"** the slides change from the bottom to the top, the arrows are at the top and at the bottom, the tabs in a column. In the tabs the keys **ArrowUp** and **ArrowDown** change the slide. **height** sets a fixed height of the slides, without it the height is the height of the active slide.
 
-*props: `direction`, `height`*
+*props: `direction`, `height`, `motion-blur`*
 
 ```html
 <div class="a_columns a_columns_count_12">
   <div class="a_column a_column_12_touch a_column_4">
+    <a-translation
+      tag="h3"
+      html="_A_CAROUSEL_COMPONENT_VERTICAL_"
+    ></a-translation>
     <a-carousel
       :data="data"
       aria-label="_A_CAROUSEL_COMPONENT_BALLS_ARIA_LABEL_"

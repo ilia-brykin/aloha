@@ -86,7 +86,7 @@ This example shows how to use **text** and **extra**. The **extra** parameter al
 
 ## Skeleton without loading
 
-The cloak shows a skeleton all the time: `true` is one row, an object sets the props of ASkeleton (`rows`, `title`, `avatar` …).
+**ACloak** shows a skeleton all the time: `true` is one row, an object sets the props of ASkeleton (`rows`, `title`, `avatar` …).
 
 *props: `skeleton`*
 

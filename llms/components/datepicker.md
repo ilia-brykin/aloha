@@ -2,46 +2,6 @@
 
 Allows interactive selection of a date and, depending on the configuration, also time. The component supports different display modes such as date, time, or datetime and offers additional options for limiting the selectable range and controlling the initial calendar focus.
 
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`*
-
-```html
-<a-datepicker
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-/>
-<a-datepicker
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-/>
-<a-datepicker
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 *props: `model-value`, `label`*
@@ -764,6 +724,200 @@ export default {
 };
 ```
 
+## Range
+
+With **range** the datepicker selects a range in two calendars: the start in the left one, the end in the right one. The model is an array `[start, end]` in the format **format-save**, an empty range is `[]`. The range can also be typed, the start and the end are separated by **range-separator** (default `~`). An end before the start is not accepted.
+
+*props: `range`, `range-separator`*
+
+```html
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model1"
+      label="_PAGE_DATEPICKER_LBL_RANGE_DATE_"
+      :range="true"
+      type="date"
+    ></a-datepicker>
+    <div>model1: {{ model1 }}</div>
+  </div>
+</div>
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model2"
+      class="a_mt_3"
+      label="_PAGE_DATEPICKER_LBL_RANGE_DATETIME_"
+      :range="true"
+      range-separator="–"
+      time-precision="minute"
+      type="datetime"
+    ></a-datepicker>
+    <div>model2: {{ model2 }}</div>
+  </div>
+</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ADatepicker,
+} from "aloha-vue";
+
+export default {
+  name: "PageDatepickerRange",
+  components: {
+    ADatepicker,
+  },
+  setup() {
+    const model1 = ref(undefined);
+    const model2 = ref(["2026-03-02T09:00", "2026-03-06T17:30"]);
+
+    return {
+      model1,
+      model2,
+    };
+  },
+};
+```
+
+## Quick selection for ranges
+
+In the **range** mode the calendar shows a quick selection: by default the next and the last 7 and 30 days. With **shortcuts** own items with **text**, **start** and **end** can be passed, **text** can be a translation key. `:shortcuts="false"` hides the quick selection.
+
+*props: `shortcuts`*
+
+```html
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model1"
+      label="_PAGE_DATEPICKER_LBL_RANGE_SHORTCUTS_DEFAULT_"
+      :range="true"
+    ></a-datepicker>
+    <div>model1: {{ model1 }}</div>
+  </div>
+</div>
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model2"
+      class="a_mt_3"
+      label="_PAGE_DATEPICKER_LBL_RANGE_SHORTCUTS_CUSTOM_"
+      :range="true"
+      :shortcuts="shortcuts"
+    ></a-datepicker>
+    <div>model2: {{ model2 }}</div>
+  </div>
+</div>
+<div class="a_columns a_columns_count_12">
+  <div class="a_column a_column_6 a_columns_count_12_touch">
+    <a-datepicker
+      v-model="model3"
+      class="a_mt_3"
+      label="_PAGE_DATEPICKER_LBL_RANGE_SHORTCUTS_NONE_"
+      :range="true"
+      :shortcuts="false"
+    ></a-datepicker>
+    <div>model3: {{ model3 }}</div>
+  </div>
+</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ADatepicker,
+} from "aloha-vue";
+
+export default {
+  name: "PageDatepickerRangeShortcuts",
+  components: {
+    ADatepicker,
+  },
+  setup() {
+    const model1 = ref(undefined);
+    const model2 = ref(undefined);
+    const model3 = ref(undefined);
+
+    const NOW = new Date();
+    const YEAR = NOW.getFullYear();
+    const MONTH = NOW.getMonth();
+    // text is a key of the translation or a text, start and end are the range
+    const shortcuts = [
+      {
+        text: "_PAGE_DATEPICKER_SHORTCUT_THIS_MONTH_",
+        start: new Date(YEAR, MONTH, 1),
+        end: new Date(YEAR, MONTH + 1, 0),
+      },
+      {
+        text: "_PAGE_DATEPICKER_SHORTCUT_LAST_MONTH_",
+        start: new Date(YEAR, MONTH - 1, 1),
+        end: new Date(YEAR, MONTH, 0),
+      },
+      {
+        text: "_PAGE_DATEPICKER_SHORTCUT_THIS_YEAR_",
+        start: new Date(YEAR, 0, 1),
+        end: new Date(YEAR, 11, 31),
+      },
+    ];
+
+    return {
+      model1,
+      model2,
+      model3,
+      shortcuts,
+    };
+  },
+};
+```
+
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`*
+
+```html
+<a-datepicker
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+/>
+<a-datepicker
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+/>
+<a-datepicker
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -816,12 +970,12 @@ export default {
 | placeholders-default | Object | () => ({ date: '_A_DATEPICKER_PLACEHOLDER_DATE_', dateRange: '_A_DATEPICKER_PLACEHOLDER_DATE_RANGE_', timeHour: '_A_DATEPICKER_PLACEHOLDER_TIME_HOUR_', timeMinute: '_A_DATEPICKER_PLACEHOLDER_TIME_MINUTE_', timeSecond: '_A_DATEPICKER_PLACEHOLDER_TIME_SECOND_', datetimeHour: '_A_DATEPICKER_PLACEHOLDER_DATETIME_HOUR_', datetimeMinute: '_A_DATEPICKER_PLACEHOLDER_DATETIME_MINUTE_', datetimeSecond: '_A_DATEPICKER_PLACEHOLDER_DATETIME_SECOND_' }) |  | Defines default placeholder values for different datepicker scenarios when the regular **placeholder** prop is not provided. Supported keys include **date**, **dateRange**, **timeHour**, **timeMinute**, **timeSecond**, **datetimeHour**, **datetimeMinute**, and **datetimeSecond**. |
 | placement | String | "bottom-start" |  | Placement of the calendar popover relative to the input field. |
 | popup-style | Object | () => ({}) |  | Inline styles applied to the popup calendar container. |
-| range | Boolean | false |  | Enables range selection mode. |
+| range | Boolean | false |  | Selects a range in two calendars. The model is an array `[start, end]` in the format **format-save**, an empty range is `[]`. |
 | range-separator | String | "~" |  | Separator string used between start and end values in range mode. |
 | readonly | Boolean |  |  | Enables read-only mode, where the value is displayed as text without the possibility of editing. |
 | readonly-default | String | "" |  | The default text that is shown if the value is missing in read-only mode. |
 | required | Boolean | false |  | Indicates whether the component is required. If set to **true**, the component requires user input. |
-| shortcuts | Boolean / Array | true |  | Shows shortcut presets in the calendar panel. Can be a boolean or a custom shortcuts array. |
+| shortcuts | Boolean / Array | true |  | Quick selection in the **range** mode. `true` shows the default quick selection, `false` none. An array contains own items with **text** (a text or a translation key) and **start** and **end** or **onClick**. |
 | start-date | String / Date |  |  | Initial date used for the first visible calendar view. |
 | time-precision | String | "minute" |  | Controls which time units are shown in the time panel. Supported values are **hour**, **minute**, and **second**. |
 | type | String | "date" |  | Defines the datepicker mode. Supported values are **date**, **datetime**, **month**, **year**, and **time**. |

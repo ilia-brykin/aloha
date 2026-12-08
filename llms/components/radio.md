@@ -2,52 +2,6 @@
 
 The **ARadio** component represents a set of radio buttons, where the user can select only one item from the given options. The component supports various settings such as group collapsing, button group display, search functionality, and many others.
 
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-radio
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-radio
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-radio
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 *props: `data`, `model-value`, `label`*
@@ -622,11 +576,12 @@ The value of `file` replaces `{{ file }}` in `url`. Choose another data source t
   v-model="modelBasic"
   :url="urlBasic"
   :url-template-data="templateDataBasic"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
 />
-<div>model: {{ modelBasic }}</div>
+<div class="a_mt_3">model: {{ modelBasic }}</div>
 ```
 
 ```js
@@ -681,17 +636,19 @@ A placeholder such as `{{ source.file }}` supports nested object paths. Changing
 />
 <a-input
   v-model="templateDataReactive.note"
+  class="a_mt_3"
   label="_A_UI_URL_TEMPLATE_NOTE_"
 />
 <a-radio
   v-model="modelReactive"
   :url="urlReactive"
   :url-template-data="templateDataReactive"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="_A_UI_URL_TEMPLATE_OPTIONS_"
 />
-<div>model: {{ modelReactive }}</div>
+<div class="a_mt_3">model: {{ modelReactive }}</div>
 ```
 
 ```js
@@ -1548,6 +1505,7 @@ This example demonstrates how to use **inline** to display items inline.
   :data="data"
   :inline="true"
   :key-group="['alohaBR', 'aloha']"
+  class="a_mt_3"
   key-id="id"
   key-label="label"
   label="Aloha group"
@@ -2671,6 +2629,52 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-radio
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-radio
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-radio
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props

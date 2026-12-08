@@ -147,7 +147,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [Accordion](llms/components/accordion.md) — **AAccordion** shows sections that can be opened and closed, e.g.
 - [Alert](llms/components/alert.md) — Displays important alert messages.
 - [Avatar](llms/components/avatar.md) — The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.
-- [Badge](llms/components/abadge.md) — The **ABadge** component shows a short label or a counter.
+- [Badge](llms/components/abadge.md) — The `ABadge` component shows a short label or a counter.
 - [Get](llms/components/aget.md) — The **AGet** component shows a value from an object or an array by a path, like **get** of Lodash.
 - [BackToTop](llms/components/aback-to-top.md) — The **ABackToTop** component shows a button in the corner of the window after the page has been scrolled down by **offset** pixels.
 - [Breadcrumb](llms/components/breadcrumb.md) — **ABreadcrumb** shows the path to the current page in a navigation landmark with an ordered list.

@@ -4,46 +4,6 @@ The **AInputFile** component chooses files with a button or a dropzone, checks t
 
 Accessibility: the real file input is focusable, its name is the label and the text of the button, the hint with the allowed files is connected with `aria-describedby`. Added, removed and rejected files are announced (aria-live). Every file has a remove button with the file name, after removing the focus moves to the next file or to the input. The dropzone is an addition for the mouse, everything works with the keyboard as well.
 
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`*
-
-```html
-<a-input-file
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-/>
-<a-input-file
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-/>
-<a-input-file
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 The model is an object with `name`, `size`, `type` and `file`. The list shows the name and the size; a file can be removed.
@@ -552,6 +512,46 @@ export default {
     };
   },
 };
+```
+
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`*
+
+```html
+<a-input-file
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+/>
+<a-input-file
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+/>
+<a-input-file
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
 ```
 
 ## Props

@@ -20,52 +20,6 @@ Keys in the tree:
 - Space select a row, Shift+↑ Shift+↓ more rows, Ctrl+A all, Escape clear the selection; in a text Shift+Enter a new line
 - Ctrl+H search and replace; in the text with an error the button **Repair**
 
-## Hiding content without a translation
-
-These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
-
-*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
-
-```html
-<a-json-editor
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_AVAILABLE_"
-  label-description="_DOCS_TRANSLATION_AVAILABLE_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-json-editor
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_MISSING_"
-  label-description="_DOCS_TRANSLATION_MISSING_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-<a-json-editor
-  label="Field"
-  label-position="top"
-  help-text="_DOCS_TRANSLATION_EMPTY_"
-  label-description="_DOCS_TRANSLATION_EMPTY_"
-  hide-help-text-without-translation
-  hide-label-description-without-translation
-/>
-```
-
-```js
-import { updateI18nForLanguage } from "aloha-vue";
-
-updateI18nForLanguage({
-  language: "en",
-  i18n: {
-    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
-    _DOCS_TRANSLATION_EMPTY_: "",
-    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
-  },
-});
-```
-
 ## Basic usage
 
 Arrows move, Enter edits, the menu of a row has all actions. The model changes with every step.
@@ -1219,6 +1173,52 @@ export default {
 };
 ```
 
+## Hiding content without a translation
+
+These independent flags hide only optional help and label descriptions. The field, its label and validation errors stay visible. Hidden explanations are removed from aria-describedby. The flags also apply to help in readonly views.
+
+*props: `hide-help-text-without-translation`, `hide-label-description-without-translation`*
+
+```html
+<a-json-editor
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_AVAILABLE_"
+  label-description="_DOCS_TRANSLATION_AVAILABLE_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-json-editor
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_MISSING_"
+  label-description="_DOCS_TRANSLATION_MISSING_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+<a-json-editor
+  label="Field"
+  label-position="top"
+  help-text="_DOCS_TRANSLATION_EMPTY_"
+  label-description="_DOCS_TRANSLATION_EMPTY_"
+  hide-help-text-without-translation
+  hide-label-description-without-translation
+/>
+```
+
+```js
+import { updateI18nForLanguage } from "aloha-vue";
+
+updateI18nForLanguage({
+  language: "en",
+  i18n: {
+    _DOCS_TRANSLATION_AVAILABLE_: "This translation exists.",
+    _DOCS_TRANSLATION_EMPTY_: "",
+    // _DOCS_TRANSLATION_MISSING_ is deliberately absent.
+  },
+});
+```
+
 ## Props
 
 | name | type | default | required | description |
@@ -1253,7 +1253,7 @@ export default {
 | empty-containers | String |  |  | Empty containers in the text: "{}" or "{ }". |
 | error-summary-position | String | "top" |  | Place of the error summary: "top" or "bottom". |
 | errors | String / Array |  |  | Contains text or an array of errors that should be displayed to the user. If there are errors, they are displayed below the component. |
-| errors-class | String / Object |  |  | _A_UI_PROPS_ERRORS_CLASS_DESCRIPTION_ |
+| errors-class | String / Object |  |  | Additional CSS class of the error text. |
 | escape-slashes | Boolean |  |  | Slashes as \/ in the text. |
 | escape-unicode | Boolean |  |  | Characters outside ASCII as ä in the text. |
 | exclude-render-attributes | Array | [] |  | Array of attributes that should not be rendered for this component. Useful for excluding unnecessary attributes from the final **DOM**. |
