@@ -1,7 +1,9 @@
 aloha-example(
   :code-html="codeHtml"
   :code-js="codeJs"
+  description="_A_BADGE_GROUP_COUNT_DESCRIPTION_"
   header="_A_BADGE_GROUP_COUNT_"
+  :props="['count', 'max', 'show-zero']"
 )
   .a_d_flex.a_flex_wrap.a_align_items_center.a_gap_2
     a-badge(
@@ -20,5 +22,5 @@ aloha-example(
     a-badge(
       color="danger"
       :count="0"
-      show-zero
+      :show-zero="true"
     )

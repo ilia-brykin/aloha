@@ -57,6 +57,7 @@
   width: var(--a_badge_dot_size);
   height: var(--a_badge_dot_size);
   padding: 0;
+  background-color: var(--a_badge_color); // A dot has no text: the subtle background would be almost invisible.
 }
 
 :where(.a_badge_floating) {

@@ -3,7 +3,7 @@ export default function HtmlAPI() {
   <a-badge color="danger" :count="5"></a-badge>
   <a-badge color="danger" :count="120"></a-badge>
   <a-badge color="danger" :count="120" :max="999"></a-badge>
-  <a-badge color="danger" :count="0" show-zero></a-badge>
+  <a-badge color="danger" :count="0" :show-zero="true"></a-badge>
 </div>`;
 
   return {

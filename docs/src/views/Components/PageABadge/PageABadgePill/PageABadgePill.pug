@@ -1,11 +1,13 @@
 aloha-example(
   :code-html="codeHtml"
   :code-js="codeJs"
+  description="_A_BADGE_GROUP_PILL_DESCRIPTION_"
   header="_A_BADGE_GROUP_PILL_"
+  :props="['is-pill']"
 )
   div
     a-badge(
       color="primary"
-      is-pill
+      :is-pill="true"
       text="New"
     )

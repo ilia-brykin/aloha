@@ -1,17 +1,21 @@
 aloha-example(
   :code-html="codeHtml"
   :code-js="codeJs"
+  description="_A_BADGE_GROUP_FLOATING_DESCRIPTION_"
   header="_A_BADGE_GROUP_FLOATING_"
+  :props="['placement', 'text-screen-reader']"
+  :slots="['default']"
 )
   .a_d_flex.a_flex_wrap.a_align_items_center.a_gap_4
+    a-badge(
+      color="success"
+      :count="2"
+      placement="top-start"
+      text-screen-reader="_A_BADGE_EXAMPLE_UNREAD_{{count}}_"
+    )
+      a-button.a_btn.a_btn_secondary(text="Chat")
     a-badge(
       color="danger"
       :count="3"
     )
       a-button.a_btn.a_btn_secondary(text="Mail")
-    a-badge(
-      color="success"
-      is-dot
-      placement="top-start"
-    )
-      a-button.a_btn.a_btn_secondary(text="Online")
