@@ -109,8 +109,61 @@ describe("ATable virtual scrolling", () => {
     expect(getRows().length).toBeLessThan(40);
   });
 
-  it("does not use the virtual scrolling for a tree", async() => {
-    await mountTable({ isTree: true, keyChildren: "children" });
-    expect(getRows()).toHaveLength(COUNT);
+  describe("tree", () => {
+    // 100 rows with 10 children each
+    const TREE = ids(100).map(id => ({
+      id,
+      a: `a${ id }`,
+      b: `b${ id }`,
+      children: ids(10).map(childId => ({ id: id * 100 + childId, a: `a${ id }.${ childId }`, b: `b${ id }.${ childId }` })),
+    }));
+    const mountTree = props => mountTable({ data: TREE, isTree: true, keyChildren: "children", virtualHeight: 400, ...props });
+    const getRow = text => getRows().find(row => row.querySelector(".a_table__td")?.textContent.trim() === text);
+
+    it("collapsed rows: a flat list of the parents with aria-level, aria-posinset and aria-setsize", async() => {
+      await mountTree();
+
+      expect(document.querySelector(".a_table").getAttribute("aria-rowcount")).toBe("101");
+      expect(document.querySelector(".a_table__body").style.height).toBe(`${ 100 * ROW_SIZE }px`);
+      const ROWS = getRows();
+      expect(ROWS.length).toBeLessThan(40);
+      expect(ROWS[0].getAttribute("aria-level")).toBe("1");
+      expect(ROWS[0].getAttribute("aria-posinset")).toBe("1");
+      expect(ROWS[0].getAttribute("aria-setsize")).toBe("100");
+      expect(ROWS[0].getAttribute("aria-expanded")).toBe("false");
+      // the rows do not render their children
+      expect(getRow("a1.1")).toBeUndefined();
+    });
+
+    it("a click opens a row: its children follow it in the flat list, a second click closes it", async() => {
+      await mountTree();
+      getRow("a1").click();
+      await wait(30);
+
+      expect(document.querySelector(".a_table").getAttribute("aria-rowcount")).toBe("111");
+      expect(document.querySelector(".a_table__body").style.height).toBe(`${ 110 * ROW_SIZE }px`);
+      expect(getRow("a1").getAttribute("aria-expanded")).toBe("true");
+      const CHILD = getRow("a1.1");
+      expect(CHILD.getAttribute("aria-level")).toBe("2");
+      expect(CHILD.getAttribute("aria-posinset")).toBe("1");
+      expect(CHILD.getAttribute("aria-setsize")).toBe("10");
+      expect(CHILD.getAttribute("aria-rowindex")).toBe("3");
+      expect(getRow("a2").getAttribute("aria-rowindex")).toBe("13");
+
+      getRow("a1").click();
+      await wait(30);
+      expect(document.querySelector(".a_table").getAttribute("aria-rowcount")).toBe("101");
+      expect(getRow("a1.1")).toBeUndefined();
+    });
+
+    it("is-tree-opened: all rows are open, scrolling renders the rows of the flat list", async() => {
+      await mountTree({ isTreeOpened: true });
+
+      expect(document.querySelector(".a_table").getAttribute("aria-rowcount")).toBe("1101");
+      await scrollTable(document.querySelector(".a_table"), 550 * ROW_SIZE);
+      // the row 51 is the shown row 550 (index): aria-rowindex 551 + header
+      expect(getRow("a51").getAttribute("aria-rowindex")).toBe("552");
+      expect(getRow("a1")).toBeUndefined();
+    });
   });
 });

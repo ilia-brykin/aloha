@@ -141,6 +141,12 @@ export default {
       required: false,
       default: undefined,
     },
+    // virtual tree: the table keeps the open state, the row does not render its children (a flat list of the rows)
+    virtualTreeOpen: {
+      type: Boolean,
+      required: false,
+      default: undefined,
+    },
     rowsLength: {
       type: Number,
       required: true,
@@ -152,6 +158,7 @@ export default {
   },
   emits: [
     "setSelectedRowsIndexes",
+    "toggleVirtualTree",
   ],
   setup(props, context) {
     const {
@@ -168,7 +175,7 @@ export default {
       isOneOfParentsCloseForChildren,
       rowClassChildren,
       toggleChildren,
-    } = ChildrenToggleAPI(props, {
+    } = ChildrenToggleAPI(props, context, {
       hasChildren,
     });
 
@@ -387,7 +394,7 @@ export default {
       }, {
         preview: arg => this.$slots.preview ? this.$slots.preview(arg) : undefined,
       }),
-      this.hasChildren ?
+      (this.hasChildren && this.virtualTreeOpen === undefined) ?
         this.children.map((row, rowIndex) => {
           return h(resolveComponent("ATableTr"), {
             key: row[this.keyId] || rowIndex,

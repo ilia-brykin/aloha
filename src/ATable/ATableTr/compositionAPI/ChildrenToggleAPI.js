@@ -4,14 +4,20 @@ import {
   toRef,
 } from "vue";
 
-export default function ChildrenToggleAPI(props, {
+export default function ChildrenToggleAPI(props, { emit }, {
   hasChildren = computed(() => false),
 }) {
   const isOneOfParentsClose = toRef(props, "isOneOfParentsClose");
   const isTreeCollapsible = toRef(props, "isTreeCollapsible");
   const isTreeOpened = toRef(props, "isTreeOpened");
+  const virtualTreeOpen = toRef(props, "virtualTreeOpen");
 
-  const isChildrenOpen = ref(false);
+  const isChildrenOpenLocal = ref(false);
+  // virtual tree: the open state is in the table (the rows are rendered and destroyed while scrolling)
+  const isVirtualTree = computed(() => virtualTreeOpen.value !== undefined);
+  const isChildrenOpen = computed(() => {
+    return isVirtualTree.value ? virtualTreeOpen.value : isChildrenOpenLocal.value;
+  });
 
   const ariaExpanded = computed(() => {
     if (!hasChildren.value) {
@@ -34,12 +40,16 @@ export default function ChildrenToggleAPI(props, {
   });
 
   const toggleChildren = () => {
-    isChildrenOpen.value = !isChildrenOpen.value;
+    if (isVirtualTree.value) {
+      emit("toggleVirtualTree");
+      return;
+    }
+    isChildrenOpenLocal.value = !isChildrenOpenLocal.value;
   };
 
   const initIsChildrenOpen = () => {
     if (!isTreeCollapsible.value || isTreeOpened.value) {
-      isChildrenOpen.value = true;
+      isChildrenOpenLocal.value = true;
     }
   };
 

@@ -5,6 +5,7 @@ import PageVirtualScrollList from "./PageVirtualScrollList/PageVirtualScrollList
 import PageVirtualScrollSelect from "./PageVirtualScrollSelect/PageVirtualScrollSelect.vue";
 import PageVirtualScrollTable from "./PageVirtualScrollTable/PageVirtualScrollTable.vue";
 import PageVirtualScrollTablePage from "./PageVirtualScrollTablePage/PageVirtualScrollTablePage.vue";
+import PageVirtualScrollTableTree from "./PageVirtualScrollTableTree/PageVirtualScrollTableTree.vue";
 import PageVirtualScrollTree from "./PageVirtualScrollTree/PageVirtualScrollTree.vue";
 import {
   ATranslation,
@@ -24,6 +25,7 @@ export default {
     PageVirtualScrollSelect,
     PageVirtualScrollTable,
     PageVirtualScrollTablePage,
+    PageVirtualScrollTableTree,
     PageVirtualScrollTree,
   },
   setup() {

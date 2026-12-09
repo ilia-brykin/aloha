@@ -652,6 +652,8 @@ export default {
     const {
       getAriaRowindex,
       isVirtualActive,
+      isVirtualTree,
+      toggleTreeRow,
       virtualAriaRowcount,
       virtualBlockTop,
       virtualBodyRef,
@@ -921,6 +923,8 @@ export default {
       stopRenderRows,
       getAriaRowindex,
       isVirtualActive,
+      isVirtualTree,
+      toggleTreeRow,
       virtualAriaRowcount,
       virtualBlockTop,
       virtualBodyRef,
@@ -962,11 +966,14 @@ export default {
     },
   },
   render() {
-    const renderRow = ({ row, rowIndex }) => {
+    // flatIndex, rowIndexPath, level, rowsLength, isOpen: virtual scrolling (a tree is a flat list of the shown rows)
+    const renderRow = ({ row, rowIndex, flatIndex, rowIndexPath, level, rowsLength, isOpen }) => {
       const ROW_ID = getRowIdOrIndex({ row, rowIndex, keyId: this.keyId });
+      const IS_TREE_FLAT = this.isVirtualActive && this.isVirtualTree;
 
       return h(ATableTr, {
-        key: ROW_ID,
+        // the children of different parents can have the same index: the path is unique
+        key: IS_TREE_FLAT ? `${ rowIndexPath }_${ ROW_ID }` : ROW_ID,
         allVisibleMobileColumns: this.allVisibleMobileColumns,
         areAllRowsSelected: this.areAllRowsSelected,
         columnActionsBtnGroupMaxWidthStyle: this.columnActionsBtnGroupMaxWidthStyle,
@@ -976,21 +983,23 @@ export default {
         disabledPreviewRowCallback: this.disabledPreviewRowCallback,
         disabledRowActions: this.disabledRowActions,
         isFooter: false,
-        isPreviewDownOpen: this.previewDownRowIds[ROW_ID],
+        isPreviewDownOpen: (!IS_TREE_FLAT || level === 1) && this.previewDownRowIds[ROW_ID],
         isRowActionsStickyLocal: this.isRowActionsStickyLocal,
         isTree: this.isTree,
         isTreeCollapsible: this.isTreeCollapsible,
         isTreeOpened: this.isTreeOpened,
         keyChildren: this.keyChildren,
         keyId: this.keyId,
-        level: 1,
+        level: IS_TREE_FLAT ? level : 1,
         row,
         rowActionsClass: this.rowActionsClass,
         rowClass: this.rowClass,
         rowIndex,
-        rowIndexPath: `${ rowIndex }`,
-        rowsLength: this.rowsLocal.length,
-        virtualAriaRowindex: this.isVirtualActive ? this.getAriaRowindex({ rowIndex }) : undefined,
+        rowIndexPath: IS_TREE_FLAT ? rowIndexPath : `${ rowIndex }`,
+        rowsLength: IS_TREE_FLAT ? rowsLength : this.rowsLocal.length,
+        virtualAriaRowindex: this.isVirtualActive ? this.getAriaRowindex({ flatIndex }) : undefined,
+        virtualTreeOpen: IS_TREE_FLAT ? isOpen : undefined,
+        onToggleVirtualTree: IS_TREE_FLAT ? () => this.toggleTreeRow({ rowIndexPath }) : undefined,
         isVirtualRow: this.isVirtualActive,
         virtualItemSize: this.isVirtualActive ? this.virtualRowSizeForced : undefined,
         selectedRowsIndexes: this.selectedRowsIndexes,
