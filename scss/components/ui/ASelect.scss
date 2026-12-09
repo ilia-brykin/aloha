@@ -285,11 +285,21 @@
   --a_select_menu_link_hover_bg: var(--a_color_gray_100); // Background of an option on hover.
   --a_select_menu_link_border_radius: var(--a_border_radius_small); // Corner radius of an option.
   --a_select_menu_link_disabled_color: var(--a_color_text_muted); // Text color of a disabled option.
+  --a_select_virtual_group_indent: 1rem; // Indent of a nested group header in the virtual list (isVirtual with key-group).
 }
 
 // Virtual list (isVirtual): the options have the same height and are positioned in a box with the height of the whole list
 .a_select__virtual {
   position: relative;
+}
+
+.a_select__virtual_group {
+  box-sizing: border-box;
+  padding: 0.125rem 0.25rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
 }
 
 .a_select__menu__link_virtual {

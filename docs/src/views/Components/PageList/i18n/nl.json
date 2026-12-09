@@ -36,5 +36,5 @@
   "_A_LIST_TAG_PROP_DESCRIPTION_": "HTML-tag voor de hele lijst",
   "_A_LIST_WITH_SLOT_DESCRIPTION_": "Een lijst met aangepaste inhoud in de items via de slot.",
   "_A_LIST_WITH_SLOT_HEADER_": "Slot",
-  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the items near the visible area. All items have the same height (a longer text is cut). Not for nested lists (key-children, is-data-simple-array) and the text view (is-html false)."
+  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Rendert alleen de items in de buurt van het zichtbare gebied. Alle items hebben dezelfde hoogte (een langere tekst wordt afgekapt). Niet voor geneste lijsten (key-children, is-data-simple-array) en de tekstweergave (is-html false)."
 }

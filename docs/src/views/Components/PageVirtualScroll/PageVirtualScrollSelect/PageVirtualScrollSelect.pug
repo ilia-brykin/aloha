@@ -3,7 +3,7 @@ aloha-example(
   :code-js="codeJs"
   header="_A_VIRTUAL_SCROLL_SELECT_HEADER_"
   description="_A_VIRTUAL_SCROLL_SELECT_DESCRIPTION_"
-  :props="['is-virtual', 'virtual-min-items']"
+  :props="['is-virtual', 'virtual-min-items', 'key-group']"
 )
   .a_columns.a_columns_count_12
     .a_column.a_column_6.a_columns_count_12_touch
@@ -17,3 +17,15 @@ aloha-example(
         label="1 000 000"
       )
       div model: {{ model }}
+    .a_column.a_column_6.a_columns_count_12_touch
+      a-select(
+        v-model="modelGroups"
+        :data="dataGroups"
+        :is-virtual="true"
+        :search="true"
+        key-group="group"
+        key-id="id"
+        key-label="label"
+        label="100 000 (key-group)"
+      )
+      div model: {{ modelGroups }}

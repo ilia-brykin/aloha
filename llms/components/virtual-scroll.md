@@ -2,13 +2,13 @@
 
 The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast. It is switched on with the prop **is-virtual** and starts at **virtual-min-items** items. The same props work in **ASelect**, **ASelectIcon**, **ASelectStyle**, **AMultiselectOrdered**, **ACombobox**, **AInputTags**, **AList**, **ATree** and **ATable**; the mechanism (**VirtualListAPI**) can be used in other components.
 
-Accessibility: the native scrollbar is kept. A screen reader knows how many items there are and which one it is on: the options of **ASelect** and **ACombobox** and the items of **AList** have **aria-posinset** and **aria-setsize**, the nodes of **ATree** are a flat tree with **aria-level**, **aria-posinset** and **aria-setsize**, the table has **aria-rowcount** and its rows have **aria-rowindex** (as a tree also **aria-level**, **aria-posinset** and **aria-setsize**). The element with the focus or in the tab order always stays in the page. Limitations: all items have the same height; **ASelect** and **ACombobox** with groups, **AList** with nested lists and **ATable** on mobile devices render all items.
+Accessibility: the native scrollbar is kept. A screen reader knows how many items there are and which one it is on: the options of **ASelect** and **ACombobox** and the items of **AList** have **aria-posinset** and **aria-setsize**, the nodes of **ATree** are a flat tree with **aria-level**, **aria-posinset** and **aria-setsize**, the table has **aria-rowcount** and its rows have **aria-rowindex** (as a tree also **aria-level**, **aria-posinset** and **aria-setsize**). The element with the focus or in the tab order always stays in the page. With groups (**key-group**) in **ASelect** and **ACombobox** the header of a group is a row of the list, every option tells its group to the screen reader. Limitations: all items have the same height; **AList** with nested lists and **ATable** on mobile devices render all items.
 
 ## ASelect with 1,000,000 options
 
-With **is-virtual** only the options near the visible area are rendered. The keyboard (arrows, Home, End, PageUp, PageDown, letters) and the search work with all options.
+With **is-virtual** only the options near the visible area are rendered. The keyboard (arrows, Home, End, PageUp, PageDown, letters) and the search work with all options. The second select has groups (**key-group**): the header of a group is a row of the list.
 
-*props: `is-virtual`, `virtual-min-items`*
+*props: `is-virtual`, `virtual-min-items`, `key-group`*
 
 ```html
 <a-select
@@ -21,6 +21,18 @@ With **is-virtual** only the options near the visible area are rendered. The key
   label="1 000 000"
 ></a-select>
 <div>model: {{ model }}</div>
+
+<a-select
+  v-model="modelGroups"
+  :data="dataGroups"
+  :is-virtual="true"
+  :search="true"
+  key-group="group"
+  key-id="id"
+  key-label="label"
+  label="100 000 (key-group)"
+></a-select>
+<div>model: {{ modelGroups }}</div>
 ```
 
 ```js
@@ -42,10 +54,19 @@ export default {
       label: `Option ${ index + 1 }`,
     }));
     const model = ref(undefined);
+    // 100 groups with 1000 options: the header of a group is a row of the virtual list
+    const dataGroups = Array.from({ length: 100000 }, (_, index) => ({
+      id: `option_${ index }`,
+      label: `Option ${ index + 1 }`,
+      group: `Group ${ Math.floor(index / 1000) + 1 }`,
+    }));
+    const modelGroups = ref(undefined);
 
     return {
       data,
+      dataGroups,
       model,
+      modelGroups,
     };
   },
 };

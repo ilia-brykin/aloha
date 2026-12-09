@@ -71,5 +71,5 @@
   "_A_TREE_METHODS_GETCHECKEDITEMS_ISLEAFONLY_": "Renvoie les éléments cochés, éventuellement seulement les feuilles.",
   "_A_TREE_METHODS_GETHALFCHECKEDKEYS_": "Renvoie les clés des nœuds partiellement cochés.",
   "_A_TREE_METHODS_GETNODE_KEY_": "Renvoie l'élément d'une clé.",
-  "_A_TREE_PROPS_IS_VIRTUAL_": "Renders only the nodes near the visible area (virtual scrolling): a flat tree with aria-level, aria-posinset and aria-setsize. All nodes have the same height. Useful for thousands of nodes."
+  "_A_TREE_PROPS_IS_VIRTUAL_": "Affiche uniquement les nœuds proches de la zone visible (défilement virtuel) : un arbre plat avec aria-level, aria-posinset et aria-setsize. Tous les nœuds ont la même hauteur. Utile pour des milliers de nœuds."
 }

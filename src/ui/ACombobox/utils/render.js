@@ -23,7 +23,14 @@ import {
  * The list of the suggestions for ACombobox and AInputTags. "vm" is the component (this in render),
  * it has the values of ComboboxAPI in its setup.
  */
-function renderOption(vm, { item, index, top }) {
+function getGroupLabel(vm, group) {
+  const LABEL = toString(group);
+  return vm.translateData ?
+    getTranslatedText({ placeholder: LABEL, alwaysTranslate: vm.alwaysTranslate }) :
+    LABEL;
+}
+
+function renderOption(vm, { item, index, top, group }) {
   const IS_VIRTUAL = top !== undefined;
   const IS_ACTIVE = index === vm.activeIndex;
   const IS_DISABLED = vm.isItemDisabled(item);
@@ -34,6 +41,10 @@ function renderOption(vm, { item, index, top }) {
   const HIGHLIGHT = PARTS.map(part => {
     return part.isMatch ? h("mark", { class: "a_search_highlight" }, part.text) : part.text;
   });
+  // virtual list with groups: the header can be not in the DOM, the option says its group
+  const GROUP_SR = IS_VIRTUAL && !isNil(group) ?
+    h("span", { class: "a_sr_only" }, `, ${ getGroupLabel(vm, group) }`) :
+    null;
 
   return h("li", {
     key: `${ index }_${ toString(item[AKeyId]) }`,
@@ -54,23 +65,39 @@ function renderOption(vm, { item, index, top }) {
       { top: `${ top }px`, height: `${ vm.virtualItemSizeLocal }px` } :
       undefined,
     onClick: () => vm.selectOption(index),
-  }, vm.$slots.option ?
-    vm.$slots.option({
-      highlight: HIGHLIGHT,
-      index,
-      isActive: IS_ACTIVE,
-      isDisabled: IS_DISABLED,
-      item: vm.getOriginalItem(item),
-      label: item[AKeyLabel],
-      parts: PARTS,
-    }) :
-    HIGHLIGHT);
+  }, [
+    vm.$slots.option ?
+      vm.$slots.option({
+        highlight: HIGHLIGHT,
+        index,
+        isActive: IS_ACTIVE,
+        isDisabled: IS_DISABLED,
+        item: vm.getOriginalItem(item),
+        label: item[AKeyLabel],
+        parts: PARTS,
+      }) :
+      HIGHLIGHT,
+    GROUP_SR,
+  ]);
+}
+
+// virtual list: the header of a group is a row of the flat list, only for the eyes (the options say their group)
+function renderGroupHeaderVirtual(vm, { group, groupIndex, top }) {
+  return h("li", {
+    key: `group_${ groupIndex }_${ toString(group) }`,
+    class: "a_combobox__group__label a_combobox__group__label_virtual",
+    role: "presentation",
+    "aria-hidden": "true",
+    style: { top: `${ top }px`, height: `${ vm.virtualItemSizeLocal }px` },
+  }, getGroupLabel(vm, group));
 }
 
 // WAI-ARIA grouped listbox: <li role="none"><ul role="group" aria-labelledby> header + options
 function renderOptions(vm) {
   if (vm.isVirtualActive) {
-    return vm.virtualEntries.map(entry => renderOption(vm, entry));
+    return vm.virtualEntries.map(entry => {
+      return entry.isGroup ? renderGroupHeaderVirtual(vm, entry) : renderOption(vm, entry);
+    });
   }
   return vm.optionGroups.map((group, groupIndex) => {
     if (isNil(group.group)) {
@@ -91,9 +118,7 @@ function renderOptions(vm) {
           id: HEADER_ID,
           class: "a_combobox__group__label",
           role: "presentation",
-        }, vm.translateData ?
-          getTranslatedText({ placeholder: LABEL, alwaysTranslate: vm.alwaysTranslate }) :
-          LABEL),
+        }, getGroupLabel(vm, group.group)),
         ...group.options.map(option => renderOption(vm, option)),
       ]),
     ]);

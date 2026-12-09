@@ -88,6 +88,14 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.a_combobox__group__label_virtual {
+  position: absolute;
+  inset-inline: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .a_combobox__group {
   margin: 0;
   padding: 0;

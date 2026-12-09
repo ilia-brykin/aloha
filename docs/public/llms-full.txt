@@ -3137,13 +3137,13 @@ export default {
 
 The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast. It is switched on with the prop **is-virtual** and starts at **virtual-min-items** items. The same props work in **ASelect**, **ASelectIcon**, **ASelectStyle**, **AMultiselectOrdered**, **ACombobox**, **AInputTags**, **AList**, **ATree** and **ATable**; the mechanism (**VirtualListAPI**) can be used in other components.
 
-Accessibility: the native scrollbar is kept. A screen reader knows how many items there are and which one it is on: the options of **ASelect** and **ACombobox** and the items of **AList** have **aria-posinset** and **aria-setsize**, the nodes of **ATree** are a flat tree with **aria-level**, **aria-posinset** and **aria-setsize**, the table has **aria-rowcount** and its rows have **aria-rowindex** (as a tree also **aria-level**, **aria-posinset** and **aria-setsize**). The element with the focus or in the tab order always stays in the page. Limitations: all items have the same height; **ASelect** and **ACombobox** with groups, **AList** with nested lists and **ATable** on mobile devices render all items.
+Accessibility: the native scrollbar is kept. A screen reader knows how many items there are and which one it is on: the options of **ASelect** and **ACombobox** and the items of **AList** have **aria-posinset** and **aria-setsize**, the nodes of **ATree** are a flat tree with **aria-level**, **aria-posinset** and **aria-setsize**, the table has **aria-rowcount** and its rows have **aria-rowindex** (as a tree also **aria-level**, **aria-posinset** and **aria-setsize**). The element with the focus or in the tab order always stays in the page. With groups (**key-group**) in **ASelect** and **ACombobox** the header of a group is a row of the list, every option tells its group to the screen reader. Limitations: all items have the same height; **AList** with nested lists and **ATable** on mobile devices render all items.
 
 ## ASelect with 1,000,000 options
 
-With **is-virtual** only the options near the visible area are rendered. The keyboard (arrows, Home, End, PageUp, PageDown, letters) and the search work with all options.
+With **is-virtual** only the options near the visible area are rendered. The keyboard (arrows, Home, End, PageUp, PageDown, letters) and the search work with all options. The second select has groups (**key-group**): the header of a group is a row of the list.
 
-*props: `is-virtual`, `virtual-min-items`*
+*props: `is-virtual`, `virtual-min-items`, `key-group`*
 
 ```html
 <a-select
@@ -3156,6 +3156,18 @@ With **is-virtual** only the options near the visible area are rendered. The key
   label="1 000 000"
 ></a-select>
 <div>model: {{ model }}</div>
+
+<a-select
+  v-model="modelGroups"
+  :data="dataGroups"
+  :is-virtual="true"
+  :search="true"
+  key-group="group"
+  key-id="id"
+  key-label="label"
+  label="100 000 (key-group)"
+></a-select>
+<div>model: {{ modelGroups }}</div>
 ```
 
 ```js
@@ -3177,10 +3189,19 @@ export default {
       label: `Option ${ index + 1 }`,
     }));
     const model = ref(undefined);
+    // 100 groups with 1000 options: the header of a group is a row of the virtual list
+    const dataGroups = Array.from({ length: 100000 }, (_, index) => ({
+      id: `option_${ index }`,
+      label: `Option ${ index + 1 }`,
+      group: `Group ${ Math.floor(index / 1000) + 1 }`,
+    }));
+    const modelGroups = ref(undefined);
 
     return {
       data,
+      dataGroups,
       model,
+      modelGroups,
     };
   },
 };
@@ -19083,7 +19104,7 @@ updateI18nForLanguage({
 | is-data-simple-array | Boolean |  |  | The data are an array of strings or numbers. |
 | is-hide | Boolean |  |  | Determines whether the component should be hidden. If set to **true**, the component is not displayed on the page. |
 | is-render | Boolean | true |  | Indicates whether the component should be rendered. If set to **false**, the component will not be created in the **DOM**. |
-| is-virtual | Boolean | false |  | Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group). |
+| is-virtual | Boolean | false |  | Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works also with groups (key-group): the header of a group is a row of the list. |
 | key-disabled | String |  |  | Key in the data: a true value shows the suggestion as disabled, it can not be chosen. |
 | key-group | String |  |  | Key of the group in the data: the suggestions of a group stay together under a header. |
 | key-id | String | "id" |  | Key of the id in the data. |
@@ -27826,7 +27847,7 @@ updateI18nForLanguage({
 | is-remove-all | Boolean | false |  | Shows a button under the field that removes all values; the removal is announced, the focus goes to the field. |
 | is-render | Boolean | true |  | Indicates whether the component should be rendered. If set to **false**, the component will not be created in the **DOM**. |
 | is-sortable | Boolean | false |  | The order of the values can be changed: Alt+ArrowLeft / Alt+ArrowRight on a value and drag and drop. The new position is announced. |
-| is-virtual | Boolean | false |  | Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group). |
+| is-virtual | Boolean | false |  | Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works also with groups (key-group): the header of a group is a row of the list. |
 | key-disabled | String |  |  | Key in the data: a true value shows the suggestion as disabled, it can not be chosen. |
 | key-group | String |  |  | Key of the group in the data: the suggestions of a group stay together under a header. |
 | key-id | String | "id" |  | Key of the id in the data. |
@@ -30992,7 +31013,7 @@ updateI18nForLanguage({
 | url-params | Object |  |  | Parameters that will be added to the **URL** request when loading data from the server. These parameters allow filtering or modifying the data retrieved from the **API**. |
 | url-retrieve-params | Object |  |  | Optional parameters that will be added only to the retrieve request used for loading missing selected values. |
 | url-template-data | Object |  |  | Object with values for `{{ path }}` placeholders in `url`, including nested paths such as `{{ source.file }}`. Uses the same placeholder syntax as translations. Changing these values reloads the options and clears the selection only when the resolved URL changes. Does not affect URLs without placeholders; query parameters are passed separately via `url-params`. |
-| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works also with groups (key-group). |
 | virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
 | virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
 | virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
@@ -36278,7 +36299,7 @@ export default {
 
 ## Virtual list (1,000,000 options)
 
-With **is-virtual** only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has **aria-posinset** and **aria-setsize**, so a screen reader announces the position and the total count ("3 of 1000000"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of found options. Limitations: all options have the same height, groups (**key-group**) are not virtualized.
+With **is-virtual** only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has **aria-posinset** and **aria-setsize**, so a screen reader announces the position and the total count ("3 of 1000000"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of the found options. Groups (**key-group**, also nested) work too: the header of a group is a row of the list, every option tells its groups to the screen reader. Limitation: all options and headers have the same height.
 
 *props: `is-virtual`, `virtual-item-size`, `virtual-min-items`, `virtual-overscan`*
 
@@ -37388,7 +37409,7 @@ updateI18nForLanguage({
 | is-close-by-button-invisible-in-viewport | Boolean | true |  | The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open. |
 | is-close-by-click | Boolean |  |  | Closes the list after an item is chosen. By default: yes for select, no for multiselect. |
 | is-data-simple-array | Boolean | false |  | Determines whether the data array is a simple array of values. If set to **true**, each element of the array will be treated as a simple value without keys. |
-| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works also with groups (key-group). |
 | virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
 | virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
 | virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
@@ -37508,6 +37529,7 @@ updateI18nForLanguage({
 | `--a_select_menu_link_hover_bg` |  | Background of an option on hover. |
 | `--a_select_menu_link_border_radius` |  | Corner radius of an option. |
 | `--a_select_menu_link_disabled_color` |  | Text color of a disabled option. |
+| `--a_select_virtual_group_indent` |  | Indent of a nested group header in the virtual list (isVirtual with key-group). |
 
 
 ---
@@ -37978,7 +38000,7 @@ updateI18nForLanguage({
 | text-deselect-all | String | _A_SELECT_DESELECT_ALL_ |  | Text of the “Deselect all” button. |
 | text-select-all | String | _A_SELECT_SELECT_ALL_ |  | Text of the “Select all” button. |
 | type | String | select |  | Defines the selector type. Supported values are **select**, **selectIcon**, **multiselect**, and **multiselectIcon**. |
-| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works also with groups (key-group). |
 | virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
 | virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
 | virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
@@ -38563,7 +38585,7 @@ updateI18nForLanguage({
 | text-deselect-all | String | _A_SELECT_DESELECT_ALL_ |  | Text of the “Deselect all” button. |
 | text-select-all | String | _A_SELECT_SELECT_ALL_ |  | Text of the “Select all” button. |
 | type | String | select |  | Component type: **select**, **selectStyle**, **multiselect**, **multiselectStyle** |
-| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). The styles are grouped by default, groups are not virtualized: the virtual list works with key-group null. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). The groups of the styles are rows of the list. |
 | virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
 | virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
 | virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |

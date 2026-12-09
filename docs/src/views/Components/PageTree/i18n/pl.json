@@ -71,5 +71,5 @@
   "_A_TREE_METHODS_GETCHECKEDITEMS_ISLEAFONLY_": "Zwraca zaznaczone elementy, opcjonalnie tylko liście.",
   "_A_TREE_METHODS_GETHALFCHECKEDKEYS_": "Zwraca klucze częściowo zaznaczonych węzłów.",
   "_A_TREE_METHODS_GETNODE_KEY_": "Zwraca element klucza.",
-  "_A_TREE_PROPS_IS_VIRTUAL_": "Renders only the nodes near the visible area (virtual scrolling): a flat tree with aria-level, aria-posinset and aria-setsize. All nodes have the same height. Useful for thousands of nodes."
+  "_A_TREE_PROPS_IS_VIRTUAL_": "Renderuje tylko węzły w pobliżu widocznego obszaru (przewijanie wirtualne): płaskie drzewo z aria-level, aria-posinset i aria-setsize. Wszystkie węzły mają tę samą wysokość. Przydatne przy tysiącach węzłów."
 }

@@ -53,5 +53,5 @@
   "_A_COMBOBOX_PROPS_KEY_DISABLED_DESCRIPTION_": "Ключ в данных: истинное значение делает подсказку недоступной, её нельзя выбрать.",
   "_A_COMBOBOX_PROPS_KEY_GROUP_DESCRIPTION_": "Ключ группы в данных: подсказки одной группы идут подряд под заголовком.",
   "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Тексты статуса: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Каждый отсутствующий ключ берёт значение по умолчанию, их можно задать через <strong lang=\"en\">AComponentsPlugin</strong>.",
-  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Отрисовывает только подсказки рядом с видимой областью (виртуальный список) и показывает все найденные подсказки: max-items не используется. Работает для списка без групп (key-group)."
+  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Отрисовывает только подсказки рядом с видимой областью (виртуальный список) и показывает все найденные подсказки: max-items не используется. Работает и с группами (key-group): заголовок группы — это строка списка."
 }

@@ -9,5 +9,5 @@
   "_A_SELECT_STYLE_PROPS_FILTER_GROUPS_DESCRIPTION_": "Array u objeto para filtrar grupos de estilos",
   "_A_SELECT_STYLE_PROPS_TYPE_DESCRIPTION_": "Tipo de componente: <strong lang=\"en\">select</strong>, <strong lang=\"en\">selectStyle</strong>, <strong lang=\"en\">multiselect</strong>, <strong lang=\"en\">multiselectStyle</strong>",
   "_A_SELECT_STYLES_VALUE_BG_ALOHA_": "Fondo Aloha",
-  "_A_SELECT_STYLE_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the options near the visible area (virtual list). The styles are grouped by default, groups are not virtualized: the virtual list works with key-group null."
+  "_A_SELECT_STYLE_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renderiza solo las opciones cercanas al área visible (lista virtual). Los grupos de los estilos son filas de la lista."
 }

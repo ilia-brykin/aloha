@@ -243,4 +243,85 @@ describe("ASelect virtual list", () => {
     positions().forEach(position => expect(position).toBeLessThanOrEqual(10));
     expect(document.querySelector("[aria-live=\"polite\"]").textContent).toBe("Results: 10");
   });
+
+  describe("groups (key-group)", () => {
+    // "Fruits": Apple 0–499, "Nuts": Banana 500–999
+    const makeGroupData = ({ sub = false } = {}) => makeData(1000).map((item, index) => ({
+      ...item,
+      group: index < 500 ? "Fruits" : "Nuts",
+      sub: sub && index < 500 ? (index < 250 ? "Red" : "Green") : undefined,
+    }));
+    const headers = () => Array.from(listbox().querySelectorAll(".a_select__virtual_group"));
+
+    it("the header of a group is a row of the flat list, the options say their group", async() => {
+      await mountSelect({ data: makeGroupData(), keyGroup: "group" });
+      await open();
+      // 1000 options + 2 headers
+      expect(listbox().querySelector(".a_select__virtual").style.height).toBe(`${ 1002 * ITEM_SIZE }px`);
+      expect(listbox().querySelector("fieldset")).toBeNull();
+      expect(headers()).toHaveLength(1);
+      expect(headers()[0].textContent.trim()).toBe("Fruits");
+      expect(headers()[0].getAttribute("aria-hidden")).toBe("true");
+      expect(headers()[0].style.top).toBe("0px");
+      const FIRST = options()[0];
+      expect(FIRST.getAttribute("aria-posinset")).toBe("1");
+      expect(FIRST.getAttribute("aria-setsize")).toBe("1000");
+      expect(FIRST.style.top).toBe(`${ ITEM_SIZE }px`);
+      expect(FIRST.querySelector(".a_sr_only").textContent).toBe(", Fruits");
+
+      await scrollTo(ITEM_SIZE * 495);
+      const NUTS = headers().find(header => header.textContent.trim() === "Nuts");
+      expect(NUTS.style.top).toBe(`${ 501 * ITEM_SIZE }px`);
+    });
+
+    it("the arrows, End and the letters skip the headers", async() => {
+      await mountSelect({ data: makeGroupData(), keyGroup: "group" });
+      await open();
+      expect(focusedPosition()).toBe(1);
+      await key(document.activeElement, "b");
+      expect(focusedPosition()).toBe(501);
+      await key(document.activeElement, "ArrowUp");
+      expect(focusedPosition()).toBe(500);
+      await key(document.activeElement, "ArrowDown");
+      expect(focusedPosition()).toBe(501);
+      await key(document.activeElement, "End");
+      expect(focusedPosition()).toBe(1000);
+      await key(document.activeElement, "ArrowDown");
+      expect(focusedPosition()).toBe(1);
+    });
+
+    it("nested groups: a header for every level, the options say all their groups", async() => {
+      await mountSelect({ data: makeGroupData({ sub: true }), keyGroup: ["group", "sub"] });
+      await open();
+      // 1000 options + "Fruits", "Red", "Green", "Nuts"
+      expect(listbox().querySelector(".a_select__virtual").style.height).toBe(`${ 1004 * ITEM_SIZE }px`);
+      expect(headers().map(header => header.textContent.trim())).toEqual(["Fruits", "Red"]);
+      expect(headers()[1].classList).toContain("a_select__virtual_group_level_1");
+      expect(options()[0].style.top).toBe(`${ 2 * ITEM_SIZE }px`);
+      expect(options()[0].querySelector(".a_sr_only").textContent).toBe(", Fruits, Red");
+    });
+
+    it("the search shows only the groups with found options, search-in-group shows all options of a found group", async() => {
+      await mountSelect({ data: makeGroupData(), keyGroup: "group", search: true, searchInGroup: true });
+      await open();
+      const INPUT = document.querySelector(".a_select__search input");
+      const search = async text => {
+        INPUT.value = text;
+        INPUT.dispatchEvent(new Event("input", { bubbles: true }));
+        await flush();
+        vi.advanceTimersByTime(1000);
+        await flush();
+      };
+
+      await search("Banana 99");
+      expect(headers().map(header => header.textContent.trim())).toEqual(["Nuts"]);
+      expect(options()).toHaveLength(10);
+      expect(listbox().querySelector(".a_select__virtual").style.height).toBe(`${ 11 * ITEM_SIZE }px`);
+
+      await search("Nut");
+      expect(headers()).toHaveLength(1);
+      expect(headers()[0].querySelector("mark")).not.toBeNull();
+      expect(options()[0].getAttribute("aria-setsize")).toBe("500");
+    });
+  });
 });

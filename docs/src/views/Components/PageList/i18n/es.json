@@ -36,5 +36,5 @@
   "_A_LIST_SEPARATOR_PROP_DESCRIPTION_": "Separador entre elementos de una lista.",
   "_A_LIST_SEPARATOR_HTML_PROP_DESCRIPTION_": "Separador entre elementos de una lista en formato HTML.",
   "_A_LIST_WITH_SLOT_HEADER_": "Slot",
-  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the items near the visible area. All items have the same height (a longer text is cut). Not for nested lists (key-children, is-data-simple-array) and the text view (is-html false)."
+  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renderiza solo los elementos cercanos al área visible. Todos los elementos tienen la misma altura (un texto más largo se recorta). No para listas anidadas (key-children, is-data-simple-array) ni para la vista de texto (is-html false)."
 }

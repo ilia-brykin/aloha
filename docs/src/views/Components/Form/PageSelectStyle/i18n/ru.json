@@ -9,5 +9,5 @@
   "_A_SELECT_STYLE_PROPS_FILTER_GROUPS_DESCRIPTION_": "Массив или объект для фильтрации групп стилей",
   "_A_SELECT_STYLE_PROPS_TYPE_DESCRIPTION_": "Тип компонента: <strong lang=\"en\">select</strong>, <strong lang=\"en\">selectStyle</strong>, <strong lang=\"en\">multiselect</strong>, <strong lang=\"en\">multiselectStyle</strong>",
   "_A_SELECT_STYLES_VALUE_BG_ALOHA_": "Фон Алоха",
-  "_A_SELECT_STYLE_PROPS_IS_VIRTUAL_DESCRIPTION_": "Отрисовывает только варианты рядом с видимой областью (виртуальный список). Стили по умолчанию сгруппированы, а группы не виртуализируются: виртуальный список работает с key-group null."
+  "_A_SELECT_STYLE_PROPS_IS_VIRTUAL_DESCRIPTION_": "Отрисовывает только варианты рядом с видимой областью (виртуальный список). Группы стилей — это строки списка."
 }

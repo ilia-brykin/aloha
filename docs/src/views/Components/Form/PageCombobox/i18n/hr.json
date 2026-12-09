@@ -53,5 +53,5 @@
   "_A_COMBOBOX_PROPS_KEY_DISABLED_DESCRIPTION_": "Ključ u podacima: istinita vrijednost prikazuje prijedlog onemogućenim, ne može se odabrati.",
   "_A_COMBOBOX_PROPS_KEY_GROUP_DESCRIPTION_": "Ključ grupe u podacima: prijedlozi jedne grupe ostaju zajedno pod zaglavljem.",
   "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Tekstovi statusa: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Svaki ključ koji nedostaje zadržava zadanu vrijednost, zadane se postavljaju s <strong lang=\"en\">AComponentsPlugin</strong>.",
-  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group)."
+  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Prikazuje samo prijedloge u blizini vidljivog područja (virtualni popis) i prikazuje sve pronađene prijedloge: max-items se ne koristi. Radi i s grupama (key-group): zaglavlje grupe je redak popisa."
 }

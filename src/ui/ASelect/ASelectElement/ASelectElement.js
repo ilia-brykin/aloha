@@ -4,6 +4,7 @@ import {
 } from "vue";
 
 import AIcon from "../../../AIcon/AIcon";
+import ATranslation from "../../../ATranslation/ATranslation";
 
 import CheckedAPI from "./compositionAPI/CheckedAPI";
 import EventsAPI from "./compositionAPI/EventsAPI";
@@ -88,6 +89,11 @@ export default {
       type: String,
       required: true,
     },
+    virtualGroupLabels: {
+      type: Array,
+      required: false,
+      default: undefined,
+    },
     virtualIndex: {
       type: Number,
       required: false,
@@ -99,6 +105,11 @@ export default {
       default: undefined,
     },
     virtualItemsCount: {
+      type: Number,
+      required: false,
+      default: undefined,
+    },
+    virtualPosinset: {
       type: Number,
       required: false,
       default: undefined,
@@ -162,7 +173,7 @@ export default {
   render() {
     return h("div", {
       "aria-selected": this.isChecked,
-      "aria-posinset": this.virtualIndex === undefined ? undefined : this.virtualIndex + 1,
+      "aria-posinset": this.virtualIndex === undefined ? undefined : (this.virtualPosinset ?? this.virtualIndex) + 1,
       "aria-setsize": this.virtualIndex === undefined ? undefined : this.virtualItemsCount,
       "data-virtual-index": this.virtualIndex,
       class: ["a_select__menu__link a_select__element_clickable", {
@@ -200,6 +211,13 @@ export default {
         withDirectives(h("span"), [
           [ASafeHtml, this.currentLabelFiltered],
         ]),
+      // virtual list with groups: the header can be not in the DOM, the option says its groups
+      !!this.virtualGroupLabels?.length && h(ATranslation, {
+        class: "a_sr_only",
+        tag: "span",
+        html: `, ${ this.virtualGroupLabels.join(", ") }`,
+        alwaysTranslate: false,
+      }),
     ]);
   },
 };

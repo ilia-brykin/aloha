@@ -457,7 +457,7 @@ updateI18nForLanguage({
 | is-remove-all | Boolean | false |  | Shows a button under the field that removes all values; the removal is announced, the focus goes to the field. |
 | is-render | Boolean | true |  | Indicates whether the component should be rendered. If set to **false**, the component will not be created in the **DOM**. |
 | is-sortable | Boolean | false |  | The order of the values can be changed: Alt+ArrowLeft / Alt+ArrowRight on a value and drag and drop. The new position is announced. |
-| is-virtual | Boolean | false |  | Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group). |
+| is-virtual | Boolean | false |  | Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works also with groups (key-group): the header of a group is a row of the list. |
 | key-disabled | String |  |  | Key in the data: a true value shows the suggestion as disabled, it can not be chosen. |
 | key-group | String |  |  | Key of the group in the data: the suggestions of a group stay together under a header. |
 | key-id | String | "id" |  | Key of the id in the data. |

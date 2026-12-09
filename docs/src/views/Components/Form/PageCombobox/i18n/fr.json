@@ -53,5 +53,5 @@
   "_A_COMBOBOX_PROPS_KEY_DISABLED_DESCRIPTION_": "Clé dans les données : une valeur vraie affiche la suggestion désactivée, elle ne peut pas être choisie.",
   "_A_COMBOBOX_PROPS_KEY_GROUP_DESCRIPTION_": "Clé du groupe dans les données : les suggestions d'un groupe restent ensemble sous un en-tête.",
   "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Textes du statut : <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Chaque clé manquante garde sa valeur par défaut, les valeurs par défaut se définissent avec <strong lang=\"en\">AComponentsPlugin</strong>.",
-  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group)."
+  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Affiche uniquement les suggestions proches de la zone visible (liste virtuelle) et montre toutes les suggestions trouvées : max-items n’est pas utilisé. Fonctionne aussi avec des groupes (key-group) : l’en-tête d’un groupe est une ligne de la liste."
 }

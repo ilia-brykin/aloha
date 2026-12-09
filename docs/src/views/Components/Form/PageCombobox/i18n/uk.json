@@ -53,5 +53,5 @@
   "_A_COMBOBOX_PROPS_KEY_DISABLED_DESCRIPTION_": "Ключ у даних: істинне значення робить підказку недоступною, її не можна вибрати.",
   "_A_COMBOBOX_PROPS_KEY_GROUP_DESCRIPTION_": "Ключ групи в даних: підказки однієї групи йдуть поспіль під заголовком.",
   "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Тексти статусу: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Кожен відсутній ключ бере значення за замовчуванням, їх можна задати через <strong lang=\"en\">AComponentsPlugin</strong>.",
-  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group)."
+  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Відображає лише підказки поблизу видимої області (віртуальний список) і показує всі знайдені підказки: max-items не використовується. Працює і з групами (key-group): заголовок групи — це рядок списку."
 }

@@ -172,25 +172,72 @@ describe("ACombobox virtual list", () => {
     expect(document.getElementById(getInput(wrapper).attributes("aria-activedescendant")).getAttribute("aria-posinset")).toBe("1000");
   });
 
-  it("is not active below virtual-min-items, with key-group and without is-virtual", async() => {
+  it("is not active below virtual-min-items and without is-virtual", async() => {
     const FEW = await mountCombobox({ data: makeData(50) });
     await type(FEW, "City");
     expect(getOptions(FEW)).toHaveLength(50);
     expect(getOptions(FEW)[0].attributes("aria-posinset")).toBeUndefined();
     FEW.unmount();
 
-    const GROUPS = await mountCombobox({
-      data: makeData(1000).map(item => ({ ...item, group: item.id % 2 ? "Odd" : "Even" })),
-      keyGroup: "group",
-    });
-    await type(GROUPS, "City");
-    expect(GROUPS.find(".a_combobox__listbox_virtual").exists()).toBe(false);
-    expect(getOptions(GROUPS)).toHaveLength(1000);
-    GROUPS.unmount();
-
     const OFF = await mountCombobox({ isVirtual: false });
     await type(OFF, "City");
     // max-items (10)
     expect(getOptions(OFF)).toHaveLength(10);
+  });
+
+  describe("groups (key-group)", () => {
+    // 500 options without a group first, then "Even" and "Odd" (250 each)
+    const makeGroupData = () => makeData(1000).map(item => ({
+      ...item,
+      group: item.id < 500 ? undefined : (item.id % 2 ? "Odd" : "Even"),
+    }));
+
+    it("the header of a group is a row of the flat list, the options say their group", async() => {
+      const wrapper = await mountCombobox({ data: makeGroupData(), keyGroup: "group" });
+      await type(wrapper, "City");
+
+      expect(getListbox(wrapper).classes()).toContain("a_combobox__listbox_virtual");
+      // 1000 options + 2 headers
+      expect(getListbox(wrapper).attributes("style")).toContain(`height: ${ 1002 * ITEM_SIZE }px`);
+      expect(getOptions(wrapper)[0].attributes("aria-setsize")).toBe("1000");
+      expect(wrapper.findAll(".a_combobox__group__label_virtual")).toHaveLength(0);
+
+      await scrollTo(wrapper, 495 * ITEM_SIZE);
+      const HEADERS = wrapper.findAll(".a_combobox__group__label_virtual");
+      expect(HEADERS).toHaveLength(1);
+      expect(HEADERS[0].text()).toBe("Even");
+      expect(HEADERS[0].attributes("aria-hidden")).toBe("true");
+      expect(HEADERS[0].attributes("style")).toContain(`top: ${ 500 * ITEM_SIZE }px`);
+      // the first option of the group is under its header, it says its group
+      const FIRST = getOptions(wrapper).find(option => option.attributes("aria-posinset") === "501");
+      expect(FIRST.attributes("style")).toContain(`top: ${ 501 * ITEM_SIZE }px`);
+      expect(FIRST.find(".a_sr_only").text()).toBe(", Even");
+      const WITHOUT_GROUP = getOptions(wrapper).find(option => option.attributes("aria-posinset") === "500");
+      expect(WITHOUT_GROUP.find(".a_sr_only").exists()).toBe(false);
+    });
+
+    it("the arrows skip the headers, the last option of the last group is scrolled into the list", async() => {
+      const wrapper = await mountCombobox({ data: makeGroupData(), keyGroup: "group" });
+      await type(wrapper, "City");
+
+      // from nothing up: the last option
+      await keydown(wrapper, "ArrowUp");
+      const ACTIVE = document.getElementById(getInput(wrapper).attributes("aria-activedescendant"));
+      expect(ACTIVE.getAttribute("aria-posinset")).toBe("1000");
+      expect(getPopup(wrapper).scrollTop).toBe(1002 * ITEM_SIZE - 200);
+
+      await keydown(wrapper, "Escape");
+      // "City 5", "City 50"–"City 59": 11 options without a group, then the header "Even" and its options
+      await type(wrapper, "City 5");
+      for (let i = 0; i < 12; i++) {
+        // eslint-disable-next-line no-await-in-loop
+        await keydown(wrapper, "ArrowDown");
+      }
+      const ACTIVE_GROUP = document.getElementById(getInput(wrapper).attributes("aria-activedescendant"));
+      expect(ACTIVE_GROUP.getAttribute("aria-posinset")).toBe("12");
+      // row 12: the header "Even" is row 11
+      expect(ACTIVE_GROUP.getAttribute("style")).toContain(`top: ${ 12 * ITEM_SIZE }px`);
+      expect(ACTIVE_GROUP.textContent).toContain("City 500");
+    });
   });
 });

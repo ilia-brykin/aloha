@@ -59,6 +59,7 @@ import {
 
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
 import Close from "../../AIcon/Icons/Close";
+import filterSearchHighlight from "../../filters/filterSearchHighlight";
 import {
   AKeyId,
 } from "../../const/AKeys";
@@ -903,11 +904,15 @@ export default {
       virtualTotalHeight,
       virtualWindowItems,
     } = VirtualAPI(props, {
+      dataGrouped: dataGroupedValid,
       disabledLocal,
+      groupsForLever: groupsForLeverValid,
       hasKeyGroup,
       modelSearch: computed(() => modelSearchLowerCase.value || modelSearchOutside.value),
       searching,
       searchingElements,
+      searchingGroups: searchingGroupsValidWithoutSelected,
+      searchingGroupsWithSearchInGroup,
       validDataSort,
     });
 
@@ -1213,7 +1218,32 @@ export default {
       this.validDataSort.length ||
       (this.exclusiveOptionWithoutSelected && !this.dataExtraWithoutSelected.length)
     );
-    const renderVirtualOption = ({ item, index }, extraStyle) => {
+    // virtual list: the header of a group is a row of the flat list, only for the eyes (the options say their groups)
+    const renderVirtualGroupHeader = ({ groupKey, groupLabel, level, showSearchHighlight }, extraStyle) => {
+      return h(AElement, {
+        key: `group_${ groupKey }`,
+        "aria-hidden": "true",
+        class: ["a_select__virtual_group", `a_select__virtual_group_level_${ level }`],
+        classDefault: "",
+        html: showSearchHighlight ?
+          filterSearchHighlight(groupLabel, {
+            searchModel: this.modelSearchLowerCase,
+            isHtml: this.searchTextInHtml,
+          }) :
+          groupLabel,
+        style: {
+          height: `${ this.virtualItemSizeLocal }px`,
+          paddingInlineStart: level ? `calc(var(--a_select_virtual_group_indent) * ${ level })` : undefined,
+          ...extraStyle,
+        },
+        tag: "div",
+        type: "text",
+      });
+    };
+    const renderVirtualOption = ({ item, index, groupLabels, posinset, isGroup, ...rest }, extraStyle) => {
+      if (isGroup) {
+        return renderVirtualGroupHeader(rest, extraStyle);
+      }
       return h(ASelectElement, {
         key: item[AKeyId],
         id: this.htmlIdLocal,
@@ -1230,8 +1260,10 @@ export default {
         searchTextInHtml: this.searchTextInHtml,
         slotName: this.slotName,
         type: this.type,
+        virtualGroupLabels: groupLabels,
         virtualIndex: index,
         virtualItemSize: this.virtualItemSizeLocal,
+        virtualPosinset: posinset,
         virtualItemsCount: this.virtualItemsCount,
         virtualStyle: extraStyle,
         onChangeModelValue: this.onChangeModelValue,
@@ -1804,7 +1836,7 @@ export default {
                           "aria-hidden": true,
                         }),
                       ]),
-                      h("div", {}, this.hasKeyGroup ?
+                      h("div", {}, this.hasKeyGroup && !this.isVirtualActive ?
                         [
                           h(ACheckboxRadioGroups, {
                             id: `${ this.htmlIdLocal }_lev_0`,

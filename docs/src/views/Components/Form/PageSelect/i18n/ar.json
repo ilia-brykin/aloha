@@ -71,10 +71,10 @@
   "_A_SELECT_PROPS_SHOW_NOT_FOUND_DESCRIPTION_": "يعرض label-not-found للقيم المحددة غير الموجودة في data. مع false لا تُعرض هذه القيم.",
   "_A_SELECT_PROPS_TRANSLATE_GROUP_DESCRIPTION_": "يترجم تسميات المجموعات (key-group) إذا كانت مفاتيح ترجمة.",
   "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (قيمة واحدة) أو \"multiselect\" (عدة قيم، النموذج مصفوفة).",
-  "_A_SELECT_GROUP_VIRTUAL_HEADER_": "Virtual list (1,000,000 options)",
-  "_A_SELECT_GROUP_VIRTUAL_DESCRIPTION_": "With <strong lang=\"en\">is-virtual</strong> only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has <strong lang=\"en\">aria-posinset</strong> and <strong lang=\"en\">aria-setsize</strong>, so a screen reader announces the position and the total count (\"3 of 1000000\"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of found options. Limitations: all options have the same height, groups (<strong lang=\"en\">key-group</strong>) are not virtualized.",
-  "_A_SELECT_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups.",
-  "_A_SELECT_PROPS_VIRTUAL_ITEM_SIZE_DESCRIPTION_": "Height of one option in px. By default it is measured from the first rendered option.",
-  "_A_SELECT_PROPS_VIRTUAL_MIN_ITEMS_DESCRIPTION_": "The virtual list is used only if the list has at least this count of options.",
-  "_A_SELECT_PROPS_VIRTUAL_OVERSCAN_DESCRIPTION_": "Count of additional options that are rendered above and below the visible area."
+  "_A_SELECT_GROUP_VIRTUAL_HEADER_": "قائمة افتراضية (1,000,000 خيار)",
+  "_A_SELECT_GROUP_VIRTUAL_DESCRIPTION_": "مع <strong lang=\"en\">is-virtual</strong> تُعرض فقط الخيارات القريبة من المنطقة المرئية، لذلك تبقى القائمة سريعة حتى مع عدد هائل من الخيارات. يبقى شريط التمرير الأصلي. لكل خيار <strong lang=\"en\">aria-posinset</strong> و<strong lang=\"en\">aria-setsize</strong>، لذلك يعلن قارئ الشاشة الموضع والعدد الإجمالي («3 من 1000000»). تعمل لوحة المفاتيح مع كل الخيارات، لا مع المعروضة فقط: الأسهم وHome وEnd وPageUp وPageDown وحرف للانتقال إلى الخيار التالي. تذكر حالة البحث عدد الخيارات التي تم العثور عليها. تعمل المجموعات (<strong lang=\"en\">key-group</strong>، والمتداخلة أيضا): عنوان المجموعة صف من صفوف القائمة، وكل خيار يخبر قارئ الشاشة بمجموعاته. القيد: كل الخيارات والعناوين بالارتفاع نفسه.",
+  "_A_SELECT_PROPS_IS_VIRTUAL_DESCRIPTION_": "يعرض فقط الخيارات القريبة من المنطقة المرئية (قائمة افتراضية). مفيد لآلاف الخيارات. يعمل أيضا مع المجموعات (key-group).",
+  "_A_SELECT_PROPS_VIRTUAL_ITEM_SIZE_DESCRIPTION_": "ارتفاع خيار واحد بالبكسل. افتراضيا يُقاس من أول خيار معروض.",
+  "_A_SELECT_PROPS_VIRTUAL_MIN_ITEMS_DESCRIPTION_": "تُستخدم القائمة الافتراضية فقط إذا كانت القائمة تحتوي على هذا العدد من الخيارات على الأقل.",
+  "_A_SELECT_PROPS_VIRTUAL_OVERSCAN_DESCRIPTION_": "عدد الخيارات الإضافية التي تُعرض فوق المنطقة المرئية وتحتها."
 }

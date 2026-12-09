@@ -36,5 +36,5 @@
   "_A_LIST_GROUP_SEPARATOR_HTML_HEADER_": "Séparateur personnalisé entre les éléments d'une liste au format HTML",
   "_A_LIST_SEPARATOR_PROP_DESCRIPTION_": "Séparateur entre les éléments d'une liste.",
   "_A_LIST_SEPARATOR_HTML_PROP_DESCRIPTION_": "Séparateur entre les éléments d'une liste au format HTML.",
-  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the items near the visible area. All items have the same height (a longer text is cut). Not for nested lists (key-children, is-data-simple-array) and the text view (is-html false)."
+  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Affiche uniquement les éléments proches de la zone visible. Tous les éléments ont la même hauteur (un texte plus long est coupé). Pas pour les listes imbriquées (key-children, is-data-simple-array) ni pour la vue texte (is-html false)."
 }

@@ -36,5 +36,5 @@
   "_A_LIST_TAG_PROP_DESCRIPTION_": "HTML oznaka cijele liste.",
   "_A_LIST_WITH_SLOT_DESCRIPTION_": "Lista s prilagođenim sadržajem elemenata koristeći slot.",
   "_A_LIST_WITH_SLOT_HEADER_": "Slot",
-  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the items near the visible area. All items have the same height (a longer text is cut). Not for nested lists (key-children, is-data-simple-array) and the text view (is-html false)."
+  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Prikazuje samo stavke u blizini vidljivog područja. Sve stavke imaju istu visinu (dulji tekst se odsijeca). Nije za ugniježđene popise (key-children, is-data-simple-array) ni za tekstni prikaz (is-html false)."
 }

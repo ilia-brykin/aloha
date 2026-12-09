@@ -298,7 +298,7 @@ export default {
     },
     // undefined: the token --a_combobox_z_index (above modals)
     zIndex: plugin([Number, String], "zIndex", undefined),
-    // virtual list of the suggestions (without keyGroup): all found suggestions, maxItems is not used
+    // virtual list of the suggestions (also with keyGroup): all found suggestions, maxItems is not used
     ...getVirtualProps({ componentName: "ACombobox" }),
   },
   emits: [

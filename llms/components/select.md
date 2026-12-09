@@ -796,7 +796,7 @@ export default {
 
 ## Virtual list (1,000,000 options)
 
-With **is-virtual** only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has **aria-posinset** and **aria-setsize**, so a screen reader announces the position and the total count ("3 of 1000000"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of found options. Limitations: all options have the same height, groups (**key-group**) are not virtualized.
+With **is-virtual** only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has **aria-posinset** and **aria-setsize**, so a screen reader announces the position and the total count ("3 of 1000000"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of the found options. Groups (**key-group**, also nested) work too: the header of a group is a row of the list, every option tells its groups to the screen reader. Limitation: all options and headers have the same height.
 
 *props: `is-virtual`, `virtual-item-size`, `virtual-min-items`, `virtual-overscan`*
 
@@ -1906,7 +1906,7 @@ updateI18nForLanguage({
 | is-close-by-button-invisible-in-viewport | Boolean | true |  | The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open. |
 | is-close-by-click | Boolean |  |  | Closes the list after an item is chosen. By default: yes for select, no for multiselect. |
 | is-data-simple-array | Boolean | false |  | Determines whether the data array is a simple array of values. If set to **true**, each element of the array will be treated as a simple value without keys. |
-| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works also with groups (key-group). |
 | virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
 | virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
 | virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
@@ -2026,3 +2026,4 @@ updateI18nForLanguage({
 | `--a_select_menu_link_hover_bg` |  | Background of an option on hover. |
 | `--a_select_menu_link_border_radius` |  | Corner radius of an option. |
 | `--a_select_menu_link_disabled_color` |  | Text color of a disabled option. |
+| `--a_select_virtual_group_indent` |  | Indent of a nested group header in the virtual list (isVirtual with key-group). |

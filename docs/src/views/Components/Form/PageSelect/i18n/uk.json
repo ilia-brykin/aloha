@@ -71,10 +71,10 @@
   "_A_SELECT_PROPS_SHOW_NOT_FOUND_DESCRIPTION_": "Показує label-not-found для вибраних значень, яких немає в data. При false такі значення не показуються.",
   "_A_SELECT_PROPS_TRANSLATE_GROUP_DESCRIPTION_": "Перекладає підписи груп (key-group), якщо вони є ключами перекладу.",
   "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (одне значення) або \"multiselect\" (кілька значень, модель — масив).",
-  "_A_SELECT_GROUP_VIRTUAL_HEADER_": "Virtual list (1,000,000 options)",
-  "_A_SELECT_GROUP_VIRTUAL_DESCRIPTION_": "With <strong lang=\"en\">is-virtual</strong> only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has <strong lang=\"en\">aria-posinset</strong> and <strong lang=\"en\">aria-setsize</strong>, so a screen reader announces the position and the total count (\"3 of 1000000\"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of found options. Limitations: all options have the same height, groups (<strong lang=\"en\">key-group</strong>) are not virtualized.",
-  "_A_SELECT_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups.",
-  "_A_SELECT_PROPS_VIRTUAL_ITEM_SIZE_DESCRIPTION_": "Height of one option in px. By default it is measured from the first rendered option.",
-  "_A_SELECT_PROPS_VIRTUAL_MIN_ITEMS_DESCRIPTION_": "The virtual list is used only if the list has at least this count of options.",
-  "_A_SELECT_PROPS_VIRTUAL_OVERSCAN_DESCRIPTION_": "Count of additional options that are rendered above and below the visible area."
+  "_A_SELECT_GROUP_VIRTUAL_HEADER_": "Віртуальний список (1 000 000 варіантів)",
+  "_A_SELECT_GROUP_VIRTUAL_DESCRIPTION_": "З <strong lang=\"en\">is-virtual</strong> відображаються лише варіанти поблизу видимої області, тому список залишається швидким навіть за величезної кількості варіантів. Нативна смуга прокручування зберігається. Кожен варіант має <strong lang=\"en\">aria-posinset</strong> і <strong lang=\"en\">aria-setsize</strong>, тому скринрідер озвучує позицію та загальну кількість («3 з 1000000»). Клавіатура працює з усіма варіантами, а не лише з відображеними: стрілки, Home, End, PageUp, PageDown і літера для переходу до наступного варіанта. Статус пошуку повідомляє кількість знайдених варіантів. Групи (<strong lang=\"en\">key-group</strong>, зокрема вкладені) теж працюють: заголовок групи — це рядок списку, кожен варіант повідомляє скринрідеру свої групи. Обмеження: усі варіанти й заголовки однакової висоти.",
+  "_A_SELECT_PROPS_IS_VIRTUAL_DESCRIPTION_": "Відображає лише варіанти поблизу видимої області (віртуальний список). Корисно для тисяч варіантів. Працює і з групами (key-group).",
+  "_A_SELECT_PROPS_VIRTUAL_ITEM_SIZE_DESCRIPTION_": "Висота одного варіанта в px. За замовчуванням вимірюється за першим відображеним варіантом.",
+  "_A_SELECT_PROPS_VIRTUAL_MIN_ITEMS_DESCRIPTION_": "Віртуальний список використовується, лише якщо в списку є щонайменше стільки варіантів.",
+  "_A_SELECT_PROPS_VIRTUAL_OVERSCAN_DESCRIPTION_": "Кількість додаткових варіантів, що відображаються над і під видимою областю."
 }
