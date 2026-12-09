@@ -23,6 +23,7 @@ const DEFAULT_ITEM_SIZE = 24; // px, until the height of an item is measured
  * The rendered items are in the normal flow after a spacer with the height of the items above them,
  * so the markers and the paddings of <ul> / <ol> stay as they are.
  * Accessibility: every rendered item has aria-posinset / aria-setsize, an <ol> keeps its numbers (value).
+ * The item with the focus (e.g. a link in the slot) stays in the DOM when it is scrolled away (absolute, out of the flow).
  */
 export default function VirtualAPI(props) {
   const data = toRef(props, "data");
@@ -38,6 +39,7 @@ export default function VirtualAPI(props) {
   const virtualScrollRef = ref(undefined);
   const virtualListRef = ref(undefined);
   const measuredItemSize = ref(0);
+  const focusedIndex = ref(undefined);
 
   const isVirtualActive = computed(() => {
     return !!isVirtual.value &&
@@ -60,6 +62,7 @@ export default function VirtualAPI(props) {
   const {
     blockTop,
     itemSizeLocal: virtualItemSizeLocal,
+    pinnedExtra,
     range,
     refresh,
     totalHeight: virtualTotalHeight,
@@ -69,6 +72,7 @@ export default function VirtualAPI(props) {
     itemSize,
     listRef: virtualListRef,
     overscan: virtualOverscan,
+    pinnedIndexes: computed(() => focusedIndex.value === undefined ? [] : [focusedIndex.value]),
     scrollRef,
   });
 
@@ -77,9 +81,18 @@ export default function VirtualAPI(props) {
       return [];
     }
     const START = range.value.start;
-    return data.value
+    const ITEMS = data.value
       .slice(START, range.value.end + 1)
       .map((item, index) => ({ item, itemIndex: START + index }));
+    // the item with the focus out of the window: in the same list (the element is kept), absolute at its place
+    pinnedExtra.value.forEach(({ index, top }) => {
+      ITEMS.push({
+        item: data.value[index],
+        itemIndex: index,
+        pinnedStyle: { position: "absolute", top: `${ top }px`, insetInline: 0 },
+      });
+    });
+    return ITEMS.sort((a, b) => a.itemIndex - b.itemIndex);
   });
 
   const virtualStyleScroll = computed(() => {
@@ -109,6 +122,17 @@ export default function VirtualAPI(props) {
     }
   };
 
+  const onFocusinVirtual = $event => {
+    const INDEX = $event.target?.closest?.("[data-virtual-index]")?.getAttribute("data-virtual-index");
+    focusedIndex.value = INDEX === undefined || INDEX === null ? undefined : Number(INDEX);
+  };
+
+  const onFocusoutVirtual = $event => {
+    if (!virtualListRef.value?.contains($event.relatedTarget)) {
+      focusedIndex.value = undefined;
+    }
+  };
+
   onMounted(measureItemSize);
   onUpdated(() => {
     if (!measuredItemSize.value) {
@@ -119,6 +143,8 @@ export default function VirtualAPI(props) {
   return {
     isVirtualActive,
     measureItemSize,
+    onFocusinVirtual,
+    onFocusoutVirtual,
     virtualBlockTop: blockTop,
     virtualItems,
     virtualItemSizeLocal,

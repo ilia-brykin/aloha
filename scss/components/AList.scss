@@ -3,6 +3,7 @@
 // Virtual scrolling (isVirtual): only the items near the visible area are rendered.
 // A spacer has the height of the items above them, the items are in the normal flow (markers of ul / ol stay).
 .a_list_virtual {
+  position: relative; // for the item with the focus that is scrolled away
   box-sizing: content-box;
 }
 .a_list_virtual__spacer {

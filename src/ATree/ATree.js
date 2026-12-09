@@ -283,6 +283,8 @@ export default {
 
     const {
       isVirtualActive,
+      onFocusinVirtual,
+      onFocusoutVirtual,
       scrollToKeyVirtual: scrollToKeyVirtualLocal,
       virtualEntries,
       virtualItemSizeLocal,
@@ -430,6 +432,8 @@ export default {
       isNodeVisible,
       loadingKeys,
       onClickCheckbox,
+      onFocusinVirtual,
+      onFocusoutVirtual,
       onClickNode,
       onClickToggle,
       onFocusNode,
@@ -610,6 +614,8 @@ export default {
         ...ATTRIBUTES,
         ref: "virtualListRef",
         style: { height: `${ this.virtualTotalHeight }px` },
+        onFocusin: this.onFocusinVirtual,
+        onFocusout: this.onFocusoutVirtual,
       }, this.virtualEntries.map(({ node, index, top }) => this.renderNode(node, { index, top })));
       if (!this.virtualStyleScroll) {
         return TREE;

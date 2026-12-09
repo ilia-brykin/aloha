@@ -653,6 +653,8 @@ export default {
       getAriaRowindex,
       isVirtualActive,
       isVirtualTree,
+      onFocusinVirtual,
+      onFocusoutVirtual,
       toggleTreeRow,
       virtualAriaRowcount,
       virtualBlockTop,
@@ -924,6 +926,8 @@ export default {
       getAriaRowindex,
       isVirtualActive,
       isVirtualTree,
+      onFocusinVirtual,
+      onFocusoutVirtual,
       toggleTreeRow,
       virtualAriaRowcount,
       virtualBlockTop,
@@ -967,7 +971,7 @@ export default {
   },
   render() {
     // flatIndex, rowIndexPath, level, rowsLength, isOpen: virtual scrolling (a tree is a flat list of the shown rows)
-    const renderRow = ({ row, rowIndex, flatIndex, rowIndexPath, level, rowsLength, isOpen }) => {
+    const renderRow = ({ row, rowIndex, flatIndex, rowIndexPath, level, rowsLength, isOpen, pinnedStyle }) => {
       const ROW_ID = getRowIdOrIndex({ row, rowIndex, keyId: this.keyId });
       const IS_TREE_FLAT = this.isVirtualActive && this.isVirtualTree;
 
@@ -999,6 +1003,7 @@ export default {
         rowsLength: IS_TREE_FLAT ? rowsLength : this.rowsLocal.length,
         virtualAriaRowindex: this.isVirtualActive ? this.getAriaRowindex({ flatIndex }) : undefined,
         virtualTreeOpen: IS_TREE_FLAT ? isOpen : undefined,
+        virtualStyle: pinnedStyle,
         onToggleVirtualTree: IS_TREE_FLAT ? () => this.toggleTreeRow({ rowIndexPath }) : undefined,
         isVirtualRow: this.isVirtualActive,
         virtualItemSize: this.isVirtualActive ? this.virtualRowSizeForced : undefined,
@@ -1170,6 +1175,8 @@ export default {
                 class: ["a_table__body", { a_table__body_virtual: this.isVirtualActive }],
                 role: this.tableChildRole,
                 style: this.isVirtualActive ? { height: `${ this.virtualTotalHeight }px` } : undefined,
+                onFocusin: this.onFocusinVirtual,
+                onFocusout: this.onFocusoutVirtual,
               }, bodyChildren),
               (this.isViewTableVisible && !this.hasRows) && h(ATranslation, {
                 class: "a_table__empty_text",

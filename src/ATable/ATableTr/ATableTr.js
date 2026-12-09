@@ -141,6 +141,12 @@ export default {
       required: false,
       default: undefined,
     },
+    // virtual scrolling: the style of the row with the focus out of the window (absolute at its place)
+    virtualStyle: {
+      type: Object,
+      required: false,
+      default: undefined,
+    },
     // virtual tree: the table keeps the open state, the row does not render its children (a flat list of the rows)
     virtualTreeOpen: {
       type: Boolean,
@@ -350,8 +356,8 @@ export default {
         "aria-rowindex": this.virtualAriaRowindex,
         "data-virtual-row": this.isVirtualRow ? "" : undefined,
         style: this.virtualItemSize ?
-          { height: `${ this.virtualItemSize }px`, boxSizing: "border-box", overflow: "hidden" } :
-          undefined,
+          { height: `${ this.virtualItemSize }px`, boxSizing: "border-box", overflow: "hidden", ...this.virtualStyle } :
+          this.virtualStyle,
         ...this.previewAttributes,
         ...this.ariaTreeAttributes,
         ...this.eventsLocal,

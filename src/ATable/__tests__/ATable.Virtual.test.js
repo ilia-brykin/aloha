@@ -156,6 +156,33 @@ describe("ATable virtual scrolling", () => {
       expect(getRow("a1.1")).toBeUndefined();
     });
 
+    it("the row with the focus stays in the DOM when it is scrolled away, without the focus it goes", async() => {
+      await mountTree();
+      const ROW = getRow("a2");
+      ROW.focus();
+      await wait(30);
+
+      await scrollTable(document.querySelector(".a_table"), 80 * ROW_SIZE);
+      const PINNED = getRow("a2");
+      expect(PINNED).toBe(ROW);
+      expect(document.activeElement).toBe(ROW);
+      expect(PINNED.style.position).toBe("absolute");
+      expect(getRow("a1")).toBeUndefined();
+      // the row is placed at its own place in the list (relative to the window of the rendered rows)
+      const WINDOW_TOP = parseFloat(document.querySelector(".a_table__virtual_window").style.top);
+      expect(WINDOW_TOP + parseFloat(PINNED.style.top)).toBe(1 * ROW_SIZE);
+
+      // Enter on the pinned row opens it, the focus stays
+      ROW.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13, bubbles: true }));
+      await wait(30);
+      expect(document.querySelector(".a_table").getAttribute("aria-rowcount")).toBe("111");
+      expect(document.activeElement).toBe(ROW);
+
+      ROW.blur();
+      await wait(30);
+      expect(getRow("a2")).toBeUndefined();
+    });
+
     it("is-tree-opened: all rows are open, scrolling renders the rows of the flat list", async() => {
       await mountTree({ isTreeOpened: true });
 

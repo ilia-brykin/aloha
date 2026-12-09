@@ -123,6 +123,8 @@ export default {
 
     const {
       isVirtualActive,
+      onFocusinVirtual,
+      onFocusoutVirtual,
       virtualBlockTop,
       virtualItems,
       virtualItemSizeLocal,
@@ -134,6 +136,8 @@ export default {
 
     return {
       isVirtualActive,
+      onFocusinVirtual,
+      onFocusoutVirtual,
       plainText,
       tagLocal,
       virtualBlockTop,
@@ -179,6 +183,8 @@ export default {
         ref: "virtualListRef",
         class: [this.classMain, "a_list_virtual"],
         style: { height: `${ this.virtualTotalHeight }px` },
+        onFocusin: this.onFocusinVirtual,
+        onFocusout: this.onFocusoutVirtual,
       }, [
         // the place of the items above the visible area
         h(this.listItemTag, {
@@ -188,7 +194,7 @@ export default {
           role: "presentation",
           style: { height: `${ this.virtualBlockTop }px` },
         }),
-        ...this.virtualItems.map(({ item, itemIndex }) => renderItem({
+        ...this.virtualItems.map(({ item, itemIndex, pinnedStyle }) => renderItem({
           item,
           itemIndex,
           attributes: {
@@ -196,7 +202,7 @@ export default {
             "aria-setsize": COUNT,
             class: "a_list_virtual__item",
             "data-virtual-index": itemIndex,
-            style: { height: `${ this.virtualItemSizeLocal }px` },
+            style: { height: `${ this.virtualItemSizeLocal }px`, ...pinnedStyle },
             value: IS_OL ? itemIndex + 1 : undefined,
           },
         })),

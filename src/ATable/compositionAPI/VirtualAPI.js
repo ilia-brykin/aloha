@@ -26,6 +26,8 @@ const HEADER_ROWS_COUNT = 1; // for aria-rowindex / aria-rowcount
  * All rows have the same height (virtualItemSize or the measured height of the first row).
  * Accessibility: the table has aria-rowcount, every rendered row has aria-rowindex, so a screen reader knows
  * how many rows there are and which row it is on.
+ * The row with the focus stays in the DOM when it is scrolled away (it is placed alone, absolute in the window),
+ * so the focus is not lost.
  * Tree (isTree): the rows of the open parents are one flat list, the table keeps the open state of the rows
  * (by the path of the row: "0_2_1"), every row keeps aria-level, aria-posinset and aria-setsize.
  */
@@ -46,6 +48,8 @@ export default function VirtualAPI(props, {
 
   const virtualBodyRef = ref(undefined);
   const measuredRowSize = ref(0);
+  // the index (in the shown rows) of the row with the focus
+  const focusedIndex = ref(undefined);
 
   // the open state of the tree rows by the path, only the rows that were toggled
   const treeOpenByPath = ref({});
@@ -64,6 +68,7 @@ export default function VirtualAPI(props, {
   // new data: the paths are other rows
   watch(rowsLocalAll, () => {
     treeOpenByPath.value = {};
+    focusedIndex.value = undefined;
   });
 
   const isVirtualTree = computed(() => !!isVirtual.value && !!isTree.value && !isMobile.value);
@@ -127,6 +132,7 @@ export default function VirtualAPI(props, {
 
   const {
     blockTop,
+    pinnedExtra,
     range,
     refresh,
     scrollToIndex,
@@ -137,21 +143,43 @@ export default function VirtualAPI(props, {
     itemSize: virtualRowSize,
     listRef: virtualBodyRef,
     overscan: virtualOverscan,
+    pinnedIndexes: computed(() => focusedIndex.value === undefined ? [] : [focusedIndex.value]),
     scrollRef,
   });
+
+  const getVirtualEntry = index => {
+    if (isVirtualTree.value) {
+      return { ...treeRowsFlat.value[index], flatIndex: index };
+    }
+    return { row: rowsLocalAll.value[index], rowIndex: index, flatIndex: index };
+  };
 
   const virtualRows = computed(() => {
     if (!isVirtualActive.value) {
       return [];
     }
-    if (isVirtualTree.value) {
-      return treeRowsFlat.value
+    const ROWS = isVirtualTree.value ?
+      treeRowsFlat.value
         .slice(range.value.start, range.value.end + 1)
-        .map((entry, index) => ({ ...entry, flatIndex: range.value.start + index }));
+        .map((entry, index) => ({ ...entry, flatIndex: range.value.start + index })) :
+      rowsLocalAll.value
+        .slice(range.value.start, range.value.end + 1)
+        .map((row, index) => ({ row, rowIndex: range.value.start + index, flatIndex: range.value.start + index }));
+    if (!pinnedExtra.value.length) {
+      return ROWS;
     }
-    return rowsLocalAll.value
-      .slice(range.value.start, range.value.end + 1)
-      .map((row, index) => ({ row, rowIndex: range.value.start + index, flatIndex: range.value.start + index }));
+
+    /*
+     * The row with the focus out of the window: in the same parent (the element is kept, no focus loss),
+     * absolute at its place (top relative to the window), sorted by the index
+     */
+    pinnedExtra.value.forEach(({ index, top }) => {
+      ROWS.push({
+        ...getVirtualEntry(index),
+        pinnedStyle: { position: "absolute", top: `${ top - blockTop.value }px`, insetInline: 0 },
+      });
+    });
+    return ROWS.sort((a, b) => a.flatIndex - b.flatIndex);
   });
 
   const virtualStyleTable = computed(() => {
@@ -165,6 +193,21 @@ export default function VirtualAPI(props, {
   const virtualAriaRowcount = computed(() => {
     return isVirtualActive.value ? virtualRowsCount.value + HEADER_ROWS_COUNT : undefined;
   });
+
+  // the focus in a row: this row is pinned; out of the body: no row is pinned
+  const onFocusinVirtual = $event => {
+    if (!isVirtualActive.value) {
+      return;
+    }
+    const ROW_INDEX = $event.target?.closest?.("[aria-rowindex]")?.getAttribute("aria-rowindex");
+    focusedIndex.value = ROW_INDEX ? Number(ROW_INDEX) - 1 - HEADER_ROWS_COUNT : undefined;
+  };
+
+  const onFocusoutVirtual = $event => {
+    if (!virtualBodyRef.value?.contains($event.relatedTarget)) {
+      focusedIndex.value = undefined;
+    }
+  };
 
   // flatIndex: the index in the list of all rows that are shown (in a tree: with the children of the open rows)
   const getAriaRowindex = ({ flatIndex }) => flatIndex + 1 + HEADER_ROWS_COUNT;
@@ -191,6 +234,8 @@ export default function VirtualAPI(props, {
     getAriaRowindex,
     isVirtualActive,
     isVirtualTree,
+    onFocusinVirtual,
+    onFocusoutVirtual,
     toggleTreeRow,
     measureRowSize,
     scrollToVirtualRow: (index, options) => scrollToIndex(index, options),

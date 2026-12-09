@@ -134,6 +134,27 @@ describe("AList virtual scrolling", () => {
     expect(ITEM.find("b").text()).toBe("300: Item 300");
   });
 
+  it("the item with the focus (a link in the slot) stays in the DOM when it is scrolled away", async() => {
+    const wrapper = await mountList({}, {
+      listItem: ({ item }) => h("a", { href: "#", class: "link" }, item.label),
+    });
+    const LINK = getItems(wrapper)[2].find("a").element;
+    LINK.focus();
+    await flush();
+
+    await scrollTo(wrapper, 500 * ITEM_SIZE);
+    const ITEM = getItems(wrapper).find(item => item.attributes("aria-posinset") === "3");
+    expect(ITEM).toBeDefined();
+    expect(ITEM.element.contains(LINK)).toBe(true);
+    expect(document.activeElement).toBe(LINK);
+    expect(ITEM.attributes("style")).toContain("position: absolute");
+    expect(ITEM.attributes("style")).toContain(`top: ${ 2 * ITEM_SIZE }px`);
+
+    LINK.blur();
+    await flush();
+    expect(positions(wrapper)).not.toContain(3);
+  });
+
   it("without virtual-height the page scrolls", async() => {
     const wrapper = await mountList({ virtualHeight: undefined });
 

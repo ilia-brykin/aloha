@@ -1,4 +1,5 @@
 import {
+  h,
   nextTick,
 } from "vue";
 import {
@@ -171,6 +172,38 @@ describe("ATree virtual scrolling", () => {
     await scrollTo(wrapper, 80 * ITEM_SIZE);
     const TABBABLE = wrapper.find("[role=treeitem][tabindex='0']");
     expect(TABBABLE.text()).toBe("Group 20");
+  });
+
+  it("the node with the focus on a button in the slot stays in the DOM when it is scrolled away", async() => {
+    const wrapper = mount(ATree, {
+      props: {
+        data: DATA,
+        ariaLabel: "Groups",
+        isVirtual: true,
+        virtualHeight: 300,
+        virtualItemSize: ITEM_SIZE,
+      },
+      slots: {
+        node: ({ label }) => h("button", { type: "button", class: "slot_button" }, label),
+      },
+      attachTo: document.body,
+    });
+    wrappers.push(wrapper);
+    await flush();
+
+    const BUTTON = wrapper.findAll(".slot_button")[5].element;
+    BUTTON.focus();
+    await flush();
+    await scrollTo(wrapper, 80 * ITEM_SIZE);
+
+    expect(document.activeElement).toBe(BUTTON);
+    const NODE = BUTTON.closest("[role=treeitem]");
+    expect(NODE.getAttribute("aria-posinset")).toBe("6");
+    expect(NODE.isConnected).toBe(true);
+
+    BUTTON.blur();
+    await flush();
+    expect(BUTTON.isConnected).toBe(false);
   });
 
   it("ArrowRight expands a node and the list gets higher", async() => {

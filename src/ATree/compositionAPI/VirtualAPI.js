@@ -22,7 +22,8 @@ const DEFAULT_ITEM_SIZE = 32; // px, until the height of a node is measured
  * The scrolled area is the tree itself (prop virtualHeight) or, without virtualHeight, the page (window).
  * All nodes have the same height (virtualItemSize or the measured height of the first node).
  * The node in the tab order (roving tabindex) is always in the DOM, the keyboard works with all nodes:
- * the focused node is scrolled into the visible area.
+ * the focused node is scrolled into the visible area. The node with the focus inside (e.g. a button in the slot node)
+ * stays in the DOM too.
  */
 export default function VirtualAPI(props, {
   tabbableKey = computed(() => undefined),
@@ -37,6 +38,8 @@ export default function VirtualAPI(props, {
   const virtualScrollRef = ref(undefined);
   const virtualListRef = ref(undefined);
   const measuredItemSize = ref(0);
+  // the node that has the focus inside (also on an element in the slot)
+  const focusWithinKey = ref(undefined);
 
   const isVirtualActive = computed(() => {
     return !!isVirtual.value && visibleNodes.value.length >= virtualMinItems.value;
@@ -76,8 +79,9 @@ export default function VirtualAPI(props, {
     overscan: virtualOverscan,
     // the node in the tab order: Tab must find it, also when it is scrolled away
     pinnedIndexes: computed(() => {
-      const INDEX = indexByKey.value.get(tabbableKey.value);
-      return INDEX === undefined ? [] : [INDEX];
+      return [tabbableKey.value, focusWithinKey.value]
+        .map(key => indexByKey.value.get(key))
+        .filter((index, position, indexes) => index !== undefined && indexes.indexOf(index) === position);
     }),
     scrollRef,
   });
@@ -136,6 +140,17 @@ export default function VirtualAPI(props, {
     }
   });
 
+  const onFocusinVirtual = $event => {
+    const INDEX = $event.target?.closest?.("[data-virtual-index]")?.getAttribute("data-virtual-index");
+    focusWithinKey.value = INDEX === undefined || INDEX === null ? undefined : visibleNodes.value[Number(INDEX)]?.key;
+  };
+
+  const onFocusoutVirtual = $event => {
+    if (!virtualListRef.value?.contains($event.relatedTarget)) {
+      focusWithinKey.value = undefined;
+    }
+  };
+
   /**
    * Scrolls the node into the visible area. Returns false without virtual scrolling.
    */
@@ -150,6 +165,8 @@ export default function VirtualAPI(props, {
 
   return {
     isVirtualActive,
+    onFocusinVirtual,
+    onFocusoutVirtual,
     scrollToKeyVirtual,
     virtualEntries,
     virtualItemSizeLocal,
