@@ -134,6 +134,21 @@ describe("AList virtual scrolling", () => {
     expect(ITEM.find("b").text()).toBe("300: Item 300");
   });
 
+  it("the text is cut in a box inside the item (the marker of ol stays), an ol has room for its longest number", async() => {
+    const wrapper = await mountList({ tag: "ol", data: makeData(100000) });
+    const ITEM = getItems(wrapper)[0];
+    // overflow: hidden on the li would hide its marker in the browser
+    expect(ITEM.classes()).toContain("a_list_virtual__item");
+    expect(ITEM.find(".a_list_virtual__content").exists()).toBe(true);
+    expect(ITEM.find(".a_list_virtual__content").text()).toBe("Item 0");
+    // "100000." needs 6 digits
+    expect(wrapper.find("ol").attributes("style")).toContain("padding-inline-start: calc(7ch + 0.75rem)");
+
+    // up to 999: the default padding
+    const SMALL = await mountList({ tag: "ol", data: makeData(500) });
+    expect(SMALL.find("ol").attributes("style")).not.toContain("padding-inline-start");
+  });
+
   it("the item with the focus (a link in the slot) stays in the DOM when it is scrolled away", async() => {
     const wrapper = await mountList({}, {
       listItem: ({ item }) => h("a", { href: "#", class: "link" }, item.label),

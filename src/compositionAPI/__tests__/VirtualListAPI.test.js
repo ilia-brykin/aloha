@@ -101,6 +101,38 @@ describe("VirtualListAPI", () => {
     expect(api.pinnedExtra.value.map(({ index }) => index)).toEqual([500]);
   });
 
+  it("with the window as scroll area: ResizeObserver is not used (it observes only elements), resize of the window measures", async() => {
+    const OBSERVED = [];
+    vi.stubGlobal("ResizeObserver", class {
+      observe(element) {
+        OBSERVED.push(element);
+      }
+      disconnect() {
+      }
+    });
+    let height = 280;
+    vi.spyOn(window, "innerHeight", "get").mockImplementation(() => height);
+    const listRef = ref(document.createElement("div"));
+    document.body.appendChild(listRef.value);
+    listRef.value.getBoundingClientRect = () => ({ top: 0 });
+    const api = VirtualListAPI({
+      count: ref(1000),
+      itemSize: ref(28),
+      listRef,
+      overscan: ref(0),
+      scrollRef: ref(window),
+    });
+    await nextTick();
+    expect(OBSERVED).not.toContain(window);
+    const END_BEFORE = api.range.value.end;
+
+    height = 560;
+    window.dispatchEvent(new Event("resize"));
+    vi.runOnlyPendingTimers();
+    await nextTick();
+    expect(api.range.value.end).toBeGreaterThan(END_BEFORE);
+  });
+
   it("is empty when disabled", async() => {
     const { api } = await create(1000, { enabled: ref(false) });
     expect(api.range.value).toEqual({ start: 0, end: -1 });

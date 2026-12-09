@@ -182,7 +182,11 @@ export default {
       const LIST = h(this.tag, {
         ref: "virtualListRef",
         class: [this.classMain, "a_list_virtual"],
-        style: { height: `${ this.virtualTotalHeight }px` },
+        style: {
+          height: `${ this.virtualTotalHeight }px`,
+          // ol: room for the longest number (the default padding has room for about 3 digits)
+          paddingInlineStart: IS_OL && `${ COUNT }`.length > 3 ? `calc(${ `${ COUNT }`.length + 1 }ch + 0.75rem)` : undefined,
+        },
         onFocusin: this.onFocusinVirtual,
         onFocusout: this.onFocusoutVirtual,
       }, [
@@ -202,6 +206,7 @@ export default {
             "aria-setsize": COUNT,
             class: "a_list_virtual__item",
             "data-virtual-index": itemIndex,
+            isVirtual: true,
             style: { height: `${ this.virtualItemSizeLocal }px`, ...pinnedStyle },
             value: IS_OL ? itemIndex + 1 : undefined,
           },

@@ -14,6 +14,10 @@
 // all items have the same height: a longer text is cut
 .a_list_virtual__item {
   box-sizing: border-box;
+}
+// the text is cut in the box inside the item: overflow of the item would hide the marker of ol / ul
+.a_list_virtual__content {
+  height: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

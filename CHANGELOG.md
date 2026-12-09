@@ -26,6 +26,8 @@ Migration notes: docs page **Migration 2.x → 3.0**.
 
 ### Fixes
 
+- fix(VirtualListAPI): with the window as the scroll area (`ATable`, `ATree`, `AList` without `virtualHeight`) the size of the window is followed with the `resize` event; `ResizeObserver.observe(window)` threw an error and broke the page.
+- fix(AList): virtual list: the text of an item is cut in an inner box (`a_list_virtual__content`), the markers of `ul`/`ol` are visible; an `ol` with more than 999 items gets room for its longest number.
 - fix(ADatepicker): `range`: the model is `[start, end]` in `format-save`, an empty or incomplete range is `[]`; the field shows `start ~ end` (`range-separator`), a typed range is accepted, an end before the start or outside `min-date` / `max-date` gives `inputError`; the calendar starts from the model value. The range is marked only on the days of its own month.
 - fix(ADatepicker): no click-outside listener after the calendar was closed within 300 ms (error `Cannot read properties of null (reading 'contains')`).
 - fix(ATable): the preview closes when the data changes (it stays open if a row with the same `keyId` is still there); Escape closes the preview below and the desktop preview on the right.

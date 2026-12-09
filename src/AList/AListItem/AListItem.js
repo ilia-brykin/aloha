@@ -12,6 +12,10 @@ import ASafeHtml from "../../directives/ASafeHtml";
 export default {
   name: "AListItem",
   props: {
+    isVirtual: {
+      type: Boolean,
+      required: false,
+    },
     classItem: {
       type: [String, Object, Array],
       required: false,
@@ -96,9 +100,7 @@ export default {
     };
   },
   render() {
-    return h(this.listItemTag, {
-      class: this.classItem,
-    }, [
+    const CONTENT = [
       this.$slots.listItem ?
         this.$slots.listItem({
           item: this.item,
@@ -132,6 +134,12 @@ export default {
   [ASafeHtml, this.separatorHtml],
 ])
 : "",
-    ]);
+    ];
+    return h(this.listItemTag, {
+      class: this.classItem,
+    }, this.isVirtual ?
+      // virtual list: the text is cut in this box, not in the item (overflow of the item hides the marker of ol / ul)
+      [h("div", { class: "a_list_virtual__content" }, CONTENT)] :
+      CONTENT);
   },
 };

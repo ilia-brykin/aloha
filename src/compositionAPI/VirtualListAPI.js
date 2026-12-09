@@ -153,6 +153,9 @@ export default function VirtualListAPI({
 
   const unbind = () => {
     boundElement?.removeEventListener("scroll", schedule);
+    if (isWindow(boundElement)) {
+      boundElement.removeEventListener("resize", schedule);
+    }
     resizeObserver?.disconnect();
     resizeObserver = undefined;
     boundElement = undefined;
@@ -169,7 +172,10 @@ export default function VirtualListAPI({
     }
     boundElement = element;
     element.addEventListener("scroll", schedule, { passive: true });
-    if (typeof ResizeObserver !== "undefined") {
+    if (isWindow(element)) {
+      // ResizeObserver observes only elements: the window tells its size with "resize"
+      element.addEventListener("resize", schedule, { passive: true });
+    } else if (typeof ResizeObserver !== "undefined") {
       resizeObserver = new ResizeObserver(schedule);
       resizeObserver.observe(element);
     }
