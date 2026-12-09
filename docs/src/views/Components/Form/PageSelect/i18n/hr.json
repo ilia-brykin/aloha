@@ -70,5 +70,11 @@
   "_A_SELECT_PROPS_READONLY_VALUE_PARENT_CLASS_DESCRIPTION_": "CSS klasa spremnika vrijednosti u načinu samo za čitanje.",
   "_A_SELECT_PROPS_SHOW_NOT_FOUND_DESCRIPTION_": "Prikazuje label-not-found za odabrane vrijednosti kojih nema u data. Uz false takve se vrijednosti ne prikazuju.",
   "_A_SELECT_PROPS_TRANSLATE_GROUP_DESCRIPTION_": "Prevodi oznake grupa (key-group) ako su ključevi prijevoda.",
-  "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (jedna vrijednost) ili \"multiselect\" (više vrijednosti, model je niz)."
+  "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (jedna vrijednost) ili \"multiselect\" (više vrijednosti, model je niz).",
+  "_A_SELECT_GROUP_VIRTUAL_HEADER_": "Virtual list (1,000,000 options)",
+  "_A_SELECT_GROUP_VIRTUAL_DESCRIPTION_": "With <strong lang=\"en\">is-virtual</strong> only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has <strong lang=\"en\">aria-posinset</strong> and <strong lang=\"en\">aria-setsize</strong>, so a screen reader announces the position and the total count (\"3 of 1000000\"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of found options. Limitations: all options have the same height, groups (<strong lang=\"en\">key-group</strong>) are not virtualized.",
+  "_A_SELECT_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups.",
+  "_A_SELECT_PROPS_VIRTUAL_ITEM_SIZE_DESCRIPTION_": "Height of one option in px. By default it is measured from the first rendered option.",
+  "_A_SELECT_PROPS_VIRTUAL_MIN_ITEMS_DESCRIPTION_": "The virtual list is used only if the list has at least this count of options.",
+  "_A_SELECT_PROPS_VIRTUAL_OVERSCAN_DESCRIPTION_": "Count of additional options that are rendered above and below the visible area."
 }

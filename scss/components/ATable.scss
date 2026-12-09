@@ -871,3 +871,23 @@
   --a_table_dnd_dropdown_li_bg: var(--a_color_primary_bg_subtle); // Color of the drop indicator when a column is dragged in the column dropdown.
   --a_table_draggable_li_height: 1.875rem; // Height of the drop indicator in the column dropdown.
 }
+
+// Virtual scrolling (isVirtual): only the rows near the visible area are rendered
+.a_table__body_virtual {
+  position: relative;
+}
+.a_table__virtual_window {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: min-content;
+}
+.a_table_virtual {
+  overflow-y: auto;
+}
+.a_table_virtual .a_table__head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}

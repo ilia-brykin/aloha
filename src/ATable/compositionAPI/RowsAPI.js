@@ -22,6 +22,7 @@ export default function RowsAPI(props, {
   usePaginationLocal = computed(() => false),
 }) {
   const clearSelectedRowsOnDataChange = toRef(props, "clearSelectedRowsOnDataChange");
+  const isVirtual = toRef(props, "isVirtual");
   const pagination = toRef(props, "pagination");
   const rowsCountRenderPerTick = toRef(props, "rowsCountRenderPerTick");
 
@@ -98,6 +99,24 @@ export default function RowsAPI(props, {
   };
 
   watch(dataPaginated, newValue => {
+    if (isVirtual.value) {
+      // a huge list: no deep comparison and no copy, the rows are rendered by the virtual scrolling
+      if (newValue === prevDataPaginated.value) {
+        return;
+      }
+      const OLD_ROWS = prevDataPaginated.value;
+      prevDataPaginated.value = newValue;
+      if (!firstLoad) {
+        if (clearSelectedRowsOnDataChange.value) {
+          setEmptySelectedRowsIndexes();
+        }
+        onDataChange({ oldRows: OLD_ROWS, newRows: newValue });
+      }
+      firstLoad = false;
+      stopRenderRows();
+      rowsLocal.value = newValue;
+      return;
+    }
     if (isEqual(newValue, prevDataPaginated.value)) {
       return;
     }
@@ -122,7 +141,7 @@ export default function RowsAPI(props, {
     }
   }, {
     immediate: true,
-    deep: true,
+    deep: !isVirtual.value,
   });
 
   return {

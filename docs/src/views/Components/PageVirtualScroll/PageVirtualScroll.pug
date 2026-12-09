@@ -1,0 +1,24 @@
+aloha-page(
+  :page-title="pageTitle"
+)
+  template(
+    v-slot:body
+  )
+    a-translation(
+      tag="p"
+      html="_A_VIRTUAL_SCROLL_COMPONENT_DESCRIPTION_"
+    )
+    a-translation(
+      tag="p"
+      html="_A_VIRTUAL_SCROLL_A11Y_DESCRIPTION_"
+    )
+
+    page-virtual-scroll-select
+
+    page-virtual-scroll-table
+
+    page-virtual-scroll-table-page
+
+    aloha-table-props(
+      :data="dataProps"
+    )

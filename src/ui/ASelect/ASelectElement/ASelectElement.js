@@ -88,6 +88,26 @@ export default {
       type: String,
       required: true,
     },
+    virtualIndex: {
+      type: Number,
+      required: false,
+      default: undefined,
+    },
+    virtualItemSize: {
+      type: Number,
+      required: false,
+      default: undefined,
+    },
+    virtualItemsCount: {
+      type: Number,
+      required: false,
+      default: undefined,
+    },
+    virtualStyle: {
+      type: Object,
+      required: false,
+      default: undefined,
+    },
   },
   emits: [
     "changeModelValue",
@@ -142,7 +162,11 @@ export default {
   render() {
     return h("div", {
       "aria-selected": this.isChecked,
+      "aria-posinset": this.virtualIndex === undefined ? undefined : this.virtualIndex + 1,
+      "aria-setsize": this.virtualIndex === undefined ? undefined : this.virtualItemsCount,
+      "data-virtual-index": this.virtualIndex,
       class: ["a_select__menu__link a_select__element_clickable", {
+        a_select__menu__link_virtual: this.virtualIndex !== undefined,
         a_select__menu__link_invalid: this.dataItem.__invalidEntry__,
         a_select__menu__link_selected: this.isChecked,
         a_select__menu__link_disabled: this.disabledElement,
@@ -150,7 +174,9 @@ export default {
       "data-hide": this.dataHideWithSearch,
       disabled: this.disabledElement,
       role: "option",
-      style: this.styleWithSearch,
+      style: this.virtualIndex === undefined ?
+        this.styleWithSearch :
+        { height: `${ this.virtualItemSize }px`, ...this.virtualStyle },
       tabindex: "-1",
       onClick: this.onClick,
       onKeydown: this.onKeydown,

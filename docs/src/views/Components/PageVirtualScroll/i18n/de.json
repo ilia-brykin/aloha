@@ -1,0 +1,16 @@
+{
+  "_A_VIRTUAL_SCROLL_COMPONENT_NAME_": "Virtuelles Scrollen",
+  "_A_VIRTUAL_SCROLL_COMPONENT_DESCRIPTION_": "Das virtuelle Scrollen rendert nur die Elemente in der Nähe des sichtbaren Bereichs, sodass eine Liste oder Tabelle mit hunderttausenden Elementen schnell bleibt. Es wird mit der Prop <strong lang=\"en\">is-virtual</strong> aktiviert und beginnt ab <strong lang=\"en\">virtual-min-items</strong> Elementen. Dieselben Props funktionieren in <strong lang=\"en\">ASelect</strong> und <strong lang=\"en\">ATable</strong>; der Mechanismus (<strong lang=\"en\">VirtualListAPI</strong>) kann in weiteren Komponenten genutzt werden.",
+  "_A_VIRTUAL_SCROLL_A11Y_DESCRIPTION_": "Barrierefreiheit: Die native Bildlaufleiste bleibt erhalten. Ein Screenreader weiß, wie viele Elemente es gibt und bei welchem er ist: Die Optionen von <strong lang=\"en\">ASelect</strong> haben <strong lang=\"en\">aria-posinset</strong> und <strong lang=\"en\">aria-setsize</strong>, die Tabelle hat <strong lang=\"en\">aria-rowcount</strong> und ihre Zeilen <strong lang=\"en\">aria-rowindex</strong>. Einschränkungen: Alle Elemente haben dieselbe Höhe, <strong lang=\"en\">ASelect</strong> mit Gruppen und <strong lang=\"en\">ATable</strong> als Baum oder auf mobilen Geräten rendern alle Elemente.",
+  "_A_VIRTUAL_SCROLL_SELECT_HEADER_": "ASelect mit 1.000.000 Optionen",
+  "_A_VIRTUAL_SCROLL_SELECT_DESCRIPTION_": "Mit <strong lang=\"en\">is-virtual</strong> werden nur die Optionen in der Nähe des sichtbaren Bereichs gerendert. Tastatur (Pfeiltasten, Pos1, Ende, Bild auf/ab, Buchstaben) und Suche funktionieren mit allen Optionen.",
+  "_A_VIRTUAL_SCROLL_TABLE_HEADER_": "ATable mit 1.000.000 Zeilen (eigenes Scrollen)",
+  "_A_VIRTUAL_SCROLL_TABLE_DESCRIPTION_": "Mit <strong lang=\"en\">virtual-height</strong> scrollt die Tabelle in sich, ihr Kopf bleibt oben. Die Zeilenhöhe ist <strong lang=\"en\">virtual-item-size</strong> oder die gemessene Höhe der ersten Zeile; die Zellen werden auf diese Höhe zugeschnitten.",
+  "_A_VIRTUAL_SCROLL_TABLE_PAGE_HEADER_": "ATable mit 100.000 Zeilen (die Seite scrollt)",
+  "_A_VIRTUAL_SCROLL_TABLE_PAGE_DESCRIPTION_": "Ohne <strong lang=\"en\">virtual-height</strong> scrollt die Seite und die Tabelle ist so hoch wie alle ihre Zeilen. Gerendert werden die Zeilen in der Nähe des sichtbaren Fensterbereichs.",
+  "_A_VIRTUAL_SCROLL_PROPS_IS_VIRTUAL_DESCRIPTION_": "Aktiviert das virtuelle Scrollen: Es werden nur die Elemente in der Nähe des sichtbaren Bereichs gerendert.",
+  "_A_VIRTUAL_SCROLL_PROPS_VIRTUAL_MIN_ITEMS_DESCRIPTION_": "Das virtuelle Scrollen wird nur verwendet, wenn es mindestens so viele Elemente gibt.",
+  "_A_VIRTUAL_SCROLL_PROPS_VIRTUAL_ITEM_SIZE_DESCRIPTION_": "Höhe eines Elements in px. Standardmäßig wird sie am ersten gerenderten Element gemessen.",
+  "_A_VIRTUAL_SCROLL_PROPS_VIRTUAL_OVERSCAN_DESCRIPTION_": "Anzahl zusätzlicher Elemente, die über und unter dem sichtbaren Bereich gerendert werden.",
+  "_A_VIRTUAL_SCROLL_PROPS_VIRTUAL_HEIGHT_DESCRIPTION_": "ATable: CSS-Höhe der Tabelle (Zahl in px oder CSS-Wert). Die Tabelle scrollt in sich. Ohne sie scrollt die Seite."
+}

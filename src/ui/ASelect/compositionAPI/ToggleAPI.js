@@ -16,6 +16,8 @@ export default function ToggleAPI(props, {
 }, {
   closePopup = () => {},
   htmlIdLocal = computed(() => ""),
+  moveFocusVirtual = () => false,
+  onShowVirtual = () => {},
   openPopup = () => {},
 }) {
   const disabled = toRef(props, "disabled");
@@ -65,6 +67,9 @@ export default function ToggleAPI(props, {
     const ELEMENTS = getElementsForArrows();
     if (ELEMENTS.length === 0) {
       return false;
+    }
+    if (moveFocusVirtual({ key, elements: ELEMENTS })) {
+      return true;
     }
     const INDEX = ELEMENTS.indexOf(document.activeElement);
     const COUNT = ELEMENTS.length;
@@ -130,7 +135,7 @@ export default function ToggleAPI(props, {
     }
     const IS_FIELD = ["INPUT", "TEXTAREA"].indexOf(document.activeElement?.tagName) !== -1;
     if (["ArrowDown", "ArrowUp"].indexOf($event.key) !== -1 ||
-      (!IS_FIELD && (["Home", "End"].indexOf($event.key) !== -1 || isTypeaheadKey($event)))) {
+      (!IS_FIELD && (["Home", "End", "PageUp", "PageDown"].indexOf($event.key) !== -1 || isTypeaheadKey($event)))) {
       if (moveFocus({ key: $event.key })) {
         $event.preventDefault();
       }
@@ -197,6 +202,7 @@ export default function ToggleAPI(props, {
   const onShow = () => {
     onOpen();
     setTimeout(() => {
+      onShowVirtual();
       setFocusForFirstElementInList();
       initEventPressArrows();
     });

@@ -49,6 +49,14 @@ export default function ComponentItemsAPI() {
         },
       },
       {
+        id: "virtual-scroll",
+        label: "Virtual scroll",
+        class: "test_menu_virtual_scroll",
+        to: {
+          name: "PageVirtualScroll",
+        },
+      },
+      {
         id: "a-back-to-top",
         label: "BackToTop",
         class: "test_menu_a_back_to_top",

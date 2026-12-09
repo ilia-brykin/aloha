@@ -49,9 +49,13 @@ import UiLabelClickEventBusAPI from "../compositionApi/UiLabelClickEventBusAPI";
 import UiLoadingAPI from "../compositionApi/UiLoadingAPI";
 import UiSearchAPI from "../compositionApi/UiSearchAPI";
 import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
+import VirtualAPI from "./compositionAPI/VirtualAPI";
 import {
   getFloatingProps,
 } from "../../compositionAPI/AFloatingAPI";
+import {
+  getVirtualProps,
+} from "../../compositionAPI/VirtualListAPI";
 
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
 import Close from "../../AIcon/Icons/Close";
@@ -246,6 +250,7 @@ export default {
       default: () => getPropDefault({ componentName: "ASelect", propName: "inBody", defaultValue: true }),
     },
     ...getFloatingProps({ componentName: "ASelect", placement: "bottom-end" }),
+    ...getVirtualProps({ componentName: "ASelect" }),
     isCloseByClick: {
       type: Boolean,
       required: false,
@@ -883,6 +888,30 @@ export default {
     });
 
     const {
+      getVirtualCount,
+      isVirtualActive,
+      menuChildRef,
+      moveFocusVirtual,
+      onFocusinVirtual,
+      onFocusoutVirtual,
+      onShowVirtual,
+      virtualBlockTop,
+      virtualItemSizeLocal,
+      virtualItemsCount,
+      virtualListRef,
+      virtualPinnedItems,
+      virtualTotalHeight,
+      virtualWindowItems,
+    } = VirtualAPI(props, {
+      disabledLocal,
+      hasKeyGroup,
+      modelSearch: computed(() => modelSearchLowerCase.value || modelSearchOutside.value),
+      searching,
+      searchingElements,
+      validDataSort,
+    });
+
+    const {
       buttonRef,
       handleKeydown,
       isOpen,
@@ -893,6 +922,8 @@ export default {
     } = ToggleAPI(props, context, {
       closePopup,
       htmlIdLocal,
+      moveFocusVirtual,
+      onShowVirtual,
       openPopup,
     });
 
@@ -985,6 +1016,7 @@ export default {
     const {
       searchStatusText,
     } = SearchStatusAPI({
+      getVirtualCount,
       loading: computed(() => !!(loadingSearchApi.value || props.loading)),
       menuRef,
       modelSearch: computed(() => modelSearchLowerCase.value || modelSearchOutside.value),
@@ -992,6 +1024,17 @@ export default {
 
     return {
       isLabelFloatLocal,
+      isVirtualActive,
+      menuChildRef,
+      onFocusinVirtual,
+      onFocusoutVirtual,
+      virtualBlockTop,
+      virtualItemSizeLocal,
+      virtualItemsCount,
+      virtualListRef,
+      virtualPinnedItems,
+      virtualTotalHeight,
+      virtualWindowItems,
       isLabelInset,
       ariaDescribedbyLocal,
       ariaLabelledby,
@@ -1170,6 +1213,57 @@ export default {
       this.validDataSort.length ||
       (this.exclusiveOptionWithoutSelected && !this.dataExtraWithoutSelected.length)
     );
+    const renderVirtualOption = ({ item, index }, extraStyle) => {
+      return h(ASelectElement, {
+        key: item[AKeyId],
+        id: this.htmlIdLocal,
+        alwaysTranslate: this.alwaysTranslate,
+        dataItem: item,
+        disabled: this.disabledLocal,
+        itemIndex: index,
+        keyDisabled: this.keyDisabled,
+        keyDisabledCallback: this.keyDisabledCallback,
+        modelSearch: this.modelSearchLowerCase,
+        modelValue: this.modelValue,
+        searching: this.searching,
+        searchingElements: this.searchingElements,
+        searchTextInHtml: this.searchTextInHtml,
+        slotName: this.slotName,
+        type: this.type,
+        virtualIndex: index,
+        virtualItemSize: this.virtualItemSizeLocal,
+        virtualItemsCount: this.virtualItemsCount,
+        virtualStyle: extraStyle,
+        onChangeModelValue: this.onChangeModelValue,
+      }, this.$slots);
+    };
+    const renderVirtualList = () => {
+      /*
+       * One flat list sorted by the index: the option with the focus keeps its DOM element (no focus loss) when it
+       * changes between the window and "pinned"
+       */
+      const SIZE = this.virtualItemSizeLocal;
+      const ENTRIES = [
+        ...this.virtualWindowItems.map(entry => ({
+          ...entry,
+          top: this.virtualBlockTop + (entry.index - this.virtualWindowItems[0].index) * SIZE,
+        })),
+        ...this.virtualPinnedItems,
+      ].sort((a, b) => a.index - b.index);
+      return h("div", {
+        ref: "virtualListRef",
+        class: "a_select__virtual",
+        style: { height: `${ this.virtualTotalHeight }px` },
+        onFocusin: this.onFocusinVirtual,
+        onFocusout: this.onFocusoutVirtual,
+      }, ENTRIES.map(entry => {
+        return renderVirtualOption(entry, {
+          position: "absolute",
+          top: `${ entry.top }px`,
+          insetInline: 0,
+        });
+      }));
+    };
     const renderInvalidEntries = () => {
       if (!hasInvalidEntries) {
         return null;
@@ -1521,6 +1615,7 @@ export default {
                     "aria-hidden": true,
                   }),
                   h("div", {
+                    ref: "menuChildRef",
                     class: "a_select_menu__child",
                   }, [
                     (this.isMultiselect && this.isSelectAll) && h("div", {
@@ -1734,28 +1829,30 @@ export default {
                           }, this.$slots),
                         ] :
                         [
-                          h("div", {}, [
-                            ...this.validDataSort.map((item, itemIndex) => {
-                              return h(ASelectElement, {
-                                key: item[AKeyId],
-                                id: this.htmlIdLocal,
-                                alwaysTranslate: this.alwaysTranslate,
-                                dataItem: item,
-                                disabled: this.disabledLocal,
-                                itemIndex,
-                                keyDisabled: this.keyDisabled,
-                                keyDisabledCallback: this.keyDisabledCallback,
-                                modelSearch: this.modelSearchLowerCase,
-                                modelValue: this.modelValue,
-                                searching: this.searching,
-                                searchingElements: this.searchingElements,
-                                searchTextInHtml: this.searchTextInHtml,
-                                slotName: this.slotName,
-                                type: this.type,
-                                onChangeModelValue: this.onChangeModelValue,
-                              }, this.$slots);
-                            }),
-                          ]),
+                          this.isVirtualActive
+? renderVirtualList()
+: h("div", {}, [
+  ...this.validDataSort.map((item, itemIndex) => {
+    return h(ASelectElement, {
+      key: item[AKeyId],
+      id: this.htmlIdLocal,
+      alwaysTranslate: this.alwaysTranslate,
+      dataItem: item,
+      disabled: this.disabledLocal,
+      itemIndex,
+      keyDisabled: this.keyDisabled,
+      keyDisabledCallback: this.keyDisabledCallback,
+      modelSearch: this.modelSearchLowerCase,
+      modelValue: this.modelValue,
+      searching: this.searching,
+      searchingElements: this.searchingElements,
+      searchTextInHtml: this.searchTextInHtml,
+      slotName: this.slotName,
+      type: this.type,
+      onChangeModelValue: this.onChangeModelValue,
+    }, this.$slots);
+  }),
+]),
                         ]),
                       renderInvalidEntries(),
                     ]),

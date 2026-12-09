@@ -149,6 +149,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [Avatar](llms/components/avatar.md) — The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.
 - [Badge](llms/components/abadge.md) — The `ABadge` component shows a short label or a counter.
 - [Get](llms/components/aget.md) — The **AGet** component shows a value from an object or an array by a path, like **get** of Lodash.
+- [Virtual scroll](llms/components/virtual-scroll.md) — The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast.
 - [BackToTop](llms/components/aback-to-top.md) — The **ABackToTop** component shows a button in the corner of the window after the page has been scrolled down by **offset** pixels.
 - [Breadcrumb](llms/components/breadcrumb.md) — **ABreadcrumb** shows the path to the current page in a navigation landmark with an ordered list.
 - [Button](llms/components/button.md) — The **AButton** component is a versatile button with extensive customization options via props.

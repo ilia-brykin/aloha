@@ -18,6 +18,7 @@ import {
  * The text is in a live region that is always in the page, it changes only while there is a search text.
  */
 export default function SearchStatusAPI({
+  getVirtualCount = () => 0,
   loading = computed(() => false),
   menuRef = ref(undefined),
   modelSearch = computed(() => ""),
@@ -30,7 +31,9 @@ export default function SearchStatusAPI({
         searchStatusText.value = "";
         return;
       }
-      const COUNT = menuRef.value?.querySelectorAll("[role=\"listbox\"] [role=\"option\"]:not([data-hide])").length || 0;
+      // the options of a virtual list are not all in the DOM: they are counted by the list
+      const COUNT = (menuRef.value?.querySelectorAll("[role=\"listbox\"] [role=\"option\"]:not([data-hide]):not([data-virtual-index])").length || 0) +
+        getVirtualCount();
       searchStatusText.value = getTranslatedText({
         placeholder: COUNT ? "_A_SELECT_SEARCH_RESULTS_{{count}}_" : "_A_SELECT_SEARCH_NO_RESULTS_",
         extra: { count: COUNT },

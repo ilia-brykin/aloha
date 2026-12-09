@@ -3751,6 +3751,13 @@ export interface ASelectProps {
   isCloseByButtonInvisibleInViewport?: boolean;
   /** @default "bottom-end" */
   placement?: string;
+  /** @default false */
+  isVirtual?: boolean;
+  virtualItemSize?: number;
+  /** @default 100 */
+  virtualMinItems?: number;
+  /** @default 5 */
+  virtualOverscan?: number;
   isCloseByClick?: boolean;
   /** @default false */
   isDataSimpleArray?: boolean;
@@ -4356,6 +4363,14 @@ export interface ATableProps {
   /** @default "count" */
   keyCountAllRowsInData?: string;
   keyId?: string;
+  /** @default false */
+  isVirtual?: boolean;
+  virtualItemSize?: number;
+  /** @default 100 */
+  virtualMinItems?: number;
+  /** @default 5 */
+  virtualOverscan?: number;
+  virtualHeight?: number | string;
   /** @default "children" */
   keyChildren?: string;
   /** @default "" */

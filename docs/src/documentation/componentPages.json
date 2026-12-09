@@ -69,6 +69,13 @@
       "_A_GET_COMPONENT_DESCRIPTION_"
     ]
   },
+  "PageVirtualScroll": {
+    "label": "Virtual scroll",
+    "searchKeys": [
+      "_A_VIRTUAL_SCROLL_COMPONENT_NAME_",
+      "_A_VIRTUAL_SCROLL_COMPONENT_DESCRIPTION_"
+    ]
+  },
   "PageABackToTop": {
     "label": "ABackToTop",
     "searchKeys": [

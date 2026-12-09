@@ -1,0 +1,19 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_SELECT_GROUP_VIRTUAL_HEADER_"
+  description="_A_SELECT_GROUP_VIRTUAL_DESCRIPTION_"
+  :props="['is-virtual', 'virtual-item-size', 'virtual-min-items', 'virtual-overscan']"
+)
+  .a_columns.a_columns_count_12
+    .a_column.a_column_6.a_columns_count_12_touch
+      a-select(
+        v-model="model"
+        :data="data"
+        :is-virtual="true"
+        :search="true"
+        key-id="id"
+        key-label="label"
+        label="1 000 000"
+      )
+      div model: {{ model }}

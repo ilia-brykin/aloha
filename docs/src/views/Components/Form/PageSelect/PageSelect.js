@@ -20,6 +20,7 @@ import PageSelectSearchTextInHtml from "./PageSelectSearchTextInHtml/PageSelectS
 import PageSelectShowSelectedFirst from "./PageSelectShowSelectedFirst/PageSelectShowSelectedFirst.vue";
 import PageSelectTranslateData from "./PageSelectTranslateData/PageSelectTranslateData.vue";
 import PageSelectUrlTemplate from "./PageSelectUrlTemplate/PageSelectUrlTemplate.vue";
+import PageSelectVirtual from "./PageSelectVirtual/PageSelectVirtual.vue";
 import {
   ATranslation,
 } from "aloha-vue";
@@ -50,6 +51,7 @@ export default {
     PageSelectMultiselectCloseable,
     PageSelectReadonly,
     PageSelectRetrieve,
+    PageSelectVirtual,
     PageSelectSearch,
     PageSelectSearchTextInHtml,
     PageSelectShowSelectedFirst,

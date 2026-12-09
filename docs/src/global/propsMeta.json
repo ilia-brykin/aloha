@@ -1687,6 +1687,9 @@
     },
     "sorting-multi-column-key": {
       "values": "shift, ctrl, alt"
+    },
+    "virtual-height": {
+      "plugin": true
     }
   },
   "ATableForm": {

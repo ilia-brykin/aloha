@@ -49,6 +49,11 @@ export default {
       type: Number,
       required: true,
     },
+    virtualAriaRowindex: {
+      type: Number,
+      required: false,
+      default: undefined,
+    },
     disabledPreview: {
       type: Boolean,
       required: false,
@@ -124,6 +129,15 @@ export default {
     },
     rowIndexPath: {
       type: String,
+      required: false,
+      default: undefined,
+    },
+    isVirtualRow: {
+      type: Boolean,
+      required: false,
+    },
+    virtualItemSize: {
+      type: Number,
       required: false,
       default: undefined,
     },
@@ -326,6 +340,11 @@ export default {
           },
         ],
         "aria-expanded": this.ariaExpanded,
+        "aria-rowindex": this.virtualAriaRowindex,
+        "data-virtual-row": this.isVirtualRow ? "" : undefined,
+        style: this.virtualItemSize ?
+          { height: `${ this.virtualItemSize }px`, boxSizing: "border-box", overflow: "hidden" } :
+          undefined,
         ...this.previewAttributes,
         ...this.ariaTreeAttributes,
         ...this.eventsLocal,

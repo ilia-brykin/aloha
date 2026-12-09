@@ -1,0 +1,15 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_VIRTUAL_SCROLL_TABLE_PAGE_HEADER_"
+  description="_A_VIRTUAL_SCROLL_TABLE_PAGE_DESCRIPTION_"
+  :props="['is-virtual', 'virtual-overscan']"
+)
+  a-table(
+    id="virtual_scroll_table_tablepage"
+    :columns="columns"
+    :data="data"
+    :is-virtual="true"
+    key-id="id"
+    label="100 000 rows"
+  )

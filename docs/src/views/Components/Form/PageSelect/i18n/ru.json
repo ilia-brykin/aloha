@@ -70,5 +70,11 @@
   "_A_SELECT_PROPS_READONLY_VALUE_PARENT_CLASS_DESCRIPTION_": "CSS-класс контейнера значений в режиме readonly.",
   "_A_SELECT_PROPS_SHOW_NOT_FOUND_DESCRIPTION_": "Показывает label-not-found для выбранных значений, которых нет в data. При false такие значения не показываются.",
   "_A_SELECT_PROPS_TRANSLATE_GROUP_DESCRIPTION_": "Переводит подписи групп (key-group), если они являются ключами перевода.",
-  "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (одно значение) или \"multiselect\" (несколько значений, модель — массив)."
+  "_A_SELECT_PROPS_TYPE_DESCRIPTION_": "\"select\" (одно значение) или \"multiselect\" (несколько значений, модель — массив).",
+  "_A_SELECT_GROUP_VIRTUAL_HEADER_": "Виртуальный список (1 000 000 вариантов)",
+  "_A_SELECT_GROUP_VIRTUAL_DESCRIPTION_": "При <strong lang=\"en\">is-virtual</strong> отрисовываются только варианты рядом с видимой областью, поэтому список остаётся быстрым при огромном количестве вариантов. Нативная полоса прокрутки сохраняется. У каждого варианта есть <strong lang=\"en\">aria-posinset</strong> и <strong lang=\"en\">aria-setsize</strong>, поэтому скринридер озвучивает позицию и общее количество («3 из 1000000»). Клавиатура работает со всеми вариантами, а не только с отрисованными: стрелки, Home, End, PageUp, PageDown и буква для перехода к следующему варианту. Статус поиска сообщает количество найденных вариантов. Ограничения: все варианты одной высоты, группы (<strong lang=\"en\">key-group</strong>) не виртуализируются.",
+  "_A_SELECT_PROPS_IS_VIRTUAL_DESCRIPTION_": "Отрисовывает только варианты рядом с видимой областью (виртуальный список). Полезно для тысяч вариантов. Работает для списка без групп.",
+  "_A_SELECT_PROPS_VIRTUAL_ITEM_SIZE_DESCRIPTION_": "Высота одного варианта в px. По умолчанию измеряется по первому отрисованному варианту.",
+  "_A_SELECT_PROPS_VIRTUAL_MIN_ITEMS_DESCRIPTION_": "Виртуальный список используется, только если в списке не меньше этого количества вариантов.",
+  "_A_SELECT_PROPS_VIRTUAL_OVERSCAN_DESCRIPTION_": "Количество дополнительных вариантов, отрисовываемых выше и ниже видимой области."
 }

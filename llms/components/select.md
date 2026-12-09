@@ -794,6 +794,54 @@ export default {
 };
 ```
 
+## Virtual list (1,000,000 options)
+
+With **is-virtual** only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has **aria-posinset** and **aria-setsize**, so a screen reader announces the position and the total count ("3 of 1000000"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of found options. Limitations: all options have the same height, groups (**key-group**) are not virtualized.
+
+*props: `is-virtual`, `virtual-item-size`, `virtual-min-items`, `virtual-overscan`*
+
+```html
+<a-select
+  v-model="model"
+  :data="data"
+  :is-virtual="true"
+  :search="true"
+  key-id="id"
+  key-label="label"
+  label="1 000 000"
+></a-select>
+<div>model: {{ model }}</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ASelect,
+} from "aloha-vue";
+
+export default {
+  name: "PageSelectVirtual",
+  components: {
+    ASelect,
+  },
+  setup() {
+    const data = Array.from({ length: 1000000 }, (_, index) => ({
+      id: `option_${ index }`,
+      label: `Option ${ index + 1 }`,
+    }));
+    const model = ref(undefined);
+
+    return {
+      data,
+      model,
+    };
+  },
+};
+```
+
 ## Disabling by key
 
 Select option values in a dropdown can be disabled based on the object key for each option.
@@ -1858,6 +1906,10 @@ updateI18nForLanguage({
 | is-close-by-button-invisible-in-viewport | Boolean | true |  | The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open. |
 | is-close-by-click | Boolean |  |  | Closes the list after an item is chosen. By default: yes for select, no for multiselect. |
 | is-data-simple-array | Boolean | false |  | Determines whether the data array is a simple array of values. If set to **true**, each element of the array will be treated as a simple value without keys. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 | is-deselect-all | Boolean | false |  | Display the button. Clicking it will deselect all items in the list. |
 | is-exclusive-option-enabled | Boolean | false |  | Multiselect: adds an exclusive option at the top of the list. When it is selected, the model contains only this value and the other options are disabled. Only with type="multiselect". |
 | is-hide | Boolean |  |  | Determines whether the component should be hidden. If set to **true**, the component is not displayed on the page. |

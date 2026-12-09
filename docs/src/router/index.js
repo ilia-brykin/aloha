@@ -169,6 +169,11 @@ const ROUTES = [
     component: () => import("../views/Components/PageAGet/PageAGet.vue"),
   },
   {
+    path: "/virtual-scroll",
+    name: "PageVirtualScroll",
+    component: () => import("../views/Components/PageVirtualScroll/PageVirtualScroll.vue"),
+  },
+  {
     path: "/a-back-to-top",
     name: "PageABackToTop",
     component: () => import("../views/Components/PageABackToTop/PageABackToTop.vue"),

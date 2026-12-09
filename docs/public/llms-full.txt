@@ -149,6 +149,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [Avatar](https://ilia-brykin.github.io/aloha/llms/components/avatar.md) — The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.
 - [Badge](https://ilia-brykin.github.io/aloha/llms/components/abadge.md) — The `ABadge` component shows a short label or a counter.
 - [Get](https://ilia-brykin.github.io/aloha/llms/components/aget.md) — The **AGet** component shows a value from an object or an array by a path, like **get** of Lodash.
+- [Virtual scroll](https://ilia-brykin.github.io/aloha/llms/components/virtual-scroll.md) — The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast.
 - [BackToTop](https://ilia-brykin.github.io/aloha/llms/components/aback-to-top.md) — The **ABackToTop** component shows a button in the corner of the window after the page has been scrolled down by **offset** pixels.
 - [Breadcrumb](https://ilia-brykin.github.io/aloha/llms/components/breadcrumb.md) — **ABreadcrumb** shows the path to the current page in a navigation landmark with an ordered list.
 - [Button](https://ilia-brykin.github.io/aloha/llms/components/button.md) — The **AButton** component is a versatile button with extensive customization options via props.
@@ -3126,6 +3127,169 @@ export default {
 | key-label | String / Array |  | yes | The path to the value, for example **a[0].b.c** or **['a', 0, 'b']**. |
 | replaced-with-default | String / Number / Boolean / Array / Object / Date / Function / Symbol |  |  | A value or an array of values that are replaced with the default value, for example an empty string. |
 | tag | String | span |  | The **HTML** tag of the element. |
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/components/virtual-scroll.md -->
+
+# Virtual scroll (Virtual scroll)
+
+The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast. It is switched on with the prop **is-virtual** and starts at **virtual-min-items** items. The same props work in **ASelect** and **ATable**; the mechanism (**VirtualListAPI**) can be used in other components.
+
+Accessibility: the native scrollbar is kept. A screen reader knows how many items there are and which one it is on: the options of **ASelect** have **aria-posinset** and **aria-setsize**, the table has **aria-rowcount** and its rows have **aria-rowindex**. Limitations: all items have the same height, **ASelect** with groups and **ATable** as a tree or on mobile devices render all items.
+
+## ASelect with 1,000,000 options
+
+With **is-virtual** only the options near the visible area are rendered. The keyboard (arrows, Home, End, PageUp, PageDown, letters) and the search work with all options.
+
+*props: `is-virtual`, `virtual-min-items`*
+
+```html
+<a-select
+  v-model="model"
+  :data="data"
+  :is-virtual="true"
+  :search="true"
+  key-id="id"
+  key-label="label"
+  label="1 000 000"
+></a-select>
+<div>model: {{ model }}</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ASelect,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ASelect,
+  },
+  setup() {
+    const data = Array.from({ length: 1000000 }, (_, index) => ({
+      id: `option_${ index }`,
+      label: `Option ${ index + 1 }`,
+    }));
+    const model = ref(undefined);
+
+    return {
+      data,
+      model,
+    };
+  },
+};
+```
+
+## ATable with 1,000,000 rows (own scroll)
+
+With **virtual-height** the table scrolls inside and its header stays at the top. The row height is **virtual-item-size** or the measured height of the first row; the cells of a row are clipped to this height.
+
+*props: `is-virtual`, `virtual-height`, `virtual-item-size`*
+
+```html
+<a-table
+  id="virtual_scroll_table"
+  :columns="columns"
+  :data="data"
+  :is-virtual="true"
+  :virtual-height="400"
+  key-id="id"
+  label="1 000 000 rows"
+></a-table>
+```
+
+```js
+import {
+  ATable,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ATable,
+  },
+  setup() {
+    const columns = [
+      { id: "id", label: "ID", keyLabel: "id" },
+      { id: "name", label: "Name", keyLabel: "name" },
+      { id: "city", label: "City", keyLabel: "city" },
+    ];
+    const CITIES = ["Köln", "Düsseldorf", "Berlin", "Hamburg", "München"];
+    const data = Array.from({ length: 1000000 }, (_, index) => ({
+      id: index + 1,
+      name: `Row ${ index + 1 }`,
+      city: CITIES[index % CITIES.length],
+    }));
+
+    return {
+      columns,
+      data,
+    };
+  },
+};
+```
+
+## ATable with 100,000 rows (the page scrolls)
+
+Without **virtual-height** the page scrolls and the table is as high as all its rows. The rows near the visible area of the window are rendered.
+
+*props: `is-virtual`, `virtual-overscan`*
+
+```html
+<a-table
+  id="virtual_scroll_table"
+  :columns="columns"
+  :data="data"
+  :is-virtual="true"
+  key-id="id"
+  label="100 000 rows"
+></a-table>
+```
+
+```js
+import {
+  ATable,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ATable,
+  },
+  setup() {
+    const columns = [
+      { id: "id", label: "ID", keyLabel: "id" },
+      { id: "name", label: "Name", keyLabel: "name" },
+      { id: "city", label: "City", keyLabel: "city" },
+    ];
+    const CITIES = ["Köln", "Düsseldorf", "Berlin", "Hamburg", "München"];
+    const data = Array.from({ length: 100000 }, (_, index) => ({
+      id: index + 1,
+      name: `Row ${ index + 1 }`,
+      city: CITIES[index % CITIES.length],
+    }));
+
+    return {
+      columns,
+      data,
+    };
+  },
+};
+```
+
+## Props
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| is-virtual | Boolean | false |  | Switches the virtual scrolling on: only the items near the visible area are rendered. |
+| virtual-min-items | Number | 100 |  | The virtual scrolling is used only if there are at least so many items. |
+| virtual-item-size | Number |  |  | Height of one item in px. By default it is measured at the first rendered item. |
+| virtual-overscan | Number | 5 |  | Count of additional items that are rendered above and below the visible area. |
+| virtual-height | Number / String |  |  | ATable: CSS height of the table (number in px or a CSS value). The table scrolls inside. Without it the page scrolls. |
 
 
 ---
@@ -35914,6 +36078,54 @@ export default {
 };
 ```
 
+## Virtual list (1,000,000 options)
+
+With **is-virtual** only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has **aria-posinset** and **aria-setsize**, so a screen reader announces the position and the total count ("3 of 1000000"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of found options. Limitations: all options have the same height, groups (**key-group**) are not virtualized.
+
+*props: `is-virtual`, `virtual-item-size`, `virtual-min-items`, `virtual-overscan`*
+
+```html
+<a-select
+  v-model="model"
+  :data="data"
+  :is-virtual="true"
+  :search="true"
+  key-id="id"
+  key-label="label"
+  label="1 000 000"
+></a-select>
+<div>model: {{ model }}</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ASelect,
+} from "aloha-vue";
+
+export default {
+  name: "PageSelectVirtual",
+  components: {
+    ASelect,
+  },
+  setup() {
+    const data = Array.from({ length: 1000000 }, (_, index) => ({
+      id: `option_${ index }`,
+      label: `Option ${ index + 1 }`,
+    }));
+    const model = ref(undefined);
+
+    return {
+      data,
+      model,
+    };
+  },
+};
+```
+
 ## Disabling by key
 
 Select option values in a dropdown can be disabled based on the object key for each option.
@@ -36978,6 +37190,10 @@ updateI18nForLanguage({
 | is-close-by-button-invisible-in-viewport | Boolean | true |  | The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open. |
 | is-close-by-click | Boolean |  |  | Closes the list after an item is chosen. By default: yes for select, no for multiselect. |
 | is-data-simple-array | Boolean | false |  | Determines whether the data array is a simple array of values. If set to **true**, each element of the array will be treated as a simple value without keys. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 | is-deselect-all | Boolean | false |  | Display the button. Clicking it will deselect all items in the list. |
 | is-exclusive-option-enabled | Boolean | false |  | Multiselect: adds an exclusive option at the top of the list. When it is selected, the model contains only this value and the other options are disabled. Only with type="multiselect". |
 | is-hide | Boolean |  |  | Determines whether the component should be hidden. If set to **true**, the component is not displayed on the page. |
@@ -63579,16 +63795,16 @@ filterDate("6 Mar 17 21:22 UT");
 
 ```js
 filterDate("2014-09-08T08:02:17-05:00" { format: "datetime" });
-// 08.09.2014 15:02
+// 08.09.2014 13:02
 
 filterDate("2014-09-08T08:02:17-05:00", { format: "fullDate" });
-// Monday, 08. September 2014, 15:02
+// Monday, 08. September 2014, 13:02
 
 filterDate("2014-09-08T08:02:17-05:00", { format: "time" });
-// 15:02
+// 13:02
 
 filterDate("2014-09-08T08:02:17-05:00", { format: "timeWithSeconds" });
-// 15:02:17
+// 13:02:17
 
 filterDate("2014-09-08T08:02:17-05:00", { format: "MM.YYYY" });
 // 09.2014

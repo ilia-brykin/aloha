@@ -155,6 +155,7 @@ import PageUtilsMathIsEvenI18n from "./views/Functions/UtilsMath/PageUtilsMathIs
 import PageUtilsMathIsOddI18n from "./views/Functions/UtilsMath/PageUtilsMathIsOdd/i18n/PageUtilsMathIsOddI18n";
 import PageValidatedJsonI18n from "./views/Components/Form/PageValidatedJson/i18n/PageValidatedJsonI18n";
 import PageVerticalAlignI18n from "./views/CSS/PageVerticalAlign/i18n/PageVerticalAlignI18n";
+import PageVirtualScrollI18n from "./views/Components/PageVirtualScroll/i18n/PageVirtualScrollI18n";
 import PageWizardI18n from "./views/Components/PageWizard/i18n/PageWizardI18n";
 import ar from "./i18n/ar.json";
 import de from "./i18n/de.json";
@@ -216,6 +217,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.ar,
     ...PageCloakI18n.ar,
     ...PageABackToTopI18n.ar,
+    ...PageVirtualScrollI18n.ar,
     ...PageAGetI18n.ar,
     ...PageABadgeI18n.ar,
     ...PageScrollMenuI18n.ar,
@@ -377,6 +379,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.de,
     ...PageCloakI18n.de,
     ...PageABackToTopI18n.de,
+    ...PageVirtualScrollI18n.de,
     ...PageAGetI18n.de,
     ...PageABadgeI18n.de,
     ...PageScrollMenuI18n.de,
@@ -538,6 +541,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.en,
     ...PageCloakI18n.en,
     ...PageABackToTopI18n.en,
+    ...PageVirtualScrollI18n.en,
     ...PageAGetI18n.en,
     ...PageABadgeI18n.en,
     ...PageScrollMenuI18n.en,
@@ -699,6 +703,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.es,
     ...PageCloakI18n.es,
     ...PageABackToTopI18n.es,
+    ...PageVirtualScrollI18n.es,
     ...PageAGetI18n.es,
     ...PageABadgeI18n.es,
     ...PageScrollMenuI18n.es,
@@ -860,6 +865,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.fr,
     ...PageCloakI18n.fr,
     ...PageABackToTopI18n.fr,
+    ...PageVirtualScrollI18n.fr,
     ...PageAGetI18n.fr,
     ...PageABadgeI18n.fr,
     ...PageScrollMenuI18n.fr,
@@ -1021,6 +1027,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.hr,
     ...PageCloakI18n.hr,
     ...PageABackToTopI18n.hr,
+    ...PageVirtualScrollI18n.hr,
     ...PageAGetI18n.hr,
     ...PageABadgeI18n.hr,
     ...PageScrollMenuI18n.hr,
@@ -1182,6 +1189,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.it,
     ...PageCloakI18n.it,
     ...PageABackToTopI18n.it,
+    ...PageVirtualScrollI18n.it,
     ...PageAGetI18n.it,
     ...PageABadgeI18n.it,
     ...PageScrollMenuI18n.it,
@@ -1343,6 +1351,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.nl,
     ...PageCloakI18n.nl,
     ...PageABackToTopI18n.nl,
+    ...PageVirtualScrollI18n.nl,
     ...PageAGetI18n.nl,
     ...PageABadgeI18n.nl,
     ...PageScrollMenuI18n.nl,
@@ -1504,6 +1513,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.pl,
     ...PageCloakI18n.pl,
     ...PageABackToTopI18n.pl,
+    ...PageVirtualScrollI18n.pl,
     ...PageAGetI18n.pl,
     ...PageABadgeI18n.pl,
     ...PageScrollMenuI18n.pl,
@@ -1665,6 +1675,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.ru,
     ...PageCloakI18n.ru,
     ...PageABackToTopI18n.ru,
+    ...PageVirtualScrollI18n.ru,
     ...PageAGetI18n.ru,
     ...PageABadgeI18n.ru,
     ...PageScrollMenuI18n.ru,
@@ -1826,6 +1837,7 @@ export const mainTranslation = {
     ...PageCheckboxI18n.uk,
     ...PageCloakI18n.uk,
     ...PageABackToTopI18n.uk,
+    ...PageVirtualScrollI18n.uk,
     ...PageAGetI18n.uk,
     ...PageABadgeI18n.uk,
     ...PageScrollMenuI18n.uk,

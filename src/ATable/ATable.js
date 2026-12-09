@@ -40,10 +40,14 @@ import TableColumnsVisibleFunctionAPI from "./compositionAPI/TableColumnsVisible
 import TextsAPI from "./compositionAPI/TextsAPI";
 import VariablesAPI from "./compositionAPI/VariablesAPI";
 import ViewsAPI from "./compositionAPI/ViewsAPI";
+import VirtualAPI from "./compositionAPI/VirtualAPI";
 import WidthAPI from "./compositionAPI/WidthAPI";
 import {
   PaginationModesAPI,
 } from "./compositionAPI/PaginationModesAPI";
+import {
+  getVirtualProps,
+} from "../compositionAPI/VirtualListAPI";
 
 import {
   getPropDefault,
@@ -277,6 +281,13 @@ export default {
       type: String,
       required: false,
       default: undefined,
+    },
+    ...getVirtualProps({ componentName: "ATable" }),
+    // CSS height of the table with the virtual scrolling (the table scrolls inside), without it the page scrolls
+    virtualHeight: {
+      type: [Number, String],
+      required: false,
+      default: () => getPropDefault({ componentName: "ATable", propName: "virtualHeight" }),
     },
     keyChildren: {
       type: String,
@@ -639,6 +650,22 @@ export default {
     });
 
     const {
+      getAriaRowindex,
+      isVirtualActive,
+      virtualAriaRowcount,
+      virtualBlockTop,
+      virtualBodyRef,
+      virtualRowSizeForced,
+      virtualRows,
+      virtualStyleTable,
+      virtualTotalHeight,
+    } = VirtualAPI(props, {
+      isMobile,
+      rowsLocalAll,
+      tableRef,
+    });
+
+    const {
       countAllRowsLocal,
       countAllRowsSelectable,
     } = CountAPI(props, {
@@ -892,6 +919,15 @@ export default {
       setEmptySelectedRowsIndexes,
       setSelectedRowsIndexes,
       stopRenderRows,
+      getAriaRowindex,
+      isVirtualActive,
+      virtualAriaRowcount,
+      virtualBlockTop,
+      virtualBodyRef,
+      virtualRowSizeForced,
+      virtualRows,
+      virtualStyleTable,
+      virtualTotalHeight,
       tableChildRole,
       tableGrandparentRef,
       tableLabelId,
@@ -926,6 +962,65 @@ export default {
     },
   },
   render() {
+    const renderRow = ({ row, rowIndex }) => {
+      const ROW_ID = getRowIdOrIndex({ row, rowIndex, keyId: this.keyId });
+
+      return h(ATableTr, {
+        key: ROW_ID,
+        allVisibleMobileColumns: this.allVisibleMobileColumns,
+        areAllRowsSelected: this.areAllRowsSelected,
+        columnActionsBtnGroupMaxWidthStyle: this.columnActionsBtnGroupMaxWidthStyle,
+        columnActionsView: this.columnActionsView,
+        countVisibleMobileColumns: this.countVisibleMobileColumns,
+        disabledPreview: this.disabledPreview,
+        disabledPreviewRowCallback: this.disabledPreviewRowCallback,
+        disabledRowActions: this.disabledRowActions,
+        isFooter: false,
+        isPreviewDownOpen: this.previewDownRowIds[ROW_ID],
+        isRowActionsStickyLocal: this.isRowActionsStickyLocal,
+        isTree: this.isTree,
+        isTreeCollapsible: this.isTreeCollapsible,
+        isTreeOpened: this.isTreeOpened,
+        keyChildren: this.keyChildren,
+        keyId: this.keyId,
+        level: 1,
+        row,
+        rowActionsClass: this.rowActionsClass,
+        rowClass: this.rowClass,
+        rowIndex,
+        rowIndexPath: `${ rowIndex }`,
+        rowsLength: this.rowsLocal.length,
+        virtualAriaRowindex: this.isVirtualActive ? this.getAriaRowindex({ rowIndex }) : undefined,
+        isVirtualRow: this.isVirtualActive,
+        virtualItemSize: this.isVirtualActive ? this.virtualRowSizeForced : undefined,
+        selectedRowsIndexes: this.selectedRowsIndexes,
+        onSetSelectedRowsIndexes: this.setSelectedRowsIndexes,
+      }, {
+        get: vm => [
+          h(AGet, {
+            data: vm.row,
+            keyLabel: vm.column.keyLabel,
+            filter: vm.column.filter,
+            filterParameters: vm.column.filterParameters,
+            defaultValue: vm.column.defaultValue,
+            tag: vm.column.filterTag || "div",
+          }),
+        ],
+        ...this.$slots,
+      });
+    };
+    const bodyChildren = this.isVirtualActive ?
+      [
+        h("div", {
+          class: "a_table__virtual_window",
+          role: "presentation",
+          style: { top: `${ this.virtualBlockTop }px` },
+        }, this.virtualRows.map(renderRow)),
+      ] :
+      {
+        default: () => this.rowsLocal.map((row, rowIndex) => renderRow({ row, rowIndex })),
+      };
+
     return h("div", {
       ref: "tableGrandparentRef",
       class: ["a_table__grandparent", {
@@ -1015,8 +1110,11 @@ export default {
               a_table_bordered: this.borderType === "bordered",
               a_table_inner_bordered: this.borderType === "innerBordered",
               a_table_striped: this.isStriped,
+              a_table_virtual: this.isVirtualActive && !!this.virtualHeight,
             },
           ],
+          style: this.virtualStyleTable,
+          "aria-rowcount": this.virtualAriaRowcount,
           ...this.tableRoleAttributes,
         }, [
           this.isSimpleTable ?
@@ -1059,54 +1157,11 @@ export default {
               skeleton: mergeSkeleton(this.skeleton, { title: false, rows: 1, rowHeight: 160 }),
             }, () => [
               h("div", {
-                class: "a_table__body",
+                ref: "virtualBodyRef",
+                class: ["a_table__body", { a_table__body_virtual: this.isVirtualActive }],
                 role: this.tableChildRole,
-              }, {
-                default: () => this.rowsLocal.map((row, rowIndex) => {
-                  const ROW_ID = getRowIdOrIndex({ row, rowIndex, keyId: this.keyId });
-
-                  return h(ATableTr, {
-                    key: ROW_ID,
-                    allVisibleMobileColumns: this.allVisibleMobileColumns,
-                    areAllRowsSelected: this.areAllRowsSelected,
-                    columnActionsBtnGroupMaxWidthStyle: this.columnActionsBtnGroupMaxWidthStyle,
-                    columnActionsView: this.columnActionsView,
-                    countVisibleMobileColumns: this.countVisibleMobileColumns,
-                    disabledPreview: this.disabledPreview,
-                    disabledPreviewRowCallback: this.disabledPreviewRowCallback,
-                    disabledRowActions: this.disabledRowActions,
-                    isFooter: false,
-                    isPreviewDownOpen: this.previewDownRowIds[ROW_ID],
-                    isRowActionsStickyLocal: this.isRowActionsStickyLocal,
-                    isTree: this.isTree,
-                    isTreeCollapsible: this.isTreeCollapsible,
-                    isTreeOpened: this.isTreeOpened,
-                    keyChildren: this.keyChildren,
-                    keyId: this.keyId,
-                    level: 1,
-                    row,
-                    rowActionsClass: this.rowActionsClass,
-                    rowClass: this.rowClass,
-                    rowIndex,
-                    rowIndexPath: `${ rowIndex }`,
-                    rowsLength: this.rowsLocal.length,
-                    selectedRowsIndexes: this.selectedRowsIndexes,
-                    onSetSelectedRowsIndexes: this.setSelectedRowsIndexes,
-                  }, {
-                    get: vm => [
-                      h(AGet, {
-                        data: vm.row,
-                        keyLabel: vm.column.keyLabel,
-                        filter: vm.column.filter,
-                        filterParameters: vm.column.filterParameters,
-                        defaultValue: vm.column.defaultValue,
-                        tag: vm.column.filterTag || "div",
-                      }),
-                    ],
-                    ...this.$slots,
-                  });
-                }),
-              }),
+                style: this.isVirtualActive ? { height: `${ this.virtualTotalHeight }px` } : undefined,
+              }, bodyChildren),
               (this.isViewTableVisible && !this.hasRows) && h(ATranslation, {
                 class: "a_table__empty_text",
                 text: this.emptyText,
