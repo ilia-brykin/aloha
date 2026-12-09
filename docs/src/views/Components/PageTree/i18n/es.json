@@ -70,5 +70,6 @@
   "_A_TREE_METHODS_SETCHECKEDKEYS_KEYS_": "Define las claves marcadas.",
   "_A_TREE_METHODS_GETCHECKEDITEMS_ISLEAFONLY_": "Devuelve los elementos marcados, opcionalmente solo hojas.",
   "_A_TREE_METHODS_GETHALFCHECKEDKEYS_": "Devuelve las claves de los nodos marcados parcialmente.",
-  "_A_TREE_METHODS_GETNODE_KEY_": "Devuelve el elemento de una clave."
+  "_A_TREE_METHODS_GETNODE_KEY_": "Devuelve el elemento de una clave.",
+  "_A_TREE_PROPS_IS_VIRTUAL_": "Renders only the nodes near the visible area (virtual scrolling): a flat tree with aria-level, aria-posinset and aria-setsize. All nodes have the same height. Useful for thousands of nodes."
 }

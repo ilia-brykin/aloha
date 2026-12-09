@@ -198,6 +198,41 @@ export default function PropsAPI() {
       required: false,
       since: "3.0.0",
     },
+    {
+      name: "is-virtual",
+      description: "_A_TREE_PROPS_IS_VIRTUAL_",
+      type: "Boolean",
+      default: false,
+      required: false,
+    },
+    {
+      name: "virtual-height",
+      description: "_A_VIRTUAL_SCROLL_PROPS_VIRTUAL_HEIGHT_DESCRIPTION_",
+      type: "Number / String",
+      default: undefined,
+      required: false,
+    },
+    {
+      name: "virtual-item-size",
+      description: "_A_VIRTUAL_SCROLL_PROPS_VIRTUAL_ITEM_SIZE_DESCRIPTION_",
+      type: "Number",
+      default: undefined,
+      required: false,
+    },
+    {
+      name: "virtual-min-items",
+      description: "_A_VIRTUAL_SCROLL_PROPS_VIRTUAL_MIN_ITEMS_DESCRIPTION_",
+      type: "Number",
+      default: 100,
+      required: false,
+    },
+    {
+      name: "virtual-overscan",
+      description: "_A_VIRTUAL_SCROLL_PROPS_VIRTUAL_OVERSCAN_DESCRIPTION_",
+      type: "Number",
+      default: 5,
+      required: false,
+    },
   ];
 
   return {

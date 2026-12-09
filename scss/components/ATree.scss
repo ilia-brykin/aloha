@@ -15,6 +15,26 @@
   }
 }
 
+// Virtual scrolling (isVirtual): a flat list of the nodes near the visible area, all nodes have the same height
+.a_tree_virtual {
+  position: relative;
+}
+.a_tree__item_virtual {
+  position: absolute;
+  inset-inline: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  > .a_tree__node {
+    height: 100%;
+    box-sizing: border-box;
+  }
+}
+// with virtualHeight the tree scrolls inside (the nodes are focusable, the keyboard scrolls the tree)
+.a_tree__virtual_scroll {
+  overflow-y: auto;
+}
+
 .a_tree__node {
   display: flex;
   align-items: center;

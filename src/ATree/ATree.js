@@ -20,9 +20,13 @@ import FocusAPI from "./compositionAPI/FocusAPI";
 import KeyboardAPI from "./compositionAPI/KeyboardAPI";
 import LoadAPI from "./compositionAPI/LoadAPI";
 import NodesAPI from "./compositionAPI/NodesAPI";
+import VirtualAPI from "./compositionAPI/VirtualAPI";
 import {
   getTranslatedText,
 } from "../ATranslation/compositionAPI/UtilsAPI";
+import {
+  getVirtualProps,
+} from "../compositionAPI/VirtualListAPI";
 
 import {
   ChevronRight,
@@ -175,6 +179,13 @@ export default {
       required: false,
       default: undefined,
     },
+    ...getVirtualProps({ componentName: "ATree" }),
+    // CSS height of the tree with the virtual scrolling (the tree scrolls inside), without it the page scrolls
+    virtualHeight: {
+      type: [Number, String],
+      required: false,
+      default: () => getPropDefault({ componentName: "ATree", propName: "virtualHeight" }),
+    },
   },
   emits: [
     "check",
@@ -254,6 +265,9 @@ export default {
       loadedChildren,
     });
 
+    // set after VirtualAPI: it needs the visible nodes and the node in the tab order
+    let scrollToKeyVirtual = () => false;
+
     const {
       focusNode,
       onFocusNode,
@@ -264,7 +278,23 @@ export default {
       isNodeExpanded,
       isNodeVisible,
       rootNodes,
+      scrollToKey: key => scrollToKeyVirtual(key),
     });
+
+    const {
+      isVirtualActive,
+      scrollToKeyVirtual: scrollToKeyVirtualLocal,
+      virtualEntries,
+      virtualItemSizeLocal,
+      virtualListRef,
+      virtualScrollRef,
+      virtualStyleScroll,
+      virtualTotalHeight,
+    } = VirtualAPI(props, {
+      tabbableKey,
+      visibleNodes,
+    });
+    scrollToKeyVirtual = scrollToKeyVirtualLocal;
 
     const openNode = async({ node, $event }) => {
       if (node.isLazy && !node.isLoaded) {
@@ -396,6 +426,7 @@ export default {
       isJson,
       isNodeExpanded,
       isNodeMatched,
+      isVirtualActive,
       isNodeVisible,
       loadingKeys,
       onClickCheckbox,
@@ -409,6 +440,12 @@ export default {
       statusText,
       tabbableKey,
       treeStyle,
+      virtualEntries,
+      virtualItemSizeLocal,
+      virtualListRef,
+      virtualScrollRef,
+      virtualStyleScroll,
+      virtualTotalHeight,
       visibleNodes,
     };
   },
@@ -449,15 +486,17 @@ export default {
       }, this.renderText(node.label));
     },
 
-    renderNode(node) {
+    // virtual: { index, top } in the flat list of the virtual scrolling (no nested groups)
+    renderNode(node, virtual) {
       if (!this.isNodeVisible(node)) {
         return null;
       }
+      const IS_VIRTUAL = !!virtual;
       const IS_EXPANDED = this.isNodeExpanded(node);
       const IS_LOADING = this.loadingKeys.has(node.key);
       const CHECKED = this.isCheckbox ? this.getCheckedState(node) : undefined;
       const IS_SELECTED = this.isSelectable && this.selected === node.key;
-      const VISIBLE_CHILDREN = IS_EXPANDED ? (node.children || []).filter(this.isNodeVisible) : [];
+      const VISIBLE_CHILDREN = IS_EXPANDED && !IS_VIRTUAL ? (node.children || []).filter(this.isNodeVisible) : [];
 
       return h("li", {
         key: node.key,
@@ -466,7 +505,12 @@ export default {
           a_tree__item_selected: IS_SELECTED,
           a_tree__item_disabled: node.disabled,
           a_tree__item_matched: this.isNodeMatched(node),
+          a_tree__item_virtual: IS_VIRTUAL,
         }],
+        style: IS_VIRTUAL ?
+          { top: `${ virtual.top }px`, height: `${ this.virtualItemSizeLocal }px` } :
+          undefined,
+        "data-virtual-index": IS_VIRTUAL ? virtual.index : undefined,
         role: "treeitem",
         // The name is the own row only, not the text of the children
         "aria-labelledby": `${ this.id }_node_${ node.uid }`,
@@ -529,7 +573,7 @@ export default {
           role: "group",
         }, VISIBLE_CHILDREN.map(child => this.renderNode(child))),
         // the children of a lazy node are loaded
-        (IS_LOADING && isSkeleton(this.skeleton)) && h("ul", {
+        (IS_LOADING && !IS_VIRTUAL && isSkeleton(this.skeleton)) && h("ul", {
           class: "a_tree__group",
           role: "none",
         }, [
@@ -546,6 +590,36 @@ export default {
   },
   render() {
     const HAS_NODES = this.visibleNodes.length > 0;
+    const renderTree = () => {
+      const ATTRIBUTES = {
+        id: this.id,
+        class: ["a_tree", {
+          a_tree_checkbox: this.isCheckbox,
+          a_tree_json: this.isJson,
+          a_tree_virtual: this.isVirtualActive,
+        }],
+        role: "tree",
+        "aria-label": this.ariaLabelTranslated,
+        "aria-labelledby": this.ariaLabelledby,
+      };
+      if (!this.isVirtualActive) {
+        return h("ul", ATTRIBUTES, this.rootNodes.map(node => this.renderNode(node)));
+      }
+      // a flat list of the nodes near the visible area, the list has the height of all visible nodes
+      const TREE = h("ul", {
+        ...ATTRIBUTES,
+        ref: "virtualListRef",
+        style: { height: `${ this.virtualTotalHeight }px` },
+      }, this.virtualEntries.map(({ node, index, top }) => this.renderNode(node, { index, top })));
+      if (!this.virtualStyleScroll) {
+        return TREE;
+      }
+      return h("div", {
+        ref: "virtualScrollRef",
+        class: "a_tree__virtual_scroll",
+        style: this.virtualStyleScroll,
+      }, [TREE]);
+    };
     return h("div", {
       class: "a_tree_wrapper",
       style: this.treeStyle,
@@ -553,16 +627,7 @@ export default {
       (this.loading && isSkeleton(this.skeleton)) ?
         renderSkeleton(this.skeleton, { title: false, rows: 5 }) :
       HAS_NODES ?
-        h("ul", {
-          id: this.id,
-          class: ["a_tree", {
-            a_tree_checkbox: this.isCheckbox,
-            a_tree_json: this.isJson,
-          }],
-          role: "tree",
-          "aria-label": this.ariaLabelTranslated,
-          "aria-labelledby": this.ariaLabelledby,
-        }, this.rootNodes.map(node => this.renderNode(node))) :
+        renderTree() :
         h("div", {
           class: "a_tree__empty",
         }, this.$slots.empty ?

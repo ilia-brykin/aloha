@@ -70,5 +70,6 @@
   "_A_TREE_METHODS_SETCHECKEDKEYS_KEYS_": "Задаёт отмеченные ключи.",
   "_A_TREE_METHODS_GETCHECKEDITEMS_ISLEAFONLY_": "Возвращает отмеченные элементы, при желании только листья.",
   "_A_TREE_METHODS_GETHALFCHECKEDKEYS_": "Возвращает ключи частично отмеченных узлов.",
-  "_A_TREE_METHODS_GETNODE_KEY_": "Возвращает элемент по ключу."
+  "_A_TREE_METHODS_GETNODE_KEY_": "Возвращает элемент по ключу.",
+  "_A_TREE_PROPS_IS_VIRTUAL_": "Отрисовывает только узлы рядом с видимой областью (виртуальный скролл): плоское дерево с aria-level, aria-posinset и aria-setsize. Все узлы одной высоты. Полезно для тысяч узлов."
 }

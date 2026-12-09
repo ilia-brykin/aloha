@@ -1,8 +1,8 @@
 # Virtual scroll (Virtual scroll)
 
-The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast. It is switched on with the prop **is-virtual** and starts at **virtual-min-items** items. The same props work in **ASelect**, **ASelectIcon**, **ASelectStyle**, **AMultiselectOrdered**, **ACombobox**, **AInputTags**, **AList** and **ATable**; the mechanism (**VirtualListAPI**) can be used in other components.
+The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast. It is switched on with the prop **is-virtual** and starts at **virtual-min-items** items. The same props work in **ASelect**, **ASelectIcon**, **ASelectStyle**, **AMultiselectOrdered**, **ACombobox**, **AInputTags**, **AList**, **ATree** and **ATable**; the mechanism (**VirtualListAPI**) can be used in other components.
 
-Accessibility: the native scrollbar is kept. A screen reader knows how many items there are and which one it is on: the options of **ASelect** and **ACombobox** and the items of **AList** have **aria-posinset** and **aria-setsize**, the table has **aria-rowcount** and its rows have **aria-rowindex**. In **ACombobox** the active option (**aria-activedescendant**) always stays in the page. Limitations: all items have the same height; **ASelect** and **ACombobox** with groups, **AList** with nested lists and **ATable** as a tree or on mobile devices render all items.
+Accessibility: the native scrollbar is kept. A screen reader knows how many items there are and which one it is on: the options of **ASelect** and **ACombobox** and the items of **AList** have **aria-posinset** and **aria-setsize**, the nodes of **ATree** are a flat tree with **aria-level**, **aria-posinset** and **aria-setsize**, the table has **aria-rowcount** and its rows have **aria-rowindex**. The element with the focus or in the tab order always stays in the page. Limitations: all items have the same height; **ASelect** and **ACombobox** with groups, **AList** with nested lists and **ATable** as a tree or on mobile devices render all items.
 
 ## ASelect with 1,000,000 options
 
@@ -136,6 +136,56 @@ export default {
 };
 ```
 
+## ATree with 101,000 nodes
+
+With **is-virtual** the tree renders only the nodes near the visible area: a flat list of the nodes of the expanded parents. Expanding and collapsing, the search, the checkboxes and the keyboard (arrows, Home, End, letters, *) work with all nodes; the focused node is scrolled into the visible area. With **virtual-height** the tree scrolls inside.
+
+*props: `is-virtual`, `virtual-height`*
+
+```html
+<a-tree
+  v-model:selected="selected"
+  :data="data"
+  :is-expand-all="true"
+  :is-virtual="true"
+  :virtual-height="400"
+  aria-label="101 000"
+></a-tree>
+<div>selected: {{ selected }}</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ATree,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ATree,
+  },
+  setup() {
+    const data = Array.from({ length: 1000 }, (_, groupIndex) => ({
+      id: `group_${ groupIndex }`,
+      label: `Group ${ groupIndex + 1 }`,
+      children: Array.from({ length: 100 }, (__, index) => ({
+        id: `group_${ groupIndex }_${ index }`,
+        label: `Node ${ groupIndex + 1 }.${ index + 1 }`,
+      })),
+    }));
+    const selected = ref(undefined);
+
+    return {
+      data,
+      selected,
+    };
+  },
+};
+```
+
 ## ATable with 1,000,000 rows (own scroll)
 
 With **virtual-height** the table scrolls inside and its header stays at the top. The row height is **virtual-item-size** or the measured height of the first row; the cells of a row are clipped to this height.
@@ -239,4 +289,4 @@ export default {
 | virtual-min-items | Number | 100 |  | The virtual scrolling is used only if there are at least so many items. |
 | virtual-item-size | Number |  |  | Height of one item in px. By default it is measured at the first rendered item. |
 | virtual-overscan | Number | 5 |  | Count of additional items that are rendered above and below the visible area. |
-| virtual-height | Number / String |  |  | ATable and AList: CSS height of the component (number in px or a CSS value). The component scrolls inside. Without it the page scrolls. |
+| virtual-height | Number / String |  |  | ATable, ATree and AList: CSS height of the component (number in px or a CSS value). The component scrolls inside. Without it the page scrolls. |

@@ -1751,6 +1751,9 @@
   "ATree": {
     "skeleton": {
       "plugin": true
+    },
+    "virtual-height": {
+      "plugin": true
     }
   },
   "AValidatedJson": {

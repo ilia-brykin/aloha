@@ -1,0 +1,16 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_VIRTUAL_SCROLL_TREE_HEADER_"
+  description="_A_VIRTUAL_SCROLL_TREE_DESCRIPTION_"
+  :props="['is-virtual', 'virtual-height']"
+)
+  a-tree(
+    v-model:selected="selected"
+    :data="data"
+    :is-expand-all="true"
+    :is-virtual="true"
+    :virtual-height="400"
+    aria-label="101 000"
+  )
+  div selected: {{ selected }}

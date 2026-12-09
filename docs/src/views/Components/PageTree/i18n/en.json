@@ -70,5 +70,6 @@
   "_A_TREE_METHODS_SETCHECKEDKEYS_KEYS_": "Sets the checked keys.",
   "_A_TREE_METHODS_GETCHECKEDITEMS_ISLEAFONLY_": "Returns the checked items, optionally only leaves.",
   "_A_TREE_METHODS_GETHALFCHECKEDKEYS_": "Returns the keys of partly checked nodes.",
-  "_A_TREE_METHODS_GETNODE_KEY_": "Returns the item of a key."
+  "_A_TREE_METHODS_GETNODE_KEY_": "Returns the item of a key.",
+  "_A_TREE_PROPS_IS_VIRTUAL_": "Renders only the nodes near the visible area (virtual scrolling): a flat tree with aria-level, aria-posinset and aria-setsize. All nodes have the same height. Useful for thousands of nodes."
 }

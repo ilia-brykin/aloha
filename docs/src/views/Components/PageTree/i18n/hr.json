@@ -70,5 +70,6 @@
   "_A_TREE_METHODS_SETCHECKEDKEYS_KEYS_": "Postavlja označene ključeve.",
   "_A_TREE_METHODS_GETCHECKEDITEMS_ISLEAFONLY_": "Vraća označene stavke, po želji samo listove.",
   "_A_TREE_METHODS_GETHALFCHECKEDKEYS_": "Vraća ključeve djelomično označenih čvorova.",
-  "_A_TREE_METHODS_GETNODE_KEY_": "Vraća stavku ključa."
+  "_A_TREE_METHODS_GETNODE_KEY_": "Vraća stavku ključa.",
+  "_A_TREE_PROPS_IS_VIRTUAL_": "Renders only the nodes near the visible area (virtual scrolling): a flat tree with aria-level, aria-posinset and aria-setsize. All nodes have the same height. Useful for thousands of nodes."
 }

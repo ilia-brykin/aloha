@@ -4761,6 +4761,14 @@ export interface ATreeProps {
   /** @default false */
   skeleton?: boolean | Record<string, any>;
   selected?: string | number;
+  /** @default false */
+  isVirtual?: boolean;
+  virtualItemSize?: number;
+  /** @default 100 */
+  virtualMinItems?: number;
+  /** @default 5 */
+  virtualOverscan?: number;
+  virtualHeight?: number | string;
 }
 export declare const ATree: DefineComponent<ATreeProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("check" | "collapse" | "expand" | "load-error" | "node-click" | "update:expanded" | "update:modelValue" | "update:selected")[]>;
 

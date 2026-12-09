@@ -70,5 +70,6 @@
   "_A_TREE_METHODS_SETCHECKEDKEYS_KEYS_": "Setzt die angehakten Schlüssel.",
   "_A_TREE_METHODS_GETCHECKEDITEMS_ISLEAFONLY_": "Gibt die angehakten Einträge zurück, optional nur Blätter.",
   "_A_TREE_METHODS_GETHALFCHECKEDKEYS_": "Gibt die Schlüssel teilweise angehakter Knoten zurück.",
-  "_A_TREE_METHODS_GETNODE_KEY_": "Gibt den Eintrag eines Schlüssels zurück."
+  "_A_TREE_METHODS_GETNODE_KEY_": "Gibt den Eintrag eines Schlüssels zurück.",
+  "_A_TREE_PROPS_IS_VIRTUAL_": "Rendert nur die Knoten in der Nähe des sichtbaren Bereichs (virtuelles Scrollen): ein flacher Baum mit aria-level, aria-posinset und aria-setsize. Alle Knoten haben dieselbe Höhe. Sinnvoll für tausende Knoten."
 }

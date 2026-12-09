@@ -70,5 +70,6 @@
   "_A_TREE_METHODS_SETCHECKEDKEYS_KEYS_": "Stelt de aangevinkte sleutels in.",
   "_A_TREE_METHODS_GETCHECKEDITEMS_ISLEAFONLY_": "Geeft de aangevinkte items terug, optioneel alleen bladeren.",
   "_A_TREE_METHODS_GETHALFCHECKEDKEYS_": "Geeft de sleutels van gedeeltelijk aangevinkte knooppunten terug.",
-  "_A_TREE_METHODS_GETNODE_KEY_": "Geeft het item van een sleutel terug."
+  "_A_TREE_METHODS_GETNODE_KEY_": "Geeft het item van een sleutel terug.",
+  "_A_TREE_PROPS_IS_VIRTUAL_": "Renders only the nodes near the visible area (virtual scrolling): a flat tree with aria-level, aria-posinset and aria-setsize. All nodes have the same height. Useful for thousands of nodes."
 }

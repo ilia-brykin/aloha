@@ -9,6 +9,8 @@ export default function FocusAPI(props, {
   isNodeExpanded,
   isNodeVisible,
   rootNodes,
+  // virtual scrolling: scrolls the node into the visible area (it can be not in the DOM yet), true if it did
+  scrollToKey = () => false,
 }) {
   const selected = toRef(props, "selected");
 
@@ -56,10 +58,12 @@ export default function FocusAPI(props, {
 
   const focusNode = async({ key }) => {
     focusedKey.value = key;
+    const IS_SCROLLED = scrollToKey(key);
     await nextTick();
     const ELEMENT = elements.get(key);
     if (ELEMENT) {
-      ELEMENT.focus();
+      // the virtual list is scrolled already, the browser must not scroll it again
+      ELEMENT.focus(IS_SCROLLED ? { preventScroll: true } : undefined);
     }
   };
 
