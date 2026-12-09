@@ -987,7 +987,7 @@ updateI18nForLanguage({
 | url-params | Object |  |  | Parameters that will be added to the **URL** request when loading data from the server. These parameters allow filtering or modifying the data retrieved from the **API**. |
 | url-retrieve-params | Object |  |  | Optional parameters that will be added only to the retrieve request used for loading missing selected values. |
 | url-template-data | Object |  |  | Object with values for `{{ path }}` placeholders in `url`, including nested paths such as `{{ source.file }}`. Uses the same placeholder syntax as translations. Changing these values reloads the options and clears the selection only when the resolved URL changes. Does not affect URLs without placeholders; query parameters are passed separately via `url-params`. |
-| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works also with groups (key-group). |
 | virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
 | virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
 | virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
