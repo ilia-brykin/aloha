@@ -457,6 +457,7 @@ updateI18nForLanguage({
 | is-remove-all | Boolean | false |  | Shows a button under the field that removes all values; the removal is announced, the focus goes to the field. |
 | is-render | Boolean | true |  | Indicates whether the component should be rendered. If set to **false**, the component will not be created in the **DOM**. |
 | is-sortable | Boolean | false |  | The order of the values can be changed: Alt+ArrowLeft / Alt+ArrowRight on a value and drag and drop. The new position is announced. |
+| is-virtual | Boolean | false |  | Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group). |
 | key-disabled | String |  |  | Key in the data: a true value shows the suggestion as disabled, it can not be chosen. |
 | key-group | String |  |  | Key of the group in the data: the suggestions of a group stay together under a header. |
 | key-id | String | "id" |  | Key of the id in the data. |
@@ -497,6 +498,9 @@ updateI18nForLanguage({
 | url-retrieve | String |  |  | model-key "id": the address for the labels of the ids in the model (GET with the ids in key-id and limit). Without it url is used. |
 | url-template-data | Object | {} |  | Values for placeholders in the url: **api/{{ id }}/**. |
 | validator | Function |  |  | Check of a value: **({ tag, tags }) => true \| false \| "message"**. false shows the default text, a text (also a translation key, {{ tag }}) is the message; the value is not added, the reason is shown and announced. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 | z-index | Number / String |  |  | Stack order of the list. Without it the token --a_combobox_z_index: above modals, so the list in AModal is visible. Set a smaller value if the list must stay under own fixed layers. |
 
 ## Events

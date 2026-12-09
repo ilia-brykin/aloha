@@ -149,6 +149,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 - [Avatar](https://ilia-brykin.github.io/aloha/llms/components/avatar.md) — The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.
 - [Badge](https://ilia-brykin.github.io/aloha/llms/components/abadge.md) — The `ABadge` component shows a short label or a counter.
 - [Get](https://ilia-brykin.github.io/aloha/llms/components/aget.md) — The **AGet** component shows a value from an object or an array by a path, like **get** of Lodash.
+- [Virtual scroll](https://ilia-brykin.github.io/aloha/llms/components/virtual-scroll.md) — The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast.
 - [BackToTop](https://ilia-brykin.github.io/aloha/llms/components/aback-to-top.md) — The **ABackToTop** component shows a button in the corner of the window after the page has been scrolled down by **offset** pixels.
 - [Breadcrumb](https://ilia-brykin.github.io/aloha/llms/components/breadcrumb.md) — **ABreadcrumb** shows the path to the current page in a navigation landmark with an ordered list.
 - [Button](https://ilia-brykin.github.io/aloha/llms/components/button.md) — The **AButton** component is a versatile button with extensive customization options via props.
@@ -3126,6 +3127,355 @@ export default {
 | key-label | String / Array |  | yes | The path to the value, for example **a[0].b.c** or **['a', 0, 'b']**. |
 | replaced-with-default | String / Number / Boolean / Array / Object / Date / Function / Symbol |  |  | A value or an array of values that are replaced with the default value, for example an empty string. |
 | tag | String | span |  | The **HTML** tag of the element. |
+
+
+---
+
+<!-- https://ilia-brykin.github.io/aloha/llms/components/virtual-scroll.md -->
+
+# Virtual scroll (Virtual scroll)
+
+The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast. It is switched on with the prop **is-virtual** and starts at **virtual-min-items** items. The same props work in **ASelect**, **ASelectIcon**, **ASelectStyle**, **AMultiselectOrdered**, **ACombobox**, **AInputTags**, **AList**, **ATree** and **ATable**; the mechanism (**VirtualListAPI**) can be used in other components.
+
+Accessibility: the native scrollbar is kept. A screen reader knows how many items there are and which one it is on: the options of **ASelect** and **ACombobox** and the items of **AList** have **aria-posinset** and **aria-setsize**, the nodes of **ATree** are a flat tree with **aria-level**, **aria-posinset** and **aria-setsize**, the table has **aria-rowcount** and its rows have **aria-rowindex** (as a tree also **aria-level**, **aria-posinset** and **aria-setsize**). The element with the focus or in the tab order always stays in the page. Limitations: all items have the same height; **ASelect** and **ACombobox** with groups, **AList** with nested lists and **ATable** on mobile devices render all items.
+
+## ASelect with 1,000,000 options
+
+With **is-virtual** only the options near the visible area are rendered. The keyboard (arrows, Home, End, PageUp, PageDown, letters) and the search work with all options.
+
+*props: `is-virtual`, `virtual-min-items`*
+
+```html
+<a-select
+  v-model="model"
+  :data="data"
+  :is-virtual="true"
+  :search="true"
+  key-id="id"
+  key-label="label"
+  label="1 000 000"
+></a-select>
+<div>model: {{ model }}</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ASelect,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ASelect,
+  },
+  setup() {
+    const data = Array.from({ length: 1000000 }, (_, index) => ({
+      id: `option_${ index }`,
+      label: `Option ${ index + 1 }`,
+    }));
+    const model = ref(undefined);
+
+    return {
+      data,
+      model,
+    };
+  },
+};
+```
+
+## ACombobox with 100,000 suggestions
+
+With **is-virtual** all found suggestions are shown (**max-items** is not used), only the options near the visible area are rendered. The focus stays in the input: the arrows, PageUp, PageDown, Home and End move the active option through all suggestions, Enter takes it.
+
+*props: `is-virtual`, `virtual-min-items`*
+
+```html
+<a-combobox
+  v-model="model"
+  :data="data"
+  :is-virtual="true"
+  :open-on-focus="true"
+  :min-length="0"
+  label="100 000"
+></a-combobox>
+<div>model: {{ model }}</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ACombobox,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ACombobox,
+  },
+  setup() {
+    const data = Array.from({ length: 100000 }, (_, index) => ({
+      id: index,
+      label: `Street ${ index + 1 }`,
+    }));
+    const model = ref("");
+
+    return {
+      data,
+      model,
+    };
+  },
+};
+```
+
+## AList with 100,000 items
+
+With **virtual-height** the list scrolls inside, the scrolled area can be reached with the Tab key. Only the items near the visible area are rendered, an **ol** keeps its numbers. Without **virtual-height** the page scrolls.
+
+*props: `is-virtual`, `virtual-height`*
+
+```html
+<a-list
+  :data="data"
+  :is-virtual="true"
+  :virtual-height="300"
+  key-id="id"
+  key-label="label"
+  tag="ol"
+></a-list>
+```
+
+```js
+import {
+  AList,
+} from "aloha-vue";
+
+export default {
+  components: {
+    AList,
+  },
+  setup() {
+    const data = Array.from({ length: 100000 }, (_, index) => ({
+      id: index,
+      label: `Item ${ index + 1 }`,
+    }));
+
+    return {
+      data,
+    };
+  },
+};
+```
+
+## ATree with 101,000 nodes
+
+With **is-virtual** the tree renders only the nodes near the visible area: a flat list of the nodes of the expanded parents. Expanding and collapsing, the search, the checkboxes and the keyboard (arrows, Home, End, letters, *) work with all nodes; the focused node is scrolled into the visible area. With **virtual-height** the tree scrolls inside.
+
+*props: `is-virtual`, `virtual-height`*
+
+```html
+<a-tree
+  v-model:selected="selected"
+  :data="data"
+  :is-expand-all="true"
+  :is-virtual="true"
+  :virtual-height="400"
+  aria-label="101 000"
+></a-tree>
+<div>selected: {{ selected }}</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ATree,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ATree,
+  },
+  setup() {
+    const data = Array.from({ length: 1000 }, (_, groupIndex) => ({
+      id: `group_${ groupIndex }`,
+      label: `Group ${ groupIndex + 1 }`,
+      children: Array.from({ length: 100 }, (__, index) => ({
+        id: `group_${ groupIndex }_${ index }`,
+        label: `Node ${ groupIndex + 1 }.${ index + 1 }`,
+      })),
+    }));
+    const selected = ref(undefined);
+
+    return {
+      data,
+      selected,
+    };
+  },
+};
+```
+
+## ATable with 1,000,000 rows (own scroll)
+
+With **virtual-height** the table scrolls inside and its header stays at the top. The row height is **virtual-item-size** or the measured height of the first row; the cells of a row are clipped to this height.
+
+*props: `is-virtual`, `virtual-height`, `virtual-item-size`*
+
+```html
+<a-table
+  id="virtual_scroll_table"
+  :columns="columns"
+  :data="data"
+  :is-virtual="true"
+  :virtual-height="400"
+  key-id="id"
+  label="1 000 000 rows"
+></a-table>
+```
+
+```js
+import {
+  ATable,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ATable,
+  },
+  setup() {
+    const columns = [
+      { id: "id", label: "ID", keyLabel: "id" },
+      { id: "name", label: "Name", keyLabel: "name" },
+      { id: "city", label: "City", keyLabel: "city" },
+    ];
+    const CITIES = ["Köln", "Düsseldorf", "Berlin", "Hamburg", "München"];
+    const data = Array.from({ length: 1000000 }, (_, index) => ({
+      id: index + 1,
+      name: `Row ${ index + 1 }`,
+      city: CITIES[index % CITIES.length],
+    }));
+
+    return {
+      columns,
+      data,
+    };
+  },
+};
+```
+
+## ATable with 100,000 rows (the page scrolls)
+
+Without **virtual-height** the page scrolls and the table is as high as all its rows. The rows near the visible area of the window are rendered.
+
+*props: `is-virtual`, `virtual-overscan`*
+
+```html
+<a-table
+  id="virtual_scroll_table"
+  :columns="columns"
+  :data="data"
+  :is-virtual="true"
+  key-id="id"
+  label="100 000 rows"
+></a-table>
+```
+
+```js
+import {
+  ATable,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ATable,
+  },
+  setup() {
+    const columns = [
+      { id: "id", label: "ID", keyLabel: "id" },
+      { id: "name", label: "Name", keyLabel: "name" },
+      { id: "city", label: "City", keyLabel: "city" },
+    ];
+    const CITIES = ["Köln", "Düsseldorf", "Berlin", "Hamburg", "München"];
+    const data = Array.from({ length: 100000 }, (_, index) => ({
+      id: index + 1,
+      name: `Row ${ index + 1 }`,
+      city: CITIES[index % CITIES.length],
+    }));
+
+    return {
+      columns,
+      data,
+    };
+  },
+};
+```
+
+## ATable as a tree with 10,000 rows and 100,000 children
+
+With **is-tree** the rows of the open parents are one flat list: only the rows near the visible area are rendered, a click or Enter on a row with children opens and closes it. Every row keeps **aria-level**, **aria-posinset** and **aria-setsize**, **aria-rowindex** counts the shown rows.
+
+*props: `is-virtual`, `virtual-height`*
+
+```html
+<a-table
+  id="virtual_scroll_table_tree"
+  :columns="columns"
+  :data="data"
+  :is-tree="true"
+  :is-virtual="true"
+  :virtual-height="400"
+  key-children="children"
+  key-id="id"
+  label="10 000 rows (tree)"
+></a-table>
+```
+
+```js
+import {
+  ATable,
+} from "aloha-vue";
+
+export default {
+  components: {
+    ATable,
+  },
+  setup() {
+    const columns = [
+      { id: "name", label: "Name", keyLabel: "name" },
+      { id: "id", label: "ID", keyLabel: "id" },
+    ];
+    const data = Array.from({ length: 10000 }, (_, index) => ({
+      id: `${ index + 1 }`,
+      name: `Row ${ index + 1 }`,
+      children: Array.from({ length: 10 }, (__, childIndex) => ({
+        id: `${ index + 1 }.${ childIndex + 1 }`,
+        name: `Child ${ index + 1 }.${ childIndex + 1 }`,
+      })),
+    }));
+
+    return {
+      columns,
+      data,
+    };
+  },
+};
+```
+
+## Props
+
+| name | type | default | required | description |
+| --- | --- | --- | --- | --- |
+| is-virtual | Boolean | false |  | Switches the virtual scrolling on: only the items near the visible area are rendered. |
+| virtual-min-items | Number | 100 |  | The virtual scrolling is used only if there are at least so many items. |
+| virtual-item-size | Number |  |  | Height of one item in px. By default it is measured at the first rendered item. |
+| virtual-overscan | Number | 5 |  | Count of additional items that are rendered above and below the visible area. |
+| virtual-height | Number / String |  |  | ATable, ATree and AList: CSS height of the component (number in px or a CSS value). The component scrolls inside. Without it the page scrolls. |
 
 
 ---
@@ -18733,6 +19083,7 @@ updateI18nForLanguage({
 | is-data-simple-array | Boolean |  |  | The data are an array of strings or numbers. |
 | is-hide | Boolean |  |  | Determines whether the component should be hidden. If set to **true**, the component is not displayed on the page. |
 | is-render | Boolean | true |  | Indicates whether the component should be rendered. If set to **false**, the component will not be created in the **DOM**. |
+| is-virtual | Boolean | false |  | Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group). |
 | key-disabled | String |  |  | Key in the data: a true value shows the suggestion as disabled, it can not be chosen. |
 | key-group | String |  |  | Key of the group in the data: the suggestions of a group stay together under a header. |
 | key-id | String | "id" |  | Key of the id in the data. |
@@ -18762,6 +19113,9 @@ updateI18nForLanguage({
 | url | String |  |  | Address of the server for the suggestions (it filters by the text). |
 | url-params | Object |  |  | Other parameters of the request. |
 | url-template-data | Object | {} |  | Values for placeholders in the url: **api/{{ id }}/**. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 | z-index | Number / String |  |  | Stack order of the list. Without it the token --a_combobox_z_index: above modals, so the list in AModal is visible. Set a smaller value if the list must stay under own fixed layers. |
 
 ## Events
@@ -27472,6 +27826,7 @@ updateI18nForLanguage({
 | is-remove-all | Boolean | false |  | Shows a button under the field that removes all values; the removal is announced, the focus goes to the field. |
 | is-render | Boolean | true |  | Indicates whether the component should be rendered. If set to **false**, the component will not be created in the **DOM**. |
 | is-sortable | Boolean | false |  | The order of the values can be changed: Alt+ArrowLeft / Alt+ArrowRight on a value and drag and drop. The new position is announced. |
+| is-virtual | Boolean | false |  | Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group). |
 | key-disabled | String |  |  | Key in the data: a true value shows the suggestion as disabled, it can not be chosen. |
 | key-group | String |  |  | Key of the group in the data: the suggestions of a group stay together under a header. |
 | key-id | String | "id" |  | Key of the id in the data. |
@@ -27512,6 +27867,9 @@ updateI18nForLanguage({
 | url-retrieve | String |  |  | model-key "id": the address for the labels of the ids in the model (GET with the ids in key-id and limit). Without it url is used. |
 | url-template-data | Object | {} |  | Values for placeholders in the url: **api/{{ id }}/**. |
 | validator | Function |  |  | Check of a value: **({ tag, tags }) => true \| false \| "message"**. false shows the default text, a text (also a translation key, {{ tag }}) is the message; the value is not added, the reason is shown and announced. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 | z-index | Number / String |  |  | Stack order of the list. Without it the token --a_combobox_z_index: above modals, so the list in AModal is visible. Set a smaller value if the list must stay under own fixed layers. |
 
 ## Events
@@ -30634,6 +30992,10 @@ updateI18nForLanguage({
 | url-params | Object |  |  | Parameters that will be added to the **URL** request when loading data from the server. These parameters allow filtering or modifying the data retrieved from the **API**. |
 | url-retrieve-params | Object |  |  | Optional parameters that will be added only to the retrieve request used for loading missing selected values. |
 | url-template-data | Object |  |  | Object with values for `{{ path }}` placeholders in `url`, including nested paths such as `{{ source.file }}`. Uses the same placeholder syntax as translations. Changing these values reloads the options and clears the selection only when the resolved URL changes. Does not affect URLs without placeholders; query parameters are passed separately via `url-params`. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 
 ## Translations
 
@@ -35914,6 +36276,54 @@ export default {
 };
 ```
 
+## Virtual list (1,000,000 options)
+
+With **is-virtual** only the options near the visible area are rendered, so the list stays fast with a huge number of options. The native scrollbar is kept. Every option has **aria-posinset** and **aria-setsize**, so a screen reader announces the position and the total count ("3 of 1000000"). The keyboard works on all options, not only on the rendered ones: arrows, Home, End, PageUp, PageDown and a letter to jump to the next option. The search status tells the count of found options. Limitations: all options have the same height, groups (**key-group**) are not virtualized.
+
+*props: `is-virtual`, `virtual-item-size`, `virtual-min-items`, `virtual-overscan`*
+
+```html
+<a-select
+  v-model="model"
+  :data="data"
+  :is-virtual="true"
+  :search="true"
+  key-id="id"
+  key-label="label"
+  label="1 000 000"
+></a-select>
+<div>model: {{ model }}</div>
+```
+
+```js
+import {
+  ref,
+} from "vue";
+
+import {
+  ASelect,
+} from "aloha-vue";
+
+export default {
+  name: "PageSelectVirtual",
+  components: {
+    ASelect,
+  },
+  setup() {
+    const data = Array.from({ length: 1000000 }, (_, index) => ({
+      id: `option_${ index }`,
+      label: `Option ${ index + 1 }`,
+    }));
+    const model = ref(undefined);
+
+    return {
+      data,
+      model,
+    };
+  },
+};
+```
+
 ## Disabling by key
 
 Select option values in a dropdown can be disabled based on the object key for each option.
@@ -36978,6 +37388,10 @@ updateI18nForLanguage({
 | is-close-by-button-invisible-in-viewport | Boolean | true |  | The popup closes when the button / the field is scrolled out of the view (the window or a parent that scrolls). A popup that covers the field on a small screen or is higher than the window stays open. |
 | is-close-by-click | Boolean |  |  | Closes the list after an item is chosen. By default: yes for select, no for multiselect. |
 | is-data-simple-array | Boolean | false |  | Determines whether the data array is a simple array of values. If set to **true**, each element of the array will be treated as a simple value without keys. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 | is-deselect-all | Boolean | false |  | Display the button. Clicking it will deselect all items in the list. |
 | is-exclusive-option-enabled | Boolean | false |  | Multiselect: adds an exclusive option at the top of the list. When it is selected, the model contains only this value and the other options are disabled. Only with type="multiselect". |
 | is-hide | Boolean |  |  | Determines whether the component should be hidden. If set to **true**, the component is not displayed on the page. |
@@ -37564,6 +37978,10 @@ updateI18nForLanguage({
 | text-deselect-all | String | _A_SELECT_DESELECT_ALL_ |  | Text of the “Deselect all” button. |
 | text-select-all | String | _A_SELECT_SELECT_ALL_ |  | Text of the “Select all” button. |
 | type | String | select |  | Defines the selector type. Supported values are **select**, **selectIcon**, **multiselect**, and **multiselectIcon**. |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). Useful for thousands of options. Works for a list without groups. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 
 ## Events
 
@@ -38145,6 +38563,10 @@ updateI18nForLanguage({
 | text-deselect-all | String | _A_SELECT_DESELECT_ALL_ |  | Text of the “Deselect all” button. |
 | text-select-all | String | _A_SELECT_SELECT_ALL_ |  | Text of the “Select all” button. |
 | type | String | select |  | Component type: **select**, **selectStyle**, **multiselect**, **multiselectStyle** |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). The styles are grouped by default, groups are not virtualized: the virtual list works with key-group null. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 
 ## Events
 
@@ -43689,6 +44111,11 @@ export default {
 | separator-html | String |  |  | Separator between items in HTML format. |
 | skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | tag | String | ul |  | HTML tag for the entire list |
+| is-virtual | Boolean | false |  | Renders only the items near the visible area. All items have the same height (a longer text is cut). Not for nested lists (key-children, is-data-simple-array) and the text view (is-html false). |
+| virtual-height | Number / String |  |  | ATable, ATree and AList: CSS height of the component (number in px or a CSS value). The component scrolls inside. Without it the page scrolls. |
+| virtual-item-size | Number |  |  | Height of one item in px. By default it is measured at the first rendered item. |
+| virtual-min-items | Number | 100 |  | The virtual scrolling is used only if there are at least so many items. |
+| virtual-overscan | Number | 5 |  | Count of additional items that are rendered above and below the visible area. |
 
 ## Slots
 
@@ -57726,6 +58153,11 @@ export default {
 | search-model | String | "" |  | Search text. |
 | selected | String / Number |  |  | Key of the selected node (v-model:selected). |
 | skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
+| is-virtual | Boolean | false |  | Renders only the nodes near the visible area (virtual scrolling): a flat tree with aria-level, aria-posinset and aria-setsize. All nodes have the same height. Useful for thousands of nodes. |
+| virtual-height | Number / String |  |  | ATable, ATree and AList: CSS height of the component (number in px or a CSS value). The component scrolls inside. Without it the page scrolls. |
+| virtual-item-size | Number |  |  | Height of one item in px. By default it is measured at the first rendered item. |
+| virtual-min-items | Number | 100 |  | The virtual scrolling is used only if there are at least so many items. |
+| virtual-overscan | Number | 5 |  | Count of additional items that are rendered above and below the visible area. |
 
 ## Events
 

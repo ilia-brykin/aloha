@@ -764,6 +764,11 @@ export default {
 | search-model | String | "" |  | Search text. |
 | selected | String / Number |  |  | Key of the selected node (v-model:selected). |
 | skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
+| is-virtual | Boolean | false |  | Renders only the nodes near the visible area (virtual scrolling): a flat tree with aria-level, aria-posinset and aria-setsize. All nodes have the same height. Useful for thousands of nodes. |
+| virtual-height | Number / String |  |  | ATable, ATree and AList: CSS height of the component (number in px or a CSS value). The component scrolls inside. Without it the page scrolls. |
+| virtual-item-size | Number |  |  | Height of one item in px. By default it is measured at the first rendered item. |
+| virtual-min-items | Number | 100 |  | The virtual scrolling is used only if there are at least so many items. |
+| virtual-overscan | Number | 5 |  | Count of additional items that are rendered above and below the visible area. |
 
 ## Events
 
