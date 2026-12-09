@@ -7052,6 +7052,25 @@
             {
               "name": "zIndex",
               "type": "number | string"
+            },
+            {
+              "name": "isVirtual",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
+              "name": "virtualItemSize",
+              "type": "number"
+            },
+            {
+              "name": "virtualMinItems",
+              "type": "number",
+              "default": "100"
+            },
+            {
+              "name": "virtualOverscan",
+              "type": "number",
+              "default": "5"
             }
           ],
           "js": {

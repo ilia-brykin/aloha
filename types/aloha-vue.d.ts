@@ -2174,6 +2174,13 @@ export interface AInputTagsProps {
   urlTemplateData?: Record<string, any>;
   validator?: ((...args: any[]) => any);
   zIndex?: number | string;
+  /** @default false */
+  isVirtual?: boolean;
+  virtualItemSize?: number;
+  /** @default 100 */
+  virtualMinItems?: number;
+  /** @default 5 */
+  virtualOverscan?: number;
 }
 export declare const AInputTags: DefineComponent<AInputTagsProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("select" | "update:modelValue")[]>;
 

@@ -26,6 +26,12 @@ import UiAPI from "../compositionApi/UiAPI";
 import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
 import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import UiUrlAPI from "../compositionApi/UiUrlAPI";
+import {
+  getFloatingProps,
+} from "../../compositionAPI/AFloatingAPI";
+import {
+  getVirtualProps,
+} from "../../compositionAPI/VirtualListAPI";
 
 import Close from "../../AIcon/Icons/Close";
 import {
@@ -35,9 +41,6 @@ import {
 import {
   foldText,
 } from "../ACombobox/utils/text";
-import {
-  getFloatingProps,
-} from "../../compositionAPI/AFloatingAPI";
 import {
   getPropDefault,
 } from "../../plugins/AComponentsPlugin";
@@ -424,6 +427,8 @@ export default {
     },
     // undefined: the token --a_combobox_z_index (above modals)
     zIndex: plugin([Number, String], "zIndex", undefined),
+    // virtual list of the suggestions (without keyGroup): all found suggestions, maxItems is not used
+    ...getVirtualProps({ componentName: "AInputTags" }),
   },
   emits: [
     "select",

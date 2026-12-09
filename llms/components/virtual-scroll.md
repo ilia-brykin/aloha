@@ -1,6 +1,6 @@
 # Virtual scroll (Virtual scroll)
 
-The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast. It is switched on with the prop **is-virtual** and starts at **virtual-min-items** items. The same props work in **ASelect**, **ASelectIcon**, **ASelectStyle**, **AMultiselectOrdered**, **ACombobox**, **AList** and **ATable**; the mechanism (**VirtualListAPI**) can be used in other components.
+The virtual scrolling renders only the items near the visible area, so a list or a table with hundreds of thousands of items stays fast. It is switched on with the prop **is-virtual** and starts at **virtual-min-items** items. The same props work in **ASelect**, **ASelectIcon**, **ASelectStyle**, **AMultiselectOrdered**, **ACombobox**, **AInputTags**, **AList** and **ATable**; the mechanism (**VirtualListAPI**) can be used in other components.
 
 Accessibility: the native scrollbar is kept. A screen reader knows how many items there are and which one it is on: the options of **ASelect** and **ACombobox** and the items of **AList** have **aria-posinset** and **aria-setsize**, the table has **aria-rowcount** and its rows have **aria-rowindex**. In **ACombobox** the active option (**aria-activedescendant**) always stays in the page. Limitations: all items have the same height; **ASelect** and **ACombobox** with groups, **AList** with nested lists and **ATable** as a tree or on mobile devices render all items.
 
