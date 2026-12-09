@@ -76,6 +76,18 @@
     background-color: transparent;
   }
 }
+// Virtual list (isVirtual): the options have the same height and are positioned in a box with the height of the whole list
+.a_combobox__listbox_virtual {
+  position: relative;
+}
+.a_combobox__option_virtual {
+  position: absolute;
+  inset-inline: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .a_combobox__group {
   margin: 0;
   padding: 0;

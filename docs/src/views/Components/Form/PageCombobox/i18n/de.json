@@ -52,5 +52,6 @@
   "_A_COMBOBOX_PROPS_INLINE_AUTOCOMPLETE_DESCRIPTION_": "Der erste Vorschlag ergänzt den Text im Feld, der ergänzte Teil ist markiert (<code lang=\"en\">aria-autocomplete=\"both\"</code>).",
   "_A_COMBOBOX_PROPS_KEY_DISABLED_DESCRIPTION_": "Schlüssel in den Daten: Ein wahrer Wert zeigt den Vorschlag deaktiviert, er kann nicht gewählt werden.",
   "_A_COMBOBOX_PROPS_KEY_GROUP_DESCRIPTION_": "Schlüssel der Gruppe in den Daten: Die Vorschläge einer Gruppe bleiben unter einer Überschrift zusammen.",
-  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Texte des Status: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Jeder fehlende Schlüssel behält seinen Standard, die Standards können mit <strong lang=\"en\">AComponentsPlugin</strong> gesetzt werden."
+  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Texte des Status: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Jeder fehlende Schlüssel behält seinen Standard, die Standards können mit <strong lang=\"en\">AComponentsPlugin</strong> gesetzt werden.",
+  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Rendert nur die Vorschläge in der Nähe des sichtbaren Bereichs (virtuelle Liste) und zeigt alle gefundenen Vorschläge: max-items wird nicht verwendet. Funktioniert für eine Liste ohne Gruppen (key-group)."
 }

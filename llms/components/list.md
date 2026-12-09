@@ -815,6 +815,11 @@ export default {
 | separator-html | String |  |  | Separator between items in HTML format. |
 | skeleton | Boolean / Object | false |  | Shows **ASkeleton** instead of the spinner while loading. `true` for the default skeleton or an object with the props of ASkeleton, e.g. `{ rows: 5 }`. |
 | tag | String | ul |  | HTML tag for the entire list |
+| is-virtual | Boolean | false |  | Renders only the items near the visible area. All items have the same height (a longer text is cut). Not for nested lists (key-children, is-data-simple-array) and the text view (is-html false). |
+| virtual-height | Number / String |  |  | ATable and AList: CSS height of the component (number in px or a CSS value). The component scrolls inside. Without it the page scrolls. |
+| virtual-item-size | Number |  |  | Height of one item in px. By default it is measured at the first rendered item. |
+| virtual-min-items | Number | 100 |  | The virtual scrolling is used only if there are at least so many items. |
+| virtual-overscan | Number | 5 |  | Count of additional items that are rendered above and below the visible area. |
 
 ## Slots
 

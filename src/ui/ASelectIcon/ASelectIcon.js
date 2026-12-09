@@ -8,6 +8,9 @@ import ASelectIconSlot from "./ASelectIconSlot/ASelectIconSlot";
 import EventsAPI from "./compositionAPI/EventsAPI";
 import IconsAPI from "./compositionAPI/IconsAPI";
 import TypeAPI from "./compositionAPI/TypeAPI";
+import {
+  getVirtualProps,
+} from "../../compositionAPI/VirtualListAPI";
 
 import APlacements from "../../const/placements";
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
@@ -393,6 +396,7 @@ export default {
       default: () => getPropDefault({ componentName: "ASelectIcon", propName: "type", defaultValue: "select" }),
       validator: value => ["select", "selectIcon", "multiselect", "multiselectIcon"].indexOf(value) !== -1,
     },
+    ...getVirtualProps({ componentName: "ASelectIcon" }),
   },
   emits: [
     "blur",

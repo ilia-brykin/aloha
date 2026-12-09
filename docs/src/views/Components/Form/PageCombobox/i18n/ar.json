@@ -52,5 +52,6 @@
   "_A_COMBOBOX_PROPS_INLINE_AUTOCOMPLETE_DESCRIPTION_": "يكمل أول اقتراح النص في الحقل، والجزء المضاف محدد (<code lang=\"en\">aria-autocomplete=\"both\"</code>).",
   "_A_COMBOBOX_PROPS_KEY_DISABLED_DESCRIPTION_": "مفتاح في البيانات: القيمة الصحيحة تعرض الاقتراح معطلًا ولا يمكن اختياره.",
   "_A_COMBOBOX_PROPS_KEY_GROUP_DESCRIPTION_": "مفتاح المجموعة في البيانات: تبقى اقتراحات المجموعة الواحدة معًا تحت عنوان.",
-  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "نصوص الحالة: <strong lang=\"en\">loading</strong> و<strong lang=\"en\">noResults</strong> و<strong lang=\"en\">results</strong> ({{ count }}). يحتفظ كل مفتاح مفقود بقيمته الافتراضية، وتُضبط القيم الافتراضية عبر <strong lang=\"en\">AComponentsPlugin</strong>."
+  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "نصوص الحالة: <strong lang=\"en\">loading</strong> و<strong lang=\"en\">noResults</strong> و<strong lang=\"en\">results</strong> ({{ count }}). يحتفظ كل مفتاح مفقود بقيمته الافتراضية، وتُضبط القيم الافتراضية عبر <strong lang=\"en\">AComponentsPlugin</strong>.",
+  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group)."
 }

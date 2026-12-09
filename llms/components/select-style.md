@@ -564,6 +564,10 @@ updateI18nForLanguage({
 | text-deselect-all | String | _A_SELECT_DESELECT_ALL_ |  | Text of the “Deselect all” button. |
 | text-select-all | String | _A_SELECT_SELECT_ALL_ |  | Text of the “Select all” button. |
 | type | String | select |  | Component type: **select**, **selectStyle**, **multiselect**, **multiselectStyle** |
+| is-virtual | Boolean | false |  | Renders only the options near the visible area (virtual list). The styles are grouped by default, groups are not virtualized: the virtual list works with key-group null. |
+| virtual-item-size | Number |  |  | Height of one option in px. By default it is measured from the first rendered option. |
+| virtual-min-items | Number | 100 |  | The virtual list is used only if the list has at least this count of options. |
+| virtual-overscan | Number | 5 |  | Count of additional options that are rendered above and below the visible area. |
 
 ## Events
 

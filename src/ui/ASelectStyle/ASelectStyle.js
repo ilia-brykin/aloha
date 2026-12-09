@@ -11,6 +11,9 @@ import TypeAPI from "./compositionAPI/TypeAPI";
 import {
   getTranslatedText,
 } from "../../ATranslation/compositionAPI/UtilsAPI";
+import {
+  getVirtualProps,
+} from "../../compositionAPI/VirtualListAPI";
 
 import APlacements from "../../const/placements";
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
@@ -400,6 +403,7 @@ export default {
       default: () => getPropDefault({ componentName: "ASelectStyle", propName: "type", defaultValue: "select" }),
       validator: value => ["select", "selectStyle", "multiselect", "multiselectStyle"].indexOf(value) !== -1,
     },
+    ...getVirtualProps({ componentName: "ASelectStyle" }),
   },
   emits: [
     "blur",

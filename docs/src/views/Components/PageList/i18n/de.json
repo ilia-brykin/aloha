@@ -35,5 +35,6 @@
   "_A_LIST_SLOT_DESCRIPTION_": "Benutzerdefinierter Inhalt für jedes Listenelement",
   "_A_LIST_TAG_PROP_DESCRIPTION_": "HTML-Tag für die gesamte Liste",
   "_A_LIST_WITH_SLOT_DESCRIPTION_": "Eine Liste mit benutzerdefiniertem Inhalt in den Elementen über den Slot.",
-  "_A_LIST_WITH_SLOT_HEADER_": "Slot"
+  "_A_LIST_WITH_SLOT_HEADER_": "Slot",
+  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Rendert nur die Elemente in der Nähe des sichtbaren Bereichs. Alle Elemente haben dieselbe Höhe (ein längerer Text wird abgeschnitten). Nicht für verschachtelte Listen (key-children, is-data-simple-array) und die Textansicht (is-html false)."
 }

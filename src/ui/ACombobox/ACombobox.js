@@ -21,10 +21,13 @@ import UiAPI from "../compositionApi/UiAPI";
 import UiClearButtonAPI from "../compositionApi/UiClearButtonAPI";
 import UiDisabledAPI from "../compositionApi/UiDisabledAPI";
 import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
-
 import {
   getFloatingProps,
 } from "../../compositionAPI/AFloatingAPI";
+import {
+  getVirtualProps,
+} from "../../compositionAPI/VirtualListAPI";
+
 import {
   getPropDefault,
 } from "../../plugins/AComponentsPlugin";
@@ -295,6 +298,8 @@ export default {
     },
     // undefined: the token --a_combobox_z_index (above modals)
     zIndex: plugin([Number, String], "zIndex", undefined),
+    // virtual list of the suggestions (without keyGroup): all found suggestions, maxItems is not used
+    ...getVirtualProps({ componentName: "ACombobox" }),
   },
   emits: [
     "select",

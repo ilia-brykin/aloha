@@ -52,5 +52,6 @@
   "_A_COMBOBOX_PROPS_INLINE_AUTOCOMPLETE_DESCRIPTION_": "Перша підказка дописує текст у полі, дописана частина виділена (<code lang=\"en\">aria-autocomplete=\"both\"</code>).",
   "_A_COMBOBOX_PROPS_KEY_DISABLED_DESCRIPTION_": "Ключ у даних: істинне значення робить підказку недоступною, її не можна вибрати.",
   "_A_COMBOBOX_PROPS_KEY_GROUP_DESCRIPTION_": "Ключ групи в даних: підказки однієї групи йдуть поспіль під заголовком.",
-  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Тексти статусу: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Кожен відсутній ключ бере значення за замовчуванням, їх можна задати через <strong lang=\"en\">AComponentsPlugin</strong>."
+  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Тексти статусу: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Кожен відсутній ключ бере значення за замовчуванням, їх можна задати через <strong lang=\"en\">AComponentsPlugin</strong>.",
+  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group)."
 }

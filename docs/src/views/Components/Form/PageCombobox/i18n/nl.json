@@ -52,5 +52,6 @@
   "_A_COMBOBOX_PROPS_INLINE_AUTOCOMPLETE_DESCRIPTION_": "De eerste suggestie vult de tekst in het veld aan, het toegevoegde deel is geselecteerd (<code lang=\"en\">aria-autocomplete=\"both\"</code>).",
   "_A_COMBOBOX_PROPS_KEY_DISABLED_DESCRIPTION_": "Sleutel in de data: een ware waarde toont de suggestie uitgeschakeld, die kan niet gekozen worden.",
   "_A_COMBOBOX_PROPS_KEY_GROUP_DESCRIPTION_": "Sleutel van de groep in de data: de suggesties van een groep blijven samen onder een kop.",
-  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Teksten van de status: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Elke ontbrekende sleutel houdt zijn standaard, de standaarden worden met <strong lang=\"en\">AComponentsPlugin</strong> ingesteld."
+  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Teksten van de status: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Elke ontbrekende sleutel houdt zijn standaard, de standaarden worden met <strong lang=\"en\">AComponentsPlugin</strong> ingesteld.",
+  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group)."
 }

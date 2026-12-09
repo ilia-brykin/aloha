@@ -633,6 +633,9 @@
   "AList": {
     "skeleton": {
       "plugin": true
+    },
+    "virtual-height": {
+      "plugin": true
     }
   },
   "ALoading": {

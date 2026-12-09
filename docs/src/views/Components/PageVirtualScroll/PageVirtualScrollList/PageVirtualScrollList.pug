@@ -1,0 +1,15 @@
+aloha-example(
+  :code-html="codeHtml"
+  :code-js="codeJs"
+  header="_A_VIRTUAL_SCROLL_LIST_HEADER_"
+  description="_A_VIRTUAL_SCROLL_LIST_DESCRIPTION_"
+  :props="['is-virtual', 'virtual-height']"
+)
+  a-list(
+    :data="data"
+    :is-virtual="true"
+    :virtual-height="300"
+    key-id="id"
+    key-label="label"
+    tag="ol"
+  )

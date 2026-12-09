@@ -1,0 +1,24 @@
+@use "../utils/focus";
+
+// Virtual scrolling (isVirtual): only the items near the visible area are rendered.
+// A spacer has the height of the items above them, the items are in the normal flow (markers of ul / ol stay).
+.a_list_virtual {
+  box-sizing: content-box;
+}
+.a_list_virtual__spacer {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+// all items have the same height: a longer text is cut
+.a_list_virtual__item {
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+// with virtualHeight the list scrolls inside
+.a_list_virtual__scroll {
+  overflow-y: auto;
+  @include focus.focus-visible(true);
+}

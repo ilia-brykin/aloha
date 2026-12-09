@@ -35,6 +35,8 @@ export default function ListboxAPI(props, { emit }, {
   loading = ref(false),
   // AInputTags: the text of the input is not the model, the option adds a tag
   onSelectOption = undefined,
+  // returns true when it scrolled the option with the index into the list (virtual list)
+  scrollToOption = () => false,
   search = () => {},
   setText = undefined,
   stopSearch = () => {},
@@ -220,6 +222,9 @@ export default function ListboxAPI(props, { emit }, {
 
   // the active option stays visible: only the list scrolls (scrollIntoView also scrolled the page before floating-ui placed the popup)
   watch(activeId, async id => {
+    if (id && scrollToOption(activeIndex.value)) {
+      return;
+    }
     await nextTick();
     const OPTION = id ? document.getElementById(id) : null;
     scrollIntoList(OPTION, OPTION?.closest(".a_combobox__popup"));

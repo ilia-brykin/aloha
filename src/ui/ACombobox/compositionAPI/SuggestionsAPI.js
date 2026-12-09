@@ -101,7 +101,9 @@ export default function SuggestionsAPI(props, {
     const ITEMS = (isServer.value ?
       dataLocal.value :
       dataLocal.value.filter(filterItem)).filter(item => !isExcluded(item));
-    return sortByGroup(ITEMS.slice(0, maxItems.value));
+    // the virtual list shows all suggestions (only the visible ones are in the DOM)
+    const LIMIT = props.isVirtual ? ITEMS.length : maxItems.value;
+    return sortByGroup(ITEMS.slice(0, LIMIT));
   });
 
   const loadFromServer = text => {

@@ -29,6 +29,9 @@ import UiDataWithKeyIdAndLabelAPI from "../compositionApi/UiDataWithKeyIdAndLabe
 import UiLoadingAPI from "../compositionApi/UiLoadingAPI";
 import UiStyleHideAPI from "../compositionApi/UiStyleHideAPI";
 import UiTextAfterLabelAPI from "../compositionApi/UiTextAfterLabelAPI";
+import {
+  getVirtualProps,
+} from "../../compositionAPI/VirtualListAPI";
 
 import APlacements from "../../const/placements";
 import ChevronDown from "../../AIcon/Icons/ChevronDown";
@@ -655,6 +658,7 @@ export default {
       required: false,
       default: undefined,
     },
+    ...getVirtualProps({ componentName: "AMultiselectOrdered" }),
   },
   emits: [
     "blur",
@@ -1116,6 +1120,10 @@ export default {
               slotName: this.slotName,
               translateGroup: this.translateGroup,
               type: "multiselect",
+              isVirtual: this.isVirtual,
+              virtualItemSize: this.virtualItemSize,
+              virtualMinItems: this.virtualMinItems,
+              virtualOverscan: this.virtualOverscan,
             }, this.$slots),
           ]),
         ]),

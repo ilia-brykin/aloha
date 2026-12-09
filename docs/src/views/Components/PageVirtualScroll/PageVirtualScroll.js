@@ -1,5 +1,7 @@
 import AlohaPage from "../../../global/components/AlohaPage/AlohaPage.vue";
 import AlohaTableProps from "../../../global/components/AlohaTableProps/AlohaTableProps.vue";
+import PageVirtualScrollCombobox from "./PageVirtualScrollCombobox/PageVirtualScrollCombobox.vue";
+import PageVirtualScrollList from "./PageVirtualScrollList/PageVirtualScrollList.vue";
 import PageVirtualScrollSelect from "./PageVirtualScrollSelect/PageVirtualScrollSelect.vue";
 import PageVirtualScrollTable from "./PageVirtualScrollTable/PageVirtualScrollTable.vue";
 import PageVirtualScrollTablePage from "./PageVirtualScrollTablePage/PageVirtualScrollTablePage.vue";
@@ -16,6 +18,8 @@ export default {
     AlohaPage,
     AlohaTableProps,
     ATranslation,
+    PageVirtualScrollCombobox,
+    PageVirtualScrollList,
     PageVirtualScrollSelect,
     PageVirtualScrollTable,
     PageVirtualScrollTablePage,

@@ -52,5 +52,6 @@
   "_A_COMBOBOX_PROPS_INLINE_AUTOCOMPLETE_DESCRIPTION_": "La primera sugerencia completa el texto en el campo y la parte añadida se selecciona (<code lang=\"en\">aria-autocomplete=\"both\"</code>).",
   "_A_COMBOBOX_PROPS_KEY_DISABLED_DESCRIPTION_": "Clave en los datos: un valor verdadero muestra la sugerencia desactivada y no se puede elegir.",
   "_A_COMBOBOX_PROPS_KEY_GROUP_DESCRIPTION_": "Clave del grupo en los datos: las sugerencias de un grupo quedan juntas bajo un encabezado.",
-  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Textos del estado: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Cada clave que falta conserva su valor por defecto; los valores por defecto se fijan con <strong lang=\"en\">AComponentsPlugin</strong>."
+  "_A_COMBOBOX_PROPS_TEXTS_DESCRIPTION_": "Textos del estado: <strong lang=\"en\">loading</strong>, <strong lang=\"en\">noResults</strong>, <strong lang=\"en\">results</strong> ({{ count }}). Cada clave que falta conserva su valor por defecto; los valores por defecto se fijan con <strong lang=\"en\">AComponentsPlugin</strong>.",
+  "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the suggestions near the visible area (virtual list) and shows all found suggestions: max-items is not used. Works for a list without groups (key-group)."
 }

@@ -35,5 +35,6 @@
   "_A_LIST_SLOT_DESCRIPTION_": "Custom content for each item in the list",
   "_A_LIST_TAG_PROP_DESCRIPTION_": "HTML tag for the entire list",
   "_A_LIST_WITH_SLOT_DESCRIPTION_": "A list with custom content in the items through the slot.",
-  "_A_LIST_WITH_SLOT_HEADER_": "Slot"
+  "_A_LIST_WITH_SLOT_HEADER_": "Slot",
+  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Renders only the items near the visible area. All items have the same height (a longer text is cut). Not for nested lists (key-children, is-data-simple-array) and the text view (is-html false)."
 }

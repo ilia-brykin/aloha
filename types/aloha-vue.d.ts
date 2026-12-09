@@ -688,6 +688,13 @@ export interface AComboboxProps {
   /** @default {} */
   urlTemplateData?: Record<string, any>;
   zIndex?: number | string;
+  /** @default false */
+  isVirtual?: boolean;
+  virtualItemSize?: number;
+  /** @default 100 */
+  virtualMinItems?: number;
+  /** @default 5 */
+  virtualOverscan?: number;
 }
 export declare const ACombobox: DefineComponent<AComboboxProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("select" | "update:modelValue")[]>;
 
@@ -2532,6 +2539,14 @@ export interface AListProps {
   skeleton?: boolean | Record<string, any>;
   /** @default "ul" */
   tag?: string;
+  /** @default false */
+  isVirtual?: boolean;
+  virtualItemSize?: number;
+  /** @default 100 */
+  virtualMinItems?: number;
+  /** @default 5 */
+  virtualOverscan?: number;
+  virtualHeight?: number | string;
 }
 export declare const AList: DefineComponent<AListProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, (never)[]>;
 
@@ -3096,6 +3111,13 @@ export interface AMultiselectOrderedProps {
   urlParams?: Record<string, any>;
   urlRetrieveParams?: Record<string, any>;
   urlTemplateData?: Record<string, any>;
+  /** @default false */
+  isVirtual?: boolean;
+  virtualItemSize?: number;
+  /** @default 100 */
+  virtualMinItems?: number;
+  /** @default 5 */
+  virtualOverscan?: number;
 }
 export declare const AMultiselectOrdered: DefineComponent<AMultiselectOrderedProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("blur" | "focus" | "onSearchOutside" | "open" | "update:modelValue" | "updateData")[]>;
 
@@ -3959,6 +3981,13 @@ export interface ASelectIconProps {
   translateGroup?: boolean;
   /** @default "select" */
   type?: string;
+  /** @default false */
+  isVirtual?: boolean;
+  virtualItemSize?: number;
+  /** @default 100 */
+  virtualMinItems?: number;
+  /** @default 5 */
+  virtualOverscan?: number;
 }
 export declare const ASelectIcon: DefineComponent<ASelectIconProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("blur" | "focus" | "open" | "update:modelValue")[]>;
 
@@ -4066,6 +4095,13 @@ export interface ASelectStyleProps {
   translateGroup?: boolean;
   /** @default "select" */
   type?: string;
+  /** @default false */
+  isVirtual?: boolean;
+  virtualItemSize?: number;
+  /** @default 100 */
+  virtualMinItems?: number;
+  /** @default 5 */
+  virtualOverscan?: number;
 }
 export declare const ASelectStyle: DefineComponent<ASelectStyleProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("blur" | "focus" | "open" | "update:modelValue")[]>;
 

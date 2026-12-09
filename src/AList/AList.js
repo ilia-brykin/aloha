@@ -6,6 +6,10 @@ import AListItem from "./AListItem/AListItem";
 
 import PlainTextAPI from "./compositionAPI/PlainTextAPI";
 import TagAPI from "./compositionAPI/TagAPI";
+import VirtualAPI from "./compositionAPI/VirtualAPI";
+import {
+  getVirtualProps,
+} from "../compositionAPI/VirtualListAPI";
 
 import {
   getPropDefault,
@@ -100,6 +104,13 @@ export default {
       required: false,
       default: "ul",
     },
+    ...getVirtualProps({ componentName: "AList" }),
+    // CSS height of the list with the virtual scrolling (the list scrolls inside), without it the page scrolls
+    virtualHeight: {
+      type: [Number, String],
+      required: false,
+      default: () => getPropDefault({ componentName: "AList", propName: "virtualHeight" }),
+    },
   },
   setup(props) {
     const {
@@ -110,9 +121,28 @@ export default {
       plainText,
     } = PlainTextAPI(props);
 
+    const {
+      isVirtualActive,
+      virtualBlockTop,
+      virtualItems,
+      virtualItemSizeLocal,
+      virtualListRef,
+      virtualScrollRef,
+      virtualStyleScroll,
+      virtualTotalHeight,
+    } = VirtualAPI(props);
+
     return {
+      isVirtualActive,
       plainText,
       tagLocal,
+      virtualBlockTop,
+      virtualItems,
+      virtualItemSizeLocal,
+      virtualListRef,
+      virtualScrollRef,
+      virtualStyleScroll,
+      virtualTotalHeight,
     };
   },
   render() {
@@ -120,30 +150,74 @@ export default {
       return renderSkeleton(this.skeleton, { title: false });
     }
 
+    const renderItem = ({ item, itemIndex, attributes }) => {
+      const KEY = this.keyId ? get(item, this.keyId) : itemIndex;
+      return h(AListItem, {
+        key: KEY,
+        ...attributes,
+        classItem: this.classItem,
+        classMain: this.classMain,
+        isDataSimpleArray: this.isDataSimpleArray,
+        item,
+        itemIndex,
+        keyChildren: this.keyChildren,
+        keyId: this.keyId,
+        keyLabel: this.keyLabel,
+        keyLabelCallback: this.keyLabelCallback,
+        labelTag: this.labelTag,
+        listItemTag: this.listItemTag,
+        separator: this.separator,
+        separatorHtml: this.separatorHtml,
+        tag: this.tag,
+      }, this.$slots);
+    };
+
+    if (this.isVirtualActive) {
+      const COUNT = this.data.length;
+      const IS_OL = this.tag === "ol";
+      const LIST = h(this.tag, {
+        ref: "virtualListRef",
+        class: [this.classMain, "a_list_virtual"],
+        style: { height: `${ this.virtualTotalHeight }px` },
+      }, [
+        // the place of the items above the visible area
+        h(this.listItemTag, {
+          key: "a_list_virtual_spacer",
+          "aria-hidden": "true",
+          class: "a_list_virtual__spacer",
+          role: "presentation",
+          style: { height: `${ this.virtualBlockTop }px` },
+        }),
+        ...this.virtualItems.map(({ item, itemIndex }) => renderItem({
+          item,
+          itemIndex,
+          attributes: {
+            "aria-posinset": itemIndex + 1,
+            "aria-setsize": COUNT,
+            class: "a_list_virtual__item",
+            "data-virtual-index": itemIndex,
+            style: { height: `${ this.virtualItemSizeLocal }px` },
+            value: IS_OL ? itemIndex + 1 : undefined,
+          },
+        })),
+      ]);
+      if (!this.virtualStyleScroll) {
+        return LIST;
+      }
+      // a scrolled area must be reachable with the keyboard (WCAG 2.1.1)
+      return h("div", {
+        ref: "virtualScrollRef",
+        class: "a_list_virtual__scroll",
+        style: this.virtualStyleScroll,
+        tabindex: 0,
+      }, [LIST]);
+    }
+
     if (this.isHtml) {
       return h(this.tag, {
         class: this.classMain,
       }, [
-        this.data.map((item, itemIndex) => {
-          const KEY = this.keyId ? get(item, this.keyId) : itemIndex;
-          return h(AListItem, {
-            key: KEY,
-            classItem: this.classItem,
-            classMain: this.classMain,
-            isDataSimpleArray: this.isDataSimpleArray,
-            item,
-            itemIndex,
-            keyChildren: this.keyChildren,
-            keyId: this.keyId,
-            keyLabel: this.keyLabel,
-            keyLabelCallback: this.keyLabelCallback,
-            labelTag: this.labelTag,
-            listItemTag: this.listItemTag,
-            separator: this.separator,
-            separatorHtml: this.separatorHtml,
-            tag: this.tag,
-          }, this.$slots);
-        }),
+        this.data.map((item, itemIndex) => renderItem({ item, itemIndex })),
       ]);
     }
 

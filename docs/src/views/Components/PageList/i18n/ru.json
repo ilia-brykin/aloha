@@ -35,5 +35,6 @@
   "_A_LIST_SLOT_DESCRIPTION_": "Пользовательский контент для каждого элемента списка",
   "_A_LIST_TAG_PROP_DESCRIPTION_": "HTML-тег для всего списка",
   "_A_LIST_WITH_SLOT_DESCRIPTION_": "Список с пользовательским содержимым в элементах через слот.",
-  "_A_LIST_WITH_SLOT_HEADER_": "Слот"
+  "_A_LIST_WITH_SLOT_HEADER_": "Слот",
+  "_A_LIST_PROPS_IS_VIRTUAL_DESCRIPTION_": "Отрисовывает только элементы рядом с видимой областью. Все элементы одной высоты (длинный текст обрезается). Не для вложенных списков (key-children, is-data-simple-array) и текстового вида (is-html false)."
 }

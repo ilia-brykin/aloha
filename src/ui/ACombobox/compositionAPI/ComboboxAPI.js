@@ -11,6 +11,7 @@ import SuggestionsAPI from "./SuggestionsAPI";
 import UtilsAPI, {
   getTranslatedText,
 } from "../../../ATranslation/compositionAPI/UtilsAPI";
+import VirtualAPI from "./VirtualAPI";
 
 import {
   isBrowser,
@@ -53,6 +54,14 @@ export default function ComboboxAPI(props, context, {
     suggestions,
   } = SuggestionsAPI(props, { isExcluded });
 
+  const popupRef = ref(undefined);
+
+  /*
+   * virtual list: the active option is scrolled into the list by its index (it can be not in the DOM yet).
+   * Set after VirtualAPI, it needs the active option of the listbox.
+   */
+  let scrollToOptionVirtual = () => false;
+
   const listbox = ListboxAPI(props, context, {
     changeModel,
     getInputElement: () => inputRef.value,
@@ -60,12 +69,21 @@ export default function ComboboxAPI(props, context, {
     htmlIdLocal,
     loading,
     onSelectOption,
+    scrollToOption: index => scrollToOptionVirtual(index),
     search,
     setText,
     stopSearch,
     suggestions,
     text,
   });
+
+  const virtual = VirtualAPI(props, {
+    activeIndex: listbox.activeIndex,
+    isListVisible: listbox.isListVisible,
+    popupRef,
+    suggestions,
+  });
+  scrollToOptionVirtual = virtual.scrollToOptionVirtual;
 
   const {
     replaceText,
@@ -107,7 +125,6 @@ export default function ComboboxAPI(props, context, {
     return GROUPS;
   });
 
-  const popupRef = ref(undefined);
   const isMounted = ref(false);
 
   const isEmptyVisible = computed(() => {
@@ -152,6 +169,7 @@ export default function ComboboxAPI(props, context, {
 
   return {
     ...listbox,
+    ...virtual,
     dataLocal,
     getOriginalItem,
     isEmptyVisible,

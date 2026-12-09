@@ -64,6 +64,10 @@ const OWN = [
   ["url-params", "_A_COMBOBOX_PROPS_URL_PARAMS_DESCRIPTION_", "Object", undefined],
   ["url-template-data", "_A_COMBOBOX_PROPS_URL_TEMPLATE_DATA_DESCRIPTION_", "Object", "{}"],
   ["z-index", "_A_COMBOBOX_PROPS_Z_INDEX_DESCRIPTION_", "Number / String", undefined],
+  ["is-virtual", "_A_COMBOBOX_PROPS_IS_VIRTUAL_DESCRIPTION_", "Boolean", "false"],
+  ["virtual-item-size", "_A_SELECT_PROPS_VIRTUAL_ITEM_SIZE_DESCRIPTION_", "Number", undefined],
+  ["virtual-min-items", "_A_SELECT_PROPS_VIRTUAL_MIN_ITEMS_DESCRIPTION_", "Number", "100"],
+  ["virtual-overscan", "_A_SELECT_PROPS_VIRTUAL_OVERSCAN_DESCRIPTION_", "Number", "5"],
 ];
 
 export default function PropsAPI() {
