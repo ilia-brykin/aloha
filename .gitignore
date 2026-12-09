@@ -10,3 +10,4 @@ docs/public/*
 /.idea/*
 **/node_modules/*
 package-lock.json
+.claude/settings.local.json
