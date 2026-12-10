@@ -1,6 +1,6 @@
 import { toRef as e } from "vue";
 import { toLower as t } from "lodash-es";
-//#region src/ATree/compositionAPI/KeyboardAPI.js
+// src/ATree/compositionAPI/KeyboardAPI.js
 function n(n, { checkNode: r, focusNode: i, isNodeExpanded: a, openNode: o, closeNode: s, rootNodes: c, selectNode: l, visibleNodes: u }) {
 	let d = e(n, "isCheckbox"), f = ({ node: e, offset: t }) => {
 		let n = u.value, r = n[n.findIndex((t) => t.key === e.key) + t];
@@ -75,5 +75,4 @@ function n(n, { checkNode: r, focusNode: i, isNodeExpanded: a, openNode: o, clos
 		h && (e.preventDefault(), e.stopPropagation());
 	} };
 }
-//#endregion
 export { n as default };

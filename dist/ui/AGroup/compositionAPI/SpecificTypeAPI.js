@@ -2,7 +2,7 @@ import { typesMapDatepickerRange as e } from "../../ADatepickerRange/utils/Types
 import { typesMapInputNumberRange as t } from "../../AInputNumberRange/utils/Types.js";
 import { computed as n, toRef as r } from "vue";
 import { forEach as i, isUndefined as a } from "lodash-es";
-//#region src/ui/AGroup/compositionAPI/SpecificTypeAPI.js
+// src/ui/AGroup/compositionAPI/SpecificTypeAPI.js
 function o(o) {
 	let s = r(o, "children");
 	return { specificAttributes: n(() => {
@@ -16,5 +16,4 @@ function o(o) {
 		}), n;
 	}) };
 }
-//#endregion
 export { o as default };

@@ -1,7 +1,7 @@
 import e from "../../compositionAPI/ARemPxAPI.js";
 import { computed as t, ref as n, toRef as r, watch as i } from "vue";
 import { debounce as a, isNil as o, isNumber as s, isString as c } from "lodash-es";
-//#region src/ATableForm/compositionAPI/ColumnsGrowAPI.js
+// src/ATableForm/compositionAPI/ColumnsGrowAPI.js
 var l = 2;
 function u(u, { columnsVisible: d = t(() => []), hasActionsColumn: f = t(() => !1), hasActiveEditRow: p = t(() => !1), widthsLocal: m = t(() => ({})) }) {
 	let h = r(u, "id"), g = r(u, "isColumnsGrow"), _ = r(u, "isDeletable"), v = r(u, "isDeletableConfirm"), y = r(u, "isDragAndDrop"), b = r(u, "isEditable"), { remPx: x, scalePxWithRem: S } = e(), C = n(void 0), w = n({}), T, E, D = t(() => f.value ? p.value || b.value && (_.value || v.value) ? m.value.actionsColumnDouble : m.value.actionsColumnSingle : 0), O = t(() => y.value ? m.value.dndColumn : 0), k = () => document.getElementById(h.value)?.parentElement, A = (e) => {
@@ -69,5 +69,4 @@ function u(u, { columnsVisible: d = t(() => []), hasActionsColumn: f = t(() => !
 		}
 	};
 }
-//#endregion
 export { u as default };

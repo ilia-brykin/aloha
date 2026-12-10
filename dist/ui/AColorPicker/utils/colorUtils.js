@@ -1,5 +1,5 @@
 import { isNil as e, isString as t } from "lodash-es";
-//#region src/ui/AColorPicker/utils/colorUtils.js
+// src/ui/AColorPicker/utils/colorUtils.js
 var n = [
 	"hex",
 	"rgb",
@@ -178,5 +178,4 @@ function y({ r: e, g: t, b: n, a: r = 1 }, i = {
 function b(e, t) {
 	return !e || !t ? !1 : e.r === t.r && e.g === t.g && e.b === t.b && i(e.a ?? 1, 2) === i(t.a ?? 1, 2);
 }
-//#endregion
 export { n as COLOR_FORMATS, r as clamp, v as contrastRatio, f as detectColorFormat, h as formatColor, y as getContrastTextColor, s as hslToRgb, a as hsvToRgb, b as isSameColor, p as parseColor, c as rgbToHsl, o as rgbToHsv, g as toCssColor };

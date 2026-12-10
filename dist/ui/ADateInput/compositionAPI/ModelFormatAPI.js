@@ -1,7 +1,7 @@
 import { fromIsoAny as e, fromIsoTime as t, isValidDateParts as n, isValidTimeParts as r, toIsoTime as i, toIsoUnit as a } from "../utils/dateUtils.js";
 import { computed as o, toRef as s } from "vue";
 import { escapeRegExp as c, isDate as l, isNumber as u, isString as d } from "lodash-es";
-//#region src/ui/ADateInput/compositionAPI/ModelFormatAPI.js
+// src/ui/ADateInput/compositionAPI/ModelFormatAPI.js
 var f = /YYYY|MM|DD|HH|mm|ss/g, p = {
 	YYYY: "year",
 	MM: "month",
@@ -85,5 +85,4 @@ function g(n, { hasDate: r = o(() => !0), hasTime: c = o(() => !1), unit: f = o(
 		}
 	};
 }
-//#endregion
 export { g as default, m as formatByTokens, h as parseByTokens };

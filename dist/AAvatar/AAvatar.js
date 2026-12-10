@@ -1,16 +1,16 @@
 import e from "../AIcon/AIcon.js";
-import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
-import n from "./compositionAPI/AttributesAPI.js";
-import { AVATAR_COLORS_ALL as r, AVATAR_SHAPES as i, AVATAR_SIZES as a, AVATAR_STATUSES as o } from "./const/index.js";
-import s from "./compositionAPI/ColorAPI.js";
-import c from "./compositionAPI/ImageAPI.js";
-import l from "./compositionAPI/SizeAPI.js";
-import u from "../filters/filterInitials.js";
-import { Person as d } from "./utils/icons.js";
-import { computed as f, h as p, toRef as m } from "vue";
-import { isNumber as h } from "lodash-es";
-//#region src/AAvatar/AAvatar.js
-var g = {
+import t from "./compositionAPI/AttributesAPI.js";
+import n from "./compositionAPI/ColorAPI.js";
+import r from "./compositionAPI/ImageAPI.js";
+import i from "./compositionAPI/SizeAPI.js";
+import a from "../filters/filterInitials.js";
+import { AVATAR_COLORS_ALL as o, AVATAR_SHAPES as s, AVATAR_SIZES as c, AVATAR_STATUSES as l } from "./const/index.js";
+import "./utils/icons.js";
+import { getPropDefault as u } from "../plugins/AComponentsPlugin.js";
+import { computed as d, h as f, toRef as p } from "vue";
+import { isNumber as m } from "lodash-es";
+// src/AAvatar/AAvatar.js
+var h = {
 	name: "AAvatar",
 	props: {
 		alt: {
@@ -21,12 +21,12 @@ var g = {
 		color: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => u({
 				componentName: "AAvatar",
 				propName: "color",
 				defaultValue: "auto"
 			}),
-			validator: (e) => r.indexOf(e) !== -1
+			validator: (e) => o.indexOf(e) !== -1
 		},
 		decorative: {
 			type: Boolean,
@@ -45,7 +45,7 @@ var g = {
 		initialsLimit: {
 			type: Number,
 			required: !1,
-			default: () => t({
+			default: () => u({
 				componentName: "AAvatar",
 				propName: "initialsLimit",
 				defaultValue: 2
@@ -60,13 +60,13 @@ var g = {
 			type: String,
 			required: !1,
 			default: void 0,
-			validator: (e) => i.indexOf(e) !== -1
+			validator: (e) => s.indexOf(e) !== -1
 		},
 		size: {
 			type: [String, Number],
 			required: !1,
 			default: void 0,
-			validator: (e) => h(e) || a.indexOf(e) !== -1
+			validator: (e) => m(e) || c.indexOf(e) !== -1
 		},
 		src: {
 			type: String,
@@ -77,7 +77,7 @@ var g = {
 			type: String,
 			required: !1,
 			default: void 0,
-			validator: (e) => o.indexOf(e) !== -1
+			validator: (e) => l.indexOf(e) !== -1
 		},
 		statusText: {
 			type: String,
@@ -87,7 +87,7 @@ var g = {
 		tag: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => u({
 				componentName: "AAvatar",
 				propName: "tag",
 				defaultValue: "span"
@@ -95,30 +95,30 @@ var g = {
 		}
 	},
 	emits: ["error"],
-	setup(e, t) {
-		let r = m(e, "initials"), i = m(e, "initialsLimit"), a = m(e, "name"), { shapeLocal: o, sizeClass: d, sizeStyle: p } = l(e), { colorClass: h } = s(e), { isImageVisible: g, onImageError: _ } = c(e, t), { attributes: v } = n(e);
+	setup(e, o) {
+		let s = p(e, "initials"), c = p(e, "initialsLimit"), l = p(e, "name"), { shapeLocal: u, sizeClass: f, sizeStyle: m } = i(e), { colorClass: h } = n(e), { isImageVisible: g, onImageError: _ } = r(e, o), { attributes: v } = t(e);
 		return {
 			attributes: v,
 			colorClass: h,
-			initialsLocal: f(() => r.value || u(a.value, { limit: i.value })),
+			initialsLocal: d(() => s.value || a(l.value, { limit: c.value })),
 			isImageVisible: g,
 			onImageError: _,
-			shapeLocal: o,
-			sizeClass: d,
-			sizeStyle: p
+			shapeLocal: u,
+			sizeClass: f,
+			sizeStyle: m
 		};
 	},
 	render() {
 		let t;
-		return t = this.$slots.default ? this.$slots.default() : this.isImageVisible ? p("img", {
+		return t = this.$slots.default ? this.$slots.default() : this.isImageVisible ? f("img", {
 			class: "a_avatar__image",
 			src: this.src,
 			alt: "",
 			onError: this.onImageError
-		}) : this.initialsLocal ? p("span", { class: "a_avatar__initials" }, this.initialsLocal) : p(e, {
+		}) : this.initialsLocal ? f("span", { class: "a_avatar__initials" }, this.initialsLocal) : f(e, {
 			class: "a_avatar__icon",
-			icon: this.icon || d
-		}), p(this.tag, {
+			icon: this.icon || "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1z\"/>\n</svg>"
+		}), f(this.tag, {
 			class: [
 				"a_avatar",
 				this.sizeClass,
@@ -128,11 +128,10 @@ var g = {
 			],
 			style: this.sizeStyle,
 			...this.attributes
-		}, [t, this.status && p("span", {
+		}, [t, this.status && f("span", {
 			class: ["a_avatar__status", `a_avatar__status_${this.status}`],
 			"aria-hidden": "true"
 		})]);
 	}
 };
-//#endregion
-export { g as default };
+export { h as default };

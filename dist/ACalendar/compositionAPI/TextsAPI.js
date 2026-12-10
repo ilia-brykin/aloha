@@ -1,7 +1,7 @@
 import e from "../../ATranslation/compositionAPI/ATranslationAPI.js";
 import { getTranslatedText as t } from "../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as n } from "vue";
-//#region src/ACalendar/compositionAPI/TextsAPI.js
+// src/ACalendar/compositionAPI/TextsAPI.js
 function r(r = {}) {
 	let { language: i } = e(), a = n(() => r.locale || i.value), o = n(() => new Intl.DateTimeFormat(a.value || void 0, {
 		weekday: "long",
@@ -54,5 +54,4 @@ function r(r = {}) {
 		getText: g
 	};
 }
-//#endregion
 export { r as default };

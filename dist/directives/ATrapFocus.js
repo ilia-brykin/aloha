@@ -1,18 +1,6 @@
 import { isNil as e, isPlainObject as t, isString as n } from "lodash-es";
-//#region src/directives/ATrapFocus.js
-var r = [
-	"a[href]",
-	"area[href]",
-	"button:not([disabled])",
-	"input:not([disabled]):not([type=\"hidden\"])",
-	"select:not([disabled])",
-	"textarea:not([disabled])",
-	"summary",
-	"audio[controls]",
-	"video[controls]",
-	"[contenteditable]:not([contenteditable=\"false\"])",
-	"[tabindex]"
-].join(","), i = /* @__PURE__ */ new WeakMap();
+// src/directives/ATrapFocus.js
+var r = "a[href],area[href],button:not([disabled]),input:not([disabled]):not([type=\"hidden\"]),select:not([disabled]),textarea:not([disabled]),summary,audio[controls],video[controls],[contenteditable]:not([contenteditable=\"false\"]),[tabindex]", i = /* @__PURE__ */ new WeakMap();
 function a(r) {
 	let i = t(r) ? r : n(r) ? { initialFocus: r } : { enabled: e(r) ? !0 : !!r };
 	return {
@@ -49,7 +37,7 @@ function u(e, t) {
 		return;
 	}
 	let r = n[0], i = n[n.length - 1], a = document.activeElement;
-	e.shiftKey ? (a === r || a === t || !t.contains(a)) && (e.preventDefault(), c(i)) : (a === i || !t.contains(a)) && (e.preventDefault(), c(r));
+	e.shiftKey ? a !== r && a !== t && t.contains(a) || (e.preventDefault(), c(i)) : a !== i && t.contains(a) || (e.preventDefault(), c(r));
 }
 function d(e, t) {
 	if (t.initialFocus === !1) return;
@@ -83,5 +71,4 @@ var m = {
 		p(e);
 	}
 };
-//#endregion
 export { m as default, s as getFocusableElements };

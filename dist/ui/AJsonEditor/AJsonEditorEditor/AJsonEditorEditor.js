@@ -1,11 +1,11 @@
-import { formatJson as e } from "../utils/format.js";
-import t from "./compositionAPI/VariablePickerAPI.js";
-import { parseInputValue as n } from "../utils/types.js";
-import { getEnumValues as r } from "../utils/validate.js";
-import { getRowId as i } from "../utils/ids.js";
+import e from "./compositionAPI/VariablePickerAPI.js";
+import { formatJson as t } from "../utils/format.js";
+import { getEnumValues as n } from "../utils/validate.js";
+import { getRowId as r } from "../utils/ids.js";
+import { parseInputValue as i } from "../utils/types.js";
 import { computed as a, h as o, inject as s, nextTick as c, onMounted as l, ref as u } from "vue";
 import { isEqual as d } from "lodash-es";
-//#region src/ui/AJsonEditor/AJsonEditorEditor/AJsonEditorEditor.js
+// src/ui/AJsonEditor/AJsonEditorEditor/AJsonEditorEditor.js
 var f = {
 	name: "AJsonEditorEditor",
 	props: {
@@ -25,25 +25,25 @@ var f = {
 			tokens: o.row.tokens
 		})), v = ["string", "variable"].includes(_.value.name) || o.row.type === "string" && !_.value.pluginType?.editor, y = () => o.part === "key" ? `${o.row.key}` : o.part === "type" ? o.row.type : o.row.value === null ? "" : `${o.row.value}`, b = a(() => {
 			if (o.part !== "value" || _.value.pluginType?.editor) return null;
-			let t = r({
+			let e = n({
 				rules: f.props.rules,
 				schema: f.props.schema,
 				tokens: o.row.tokens
 			});
-			if (!t?.length) return null;
-			let n = t.map((t) => ({
-				value: t,
-				text: typeof t == "string" ? t : e(t, { minify: !0 })
+			if (!e?.length) return null;
+			let r = e.map((e) => ({
+				value: e,
+				text: typeof e == "string" ? e : t(e, { minify: !0 })
 			}));
-			return t.some((e) => d(e, o.row.value)) || n.unshift({
+			return e.some((e) => d(e, o.row.value)) || r.unshift({
 				value: o.row.value,
-				text: f.translate("_A_JSON_EDITOR_ENUM_NOT_ALLOWED_", { value: e(o.row.value, { minify: !0 }) })
-			}), n;
-		}), x = u(b.value ? `${b.value.findIndex((e) => d(e.value, o.row.value))}` : y()), S = t({
+				text: f.translate("_A_JSON_EDITOR_ENUM_NOT_ALLOWED_", { value: t(o.row.value, { minify: !0 }) })
+			}), r;
+		}), x = u(b.value ? `${b.value.findIndex((e) => d(e.value, o.row.value))}` : y()), S = e({
 			API: f,
 			inputRef: p,
 			text: x
-		}), C = a(() => o.part === "value" && v && f.props.multilineStrings), w = a(() => Math.max(1, Math.min(x.value.split("\n").length, f.props.multilineMaxRows))), T = a(() => `${i(f.htmlIdLocal.value, o.row.pointer)}_edit_${o.part}`), E = a(() => o.row.tokens.length ? `${o.row.key}` : f.rootNameText.value);
+		}), C = a(() => o.part === "value" && v && f.props.multilineStrings), w = a(() => Math.max(1, Math.min(x.value.split("\n").length, f.props.multilineMaxRows))), T = a(() => `${r(f.htmlIdLocal.value, o.row.pointer)}_edit_${o.part}`), E = a(() => o.row.tokens.length ? `${o.row.key}` : f.rootNameText.value);
 		l(() => {
 			c(() => {
 				(p.value || m.value?.querySelector("input, select, textarea, button"))?.focus(), p.value?.select?.(), o.part === "value" && v && f.editState.value?.openVariables && (p.value?.setSelectionRange?.(x.value.length, x.value.length), S.openAtCaret());
@@ -74,8 +74,8 @@ var f = {
 				t && !d(t.value, o.row.value) && await f.setValue(e, t.value), D();
 				return;
 			}
-			let t = o.row.type === "null" ? "string" : o.row.type, r = n(x.value, t, { bigNumbers: f.props.bigNumbers });
-			r.error ? h.value = f.translate(r.error) : (r.value !== o.row.value && await f.setValue(e, r.value), D());
+			let t = o.row.type === "null" ? "string" : o.row.type, n = i(x.value, t, { bigNumbers: f.props.bigNumbers });
+			n.error ? h.value = f.translate(n.error) : (n.value !== o.row.value && await f.setValue(e, n.value), D());
 		};
 		return {
 			API: f,
@@ -96,7 +96,7 @@ var f = {
 				x.value = e.target.value, h.value = null, S.update();
 			},
 			onKeydown: (e) => {
-				e.stopPropagation(), !S.onKeydown(e) && (e.key === "Escape" ? (e.preventDefault(), O()) : e.key === "Enter" && e.shiftKey && C.value || (e.key === "Enter" || e.key === "Tab") && (e.preventDefault(), k()));
+				e.stopPropagation(), S.onKeydown(e) || (e.key === "Escape" ? (e.preventDefault(), O()) : e.key === "Enter" && e.shiftKey && C.value || (e.key === "Enter" || e.key === "Tab") && (e.preventDefault(), k()));
 			},
 			onPluginUpdate: async (e) => {
 				await f.setValue(o.row.tokens, e, { mergeKey: !0 });
@@ -236,5 +236,4 @@ var f = {
 		]);
 	}
 };
-//#endregion
 export { f as default };

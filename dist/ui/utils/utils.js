@@ -1,6 +1,6 @@
 import { typesContainer as e, typesModelArray as t, typesModelObject as n } from "../const/AUiTypes.js";
 import { filter as r, forEach as i, get as a, isArray as o, isEmpty as s, isNil as c } from "lodash-es";
-//#region src/ui/utils/utils.js
+// src/ui/utils/utils.js
 var l = (e) => e.type === "validatedJson" && e.mode === "list";
 function u(e) {
 	return `clickALabel_${e}`;
@@ -24,5 +24,4 @@ function f({ elements: r, model: u }) {
 		} else if (!e.value[r.type] && (c(i) || i === "")) return d = !0, !1;
 	}), d;
 }
-//#endregion
 export { d as filterVisibleRequiredUiElements, u as getLabelClickEventName, f as isAnyRequiredUiElementEmpty };

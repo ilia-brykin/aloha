@@ -1,4 +1,4 @@
-//#region src/filters/i18n/pl.json
+// src/filters/i18n/pl.json
 var e = "Bajty", t = "godz.", n = "tys.", r = {
 	_A_FILE_SIZE_B_: e,
 	_A_FILE_SIZE_KB_: "KB",
@@ -18,5 +18,4 @@ var e = "Bajty", t = "godz.", n = "tys.", r = {
 	_A_NUMBER_COMPACT_BILLION_: "mld",
 	_A_NUMBER_COMPACT_TRILLION_: "bln"
 };
-//#endregion
 export { t as _A_DURATION_HOURS_, e as _A_FILE_SIZE_B_, n as _A_NUMBER_COMPACT_THOUSAND_, r as default };

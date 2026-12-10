@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isNil as n } from "lodash-es";
-//#region src/AAlert/compositionAPI/AttributesAPI.js
+// src/AAlert/compositionAPI/AttributesAPI.js
 var r = {
 	alert: {
 		role: "alert",
@@ -30,5 +30,4 @@ function i(i) {
 		roleLocal: e(() => s.value ? s.value : c.value.role)
 	};
 }
-//#endregion
 export { r as ANNOUNCE_ATTRIBUTES, i as default };

@@ -1,4 +1,4 @@
-//#region src/utils/utilsLang.js
+// src/utils/utilsLang.js
 function e(e) {
 	return _(e) ? Object.prototype.toString.call(e) === "[object Arguments]" || Object.prototype.hasOwnProperty.call(e, "callee") && !Object.prototype.propertyIsEnumerable.call(e, "callee") : !1;
 }
@@ -83,5 +83,4 @@ function T(e) {
 function E(e) {
 	return e instanceof WeakSet;
 }
-//#endregion
 export { e as isArguments, t as isArray, n as isArrayBuffer, r as isBoolean, i as isBuffer, a as isDate, o as isElement, s as isError, c as isFinite, l as isFunction, u as isInteger, d as isMap, f as isNaN, p as isNil, m as isNull, h as isNumber, g as isObject, _ as isObjectLike, v as isPlainObject, y as isPromise, b as isRegExp, x as isSet, S as isString, C as isSymbol, w as isUndefined, T as isWeakMap, E as isWeakSet };

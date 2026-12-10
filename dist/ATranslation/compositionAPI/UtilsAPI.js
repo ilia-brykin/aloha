@@ -1,7 +1,7 @@
 import { isTranslate as e, timeTranslationLastChanged as t, translation as n } from "./ATranslationAPI.js";
 import { translateConfig as r } from "../../plugins/AI18nPlugin.js";
 import { get as i, isFunction as a, isNil as o, isPlainObject as s, isString as c } from "lodash-es";
-//#region src/ATranslation/compositionAPI/UtilsAPI.js
+// src/ATranslation/compositionAPI/UtilsAPI.js
 function l() {
 	return {
 		getTranslatedAttributes: h,
@@ -65,5 +65,4 @@ function h({ attr: e = "", placeholder: t = "", extra: r, translationObj: i = n 
 		isTranslate: a
 	});
 }
-//#endregion
 export { l as default, h as getTranslatedAttributes, d as getTranslatedText, m as getTranslationAttributes, u as isPlaceholderTranslate };

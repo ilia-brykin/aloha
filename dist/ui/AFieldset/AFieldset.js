@@ -1,24 +1,24 @@
-import e from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import t from "../../AElement/AElement.js";
-import n from "../AErrorsText/AErrorsText.js";
-import r from "../AFormHelpText/AFormHelpText.js";
-import i from "../AFormLabelDescription/AFormLabelDescription.js";
-import { typesContainer as a } from "../const/AUiTypes.js";
-import o from "../AFormReadonly/AFormReadonly.js";
-import { AFormPluginOptions as s } from "../../plugins/AFormPlugin.js";
-import c, { getHtmlId as l } from "../compositionApi/UiAPI.js";
-import u from "../compositionApi/UiStyleHideAPI.js";
-import d from "../ACheckbox/compositionAPI/AttributesAPI.js";
+import e from "../../AElement/AElement.js";
+import t from "../AErrorsText/AErrorsText.js";
+import n from "../AFormHelpText/AFormHelpText.js";
+import r from "../AFormLabelDescription/AFormLabelDescription.js";
+import i from "../AFormReadonly/AFormReadonly.js";
+import a from "../AGroup/AGroup.js";
+import o from "../ACheckbox/compositionAPI/AttributesAPI.js";
+import s from "./compositionAPI/ModelAPI.js";
+import c from "./compositionAPI/ReadonlyAPI.js";
+import l from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import u, { getHtmlId as d } from "../compositionApi/UiAPI.js";
 import f from "../compositionApi/UiCollapseAPI.js";
-import p from "../compositionApi/UiTextAfterLabelAPI.js";
-import m from "../compositionApi/UiModelDependenciesProvideAPI.js";
-import h from "../AUiComponents.js";
-import g from "../AGroup/AGroup.js";
-import _ from "./compositionAPI/ModelAPI.js";
-import v from "./compositionAPI/ReadonlyAPI.js";
+import p from "../compositionApi/UiModelDependenciesProvideAPI.js";
+import m from "../compositionApi/UiStyleHideAPI.js";
+import h from "../compositionApi/UiTextAfterLabelAPI.js";
+import g from "../AUiComponents.js";
+import { AFormPluginOptions as _ } from "../../plugins/AFormPlugin.js";
+import { typesContainer as v } from "../const/AUiTypes.js";
 import { Fragment as y, h as b, resolveComponent as x, toRef as S } from "vue";
 import { cloneDeep as C, get as w, isNil as T, isUndefined as E, uniqueId as D } from "lodash-es";
-//#region src/ui/AFieldset/AFieldset.js
+// src/ui/AFieldset/AFieldset.js
 var O = {
 	name: "AFieldset",
 	inheritAttrs: !1,
@@ -264,26 +264,26 @@ var O = {
 		"updateData",
 		"update:modelValue"
 	],
-	setup(t, n) {
-		m(S(t, "modelValue"));
-		let { attributesToExcludeFromRender: r } = e(t), i = () => ({
-			...h,
-			group: g,
+	setup(e, t) {
+		p(S(e, "modelValue"));
+		let { attributesToExcludeFromRender: n } = l(e), r = () => ({
+			...g,
+			group: a,
 			fieldset: x("AFieldset"),
-			...s.components,
-			...s.containerComponents
-		}), { componentStyleHide: a } = u(t), { textAfterLabel: o } = p(t), { ariaDescribedbyLocal: l, errorsId: y, helpTextId: b, htmlIdLocal: C, isErrors: w, labelDescriptionId: T } = c(t, n), { onUpdateModelLocal: E } = _(t, n), D = ({ item: e, dataKeyByKeyId: t }) => {
-			n.emit("updateData", {
+			..._.components,
+			..._.containerComponents
+		}), { componentStyleHide: i } = m(e), { textAfterLabel: d } = h(e), { ariaDescribedbyLocal: v, errorsId: y, helpTextId: b, htmlIdLocal: C, isErrors: w, labelDescriptionId: T } = u(e, t), { onUpdateModelLocal: E } = s(e, t), D = ({ item: e, dataKeyByKeyId: n }) => {
+			t.emit("updateData", {
 				item: e,
-				dataKeyByKeyId: t
+				dataKeyByKeyId: n
 			});
-		}, { groupId: O } = d(t, { htmlIdLocal: C }), { iconCollapse: k, initIsCollapsedLocal: A, isCollapsedLocal: j, titleCollapse: M, toggleCollapse: N } = f(t, n), { classColumnsReadonly: P } = v(t);
+		}, { groupId: O } = o(e, { htmlIdLocal: C }), { iconCollapse: k, initIsCollapsedLocal: A, isCollapsedLocal: j, titleCollapse: M, toggleCollapse: N } = f(e, t), { classColumnsReadonly: P } = c(e);
 		return A(), {
-			ariaDescribedbyLocal: l,
-			attributesToExcludeFromRender: r,
+			ariaDescribedbyLocal: v,
+			attributesToExcludeFromRender: n,
 			classColumnsReadonly: P,
-			componentStyleHide: a,
-			componentTypesMapping: i,
+			componentStyleHide: i,
+			componentTypesMapping: r,
 			errorsId: y,
 			groupId: O,
 			helpTextId: b,
@@ -294,15 +294,15 @@ var O = {
 			labelDescriptionId: T,
 			onUpdateDataLocal: D,
 			onUpdateModelLocal: E,
-			textAfterLabel: o,
+			textAfterLabel: d,
 			titleCollapse: M,
 			toggleCollapse: N
 		};
 	},
 	render() {
 		if (!this.isRender) return null;
-		let e = [
-			b(i, {
+		let a = [
+			b(r, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -315,23 +315,23 @@ var O = {
 			}) : "",
 			this.children.map((e, t) => {
 				if (e.isRender !== !1) {
-					let n = a.value[e.type], r;
+					let n = v.value[e.type], r;
 					T(e.classColumn) ? r = this.classColumnDefault : e.classColumn && (r = e.classColumn);
-					let i = this.componentTypesMapping()[e.type], o = this.useFlatErrors ? w(this.errorsAll, e.id) : w(this.errors, e.id), s;
-					n && (s = C(this.parentId), this.skipOwnIdInModelPath || s.push(this.id));
-					let c = n && !this.useFlatModel || !n ? w(this.modelValue, e.id) : this.modelValue, u = t;
-					return this.useHtmlIdAsKey && (u = l({
+					let i = this.componentTypesMapping()[e.type], a = this.useFlatErrors ? w(this.errorsAll, e.id) : w(this.errors, e.id), o;
+					n && (o = C(this.parentId), this.skipOwnIdInModelPath || o.push(this.id));
+					let s = n && !this.useFlatModel || !n ? w(this.modelValue, e.id) : this.modelValue, c = t;
+					return this.useHtmlIdAsKey && (c = d({
 						id: e.id,
 						idPrefix: e.idPrefix || this.idPrefix,
 						htmlId: e.htmlId
-					})), b(y, { key: u }, [b(i, {
+					})), b(y, { key: c }, [b(i, {
 						alwaysTranslate: this.alwaysTranslate,
-						modelValue: c,
+						modelValue: s,
 						modelAll: n ? this.modelAll : void 0,
 						modelDependencies: this.modelValue,
-						errors: o,
+						errors: a,
 						errorsAll: n ? this.errorsAll : void 0,
-						parentId: s,
+						parentId: o,
 						idPrefix: this.idPrefix,
 						onUpdateData: ({ dataKeyByKeyId: t }) => this.onUpdateDataLocal({
 							item: e,
@@ -366,7 +366,7 @@ var O = {
 				props: this.$props
 			}) : ""
 		];
-		return this.readonly ? b(o, {
+		return this.readonly ? b(i, {
 			...this.$attrs,
 			id: this.htmlIdLocal,
 			alwaysTranslate: this.alwaysTranslate,
@@ -383,7 +383,7 @@ var O = {
 			style: this.componentStyleHide,
 			type: "fieldset",
 			valueParentClass: [this.classColumnsReadonly, this.readonlyValueParentClass]
-		}, () => e) : b("div", {
+		}, () => a) : b("div", {
 			...this.$attrs,
 			style: this.componentStyleHide,
 			type: void 0,
@@ -406,7 +406,7 @@ var O = {
 				"aria-describedby": this.ariaDescribedbyLocal,
 				...this.attributesFieldset
 			}, [
-				this.label || this.labelScreenReader ? b(t, {
+				this.label || this.labelScreenReader ? b(e, {
 					type: "text",
 					alwaysTranslate: this.alwaysTranslate,
 					tag: "legend",
@@ -421,7 +421,7 @@ var O = {
 					textScreenReader: this.labelScreenReader,
 					textAfter: this.textAfterLabel
 				}) : "",
-				this.collapsible ? b(t, {
+				this.collapsible ? b(e, {
 					"aria-controls": this.groupId,
 					"aria-expanded": !this.isCollapsedLocal,
 					alwaysTranslate: this.alwaysTranslate,
@@ -435,16 +435,16 @@ var O = {
 				b("div", {
 					id: this.groupId,
 					class: [this.classColumns, "a_fieldset__content"]
-				}, e)
+				}, a)
 			]),
-			b(r, {
+			b(n, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && b(n, {
+			this.isErrors && b(t, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -453,5 +453,4 @@ var O = {
 		])]);
 	}
 };
-//#endregion
 export { O as default };

@@ -1,8 +1,8 @@
-import e from "../../../filters/filterDate.js";
+import e from "../../AColorPicker/AColorPicker.js";
 import t from "../../ADateInput/ADateInput.js";
-import n from "../../AColorPicker/AColorPicker.js";
+import n from "../../../filters/filterDate.js";
 import { h as r, markRaw as i } from "vue";
-//#region src/ui/AJsonEditor/plugins/AJsonEditorPlugins.js
+// src/ui/AJsonEditor/plugins/AJsonEditorPlugins.js
 var a = /^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|(rgb|hsl)a?\([^()]*\))$/i, o = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, s = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/, c = /^https?:\/\/[^\s"<>]+$/i, l = /^(https?:\/\/[^\s"<>]+\.(png|jpe?g|gif|webp|avif|svg)(\?[^\s"<>]*)?|data:image\/(png|jpe?g|gif|webp|avif);base64,[a-z0-9+/=]+)$/i, u = (e) => typeof e == "string" && a.test(e.trim()), d = (e) => typeof e == "string" && o.test(e), f = (e) => typeof e == "string" && s.test(e), p = (e) => typeof e == "string" && c.test(e), m = (e) => typeof e == "string" && l.test(e), h = (e) => {
 	let t = e.trim().toLowerCase();
 	return t.startsWith("rgb") ? "rgb" : t.startsWith("hsl") ? "hsl" : "hex";
@@ -28,7 +28,7 @@ var a = /^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|(rgb|hsl)a?\([^()]*\))$/i, o
 			props: ["modelValue", "label"],
 			emits: ["update:modelValue"],
 			render() {
-				return r(n, {
+				return r(e, {
 					modelValue: this.modelValue,
 					label: this.label,
 					colorFormats: h(this.modelValue || ""),
@@ -46,7 +46,7 @@ var a = /^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|(rgb|hsl)a?\([^()]*\))$/i, o
 			class: "a_json_editor__value a_json_editor__plugin_date",
 			datetime: this.value,
 			title: this.value
-		}, e(this.value, { format: d(this.value) ? "date" : "datetime" }));
+		}, n(this.value, { format: d(this.value) ? "date" : "datetime" }));
 	}
 }), y = i({
 	name: "AJsonEditorDateEditor",
@@ -168,5 +168,4 @@ var a = /^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|(rgb|hsl)a?\([^()]*\))$/i, o
 	E,
 	O
 ];
-//#endregion
 export { _ as AJsonEditorColorPlugin, b as AJsonEditorDatePlugin, D as AJsonEditorImagePlugin, k as AJsonEditorPlugins, O as AJsonEditorSwitchPlugin, E as AJsonEditorUrlPlugin, u as isColorValue, f as isDateTimeValue, d as isDateValue, m as isImageValue, p as isUrlValue };

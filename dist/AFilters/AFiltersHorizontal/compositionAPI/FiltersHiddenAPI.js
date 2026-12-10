@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { filter as n, forEach as r } from "lodash-es";
-//#region src/AFilters/AFiltersHorizontal/compositionAPI/FiltersHiddenAPI.js
+// src/AFilters/AFiltersHorizontal/compositionAPI/FiltersHiddenAPI.js
 function i(i, { emit: a }) {
 	let o = t(i, "filtersGroup"), s = t(i, "filtersVisible"), c = ({ isAdd: e, filterId: t, filter: n }) => {
 		a("toggleFiltersVisible", {
@@ -32,5 +32,4 @@ function i(i, { emit: a }) {
 		hasFiltersHiddenDefault: d
 	};
 }
-//#endregion
 export { i as default };

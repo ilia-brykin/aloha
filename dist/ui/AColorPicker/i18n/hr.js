@@ -1,4 +1,4 @@
-//#region src/ui/AColorPicker/i18n/hr.json
+// src/ui/AColorPicker/i18n/hr.json
 var e = "Neprozirnost", t = "Očisti", n = "U redu", r = "Odaberi boju", i = "Nije odabrana boja", a = "Nijansa", o = "Nevaljana vrijednost boje. Dopušteno: #rrggbb, rgb(), hsl(), hsv().", s = "Unaprijed definirane boje", c = "Zasićenost i svjetlina", l = {
 	_A_COLOR_PICKER_ALPHA_: e,
 	_A_COLOR_PICKER_CLEAR_: t,
@@ -13,5 +13,4 @@ var e = "Neprozirnost", t = "Očisti", n = "U redu", r = "Odaberi boju", i = "Ni
 	_A_COLOR_PICKER_SATURATION_: c,
 	"_A_COLOR_PICKER_SATURATION_VALUE_{{saturation}}_{{brightness}}_": "Zasićenost {{saturation}} %, svjetlina {{brightness}} %"
 };
-//#endregion
 export { e as _A_COLOR_PICKER_ALPHA_, t as _A_COLOR_PICKER_CLEAR_, n as _A_COLOR_PICKER_CONFIRM_, r as _A_COLOR_PICKER_DIALOG_, i as _A_COLOR_PICKER_EMPTY_, a as _A_COLOR_PICKER_HUE_, o as _A_COLOR_PICKER_INVALID_, s as _A_COLOR_PICKER_PREDEFINE_, c as _A_COLOR_PICKER_SATURATION_, l as default };

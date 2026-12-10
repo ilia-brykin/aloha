@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { isFunction as r } from "lodash-es";
-//#region src/AWizard/compositionAPI/EventsAPI.js
+// src/AWizard/compositionAPI/EventsAPI.js
 function i(i, { emit: a }, { setFocusToInvalid: o = () => {}, stepActiveComputed: s = e(() => 0), stepActiveLocal: c = t(0), stepsVisitedLocal: l = t({}) }) {
 	let u = n(i, "beforeStepChange"), d = n(i, "isControlOutside"), f = n(i, "steps"), p = t(!1), m = ({ stepIndex: e, step: t }) => {
 		d.value ? a("goStepBack", {
@@ -74,5 +74,4 @@ function i(i, { emit: a }, { setFocusToInvalid: o = () => {}, stepActiveComputed
 		}
 	};
 }
-//#endregion
 export { i as default };

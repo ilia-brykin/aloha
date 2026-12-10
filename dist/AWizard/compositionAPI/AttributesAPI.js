@@ -1,6 +1,6 @@
 import e from "../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as t, toRef as n } from "vue";
-//#region src/AWizard/compositionAPI/AttributesAPI.js
+// src/AWizard/compositionAPI/AttributesAPI.js
 function r(r) {
 	let i = n(r, "ariaLabel"), a = n(r, "ariaLabelSteps"), o = n(r, "extra"), s = n(r, "id"), { getTranslationAttributes: c, getTranslatedText: l, isPlaceholderTranslate: u } = e(), d = (e) => {
 		let t = u(e);
@@ -23,5 +23,4 @@ function r(r) {
 		idProgressbar: t(() => `${s.value}_progressbar`)
 	};
 }
-//#endregion
 export { r as default };

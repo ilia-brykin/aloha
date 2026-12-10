@@ -1,6 +1,6 @@
 import e from "./filterFloat.js";
 import { isNil as t, toNumber as n, toString as r } from "lodash-es";
-//#region src/filters/filterPercent.js
+// src/filters/filterPercent.js
 function i(i, { digits: a = 2, digitGrouping: o = !0, isFraction: s = !1 } = {}) {
 	if (t(i) || i === "") return "";
 	let c = i;
@@ -15,5 +15,4 @@ function i(i, { digits: a = 2, digitGrouping: o = !0, isFraction: s = !1 } = {})
 		digitGrouping: o
 	});
 }
-//#endregion
 export { i as default };

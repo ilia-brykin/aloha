@@ -1,6 +1,6 @@
 import { ref as e, toRef as t, watch as n } from "vue";
 import { isArray as r } from "lodash-es";
-//#region src/ATree/compositionAPI/ExpandAPI.js
+// src/ATree/compositionAPI/ExpandAPI.js
 function i(i, { emit: a, getNode: o, isFiltering: s, isNodeVisible: c, nodesByKey: l, rootNodes: u }) {
 	let d = t(i, "defaultExpandLevel"), f = t(i, "expanded"), p = t(i, "isAccordion"), m = t(i, "isExpandAll"), h = e(/* @__PURE__ */ new Set()), g = (e) => {
 		h.value = new Set(e);
@@ -69,5 +69,4 @@ function i(i, { emit: a, getNode: o, isFiltering: s, isNodeVisible: c, nodesByKe
 		}
 	};
 }
-//#endregion
 export { i as default };

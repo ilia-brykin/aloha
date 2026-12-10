@@ -4,7 +4,7 @@ import { formatJson as i, minifyJson as a, parseJson as o } from "../utils/forma
 import { repairJson as s } from "../utils/repair.js";
 import { computed as c, h as l, inject as u, nextTick as d, ref as f, watch as p } from "vue";
 import { isEqual as m } from "lodash-es";
-//#region src/ui/AJsonEditor/AJsonEditorCode/AJsonEditorCode.js
+// src/ui/AJsonEditor/AJsonEditorCode/AJsonEditorCode.js
 var h = {
 	name: "AJsonEditorCode",
 	props: { labelId: {
@@ -17,7 +17,7 @@ var h = {
 		return p([e.document, e.formatOptions], () => {
 			if (l.value = null, !r.value || e.codeError.value === null) {
 				let t = o(g.value, { bigNumbers: e.props.bigNumbers });
-				(t.error || !m(t.value, e.document.value) || !r.value) && (g.value = h(), e.codeError.value = null);
+				!t.error && m(t.value, e.document.value) && r.value || (g.value = h(), e.codeError.value = null);
 			}
 		}), {
 			API: e,
@@ -177,5 +177,4 @@ var h = {
 		]);
 	}
 };
-//#endregion
 export { h as default };

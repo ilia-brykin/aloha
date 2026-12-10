@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { cloneDeep as r, forEach as i, isEmpty as a } from "lodash-es";
-//#region src/ATableForm/ATableFormRow/compositionAPI/ErrorsAPI.js
+// src/ATableForm/ATableFormRow/compositionAPI/ErrorsAPI.js
 function o(o) {
 	let s = n(o, "columns"), c = t({});
 	return {
@@ -15,5 +15,4 @@ function o(o) {
 		})
 	};
 }
-//#endregion
 export { o as default };

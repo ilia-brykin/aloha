@@ -1,10 +1,10 @@
-import e from "../../ATranslation/ATranslation.js";
-import t from "../../AButton/AButton.js";
-import n from "../../AIcon/Icons/Close.js";
-import { warnPreviewSlotMissing as r } from "../utils/utils.js";
-import i from "./compositionAPI/FocusAPI.js";
+import e from "../../AButton/AButton.js";
+import t from "../../ATranslation/ATranslation.js";
+import { warnPreviewSlotMissing as n } from "../utils/utils.js";
+import r from "./compositionAPI/FocusAPI.js";
+import i from "../../AIcon/Icons/Close.js";
 import { h as a, onMounted as o } from "vue";
-//#region src/ATable/ATablePreviewDown/ATablePreviewDown.js
+// src/ATable/ATablePreviewDown/ATablePreviewDown.js
 var s = {
 	name: "ATablePreviewDown",
 	props: {
@@ -18,23 +18,23 @@ var s = {
 		}
 	},
 	setup(e) {
-		let { closePreview: t, componentRef: n, onKeydown: r, setFocusToComponent: a } = i(e);
+		let { closePreview: t, componentRef: n, onKeydown: i, setFocusToComponent: a } = r(e);
 		return o(() => {
 			a();
 		}), {
 			closePreview: t,
 			componentRef: n,
-			onKeydown: r
+			onKeydown: i
 		};
 	},
 	render() {
-		return this.$slots.preview || r(), a("div", {
+		return this.$slots.preview || n(), a("div", {
 			ref: "componentRef",
 			class: "a_table__preview_down",
 			tabindex: -1,
 			onKeydown: this.onKeydown
 		}, [
-			a(e, {
+			a(t, {
 				class: "a_sr_only",
 				text: "_A_TABLE_PREVIEW_DOWN_ARIA_LABEL_"
 			}),
@@ -42,9 +42,9 @@ var s = {
 				row: this.row,
 				rowIndex: this.rowIndex
 			}),
-			a(t, {
+			a(e, {
 				class: "a_btn a_btn_transparent_dark a_table__preview_down__btn_close",
-				iconLeft: n,
+				iconLeft: i,
 				iconClass: "a_table__preview_down__btn_close__icon",
 				title: "_A_TABLE_PREVIEW_DOWN_CLOSE_",
 				textScreenReader: "_A_TABLE_PREVIEW_DOWN_CLOSE_",
@@ -53,5 +53,4 @@ var s = {
 		]);
 	}
 };
-//#endregion
 export { s as default };

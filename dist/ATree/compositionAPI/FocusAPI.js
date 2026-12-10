@@ -1,9 +1,9 @@
 import { computed as e, nextTick as t, ref as n, toRef as r } from "vue";
-//#region src/ATree/compositionAPI/FocusAPI.js
-function i(i, { isNodeExpanded: a, isNodeVisible: o, rootNodes: s }) {
-	let c = r(i, "selected"), l = n(void 0), u = /* @__PURE__ */ new Map(), d = ({ key: e, element: t }) => {
-		t ? u.set(e, t) : u.delete(e);
-	}, f = e(() => {
+// src/ATree/compositionAPI/FocusAPI.js
+function i(i, { isNodeExpanded: a, isNodeVisible: o, rootNodes: s, scrollToKey: c = () => !1 }) {
+	let l = r(i, "selected"), u = n(void 0), d = /* @__PURE__ */ new Map(), f = ({ key: e, element: t }) => {
+		t ? d.set(e, t) : d.delete(e);
+	}, p = e(() => {
 		let e = [], t = (n) => {
 			n.forEach((n) => {
 				o(n) && (e.push(n), n.children && a(n) && t(n.children));
@@ -13,21 +13,22 @@ function i(i, { isNodeExpanded: a, isNodeVisible: o, rootNodes: s }) {
 	});
 	return {
 		focusNode: async ({ key: e }) => {
-			l.value = e, await t();
-			let n = u.get(e);
-			n && n.focus();
+			u.value = e;
+			let n = c(e);
+			await t();
+			let r = d.get(e);
+			r && r.focus(n ? { preventScroll: !0 } : void 0);
 		},
-		focusedKey: l,
+		focusedKey: u,
 		onFocusNode: ({ node: e }) => {
-			l.value = e.key;
+			u.value = e.key;
 		},
-		setElement: d,
+		setElement: f,
 		tabbableKey: e(() => {
-			let e = f.value.map((e) => e.key);
-			return e.includes(l.value) ? l.value : e.includes(c.value) ? c.value : e[0];
+			let e = p.value.map((e) => e.key);
+			return e.includes(u.value) ? u.value : e.includes(l.value) ? l.value : e[0];
 		}),
-		visibleNodes: f
+		visibleNodes: p
 	};
 }
-//#endregion
 export { i as default };

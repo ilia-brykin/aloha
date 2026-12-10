@@ -1,28 +1,28 @@
-import e from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import t from "../AErrorsText/AErrorsText.js";
-import n from "../AFormHelpText/AFormHelpText.js";
-import r from "../AFormLabelDescription/AFormLabelDescription.js";
-import i from "../ALabel/ALabel.js";
-import a from "../AFormReadonly/AFormReadonly.js";
-import o from "../compositionApi/UiAPI.js";
-import s from "../compositionApi/UiStyleHideAPI.js";
-import c from "../compositionApi/UiLabelClickEventBusAPI.js";
-import l from "../mixins/UiDependenciesMixinProps.js";
-import u from "./utils/Types.js";
-import d from "../AInputNumber/AInputNumber.js";
-import f from "./compositionAPI/FocusAPI.js";
-import p from "./compositionAPI/IdAPI.js";
-import m from "./compositionAPI/InputAttributesAPI.js";
-import h from "./compositionAPI/ModelAPI.js";
-import g from "./compositionAPI/ReadonlyAPI.js";
-import _ from "./compositionAPI/TypeAPI.js";
+import e from "../AErrorsText/AErrorsText.js";
+import t from "../AFormHelpText/AFormHelpText.js";
+import n from "../AFormLabelDescription/AFormLabelDescription.js";
+import r from "../AFormReadonly/AFormReadonly.js";
+import i from "../AInputNumber/AInputNumber.js";
+import a from "../ALabel/ALabel.js";
+import o from "./compositionAPI/FocusAPI.js";
+import s from "./compositionAPI/IdAPI.js";
+import c from "./compositionAPI/InputAttributesAPI.js";
+import l from "./compositionAPI/ModelAPI.js";
+import u from "./compositionAPI/ReadonlyAPI.js";
+import d from "./compositionAPI/TypeAPI.js";
+import f from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import p from "../compositionApi/UiAPI.js";
+import m from "../compositionApi/UiLabelClickEventBusAPI.js";
+import h from "../compositionApi/UiStyleHideAPI.js";
+import g from "./utils/Types.js";
+import _ from "../mixins/UiDependenciesMixinProps.js";
 import { h as v, onBeforeUnmount as y } from "vue";
 import { uniqueId as b } from "lodash-es";
-//#region src/ui/AInputNumberRange/AInputNumberRange.js
+// src/ui/AInputNumberRange/AInputNumberRange.js
 var x = {
 	name: "AInputNumberRange",
 	inheritAttrs: !1,
-	mixins: [l],
+	mixins: [_],
 	props: {
 		alwaysTranslate: {
 			type: Boolean,
@@ -254,29 +254,29 @@ var x = {
 			type: String,
 			required: !1,
 			default: "numberRange",
-			validator: (e) => u.indexOf(e) !== -1
+			validator: (e) => g.indexOf(e) !== -1
 		}
 	},
 	emits: ["update:modelValue"],
-	setup(t, n) {
-		let { attributesToExcludeFromRender: r } = e(t), { componentStyleHide: i } = s(t), { changeModel: a, errorsId: l, helpTextId: u, htmlIdLocal: d, isErrors: v, labelDescriptionId: b } = o(t, n), { changeModelMax: x, changeModelMin: S, modelValueMax: C, modelValueMin: w } = h(t, { changeModel: a }), { idMax: T, idMin: E } = p({ htmlIdLocal: d }), { typeLocal: D } = _(t), { inputAttributesMaxLocal: O, inputAttributesMinLocal: k } = m(t, {
-			htmlIdLocal: d,
+	setup(e, t) {
+		let { attributesToExcludeFromRender: n } = f(e), { componentStyleHide: r } = h(e), { changeModel: i, errorsId: a, helpTextId: g, htmlIdLocal: _, isErrors: v, labelDescriptionId: b } = p(e, t), { changeModelMax: x, changeModelMin: S, modelValueMax: C, modelValueMin: w } = l(e, { changeModel: i }), { idMax: T, idMin: E } = s({ htmlIdLocal: _ }), { typeLocal: D } = d(e), { inputAttributesMaxLocal: O, inputAttributesMinLocal: k } = c(e, {
+			htmlIdLocal: _,
 			idMax: T,
 			idMin: E
-		}), { setFocusToMinInput: A } = f({ idMin: E }), { destroyEventBusClickLabel: j, initEventBusClickLabel: M } = c({
-			htmlIdLocal: d,
+		}), { setFocusToMinInput: A } = o({ idMin: E }), { destroyEventBusClickLabel: j, initEventBusClickLabel: M } = m({
+			htmlIdLocal: _,
 			clickLabel: A
-		}), { readonlyDefaultMaxLocal: N, readonlyDefaultMinLocal: P } = g(t);
+		}), { readonlyDefaultMaxLocal: N, readonlyDefaultMinLocal: P } = u(e);
 		return M(), y(() => {
 			j();
 		}), {
-			attributesToExcludeFromRender: r,
+			attributesToExcludeFromRender: n,
 			changeModelMax: x,
 			changeModelMin: S,
-			componentStyleHide: i,
-			errorsId: l,
-			helpTextId: u,
-			htmlIdLocal: d,
+			componentStyleHide: r,
+			errorsId: a,
+			helpTextId: g,
+			htmlIdLocal: _,
 			idMax: T,
 			idMin: E,
 			inputAttributesMaxLocal: O,
@@ -291,7 +291,7 @@ var x = {
 		};
 	},
 	render() {
-		return this.isRender ? this.readonly ? v(a, {
+		return this.isRender ? this.readonly ? v(r, {
 			...this.$attrs,
 			id: this.htmlIdLocal,
 			alwaysTranslate: this.alwaysTranslate,
@@ -308,7 +308,7 @@ var x = {
 			style: this.componentStyleHide,
 			type: "numberRange",
 			valueParentClass: ["a_form_element_readonly_value_range", this.readonlyValueParentClass]
-		}, () => [v(d, {
+		}, () => [v(i, {
 			id: this.idMin,
 			alwaysTranslate: this.alwaysTranslate,
 			inputWidth: this.inputWidth,
@@ -321,7 +321,7 @@ var x = {
 			type: this.typeLocal,
 			required: this.required,
 			modelValue: this.modelValueMin
-		}), v(d, {
+		}), v(i, {
 			id: this.idMax,
 			alwaysTranslate: this.alwaysTranslate,
 			inputWidth: this.inputWidth,
@@ -340,7 +340,7 @@ var x = {
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
 		}, [v("div", { class: ["a_form_element__parent", { a_form_element__parent_invalid: this.isErrors }] }, [
-			this.label ? v(i, {
+			this.label ? v(a, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -352,14 +352,14 @@ var x = {
 				isLabelFloat: !1,
 				isError: this.isErrors
 			}) : "",
-			v(r, {
+			v(n, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.labelDescription,
 				extra: this.extra
 			}),
-			v("div", { class: "a_input_number_range__content" }, [v("div", { class: "a_input_number_range__group a_input_number_range__group_min" }, [v(i, {
+			v("div", { class: "a_input_number_range__content" }, [v("div", { class: "a_input_number_range__group a_input_number_range__group_min" }, [v(a, {
 				id: this.idMin,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -367,7 +367,7 @@ var x = {
 				isLabelFloat: !1,
 				label: this.labelMin,
 				isError: this.isErrors
-			}), v(d, {
+			}), v(i, {
 				id: this.idMin,
 				alwaysTranslate: this.alwaysTranslate,
 				controlsType: this.controlsType,
@@ -387,7 +387,7 @@ var x = {
 				modelValue: this.modelValueMin,
 				placeholder: this.placeholderMin,
 				change: this.changeModelMin
-			})]), v("div", { class: "a_input_number_range__group a_input_number_range__group_max" }, [v(i, {
+			})]), v("div", { class: "a_input_number_range__group a_input_number_range__group_max" }, [v(a, {
 				id: this.idMax,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -395,7 +395,7 @@ var x = {
 				isLabelFloat: !1,
 				label: this.labelMax,
 				isError: this.isErrors
-			}), v(d, {
+			}), v(i, {
 				id: this.idMax,
 				alwaysTranslate: this.alwaysTranslate,
 				controlsType: this.controlsType,
@@ -416,14 +416,14 @@ var x = {
 				placeholder: this.placeholderMax,
 				change: this.changeModelMax
 			})])]),
-			v(n, {
+			v(t, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors ? v(t, {
+			this.isErrors ? v(e, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -432,5 +432,4 @@ var x = {
 		])]) : null;
 	}
 };
-//#endregion
 export { x as default };

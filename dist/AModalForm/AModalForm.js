@@ -1,13 +1,13 @@
-import e from "../ATranslation/ATranslation.js";
-import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
-import n from "../AModal/compositionAPI/BodyHtmlAPI.js";
-import r from "../AModal/AModal.js";
-import i from "../ui/AForm/AForm.js";
-import a from "./compositionAPI/DataFormAPI.js";
-import o from "./compositionAPI/UpdateModalAPI.js";
+import e from "../ui/AForm/AForm.js";
+import t from "../AModal/AModal.js";
+import n from "../ATranslation/ATranslation.js";
+import r from "../AModal/compositionAPI/BodyHtmlAPI.js";
+import i from "./compositionAPI/DataFormAPI.js";
+import a from "./compositionAPI/UpdateModalAPI.js";
+import { getPropDefault as o } from "../plugins/AComponentsPlugin.js";
 import { h as s } from "vue";
 import { uniqueId as c } from "lodash-es";
-//#region src/AModalForm/AModalForm.js
+// src/AModalForm/AModalForm.js
 var l = {
 	name: "AModalForm",
 	inheritAttrs: !1,
@@ -61,7 +61,7 @@ var l = {
 				Object
 			],
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "closeButtonClass",
 				defaultValue: "a_btn a_btn_secondary"
@@ -75,7 +75,7 @@ var l = {
 		closeButtonText: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "closeButtonText",
 				defaultValue: "_A_MODAL_BTN_CANCEL_"
@@ -84,7 +84,7 @@ var l = {
 		closeButtonTextScreenReaderFooter: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "closeButtonTextScreenReaderFooter"
 			})
@@ -92,7 +92,7 @@ var l = {
 		closeButtonTextScreenReaderHeader: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "closeButtonTextScreenReaderHeader",
 				defaultValue: "_A_MODAL_BTN_TEXT_SCREEN_READER_CLOSE_HEADER_"
@@ -131,7 +131,7 @@ var l = {
 		headerTag: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "headerTag",
 				defaultValue: "h2"
@@ -158,7 +158,7 @@ var l = {
 		idPrefix: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "idPrefix"
 			})
@@ -166,7 +166,7 @@ var l = {
 		isCloseButtonHide: {
 			type: Boolean,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "isCloseButtonHide",
 				defaultValue: !1
@@ -179,7 +179,7 @@ var l = {
 		isDataFormHide: {
 			type: Boolean,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "isDataFormHide",
 				defaultValue: !1
@@ -188,7 +188,7 @@ var l = {
 		isDataFormRender: {
 			type: Boolean,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "isDataFormRender",
 				defaultValue: !0
@@ -197,7 +197,7 @@ var l = {
 		isFooterSticky: {
 			type: Boolean,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "isFooterSticky",
 				defaultValue: !1
@@ -211,7 +211,7 @@ var l = {
 		isRequired: {
 			type: Boolean,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "isRequired",
 				defaultValue: !1
@@ -220,7 +220,7 @@ var l = {
 		isSaveButtonHide: {
 			type: Boolean,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "isSaveButtonHide",
 				defaultValue: !1
@@ -237,7 +237,7 @@ var l = {
 		modalClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "modalClass"
 			})
@@ -245,7 +245,7 @@ var l = {
 		modalStyle: {
 			type: [String, Object],
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "modalStyle"
 			})
@@ -267,7 +267,7 @@ var l = {
 				Object
 			],
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "saveButtonClass",
 				defaultValue: "a_btn a_btn_primary"
@@ -281,7 +281,7 @@ var l = {
 		saveButtonText: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "saveButtonText",
 				defaultValue: "_A_MODAL_BTN_SAVE_"
@@ -290,7 +290,7 @@ var l = {
 		saveButtonTextScreenReader: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "saveButtonTextScreenReader"
 			})
@@ -298,7 +298,7 @@ var l = {
 		selectorClose: {
 			type: [String, Array],
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "selectorClose"
 			})
@@ -306,7 +306,7 @@ var l = {
 		selectorCloseIds: {
 			type: [String, Array],
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "selectorCloseIds"
 			})
@@ -320,7 +320,7 @@ var l = {
 				"xxl",
 				"fullscreen"
 			].indexOf(e) !== -1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "size"
 			})
@@ -328,7 +328,7 @@ var l = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "skeleton",
 				defaultValue: !1
@@ -341,7 +341,7 @@ var l = {
 		teleportSelector: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "teleportSelector",
 				defaultValue: "body"
@@ -355,7 +355,7 @@ var l = {
 		textRequired: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "textRequired"
 			})
@@ -363,7 +363,7 @@ var l = {
 		useEscape: {
 			type: Boolean,
 			required: !1,
-			default: () => t({
+			default: () => o({
 				componentName: "AModalForm",
 				propName: "useEscape",
 				defaultValue: !0
@@ -397,16 +397,16 @@ var l = {
 	},
 	emits: ["change", "update:modelValue"],
 	setup(e, t) {
-		let { bodyHtmlId: r } = n(e), { hasDataForm: i } = a(e), { changeLocal: s, updateModelLocal: c } = o(t);
+		let { bodyHtmlId: n } = r(e), { hasDataForm: o } = i(e), { changeLocal: s, updateModelLocal: c } = a(t);
 		return {
-			bodyHtmlId: r,
+			bodyHtmlId: n,
 			changeLocal: s,
-			hasDataForm: i,
+			hasDataForm: o,
 			updateModelLocal: c
 		};
 	},
 	render() {
-		return s(r, {
+		return s(t, {
 			alwaysTranslate: this.alwaysTranslate,
 			backdropZIndex: this.backdropZIndex,
 			classExtra: this.classExtra,
@@ -453,14 +453,14 @@ var l = {
 			...this.$slots || {},
 			modalBody: () => [
 				this.$slots.modalBodyPrepend && this.$slots.modalBodyPrepend(),
-				this.bodyHtml && s(e, {
+				this.bodyHtml && s(n, {
 					id: this.bodyHtmlId,
 					alwaysTranslate: this.alwaysTranslate,
 					class: this.bodyHtmlClass,
 					html: this.bodyHtml,
 					extra: this.extra
 				}),
-				this.hasDataForm && s(i, {
+				this.hasDataForm && s(e, {
 					alwaysTranslate: this.alwaysTranslate,
 					classColumns: this.classColumns,
 					classColumnDefault: this.classColumnDefault,
@@ -479,7 +479,7 @@ var l = {
 					"onUpdate:modelValue": this.updateModelLocal,
 					onChange: this.changeLocal,
 					onSubmit: () => {
-						this.save && !this.disabled && !this.disabledSave && !this.loading && !this.isSaveButtonHide && this.save();
+						!this.save || this.disabled || this.disabledSave || this.loading || this.isSaveButtonHide || this.save();
 					}
 				}, this.$slots),
 				this.$slots.modalBodyAppend && this.$slots.modalBodyAppend()
@@ -487,5 +487,4 @@ var l = {
 		});
 	}
 };
-//#endregion
 export { l as default };

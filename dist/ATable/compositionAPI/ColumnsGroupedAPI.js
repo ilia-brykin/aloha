@@ -1,12 +1,12 @@
-import { aSortBy as e } from "../../utils/utils.js";
+import e from "../ATableHeaderTh/ATableHeaderTh.js";
 import t from "../../ATranslation/ATranslation.js";
-import { isColumnVisibleWithoutModel as n } from "../utils/utils.js";
-import r from "../ATableHeaderTh/ATableHeaderTh.js";
+import { aSortBy as n } from "../../utils/utils.js";
+import { isColumnVisibleWithoutModel as r } from "../utils/utils.js";
 import { computed as i, h as a, ref as o, toRef as s } from "vue";
 import { filter as c, get as l, includes as u, isArray as d, map as f, min as p, uniqBy as m } from "lodash-es";
-//#region src/ATable/compositionAPI/ColumnsGroupedAPI.js
+// src/ATable/compositionAPI/ColumnsGroupedAPI.js
 function h(h, { modelSort: g = o([]), slots: _ = {} }) {
-	let v = s(h, "columns"), y = s(h, "showFirstSortingSequenceNumber"), b = s(h, "sortingSequenceNumberClass"), x = i(() => c(v.value, (e) => n({ column: e }))), S = i(() => f(x.value, (e, t) => ({
+	let v = s(h, "columns"), y = s(h, "showFirstSortingSequenceNumber"), b = s(h, "sortingSequenceNumberClass"), x = i(() => c(v.value, (e) => r({ column: e }))), S = i(() => f(x.value, (e, t) => ({
 		...e,
 		_index: e.prio || t
 	}))), C = i(() => f(S.value, (e) => (e.group && e.group.length && (e.group = f(e.group, (e, t) => [e, t].join("%%%"))), e))), w = ({ groups: e, group: t, level: n, columnsOrderedFromGroups: r, firstLevelGroupObject: i }) => {
@@ -29,12 +29,12 @@ function h(h, { modelSort: g = o([]), slots: _ = {} }) {
 		group: null,
 		level: 0,
 		columnsOrderedFromGroups: []
-	})), k = i(() => e([...O.value.columnsOrderedFromGroups, ...D.value], "_index")), A = (e) => a(r, {
+	})), k = i(() => n([...O.value.columnsOrderedFromGroups, ...D.value], "_index")), A = (t) => a(e, {
 		ref: "th",
 		class: "a_table__cell__child_group",
-		column: e,
-		columnGroupNames: f(e.group, (e) => e.split("%%%")[0]),
-		columnIndex: e._index,
+		column: t,
+		columnGroupNames: f(t.group, (e) => e.split("%%%")[0]),
+		columnIndex: t._index,
 		hasMultipleActions: !1,
 		modelSort: g.value,
 		showFirstSortingSequenceNumber: y.value,
@@ -47,10 +47,9 @@ function h(h, { modelSort: g = o([]), slots: _ = {} }) {
 	return {
 		columnsOrderedFromSimpleTable: k,
 		renderedGroupedColumns: i(() => {
-			let t = e([...O.value.recursiveGroup, ...D.value], (e) => e.columnIndexes ? p(e.columnIndexes) : e._index);
-			return f(t, (e) => e.columnIndexes ? j(e) : A(e));
+			let e = n([...O.value.recursiveGroup, ...D.value], (e) => e.columnIndexes ? p(e.columnIndexes) : e._index);
+			return f(e, (e) => e.columnIndexes ? j(e) : A(e));
 		})
 	};
 }
-//#endregion
 export { h as default };

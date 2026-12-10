@@ -1,6 +1,6 @@
 import { computed as e, ref as t } from "vue";
 import { forEach as n, isEmpty as r, isUndefined as i } from "lodash-es";
-//#region src/compositionAPI/APopupAPI.js
+// src/compositionAPI/APopupAPI.js
 var a = t({});
 function o({ id: t, idRef: i } = {}) {
 	let o = e(() => s(i ? { id: i.value } : { id: t }));
@@ -31,5 +31,4 @@ function l({ id: e }) {
 function u({ id: e, statusOpen: t }) {
 	i(t) ? a.value[e] ? l({ id: e }) : c({ id: e }) : t ? c({ id: e }) : l({ id: e });
 }
-//#endregion
 export { l as closePopup, o as default, s as isCurrentPopupOpen, c as openPopup, u as togglePopup };

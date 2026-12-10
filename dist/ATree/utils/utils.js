@@ -1,5 +1,5 @@
 import { get as e, isArray as t, isFunction as n, isNil as r, isPlainObject as i, toLower as a } from "lodash-es";
-//#region src/ATree/utils/utils.js
+// src/ATree/utils/utils.js
 function o({ item: t, key: i }) {
 	if (n(i)) return i({ item: t });
 	if (!(r(i) || i === "")) return e(t, i);
@@ -45,5 +45,4 @@ function u({ text: e = "", searchModel: t = "" }) {
 		isMatch: !1
 	}), i;
 }
-//#endregion
 export { u as getHighlightParts, o as getItemValue, c as getItemsFromJson, s as getJsonType, l as getJsonValueText };

@@ -1,7 +1,7 @@
 import { DEFAULT_VARIABLE_PATTERN as e } from "../utils/variables.js";
 import { computed as t, ref as n, toRef as r, watch as i } from "vue";
 import { isArray as a, isFunction as o } from "lodash-es";
-//#region src/ui/AJsonEditor/compositionAPI/VariablesAPI.js
+// src/ui/AJsonEditor/compositionAPI/VariablesAPI.js
 function s(s) {
 	let c = r(s, "variables"), l = r(s, "variablePattern"), u = n([]), d = t(() => ({
 		...e,
@@ -20,5 +20,4 @@ function s(s) {
 		variablesList: u
 	};
 }
-//#endregion
 export { s as default };

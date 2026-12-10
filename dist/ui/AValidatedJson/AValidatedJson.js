@@ -1,30 +1,30 @@
-import e from "../../ATranslation/ATranslation.js";
-import { AKeyId as t } from "../../const/AKeys.js";
-import n from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import r from "../../AElement/AElement.js";
-import i from "../AErrorsText/AErrorsText.js";
-import a from "../compositionApi/UiAPI.js";
-import o from "../compositionApi/UiStyleHideAPI.js";
-import s from "../mixins/UiDependenciesMixinProps.js";
-import c from "../AOneCheckbox/AOneCheckbox.js";
-import l from "./AValidatedJsonModalCreateOrUpdate/AValidatedJsonModalCreateOrUpdate.js";
-import u from "./AValidatedJsonItem/AValidatedJsonItem.js";
-import d from "./compositionAPI/AttributesAPI.js";
-import f from "./compositionAPI/ChildrenAPI.js";
-import p from "./compositionAPI/EventsAPI.js";
-import m from "./compositionAPI/JsonModeAPI.js";
-import h from "./compositionAPI/ListModeAPI.js";
-import g from "./compositionAPI/ModelAPI.js";
-import _ from "./compositionAPI/SingleModeAPI.js";
-import v from "./compositionAPI/TranslateAPI.js";
-import y from "../AFieldset/AFieldset.js";
+import e from "../../AElement/AElement.js";
+import t from "../AErrorsText/AErrorsText.js";
+import n from "../AFieldset/AFieldset.js";
+import r from "../AOneCheckbox/AOneCheckbox.js";
+import i from "../../ATranslation/ATranslation.js";
+import a from "./AValidatedJsonItem/AValidatedJsonItem.js";
+import o from "./AValidatedJsonModalCreateOrUpdate/AValidatedJsonModalCreateOrUpdate.js";
+import s from "./compositionAPI/AttributesAPI.js";
+import c from "./compositionAPI/ChildrenAPI.js";
+import l from "./compositionAPI/EventsAPI.js";
+import u from "./compositionAPI/JsonModeAPI.js";
+import d from "./compositionAPI/ListModeAPI.js";
+import f from "./compositionAPI/ModelAPI.js";
+import p from "./compositionAPI/SingleModeAPI.js";
+import m from "./compositionAPI/TranslateAPI.js";
+import h from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import g from "../compositionApi/UiAPI.js";
+import _ from "../compositionApi/UiStyleHideAPI.js";
+import v from "../mixins/UiDependenciesMixinProps.js";
+import { AKeyId as y } from "../../const/AKeys.js";
 import { h as b } from "vue";
 import { uniqueId as x } from "lodash-es";
-//#region src/ui/AValidatedJson/AValidatedJson.js
+// src/ui/AValidatedJson/AValidatedJson.js
 var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-plus\" viewBox=\"0 0 16 16\">\n  <path d=\"M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4\"/>\n</svg>", C = {
 	name: "AValidatedJson",
 	inheritAttrs: !1,
-	mixins: [s],
+	mixins: [v],
 	props: {
 		alwaysTranslate: {
 			type: Boolean,
@@ -255,11 +255,11 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	emits: ["update:modelValue"],
 	setup(e, t) {
-		let { attributesToExcludeFromRender: r } = n(e), { componentStyleHide: i } = o(e), { ariaDescribedbyLocal: s, errorsId: c, helpTextId: l, htmlIdLocal: u, isErrors: y } = a(e, t), { onChange: b, checkUndefinedValue: x } = g(e, t), { elementLabelTranslated: S } = v(e), { btnIdAdd: C } = d(e, { htmlIdLocal: u }), { blur: w, focus: T, open: E } = p(t), { childrenFiltered: D } = f(e), { initSingleModeModelCheckbox: O, singleModeChildren: k, singleModeDataFormCheckbox: A } = _(e, {
+		let { attributesToExcludeFromRender: n } = h(e), { componentStyleHide: r } = _(e), { ariaDescribedbyLocal: i, errorsId: a, helpTextId: o, htmlIdLocal: v, isErrors: y } = g(e, t), { onChange: b, checkUndefinedValue: x } = f(e, t), { elementLabelTranslated: S } = m(e), { btnIdAdd: C } = s(e, { htmlIdLocal: v }), { blur: w, focus: T, open: E } = l(t), { childrenFiltered: D } = c(e), { initSingleModeModelCheckbox: O, singleModeChildren: k, singleModeDataFormCheckbox: A } = p(e, {
 			childrenFiltered: D,
-			htmlIdLocal: u,
+			htmlIdLocal: v,
 			onChange: b
-		}), { closeModalCreateListMode: j, deleteListMode: M, isModalCreateListModeVisible: N, getListModeErrors: P, listModeItems: F, moveListMode: I, modelListMode: L, openModalCreateListMode: R, updateListMode: z } = h(e, t, { htmlIdLocal: u }), { closeModalCreateJsonMode: B, deleteJsonMode: V, isModelJsonModeEmpty: H, isModalCreateJsonModeVisible: U, modelJsonMode: W, modelJsonModeSorted: G, openModalCreateJsonMode: K, updateJsonMode: q } = m(e, t, { htmlIdLocal: u });
+		}), { closeModalCreateListMode: j, deleteListMode: M, isModalCreateListModeVisible: N, getListModeErrors: P, listModeItems: F, moveListMode: I, modelListMode: L, openModalCreateListMode: R, updateListMode: z } = d(e, t, { htmlIdLocal: v }), { closeModalCreateJsonMode: B, deleteJsonMode: V, isModelJsonModeEmpty: H, isModalCreateJsonModeVisible: U, modelJsonMode: W, modelJsonModeSorted: G, openModalCreateJsonMode: K, updateJsonMode: q } = u(e, t, { htmlIdLocal: v });
 		return O(), {
 			childrenFiltered: D,
 			blur: w,
@@ -279,13 +279,13 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			singleModeDataFormCheckbox: A,
 			moveListMode: I,
 			openModalCreateListMode: R,
-			ariaDescribedbyLocal: s,
-			attributesToExcludeFromRender: r,
+			ariaDescribedbyLocal: i,
+			attributesToExcludeFromRender: n,
 			checkUndefinedValue: x,
-			componentStyleHide: i,
-			errorsId: c,
-			helpTextId: l,
-			htmlIdLocal: u,
+			componentStyleHide: r,
+			errorsId: a,
+			helpTextId: o,
+			htmlIdLocal: v,
 			isErrors: y,
 			closeModalCreateJsonMode: B,
 			deleteJsonMode: V,
@@ -299,7 +299,7 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	render() {
 		if (!this.isRender) return null;
-		if (this.mode === "single") return b(y, {
+		if (this.mode === "single") return b(n, {
 			...this.$attrs,
 			alwaysTranslate: this.alwaysTranslate,
 			children: this.singleModeChildren,
@@ -332,10 +332,10 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			useFlatModel: this.useFlatModel,
 			change: this.onChange
 		}, {
-			[`singlePrepend_${this.id}`]: this.required ? void 0 : () => b(c, this.singleModeDataFormCheckbox),
+			[`singlePrepend_${this.id}`]: this.required ? void 0 : () => b(r, this.singleModeDataFormCheckbox),
 			...this.$slots
 		});
-		if (this.mode === "list") return b(y, {
+		if (this.mode === "list") return b(n, {
 			...this.$attrs,
 			id: this.htmlIdLocal,
 			class: ["a_validated_json a_validated_json_list", this.$attrs.class],
@@ -355,7 +355,7 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			required: this.required,
 			slotName: `slotAppend_${this.id}`
 		}, { [`slotAppend_${this.id}`]: () => b("div", { class: "a_column a_column_12" }, [
-			b("ul", { class: ["a_list_group", this.readonly && this.readonlyValueParentClass] }, [this.modelListMode.length > 0 ? this.listModeItems.map((e, t) => b(u, {
+			b("ul", { class: ["a_list_group", this.readonly && this.readonlyValueParentClass] }, [this.modelListMode.length > 0 ? this.listModeItems.map((e, t) => b(a, {
 				key: t,
 				children: this.childrenFiltered,
 				deactivateOrdering: this.deactivateOrdering,
@@ -380,11 +380,11 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				onDelete: this.deleteListMode,
 				onMove: this.moveListMode,
 				onUpdate: this.updateListMode
-			})) : b(e, {
+			})) : b(i, {
 				class: "a_list_group__item",
 				tag: "li",
 				text: "_A_VALIDATED_JSON_NO_ELEMENTS_"
-			}), this.readonly ? "" : b("li", { class: "a_list_group__item" }, [b(r, {
+			}), this.readonly ? "" : b("li", { class: "a_list_group__item" }, [b(e, {
 				id: this.btnIdAdd,
 				class: "a_btn a_btn_secondary test_add a_width_100",
 				disabled: this.disabled,
@@ -394,12 +394,12 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				type: "button",
 				onClick: this.openModalCreateListMode
 			})])]),
-			this.isErrors && b(i, {
+			this.isErrors && b(t, {
 				id: this.errorsId,
 				errors: this.errors,
 				errorsClass: this.errorsClass
 			}),
-			this.isModalCreateListModeVisible ? b(l, {
+			this.isModalCreateListModeVisible ? b(o, {
 				children: this.childrenFiltered,
 				close: this.closeModalCreateListMode,
 				elementLabelTranslated: this.elementLabelTranslated,
@@ -411,7 +411,7 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				uniqueChildrenIds: this.uniqueChildrenIds
 			}) : ""
 		]) });
-		if (this.mode === "json") return b(y, {
+		if (this.mode === "json") return b(n, {
 			...this.$attrs,
 			id: this.htmlIdLocal,
 			class: ["a_validated_json a_validated_json_json", this.$attrs.class],
@@ -431,23 +431,23 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			required: this.required,
 			slotName: "slotAppend"
 		}, { slotAppend: () => b("div", { class: "a_column a_column_12" }, [
-			b("ul", { class: ["a_list_group", this.readonly && this.readonlyValueParentClass] }, [this.isModelJsonModeEmpty ? b(e, {
+			b("ul", { class: ["a_list_group", this.readonly && this.readonlyValueParentClass] }, [this.isModelJsonModeEmpty ? b(i, {
 				class: "a_list_group__item",
 				tag: "li",
 				text: "_A_VALIDATED_JSON_NO_ELEMENTS_"
-			}) : this.modelJsonModeSorted.map((e, n) => b(u, {
-				key: n,
+			}) : this.modelJsonModeSorted.map((e, t) => b(a, {
+				key: t,
 				children: this.childrenFiltered,
 				deactivateOrdering: !0,
 				deactivatePreview: this.deactivatePreview,
 				elementLabel: this.elementLabelTranslated,
 				elementTemplate: this.elementTemplate,
-				errors: this.errors?.[e[t]],
+				errors: this.errors?.[e[y]],
 				hidePosition: this.hidePosition,
 				keyId: this.keyId,
 				mode: this.mode,
 				modelAll: this.modelJsonModeSorted,
-				modelIndex: n,
+				modelIndex: t,
 				modelItem: e,
 				parentHtmlId: this.htmlIdLocal,
 				parentId: this.id,
@@ -459,7 +459,7 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				useFlatModel: this.useFlatModel,
 				onDelete: this.deleteJsonMode,
 				onUpdate: this.updateJsonMode
-			})), this.readonly ? "" : b("li", { class: "a_list_group__item" }, [b(r, {
+			})), this.readonly ? "" : b("li", { class: "a_list_group__item" }, [b(e, {
 				id: this.btnIdAdd,
 				class: "a_btn a_btn_secondary test_add a_width_100",
 				disabled: this.disabled,
@@ -469,12 +469,12 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				type: "button",
 				onClick: this.openModalCreateJsonMode
 			})])]),
-			this.isErrors && b(i, {
+			this.isErrors && b(t, {
 				id: this.errorsId,
 				errors: this.errors,
 				errorsClass: this.errorsClass
 			}),
-			this.isModalCreateJsonModeVisible ? b(l, {
+			this.isModalCreateJsonModeVisible ? b(o, {
 				children: this.childrenFiltered,
 				close: this.closeModalCreateJsonMode,
 				elementLabelTranslated: this.elementLabelTranslated,
@@ -489,5 +489,4 @@ var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		]) });
 	}
 };
-//#endregion
 export { C as default };

@@ -2,7 +2,7 @@ import { getTabId as e } from "./ATabAPI.js";
 import { isTabDisabled as t } from "../ATabsTab/compositionAPI/DisabledAPI.js";
 import { computed as n, ref as r, toRef as i } from "vue";
 import { find as a, get as o, isNil as s, some as c } from "lodash-es";
-//#region src/ATabs/compositionAPI/ActiveAPI.js
+// src/ATabs/compositionAPI/ActiveAPI.js
 function l(l, { emit: u }) {
 	let d = i(l, "activeTabId"), f = i(l, "data"), p = i(l, "disabled"), m = i(l, "isChangeOutside"), h = i(l, "keyActive"), g = i(l, "keyDisabled"), _ = i(l, "keyId"), v = r(void 0), y = n(() => f.value.map((n, r) => ({
 		tab: n,
@@ -46,5 +46,4 @@ function l(l, { emit: u }) {
 		tabs: y
 	};
 }
-//#endregion
 export { l as default };

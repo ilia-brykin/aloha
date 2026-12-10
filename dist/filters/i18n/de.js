@@ -1,4 +1,4 @@
-//#region src/filters/i18n/de.json
+// src/filters/i18n/de.json
 var e = "Bytes", t = "Std.", n = "Min.", r = "Sek.", i = "Tsd.", a = "Mio.", o = "Mrd.", s = "Bio.", c = {
 	_A_FILE_SIZE_B_: e,
 	_A_FILE_SIZE_KB_: "KB",
@@ -18,5 +18,4 @@ var e = "Bytes", t = "Std.", n = "Min.", r = "Sek.", i = "Tsd.", a = "Mio.", o =
 	_A_NUMBER_COMPACT_BILLION_: o,
 	_A_NUMBER_COMPACT_TRILLION_: s
 };
-//#endregion
 export { t as _A_DURATION_HOURS_, n as _A_DURATION_MINUTES_, r as _A_DURATION_SECONDS_, e as _A_FILE_SIZE_B_, o as _A_NUMBER_COMPACT_BILLION_, a as _A_NUMBER_COMPACT_MILLION_, i as _A_NUMBER_COMPACT_THOUSAND_, s as _A_NUMBER_COMPACT_TRILLION_, c as default };

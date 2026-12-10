@@ -1,4 +1,4 @@
-//#region src/APagination/i18n/hr.json
+// src/APagination/i18n/hr.json
 var e = "Po stranici:", t = "Na prvu stranicu", n = "Na zadnju stranicu", r = "Učitaj još", i = "Navigacija po stranicama", a = "Na sljedeću stranicu", o = "Na prethodnu stranicu", s = "Idi na stranicu", c = {
 	_A_COUNT_PER_PAGE_: e,
 	"_A_COUNT_PER_PAGE_ITEM_{{count}}_": "Broj redaka po stranici: {{ count }}",
@@ -16,5 +16,4 @@ var e = "Po stranici:", t = "Na prvu stranicu", n = "Na zadnju stranicu", r = "U
 	_A_PAGINATION_JUMPER_LABEL_: s,
 	"_A_PAGINATION_JUMPER_OF_{{allPages}}_": "od {{ allPages }}"
 };
-//#endregion
 export { e as _A_COUNT_PER_PAGE_, t as _A_PAGINATION_FIRST_PAGE_, s as _A_PAGINATION_JUMPER_LABEL_, n as _A_PAGINATION_LAST_PAGE_, r as _A_PAGINATION_LOAD_MORE_, i as _A_PAGINATION_NAVIGATION_, a as _A_PAGINATION_NEXT_PAGE_, o as _A_PAGINATION_PREVIOUS_PAGE_, c as default };

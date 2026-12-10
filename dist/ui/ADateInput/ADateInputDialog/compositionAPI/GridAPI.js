@@ -1,7 +1,7 @@
 import { addDays as e, addMonths as t, clampDate as n, compareByUnit as r, daysInMonth as i, endOfWeek as a, getMonthGrid as o, quarterToDate as s, startOfWeek as c, toIsoUnit as l, todayParts as u } from "../../utils/dateUtils.js";
 import { computed as d, nextTick as f, ref as p, toRef as m, watch as h } from "vue";
 import { chunk as g, isFunction as _ } from "lodash-es";
-//#region src/ui/ADateInput/ADateInputDialog/compositionAPI/GridAPI.js
+// src/ui/ADateInput/ADateInputDialog/compositionAPI/GridAPI.js
 var v = 3, y = (e) => e.year * 12 + e.month - 1;
 function b(b, { emit: x }, { gridRef: S = p(void 0) }) {
 	let C = m(b, "firstDayOfWeek"), w = m(b, "inline"), T = m(b, "isDateDisabled"), E = m(b, "max"), D = m(b, "min"), ee = m(b, "months"), te = m(b, "rangeBackwards"), O = m(b, "rangeEnd"), k = m(b, "rangeIndex"), A = m(b, "rangeStart"), j = m(b, "selected"), M = m(b, "unit"), N = u(), P = p(j.value || n(N, D.value, E.value)), F = p(M.value === "week" ? "day" : M.value), I = d(() => F.value === "day" && M.value === "week" ? "week" : F.value), L = d(() => Math.max(1, Math.min(ee.value || 1, 2))), R = p({
@@ -135,5 +135,4 @@ function b(b, { emit: x }, { gridRef: S = p(void 0) }) {
 		view: F
 	};
 }
-//#endregion
 export { b as default };

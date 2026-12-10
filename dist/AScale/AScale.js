@@ -6,7 +6,7 @@ import i from "./compositionAPI/ClassAPI.js";
 import a from "./compositionAPI/DegreeAPI.js";
 import o from "./compositionAPI/SizesAPI.js";
 import { h as s } from "vue";
-//#region src/AScale/AScale.js
+// src/AScale/AScale.js
 var c = {
 	name: "AScale",
 	props: {
@@ -174,5 +174,4 @@ var c = {
 		])]);
 	}
 };
-//#endregion
 export { c as default };

@@ -1,23 +1,23 @@
-import e from "../../AIcon/AIcon.js";
-import t from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
-import n from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import r from "../AErrorsText/AErrorsText.js";
-import i from "../AFormHelpText/AFormHelpText.js";
-import a from "../AFormLabelDescription/AFormLabelDescription.js";
+import e from "../AErrorsText/AErrorsText.js";
+import t from "../AFormElementBtnClear/AFormElementBtnClear.js";
+import n from "../AFormHelpText/AFormHelpText.js";
+import r from "../AFormLabelDescription/AFormLabelDescription.js";
+import i from "../AFormReadonly/AFormReadonly.js";
+import a from "../../AIcon/AIcon.js";
 import o from "../ALabel/ALabel.js";
-import s from "../AFormReadonly/AFormReadonly.js";
-import c from "../AFormElementBtnClear/AFormElementBtnClear.js";
-import l from "../compositionApi/UiAPI.js";
-import u from "../compositionApi/UiClearButtonAPI.js";
-import d from "../compositionApi/UiDisabledAPI.js";
-import f from "../compositionApi/UiStyleHideAPI.js";
-import p from "./compositionAPI/AutosizeAPI.js";
-import m from "./compositionAPI/ModelAPI.js";
-import h from "./compositionAPI/ResizeClass.js";
-import g from "./compositionAPI/RowsAPI.js";
+import s from "./compositionAPI/AutosizeAPI.js";
+import c from "./compositionAPI/ModelAPI.js";
+import l from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
+import u from "./compositionAPI/ResizeClass.js";
+import d from "./compositionAPI/RowsAPI.js";
+import f from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import p from "../compositionApi/UiAPI.js";
+import m from "../compositionApi/UiClearButtonAPI.js";
+import h from "../compositionApi/UiDisabledAPI.js";
+import g from "../compositionApi/UiStyleHideAPI.js";
 import { computed as _, h as v, onBeforeUnmount as y, onMounted as b } from "vue";
 import { uniqueId as x } from "lodash-es";
-//#region src/ui/ATextarea/ATextarea.js
+// src/ui/ATextarea/ATextarea.js
 var S = {
 	name: "ATextarea",
 	inheritAttrs: !1,
@@ -246,11 +246,11 @@ var S = {
 		"focus",
 		"blur"
 	],
-	setup(e, r) {
-		let { disabledAttribut: i } = d(e), { attributesToExcludeFromRender: a } = n(e), { componentStyleHide: o } = f(e), { ariaDescribedbyLocal: s, changeModel: c, errorsId: v, helpTextId: x, htmlIdLocal: S, isErrors: C, isModel: w, labelDescriptionId: T, onBlur: E, onFocus: D, isLabelFloatLocal: O, isLabelInset: k } = l(e, r), { isClearButtonLocal: A } = u(e, { isModel: w }), { resizeClass: j } = h(e), { destroyAutosize: M, initAutosize: N, textareaRef: P, updateAutosize: F } = p(e), { clearModel: I, onInput: L } = m(e, {
-			changeModel: c,
+	setup(e, t) {
+		let { disabledAttribut: n } = h(e), { attributesToExcludeFromRender: r } = f(e), { componentStyleHide: i } = g(e), { ariaDescribedbyLocal: a, changeModel: o, errorsId: v, helpTextId: x, htmlIdLocal: S, isErrors: C, isModel: w, labelDescriptionId: T, onBlur: E, onFocus: D, isLabelFloatLocal: O, isLabelInset: k } = p(e, t), { isClearButtonLocal: A } = m(e, { isModel: w }), { resizeClass: j } = u(e), { destroyAutosize: M, initAutosize: N, textareaRef: P, updateAutosize: F } = s(e), { clearModel: I, onInput: L } = c(e, {
+			changeModel: o,
 			updateAutosize: F
-		}), { rowsLocal: R } = g(e), { placeholderAttributes: z } = t(e), B = _(() => !!(C.value && e.errorIcon));
+		}), { rowsLocal: R } = d(e), { placeholderAttributes: z } = l(e), B = _(() => !!(C.value && e.errorIcon));
 		return b(() => {
 			N();
 		}), y(() => {
@@ -258,12 +258,12 @@ var S = {
 		}), {
 			isLabelFloatLocal: O,
 			isLabelInset: k,
-			ariaDescribedbyLocal: s,
-			attributesToExcludeFromRender: a,
-			changeModel: c,
+			ariaDescribedbyLocal: a,
+			attributesToExcludeFromRender: r,
+			changeModel: o,
 			clearModel: I,
-			componentStyleHide: o,
-			disabledAttribut: i,
+			componentStyleHide: i,
+			disabledAttribut: n,
 			errorsId: v,
 			hasErrorIcon: B,
 			helpTextId: x,
@@ -282,7 +282,7 @@ var S = {
 		};
 	},
 	render() {
-		return this.isRender ? this.readonly ? v(s, {
+		return this.isRender ? this.readonly ? v(i, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -323,7 +323,7 @@ var S = {
 				labelScreenReader: this.labelScreenReader,
 				required: this.required
 			}) : "",
-			v(a, {
+			v(r, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -332,7 +332,7 @@ var S = {
 				isLabelFloat: this.isLabelFloatLocal
 			}),
 			v("div", { class: ["a_form_element a_form_element_textarea", { a_form_element_textarea_scalable: this.isScalable }] }, [
-				this.hasErrorIcon ? v(e, {
+				this.hasErrorIcon ? v(a, {
 					icon: this.errorIcon,
 					class: "a_input__icon_error"
 				}) : "",
@@ -363,21 +363,21 @@ var S = {
 					onFocus: this.onFocus,
 					onBlur: this.onBlur
 				}),
-				this.isClearButtonLocal ? v("div", { class: "a_form_control__actions" }, [v(c, {
+				this.isClearButtonLocal ? v("div", { class: "a_form_control__actions" }, [v(t, {
 					alwaysTranslate: this.alwaysTranslate,
 					disabled: this.disabled,
 					class: this.clearButtonClass,
 					onClear: this.clearModel
 				})]) : ""
 			]),
-			v(i, {
+			v(n, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && v(r, {
+			this.isErrors && v(e, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -386,5 +386,4 @@ var S = {
 		])]) : null;
 	}
 };
-//#endregion
 export { S as default };

@@ -1,7 +1,7 @@
-import e from "../../../directives/ASafeHtml.js";
-import t from "../../../AIcon/AIcon.js";
+import e from "../../../AIcon/AIcon.js";
+import t from "../../../directives/ASafeHtml.js";
 import { h as n, withDirectives as r } from "vue";
-//#region src/ui/ASelectIcon/ASelectIconSlot/ASelectIconSlot.js
+// src/ui/ASelectIcon/ASelectIconSlot/ASelectIconSlot.js
 var i = {
 	name: "ASelectIconSlot",
 	inheritAttrs: !1,
@@ -26,8 +26,7 @@ var i = {
 		}
 	},
 	render() {
-		return n("span", null, [n(t, { icon: this.icon }), this.inDropdown ? r(n("span", { class: "a_ml_2" }), [[e, this.labelFiltered]]) : n("span", { class: "a_ml_2" }, this.label)]);
+		return n("span", null, [n(e, { icon: this.icon }), this.inDropdown ? r(n("span", { class: "a_ml_2" }), [[t, this.labelFiltered]]) : n("span", { class: "a_ml_2" }, this.label)]);
 	}
 };
-//#endregion
 export { i as default };

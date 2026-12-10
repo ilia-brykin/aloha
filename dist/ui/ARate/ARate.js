@@ -1,26 +1,26 @@
-import e from "../../AIcon/AIcon.js";
-import { getTranslatedText as t } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import n from "../../ATranslation/ATranslation.js";
-import r from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import i from "../AErrorsText/AErrorsText.js";
-import a from "../AFormHelpText/AFormHelpText.js";
-import o from "../AFormLabelDescription/AFormLabelDescription.js";
-import s from "../ALabel/ALabel.js";
-import c from "../AFormReadonly/AFormReadonly.js";
-import l from "../compositionApi/UiAPI.js";
-import u from "../compositionApi/UiDisabledAPI.js";
-import d from "../compositionApi/UiStyleHideAPI.js";
-import f from "./compositionAPI/DeprecatedAPI.js";
-import p from "./compositionAPI/KeyboardAPI.js";
-import m from "./compositionAPI/LevelAPI.js";
-import h from "./compositionAPI/ModelAPI.js";
-import g from "./compositionAPI/PointerAPI.js";
-import _ from "./compositionAPI/TextAPI.js";
-import { Star as v, StarFill as y } from "./utils/icons.js";
-import { h as b } from "vue";
-import { isInteger as x, uniqueId as S } from "lodash-es";
-//#region src/ui/ARate/ARate.js
-var C = {
+import e from "../AErrorsText/AErrorsText.js";
+import t from "../AFormHelpText/AFormHelpText.js";
+import n from "../AFormLabelDescription/AFormLabelDescription.js";
+import r from "../AFormReadonly/AFormReadonly.js";
+import i from "../../AIcon/AIcon.js";
+import a from "../ALabel/ALabel.js";
+import o from "../../ATranslation/ATranslation.js";
+import s from "./compositionAPI/DeprecatedAPI.js";
+import c from "./compositionAPI/KeyboardAPI.js";
+import l from "./compositionAPI/LevelAPI.js";
+import u from "./compositionAPI/ModelAPI.js";
+import d from "./compositionAPI/PointerAPI.js";
+import f from "./compositionAPI/TextAPI.js";
+import p from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import m from "../compositionApi/UiAPI.js";
+import h from "../compositionApi/UiDisabledAPI.js";
+import g from "../compositionApi/UiStyleHideAPI.js";
+import { getTranslatedText as _ } from "../../ATranslation/compositionAPI/UtilsAPI.js";
+import "./utils/icons.js";
+import { h as v } from "vue";
+import { isInteger as y, uniqueId as b } from "lodash-es";
+// src/ui/ARate/ARate.js
+var x = {
 	name: "ARate",
 	inheritAttrs: !1,
 	props: {
@@ -113,7 +113,7 @@ var C = {
 		id: {
 			type: [String, Number],
 			required: !1,
-			default: () => S("a_rate_")
+			default: () => b("a_rate_")
 		},
 		idPrefix: {
 			type: String,
@@ -163,7 +163,7 @@ var C = {
 			type: Number,
 			required: !1,
 			default: 5,
-			validator: (e) => x(e) && e > 0
+			validator: (e) => y(e) && e > 0
 		},
 		modelDependencies: {
 			type: Object,
@@ -298,24 +298,24 @@ var C = {
 		"update:modelValue"
 	],
 	setup(e, t) {
-		let { disabledAttribut: n } = u(e), { attributesToExcludeFromRender: i } = r(e), { componentStyleHide: a } = d(e), { ariaDescribedbyLocal: o, changeModel: s, errorsId: c, helpTextId: v, htmlIdLocal: y, isErrors: b, labelDescriptionId: x, onBlur: S, onFocus: C } = l(e, t), { allowHalfLocal: w, colorsLocal: T, iconsLocal: E, maxLocal: D, sizeLocal: O, voidIconLocal: k } = f(e), { clear: A, hoverValue: j, isHovering: M, setValue: N, step: P, valueDisplayed: F, valueLocal: I, valueMin: L } = h(e, {
+		let { disabledAttribut: n } = h(e), { attributesToExcludeFromRender: r } = p(e), { componentStyleHide: i } = g(e), { ariaDescribedbyLocal: a, changeModel: o, errorsId: _, helpTextId: v, htmlIdLocal: y, isErrors: b, labelDescriptionId: x, onBlur: S, onFocus: C } = m(e, t), { allowHalfLocal: w, colorsLocal: T, iconsLocal: E, maxLocal: D, sizeLocal: O, voidIconLocal: k } = s(e), { clear: A, hoverValue: j, isHovering: M, setValue: N, step: P, valueDisplayed: F, valueLocal: I, valueMin: L } = u(e, {
 			allowHalfLocal: w,
-			changeModel: s,
+			changeModel: o,
 			maxLocal: D
-		}), { colorCurrent: R, iconFillCurrent: z, level: B } = m(e, {
+		}), { colorCurrent: R, iconFillCurrent: z, level: B } = l(e, {
 			colorsLocal: T,
 			iconsLocal: E,
 			valueDisplayed: F
-		}), { ariaValuetext: V, isScoreVisible: H, isTextVisible: U, scoreExtra: W, textCurrent: G } = _(e, {
+		}), { ariaValuetext: V, isScoreVisible: H, isTextVisible: U, scoreExtra: W, textCurrent: G } = f(e, {
 			maxLocal: D,
 			valueDisplayed: F,
 			valueLocal: I
-		}), { onClickItem: K, onPointerleave: q, onPointermoveItem: J } = g(e, {
+		}), { onClickItem: K, onPointerleave: q, onPointermoveItem: J } = d(e, {
 			allowHalfLocal: w,
 			hoverValue: j,
 			setValue: N,
 			valueLocal: I
-		}), { onKeydown: Y } = p(e, {
+		}), { onKeydown: Y } = c(e, {
 			clear: A,
 			hoverValue: j,
 			maxLocal: D,
@@ -325,13 +325,13 @@ var C = {
 			valueMin: L
 		});
 		return {
-			ariaDescribedbyLocal: o,
+			ariaDescribedbyLocal: a,
 			ariaValuetext: V,
-			attributesToExcludeFromRender: i,
+			attributesToExcludeFromRender: r,
 			colorCurrent: R,
-			componentStyleHide: a,
+			componentStyleHide: i,
 			disabledAttribut: n,
-			errorsId: c,
+			errorsId: _,
 			helpTextId: v,
 			htmlIdLocal: y,
 			iconFillCurrent: z,
@@ -357,41 +357,41 @@ var C = {
 		};
 	},
 	methods: {
-		renderItems({ isInteractive: t }) {
-			let n = [];
-			for (let r = 0; r < this.maxLocal; r++) {
-				let i = Math.min(Math.max(this.valueDisplayed - r, 0), 1) * 100;
-				n.push(b("span", {
-					key: r,
+		renderItems({ isInteractive: e }) {
+			let t = [];
+			for (let n = 0; n < this.maxLocal; n++) {
+				let r = Math.min(Math.max(this.valueDisplayed - n, 0), 1) * 100;
+				t.push(v("span", {
+					key: n,
 					class: ["a_rate__item", {
-						a_rate__item_full: i === 100,
-						a_rate__item_empty: i === 0
+						a_rate__item_full: r === 100,
+						a_rate__item_empty: r === 0
 					}],
 					"aria-hidden": "true",
-					onPointermove: t ? (e) => this.onPointermoveItem({
+					onPointermove: e ? (e) => this.onPointermoveItem({
 						$event: e,
-						index: r
+						index: n
 					}) : void 0,
-					onClick: t ? (e) => this.onClickItem({
+					onClick: e ? (e) => this.onClickItem({
 						$event: e,
-						index: r
+						index: n
 					}) : void 0
-				}, [b(e, {
-					icon: this.voidIconLocal || v,
+				}, [v(i, {
+					icon: this.voidIconLocal || "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.56.56 0 0 0-.163-.505L1.71 6.745l4.052-.576a.53.53 0 0 0 .393-.288L8 2.223l1.847 3.658a.53.53 0 0 0 .393.288l4.052.575-2.906 2.77a.56.56 0 0 0-.163.506l.694 3.957-3.686-1.894a.5.5 0 0 0-.461 0z\"/>\n</svg>",
 					class: "a_rate__icon a_rate__icon_void"
-				}), i > 0 && b("span", {
+				}), r > 0 && v("span", {
 					class: "a_rate__item__fill",
-					style: `width: ${i}%;`
-				}, [b(e, {
-					icon: this.iconFillCurrent || y,
+					style: `width: ${r}%;`
+				}, [v(i, {
+					icon: this.iconFillCurrent || "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z\"/>\n</svg>",
 					class: "a_rate__icon a_rate__icon_fill"
 				})])]));
 			}
-			return n;
+			return t;
 		},
 		renderTexts() {
 			return [
-				this.isScoreVisible && b(n, {
+				this.isScoreVisible && v(o, {
 					class: "a_rate__score",
 					tag: "span",
 					text: this.scoreTemplate,
@@ -399,7 +399,7 @@ var C = {
 					alwaysTranslate: this.alwaysTranslate,
 					"aria-hidden": "true"
 				}),
-				this.isTextVisible && b(n, {
+				this.isTextVisible && v(o, {
 					class: "a_rate__text",
 					tag: "span",
 					text: this.textCurrent,
@@ -407,7 +407,7 @@ var C = {
 					alwaysTranslate: this.alwaysTranslate,
 					"aria-hidden": "true"
 				}),
-				this.text && b(n, {
+				this.text && v(o, {
 					class: "a_rate__text",
 					tag: "span",
 					text: this.text,
@@ -436,7 +436,7 @@ var C = {
 	},
 	render() {
 		if (!this.isRender) return null;
-		if (this.readonly) return b(c, {
+		if (this.readonly) return v(r, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -452,19 +452,19 @@ var C = {
 			readonlyDefault: this.readonlyDefault,
 			required: this.required,
 			style: this.componentStyleHide
-		}, () => [b("span", {
+		}, () => [v("span", {
 			class: this.getClassRate({ isInteractive: !1 }),
 			style: this.getStyleRate(),
 			role: "img",
 			"aria-label": this.ariaValuetext
-		}, [b("span", { class: "a_rate__items" }, this.renderItems({ isInteractive: !1 })), ...this.renderTexts()])]);
-		let e = !!(this.label || this.labelScreenReader);
-		return b("div", {
+		}, [v("span", { class: "a_rate__items" }, this.renderItems({ isInteractive: !1 })), ...this.renderTexts()])]);
+		let i = !!(this.label || this.labelScreenReader);
+		return v("div", {
 			...this.$attrs,
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
-		}, [b("div", { class: "a_form_element__parent" }, [
-			e ? b(s, {
+		}, [v("div", { class: "a_form_element__parent" }, [
+			i ? v(a, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				clickLabel: () => this.$refs.rateRef?.focus(),
@@ -477,7 +477,7 @@ var C = {
 				required: this.required,
 				tag: "div"
 			}) : "",
-			b(o, {
+			v(n, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -485,15 +485,15 @@ var C = {
 				extra: this.extra,
 				isLabelFloat: !1
 			}),
-			b("div", { class: "a_form_element" }, [b("div", {
+			v("div", { class: "a_form_element" }, [v("div", {
 				ref: "rateRef",
 				id: this.htmlIdLocal,
 				class: this.getClassRate({ isInteractive: !0 }),
 				style: this.getStyleRate(),
 				role: "slider",
 				tabindex: this.disabled ? -1 : 0,
-				"aria-labelledby": e ? `${this.htmlIdLocal}_label` : void 0,
-				"aria-label": e ? void 0 : t({
+				"aria-labelledby": i ? `${this.htmlIdLocal}_label` : void 0,
+				"aria-label": i ? void 0 : _({
 					placeholder: "_A_RATE_ARIA_LABEL_",
 					alwaysTranslate: this.alwaysTranslate
 				}),
@@ -507,18 +507,18 @@ var C = {
 				onKeydown: this.onKeydown,
 				onFocus: this.onFocus,
 				onBlur: this.onBlur
-			}, [b("span", {
+			}, [v("span", {
 				class: "a_rate__items",
 				onPointerleave: this.onPointerleave
 			}, this.renderItems({ isInteractive: !0 })), ...this.renderTexts()])]),
-			b(a, {
+			v(t, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && b(i, {
+			this.isErrors && v(e, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -527,5 +527,4 @@ var C = {
 		])]);
 	}
 };
-//#endregion
-export { C as default };
+export { x as default };

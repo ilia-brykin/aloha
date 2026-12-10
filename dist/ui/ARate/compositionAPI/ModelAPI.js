@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { isNil as r, toNumber as i } from "lodash-es";
-//#region src/ui/ARate/compositionAPI/ModelAPI.js
+// src/ui/ARate/compositionAPI/ModelAPI.js
 function a(a, { allowHalfLocal: o = e(() => !1), changeModel: s = () => {}, maxLocal: c = e(() => 5) }) {
 	let l = n(a, "clearable"), u = n(a, "disabled"), d = n(a, "modelUndefined"), f = n(a, "modelValue"), p = t(void 0), m = e(() => o.value ? .5 : 1), h = e(() => {
 		if (r(f.value) || f.value === "") return 0;
@@ -38,5 +38,4 @@ function a(a, { allowHalfLocal: o = e(() => !1), changeModel: s = () => {}, maxL
 		valueMin: v
 	};
 }
-//#endregion
 export { a as default };

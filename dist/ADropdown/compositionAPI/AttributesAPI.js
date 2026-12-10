@@ -1,7 +1,7 @@
 import e from "../../compositionAPI/ARemPxAPI.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { assign as i, cloneDeep as a } from "lodash-es";
-//#region src/ADropdown/compositionAPI/AttributesAPI.js
+// src/ADropdown/compositionAPI/AttributesAPI.js
 function o(o, { eventsMenu: s = t(() => ({})), isMenu: c = t(() => !1), statusExpanded: l = n(!1), wasOpened: u = n(!1) }) {
 	let d = r(o, "buttonAttributes"), f = r(o, "buttonTag"), p = r(o, "disabled"), m = r(o, "dropdownAttributes"), h = r(o, "dropdownClass"), g = r(o, "id"), _ = r(o, "menuWidth"), v = r(o, "persist"), y = r(o, "readonly"), b = r(o, "useRem"), { scalePxWithRem: x } = e(), S = t(() => d.value.id || g.value), C = t(() => l.value || v.value && u.value), w = t(() => `${S.value}_menu`), T = t(() => y.value ? "span" : f.value), E = t(() => {
 		let e = a(d.value);
@@ -27,5 +27,4 @@ function o(o, { eventsMenu: s = t(() => ({})), isMenu: c = t(() => !1), statusEx
 		menuId: w
 	};
 }
-//#endregion
 export { o as default };

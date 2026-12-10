@@ -1,7 +1,7 @@
 import e from "../../../../../const/AKeysCode.js";
 import { toRef as t } from "vue";
 import { isFunction as n } from "lodash-es";
-//#region src/ui/ADatepicker/panel/APanelTime/compositionAPI/SelectAPI.js
+// src/ui/ADatepicker/panel/APanelTime/compositionAPI/SelectAPI.js
 function r(r, { emit: i }) {
 	let a = t(r, "disabledTime"), o = (e, t) => {
 		n(a.value) && a.value(e) || i("select", new Date(e), t);
@@ -13,5 +13,4 @@ function r(r, { emit: i }) {
 		selectTime: o
 	};
 }
-//#endregion
 export { r as default };

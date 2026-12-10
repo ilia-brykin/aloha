@@ -1,7 +1,7 @@
 import e from "../../../../../const/AKeysCode.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { isUndefined as i } from "lodash-es";
-//#region src/ui/ADatepicker/panel/APanelYear/compositionAPI/FocusAPI.js
+// src/ui/ADatepicker/panel/APanelYear/compositionAPI/FocusAPI.js
 function a(a, { emit: o }) {
 	let s = r(a, "id"), c = n(void 0), l = t(() => `${s.value}_year_`), u = (e) => `${l.value}${e}`, d = t(() => i(c.value) ? "" : u(c.value)), f = (e) => {
 		e.preventDefault(), e.stopPropagation();
@@ -27,5 +27,4 @@ function a(a, { emit: o }) {
 		yearIndexForFocus: c
 	};
 }
-//#endregion
 export { a as default };

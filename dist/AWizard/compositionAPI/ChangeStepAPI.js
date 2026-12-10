@@ -1,5 +1,5 @@
 import { toRef as e } from "vue";
-//#region src/AWizard/compositionAPI/ChangeStepAPI.js
+// src/AWizard/compositionAPI/ChangeStepAPI.js
 function t(t, { emit: n }) {
 	let r = e(t, "steps");
 	return { changeStep: ({ stepIndex: e, previousStepIndex: t }) => {
@@ -10,5 +10,4 @@ function t(t, { emit: n }) {
 		});
 	} };
 }
-//#endregion
 export { t as default };

@@ -1,5 +1,5 @@
 import { formatDate as e, parseDateByFormat as t } from "../../../utils/utilsDate.js";
-//#region src/ui/ADatepicker/utils/index.js
+// src/ui/ADatepicker/utils/index.js
 function n(e) {
 	return Object.prototype.toString.call(e) === "[object Object]";
 }
@@ -28,5 +28,4 @@ function s(n, r, i, a) {
 		return null;
 	}
 }
-//#endregion
 export { o as formatDate, r as isDateObject, n as isPlainObject, i as isValidDate, a as isValidRangeDate, s as parseDate };

@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { isNil as r, isNumber as i, isUndefined as a } from "lodash-es";
-//#region src/ui/AInputNumber/compositionAPI/ModelAPI.js
+// src/ui/AInputNumber/compositionAPI/ModelAPI.js
 function o(o, { verifyValue: s = () => {}, changeModel: c = () => {} }) {
 	let l = n(o, "precision"), u = n(o, "modelValue"), d = t(null), f = t(null);
 	return {
@@ -25,5 +25,4 @@ function o(o, { verifyValue: s = () => {}, changeModel: c = () => {} }) {
 		userInput: d
 	};
 }
-//#endregion
 export { o as default };

@@ -1,4 +1,4 @@
-//#region src/ui/AMultiselectOrdered/i18n/de.json
+// src/ui/AMultiselectOrdered/i18n/de.json
 var e = "Aus der Liste entfernen", t = "Weiter ans Listenende verschieben", n = "Aktionen für", r = "Weiter an den Listenanfang verschieben", i = "Alle abwählen", a = "Auswahlsteuerung", o = "Invalide Einträge", s = "Element auswählen", c = "Keine Elemente ausgewählt", l = "Alle auswählen", u = {
 	_A_MULTISELECT_ORDERED_BTN_DELETE_: e,
 	_A_MULTISELECT_ORDERED_BTN_DOWN_: t,
@@ -11,5 +11,4 @@ var e = "Aus der Liste entfernen", t = "Weiter ans Listenende verschieben", n = 
 	_A_MULTISELECT_ORDERED_MODEL_EMPTY_: c,
 	_A_MULTISELECT_ORDERED_SELECT_ALL_: l
 };
-//#endregion
 export { e as _A_MULTISELECT_ORDERED_BTN_DELETE_, t as _A_MULTISELECT_ORDERED_BTN_DOWN_, n as _A_MULTISELECT_ORDERED_BTN_GROUP_ARIA_LABEL_, r as _A_MULTISELECT_ORDERED_BTN_UP_, i as _A_MULTISELECT_ORDERED_DESELECT_ALL_, a as _A_MULTISELECT_ORDERED_GROUP_ALL_, o as _A_MULTISELECT_ORDERED_GROUP_INVALID_ENTRIES_, s as _A_MULTISELECT_ORDERED_LABEL_SELECT_, c as _A_MULTISELECT_ORDERED_MODEL_EMPTY_, l as _A_MULTISELECT_ORDERED_SELECT_ALL_, u as default };

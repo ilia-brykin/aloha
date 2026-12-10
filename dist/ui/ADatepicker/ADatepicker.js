@@ -1,36 +1,36 @@
-import e from "../../AIcon/AIcon.js";
-import { getTranslatedText as t } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import n from "../../ATranslation/ATranslation.js";
-import { getPropDefault as r } from "../../plugins/AComponentsPlugin.js";
-import { getFloatingProps as i } from "../../compositionAPI/AFloatingAPI.js";
-import a from "../../directives/AOnHooks.js";
-import o from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import s from "../../AIcon/Icons/Close.js";
-import c from "../AErrorsText/AErrorsText.js";
-import l from "../AFormHelpText/AFormHelpText.js";
-import u from "../AFormLabelDescription/AFormLabelDescription.js";
-import d from "../ALabel/ALabel.js";
-import f from "../AFormReadonly/AFormReadonly.js";
-import ee from "../compositionApi/UiAPI.js";
-import p from "../compositionApi/UiInputAutofillAPI.js";
-import m from "../compositionApi/UiStyleHideAPI.js";
-import { isPlainObject as h, isValidDate as g } from "./utils/index.js";
-import _ from "./ADatepickerCalendarPanel/ADatepickerCalendarPanel.js";
-import v from "./ADatepickerIcon/ADatepickerIcon.js";
-import y from "./compositionAPI/AttributesAPI.js";
-import b from "./compositionAPI/EventsAPI.js";
-import x from "./compositionAPI/LanguagesAPI.js";
-import te from "./compositionAPI/PlaceholderAPI.js";
-import S from "./compositionAPI/PopoverAPI.js";
-import C from "./compositionAPI/RefsAPI.js";
-import w from "./compositionAPI/TypeAPI.js";
-import T from "../mixins/UiMixinProps.js";
+import e from "./ADatepickerCalendarPanel/ADatepickerCalendarPanel.js";
+import t from "./ADatepickerIcon/ADatepickerIcon.js";
+import n from "../AErrorsText/AErrorsText.js";
+import r from "../AFormHelpText/AFormHelpText.js";
+import i from "../AFormLabelDescription/AFormLabelDescription.js";
+import a from "../AFormReadonly/AFormReadonly.js";
+import o from "../../AIcon/AIcon.js";
+import s from "../ALabel/ALabel.js";
+import c from "../../ATranslation/ATranslation.js";
+import l from "./compositionAPI/AttributesAPI.js";
+import u from "./compositionAPI/EventsAPI.js";
+import d from "./compositionAPI/LanguagesAPI.js";
+import f from "./compositionAPI/PlaceholderAPI.js";
+import p from "./compositionAPI/PopoverAPI.js";
+import m from "./compositionAPI/RefsAPI.js";
+import h from "./compositionAPI/TypeAPI.js";
+import g from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import _ from "../compositionApi/UiAPI.js";
+import v from "../compositionApi/UiInputAutofillAPI.js";
+import ee from "../compositionApi/UiStyleHideAPI.js";
+import { getTranslatedText as y } from "../../ATranslation/compositionAPI/UtilsAPI.js";
+import b from "../../directives/AOnHooks.js";
+import "../../AIcon/Icons/Close.js";
+import x from "../mixins/UiMixinProps.js";
+import { getFloatingProps as S } from "../../compositionAPI/AFloatingAPI.js";
+import { getPropDefault as C } from "../../plugins/AComponentsPlugin.js";
+import { isPlainObject as w, isValidDate as T } from "./utils/index.js";
 import { transformDate as E } from "./utils/transform.js";
 import { Teleport as D, computed as O, h as k, ref as A, toRef as j, watch as M, withDirectives as N } from "vue";
-//#region src/ui/ADatepicker/ADatepicker.js
+// src/ui/ADatepicker/ADatepicker.js
 var P = {
 	name: "ADatepicker",
-	mixins: [T],
+	mixins: [x],
 	inheritAttrs: !1,
 	props: {
 		alwaysTranslate: {
@@ -39,7 +39,7 @@ var P = {
 		},
 		appendToBody: {
 			type: Boolean,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "appendToBody",
 				defaultValue: !1
@@ -48,14 +48,14 @@ var P = {
 		class: {
 			type: [String, Object],
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "class"
 			})
 		},
 		clearable: {
 			type: Boolean,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "clearable",
 				defaultValue: !0
@@ -63,7 +63,7 @@ var P = {
 		},
 		confirm: {
 			type: Boolean,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "confirm",
 				defaultValue: !1
@@ -71,7 +71,7 @@ var P = {
 		},
 		confirmText: {
 			type: String,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "confirmText",
 				defaultValue: "OK"
@@ -79,7 +79,7 @@ var P = {
 		},
 		dateFormat: {
 			type: String,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "dateFormat"
 			})
@@ -95,7 +95,7 @@ var P = {
 		},
 		editable: {
 			type: Boolean,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "editable",
 				defaultValue: !0
@@ -114,7 +114,7 @@ var P = {
 		firstDayOfWeek: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "firstDayOfWeek",
 				defaultValue: 1
@@ -123,7 +123,7 @@ var P = {
 		},
 		focusStartDate: {
 			type: Boolean,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "focusStartDate",
 				defaultValue: !1
@@ -132,7 +132,7 @@ var P = {
 		format: {
 			type: [String, Object],
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "format"
 			})
@@ -140,14 +140,14 @@ var P = {
 		formatSave: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "formatSave"
 			})
 		},
 		iconDay: {
 			type: [Number, String],
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "iconDay"
 			})
@@ -155,7 +155,7 @@ var P = {
 		inputAttr: {
 			type: Object,
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "inputAttr",
 				defaultValue: {}
@@ -172,7 +172,7 @@ var P = {
 				Function,
 				Symbol
 			],
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "inputClass",
 				defaultValue: "a_datepicker__input"
@@ -180,7 +180,7 @@ var P = {
 		},
 		inputName: {
 			type: String,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "inputName",
 				defaultValue: "date"
@@ -209,7 +209,7 @@ var P = {
 		maxDate: {
 			type: [String, Date],
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "maxDate"
 			})
@@ -217,7 +217,7 @@ var P = {
 		minDate: {
 			type: [String, Date],
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "minDate"
 			})
@@ -225,7 +225,7 @@ var P = {
 		minuteStep: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "minuteStep",
 				defaultValue: 0
@@ -235,7 +235,7 @@ var P = {
 		timePrecision: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "timePrecision",
 				defaultValue: "minute"
@@ -261,7 +261,7 @@ var P = {
 		},
 		placeholder: {
 			type: String,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "placeholder"
 			})
@@ -269,7 +269,7 @@ var P = {
 		placeholdersDefault: {
 			type: Object,
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "placeholdersDefault",
 				defaultValue: {
@@ -284,11 +284,11 @@ var P = {
 				}
 			})
 		},
-		...i({ componentName: "ADatepicker" }),
+		...S({ componentName: "ADatepicker" }),
 		popupStyle: {
 			type: Object,
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "popupStyle",
 				defaultValue: {}
@@ -296,7 +296,7 @@ var P = {
 		},
 		range: {
 			type: Boolean,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "range",
 				defaultValue: !1
@@ -304,7 +304,7 @@ var P = {
 		},
 		rangeSeparator: {
 			type: String,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "rangeSeparator",
 				defaultValue: "~"
@@ -326,7 +326,7 @@ var P = {
 		readonlyDefault: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "readonlyDefault",
 				defaultValue: ""
@@ -334,7 +334,7 @@ var P = {
 		},
 		shortcuts: {
 			type: [Boolean, Array],
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "shortcuts",
 				defaultValue: !0
@@ -343,14 +343,14 @@ var P = {
 		startDate: {
 			type: [String, Date],
 			required: !1,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "startDate"
 			})
 		},
 		type: {
 			type: String,
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "type",
 				defaultValue: "date"
@@ -364,7 +364,7 @@ var P = {
 			].indexOf(e) !== -1
 		},
 		valueType: {
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "valueType",
 				defaultValue: "format"
@@ -374,12 +374,12 @@ var P = {
 					"timestamp",
 					"format",
 					"date"
-				].indexOf(e) !== -1 || h(e);
+				].indexOf(e) !== -1 || w(e);
 			}
 		},
 		width: {
 			type: [String, Number],
-			default: () => r({
+			default: () => C({
 				componentName: "ADatepicker",
 				propName: "width",
 				defaultValue: null
@@ -397,78 +397,78 @@ var P = {
 		"changeCalendarMonth",
 		"changeCalendarYear"
 	],
-	setup(e, n) {
-		let r = j(e, "modelValue"), i = A(!1), { formatLocal: a, formatSaveLocal: s } = w(e), { attributesToExcludeFromRender: c } = o(e), { calendarRef: l, calendarPanelRef: u, calendarPanel2Ref: d, focusByCloseRef: f, inputRef: h } = C(), { componentStyleHide: g } = m(e), { ariaDescribedbyLocal: _, changeModel: v, clearModel: T, errorsId: E, helpTextId: D, htmlIdLocal: k, isErrors: N, isModel: P, labelDescriptionId: F, onBlur: I, onFocus: L, isLabelFloatLocal: R, isLabelInset: z } = ee(e, n), { isAutofill: B } = p({ inputRef: h }), V = O(() => !!(N.value && e.errorIcon)), { currentLanguage: H } = x(), { closePopover: U, destroyPopover: W, initCalendar: G, openPopoverWithFloatingUi: K, popupVisible: q, setCloseFocus: J } = S(e, {
-			calendarRef: l,
-			focusByCloseRef: f,
-			inputRef: h
-		}), { ariaExpandedForCalendar: Y, ariaHiddenForCalendar: X, idForCalendar: Z, idForPanel: Q, idsForPanelRange: ne, innerType: re, widthLocal: ie } = y(e, {
-			currentLanguage: H,
-			popupVisible: q
-		}), { clearDate: ae, confirmDate: oe, currentValue: se, emitDate: ce, handleChange: le, handleInput: ue, handleKeydown: de, initCurrentValue: fe, onModelValueChange: pe, parse: me, selectDate: he, rangeHover: ge, rangeTarget: _e, selectRangeDate: ve, selectRangeTime: ye, selectTime: be, stringify: xe, text: $, updateDate: Se, userInput: Ce } = b(e, n, {
-			calendarPanelRef: u,
-			changeModel: v,
-			closePopover: U,
-			formatLocal: a,
-			formatSaveLocal: s,
-			initCalendar: G,
-			setCloseFocus: J
-		}), we = O(() => t({ placeholder: "_A_DATEPICKER_DIALOG_LABEL_" })), { innerPlaceholder: Te } = te(e, {
-			isInputFocused: i,
-			isLabelFloatLocal: R,
+	setup(e, t) {
+		let n = j(e, "modelValue"), r = A(!1), { formatLocal: i, formatSaveLocal: a } = h(e), { attributesToExcludeFromRender: o } = g(e), { calendarRef: s, calendarPanelRef: c, calendarPanel2Ref: b, focusByCloseRef: x, inputRef: S } = m(), { componentStyleHide: C } = ee(e), { ariaDescribedbyLocal: w, changeModel: T, clearModel: E, errorsId: D, helpTextId: k, htmlIdLocal: N, isErrors: P, isModel: F, labelDescriptionId: I, onBlur: L, onFocus: R, isLabelFloatLocal: z, isLabelInset: B } = _(e, t), { isAutofill: V } = v({ inputRef: S }), H = O(() => !!(P.value && e.errorIcon)), { currentLanguage: U } = d(), { closePopover: W, destroyPopover: G, initCalendar: K, openPopoverWithFloatingUi: q, popupVisible: J, setCloseFocus: Y } = p(e, {
+			calendarRef: s,
+			focusByCloseRef: x,
+			inputRef: S
+		}), { ariaExpandedForCalendar: X, ariaHiddenForCalendar: Z, idForCalendar: te, idForPanel: Q, idsForPanelRange: ne, innerType: re, widthLocal: ie } = l(e, {
+			currentLanguage: U,
+			popupVisible: J
+		}), { clearDate: ae, confirmDate: oe, currentValue: se, emitDate: ce, handleChange: le, handleInput: ue, handleKeydown: de, initCurrentValue: fe, onModelValueChange: pe, parse: me, selectDate: he, rangeHover: ge, rangeTarget: _e, selectRangeDate: ve, selectRangeTime: ye, selectTime: be, stringify: xe, text: $, updateDate: Se, userInput: Ce } = u(e, t, {
+			calendarPanelRef: c,
+			changeModel: T,
+			closePopover: W,
+			formatLocal: i,
+			formatSaveLocal: a,
+			initCalendar: K,
+			setCloseFocus: Y
+		}), we = O(() => y({ placeholder: "_A_DATEPICKER_DIALOG_LABEL_" })), { innerPlaceholder: Te } = f(e, {
+			isInputFocused: r,
+			isLabelFloatLocal: z,
 			text: $
 		});
-		return fe(), M(r, pe, { immediate: !0 }), {
-			isLabelFloatLocal: R,
-			isLabelInset: z,
-			ariaDescribedbyLocal: _,
-			ariaExpandedForCalendar: Y,
-			ariaHiddenForCalendar: X,
-			attributesToExcludeFromRender: c,
+		return fe(), M(n, pe, { immediate: !0 }), {
+			isLabelFloatLocal: z,
+			isLabelInset: B,
+			ariaDescribedbyLocal: w,
+			ariaExpandedForCalendar: X,
+			ariaHiddenForCalendar: Z,
+			attributesToExcludeFromRender: o,
 			blur: () => {
-				h.value && h.value.blur();
+				S.value && S.value.blur();
 			},
-			calendarPanel2Ref: d,
-			calendarPanelRef: u,
-			calendarRef: l,
-			changeModel: v,
+			calendarPanel2Ref: b,
+			calendarPanelRef: c,
+			calendarRef: s,
+			changeModel: T,
 			clearDate: ae,
-			clearModel: T,
+			clearModel: E,
 			parse: me,
-			closePopover: U,
-			componentStyleHide: g,
+			closePopover: W,
+			componentStyleHide: C,
 			confirmDate: oe,
 			stringify: xe,
-			currentLanguage: H,
+			currentLanguage: U,
 			currentValue: se,
-			destroyPopover: W,
+			destroyPopover: G,
 			emitDate: ce,
-			errorsId: E,
-			hasErrorIcon: V,
+			errorsId: D,
+			hasErrorIcon: H,
 			text: $,
-			focusByCloseRef: f,
-			formatLocal: a,
+			focusByCloseRef: x,
+			formatLocal: i,
 			handleChange: le,
 			handleInput: ue,
 			handleKeydown: de,
-			helpTextId: D,
-			htmlIdLocal: k,
-			idForCalendar: Z,
+			helpTextId: k,
+			htmlIdLocal: N,
+			idForCalendar: te,
 			idForPanel: Q,
 			idsForPanelRange: ne,
-			initCalendar: G,
-			isInputFocused: i,
+			initCalendar: K,
+			isInputFocused: r,
 			innerPlaceholder: Te,
 			innerType: re,
-			inputRef: h,
-			isAutofill: B,
-			isErrors: N,
-			isModel: P,
-			labelDescriptionId: F,
-			onBlur: I,
-			onFocus: L,
-			openPopoverWithFloatingUi: K,
-			popupVisible: q,
+			inputRef: S,
+			isAutofill: V,
+			isErrors: P,
+			isModel: F,
+			labelDescriptionId: I,
+			onBlur: L,
+			onFocus: R,
+			openPopoverWithFloatingUi: q,
+			popupVisible: J,
 			selectDate: he,
 			rangeHover: ge,
 			rangeTarget: _e,
@@ -476,7 +476,7 @@ var P = {
 			selectRangeTime: ye,
 			selectTime: be,
 			dialogLabel: we,
-			setCloseFocus: J,
+			setCloseFocus: Y,
 			updateDate: Se,
 			userInput: Ce,
 			widthLocal: ie
@@ -488,7 +488,7 @@ var P = {
 		},
 		transform() {
 			let e = this.valueType;
-			return h(e) ? {
+			return w(e) ? {
 				...E.date,
 				...e
 			} : e === "format" ? {
@@ -543,7 +543,7 @@ var P = {
 		},
 		isValidValue(e) {
 			let { value2date: t } = this.transform;
-			return g(t(e));
+			return T(t(e));
 		},
 		isValidRangeValue(e) {
 			let { value2date: t } = this.transform;
@@ -560,7 +560,7 @@ var P = {
 		}
 	},
 	render() {
-		return this.isRender ? this.readonly ? k(f, {
+		return this.isRender ? this.readonly ? k(a, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -589,7 +589,7 @@ var P = {
 			a_form_element__parent_float_has_error_icon: this.hasErrorIcon,
 			a_form_element__parent_not_empty: this.isModel || this.isAutofill
 		}] }, [
-			this.label && k(d, {
+			this.label && k(s, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -601,7 +601,7 @@ var P = {
 				isLabelFloat: this.isLabelFloatLocal,
 				isError: this.isErrors
 			}),
-			k(u, {
+			k(i, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -609,7 +609,7 @@ var P = {
 				extra: this.extra,
 				isLabelFloat: this.isLabelFloatLocal
 			}),
-			k("div", { class: "a_form_element" }, [this.hasErrorIcon ? k(e, {
+			k("div", { class: "a_form_element" }, [this.hasErrorIcon ? k(o, {
 				icon: this.errorIcon,
 				class: "a_input__icon_error a_datepicker__error_icon"
 			}) : "", k("div", {
@@ -655,11 +655,11 @@ var P = {
 						class: "a_datepicker__input_wrapper__append a_datepicker__input_wrapper__clear_wrapper",
 						"aria-hidden": !0,
 						onMousedown: this.clearDate
-					}, [k(e, {
+					}, [k(o, {
 						class: "a_datepicker__input__clear_icon",
-						icon: s
+						icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" viewBox=\"0 0 16 16\" aria-hidden=\"true\">\n  <path d=\"M3.5 3.5l9 9M12.5 3.5l-9 9\"/>\n</svg>"
 					})]),
-					k("span", { class: "a_datepicker__input_wrapper__append" }, [k(v)])
+					k("span", { class: "a_datepicker__input_wrapper__append" }, [k(t)])
 				]),
 				k(D, { to: "body" }, [this.popupVisible && N(k("div", {
 					ref: "calendarRef",
@@ -674,19 +674,19 @@ var P = {
 						class: "a_datepicker__shortcuts_wrapper__shortcuts",
 						type: "button",
 						onClick: () => this.selectRange(e)
-					}, [k(n, {
+					}, [k(c, {
 						tag: "span",
 						text: e.text
 					})]))]),
-					this.range ? k("div", { class: "a_datepicker__range_wrapper" }, [[0, 1].map((e) => k(_, {
-						ref: e === 0 ? "calendarPanelRef" : "calendarPanel2Ref",
-						id: this.idsForPanelRange[e],
+					this.range ? k("div", { class: "a_datepicker__range_wrapper" }, [[0, 1].map((t) => k(e, {
+						ref: t === 0 ? "calendarPanelRef" : "calendarPanel2Ref",
+						id: this.idsForPanelRange[t],
 						currentLanguage: this.currentLanguage,
 						dateFormat: this.innerDateFormat,
 						locale: this.locale,
 						firstDayOfWeek: this.firstDayOfWeek,
 						focusStartDate: this.focusStartDate,
-						index: e,
+						index: t,
 						maxDate: this.maxDate,
 						minDate: this.minDate,
 						minuteStep: this.minuteStep,
@@ -694,7 +694,7 @@ var P = {
 						rangeHover: this.rangeHover,
 						startDate: this.startDate,
 						timePrecision: this.timePrecision,
-						style: e === 0 ? "box-shadow: 1px 0 rgba(0, 0, 0, .1);" : void 0,
+						style: t === 0 ? "box-shadow: 1px 0 rgba(0, 0, 0, .1);" : void 0,
 						type: this.innerType,
 						value: this.rangePanelValue,
 						visible: this.popupVisible,
@@ -702,7 +702,7 @@ var P = {
 						onSelectTime: this.selectRangeTime,
 						onHoverDate: this.setRangeHover,
 						onClosePopup: this.closePopover
-					}))]) : k(_, {
+					}))]) : k(e, {
 						ref: "calendarPanelRef",
 						id: this.idForPanel,
 						currentLanguage: this.currentLanguage,
@@ -728,21 +728,21 @@ var P = {
 						type: "button",
 						onClick: this.confirmDate
 					}, this.confirmText)])
-				]), [[a, { mounted: this.openPopoverWithFloatingUi }]])]),
+				]), [[b, { mounted: this.openPopoverWithFloatingUi }]])]),
 				k("div", {
 					ref: "focusByCloseRef",
 					"aria-hidden": !0,
 					tabindex: -1
 				})
 			])]),
-			k(l, {
+			k(r, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && k(c, {
+			this.isErrors && k(n, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -751,5 +751,4 @@ var P = {
 		])]) : null;
 	}
 };
-//#endregion
 export { P as default };

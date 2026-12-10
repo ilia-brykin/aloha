@@ -6,7 +6,7 @@ import i from "./composiitionAPI/ModelAPI.js";
 import a from "./composiitionAPI/SaveAPI.js";
 import o from "./composiitionAPI/TextAPI.js";
 import { h as s } from "vue";
-//#region src/ui/AValidatedJson/AValidatedJsonModalCreateOrUpdate/AValidatedJsonModalCreateOrUpdate.js
+// src/ui/AValidatedJson/AValidatedJsonModalCreateOrUpdate/AValidatedJsonModalCreateOrUpdate.js
 var c = {
 	name: "AValidatedJsonModalCreateOrUpdate",
 	props: {
@@ -118,5 +118,4 @@ var c = {
 		});
 	}
 };
-//#endregion
 export { c as default };

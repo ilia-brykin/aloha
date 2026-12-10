@@ -1,10 +1,10 @@
-import { getPropDefault as e } from "../plugins/AComponentsPlugin.js";
-import t from "../const/placements.js";
+import e from "../const/placements.js";
+import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
 import { isReferenceHidden as n } from "../utils/isReferenceHidden.js";
 import { onBeforeUnmount as r, ref as i, toRef as a } from "vue";
 import { isFunction as o, isNil as s, isPlainObject as c, omit as l } from "lodash-es";
 import { arrow as u, autoPlacement as d, autoUpdate as f, computePosition as p, flip as m, limitShift as h, offset as g, shift as _ } from "@floating-ui/vue";
-//#region src/compositionAPI/AFloatingAPI.js
+// src/compositionAPI/AFloatingAPI.js
 var v = {
 	top: "bottom",
 	right: "left",
@@ -21,16 +21,16 @@ function b({ componentName: n, floatingFlip: r = { use: !0 }, floatingOffset: i 
 	use: !0,
 	limiter: !0
 }, isCloseByButtonInvisibleInViewport: o = !0, placement: s = "bottom-start" }) {
-	let l = (t, r, i) => ({
-		type: t,
+	let l = (e, r, i) => ({
+		type: e,
 		required: !1,
 		default: () => {
-			let t = e({
+			let e = t({
 				componentName: n,
 				propName: r,
 				defaultValue: i
 			});
-			return c(t) ? { ...t } : t;
+			return c(e) ? { ...e } : e;
 		}
 	});
 	return {
@@ -40,7 +40,7 @@ function b({ componentName: n, floatingFlip: r = { use: !0 }, floatingOffset: i 
 		isCloseByButtonInvisibleInViewport: l(Boolean, "isCloseByButtonInvisibleInViewport", o),
 		placement: {
 			...l(String, "placement", s),
-			validator: (e) => t.indexOf(e) !== -1
+			validator: (t) => e.indexOf(t) !== -1
 		}
 	};
 }
@@ -141,5 +141,4 @@ function E(e, t = {}, { arrowRef: n = i(void 0), floatingRef: o = i(void 0), get
 		stopFloating: x
 	};
 }
-//#endregion
 export { y as FLOATING_PROP_NAMES, E as default, C as getFloatingMiddleware, b as getFloatingProps, T as startFloatingPosition };

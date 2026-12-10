@@ -1,23 +1,23 @@
-import e from "../../const/placements.js";
-import t from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import n from "../AErrorsText/AErrorsText.js";
-import r from "../AFormHelpText/AFormHelpText.js";
-import i from "../AFormLabelDescription/AFormLabelDescription.js";
+import e from "../ADatepicker/ADatepicker.js";
+import t from "../AErrorsText/AErrorsText.js";
+import n from "../AFormHelpText/AFormHelpText.js";
+import r from "../AFormLabelDescription/AFormLabelDescription.js";
+import i from "../AFormReadonly/AFormReadonly.js";
 import a from "../ALabel/ALabel.js";
-import o from "../AFormReadonly/AFormReadonly.js";
-import s from "../compositionApi/UiAPI.js";
-import c from "../compositionApi/UiStyleHideAPI.js";
-import l from "../ADatepicker/ADatepicker.js";
-import u from "./compositionAPI/FocusAPI.js";
-import d from "./compositionAPI/IdAPI.js";
-import f from "./compositionAPI/InputAttributesAPI.js";
-import p from "./compositionAPI/ModelAPI.js";
-import m from "./compositionAPI/ReadonlyAPI.js";
-import h from "../compositionApi/UiLabelClickEventBusAPI.js";
+import o from "./compositionAPI/FocusAPI.js";
+import s from "./compositionAPI/IdAPI.js";
+import c from "./compositionAPI/InputAttributesAPI.js";
+import l from "./compositionAPI/ModelAPI.js";
+import u from "./compositionAPI/ReadonlyAPI.js";
+import d from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import f from "../compositionApi/UiAPI.js";
+import p from "../compositionApi/UiLabelClickEventBusAPI.js";
+import m from "../compositionApi/UiStyleHideAPI.js";
+import h from "../../const/placements.js";
 import g from "../mixins/UiDependenciesMixinProps.js";
 import { h as _, onBeforeUnmount as v } from "vue";
 import { uniqueId as y } from "lodash-es";
-//#region src/ui/ADatepickerRange/ADatepickerRange.js
+// src/ui/ADatepickerRange/ADatepickerRange.js
 var b = {
 	name: "ADatepickerRange",
 	inheritAttrs: !1,
@@ -243,7 +243,7 @@ var b = {
 			type: String,
 			required: !1,
 			default: "bottom-start",
-			validator: (t) => e.indexOf(t) !== -1
+			validator: (e) => h.indexOf(e) !== -1
 		},
 		popupStyle: {
 			type: Object,
@@ -293,24 +293,24 @@ var b = {
 			default: "dateRange"
 		}
 	},
-	setup(e, n) {
-		let { attributesToExcludeFromRender: r } = t(e), { componentStyleHide: i } = c(e), { changeModel: a, errorsId: o, helpTextId: l, htmlIdLocal: g, isErrors: _, labelDescriptionId: y } = s(e, n), { changeModelFrom: b, changeModelUntil: x, modelValueFrom: S, modelValueUntil: C } = p(e, { changeModel: a }), { idFrom: w, idUntil: T } = d({ htmlIdLocal: g }), { inputAttributesFromLocal: E, inputAttributesUntilLocal: D } = f(e, {
+	setup(e, t) {
+		let { attributesToExcludeFromRender: n } = d(e), { componentStyleHide: r } = m(e), { changeModel: i, errorsId: a, helpTextId: h, htmlIdLocal: g, isErrors: _, labelDescriptionId: y } = f(e, t), { changeModelFrom: b, changeModelUntil: x, modelValueFrom: S, modelValueUntil: C } = l(e, { changeModel: i }), { idFrom: w, idUntil: T } = s({ htmlIdLocal: g }), { inputAttributesFromLocal: E, inputAttributesUntilLocal: D } = c(e, {
 			htmlIdLocal: g,
 			idFrom: w,
 			idUntil: T
-		}), { setFocusToFromInput: O } = u({ idFrom: w }), { destroyEventBusClickLabel: k, initEventBusClickLabel: A } = h({
+		}), { setFocusToFromInput: O } = o({ idFrom: w }), { destroyEventBusClickLabel: k, initEventBusClickLabel: A } = p({
 			htmlIdLocal: g,
 			clickLabel: O
-		}), { readonlyDefaultFromLocal: j, readonlyDefaultUntilLocal: M } = m(e);
+		}), { readonlyDefaultFromLocal: j, readonlyDefaultUntilLocal: M } = u(e);
 		return A(), v(() => {
 			k();
 		}), {
-			attributesToExcludeFromRender: r,
+			attributesToExcludeFromRender: n,
 			changeModelFrom: b,
 			changeModelUntil: x,
-			componentStyleHide: i,
-			errorsId: o,
-			helpTextId: l,
+			componentStyleHide: r,
+			errorsId: a,
+			helpTextId: h,
 			htmlIdLocal: g,
 			idFrom: w,
 			idUntil: T,
@@ -325,7 +325,7 @@ var b = {
 		};
 	},
 	render() {
-		return this.isRender ? this.readonly ? _(o, {
+		return this.isRender ? this.readonly ? _(i, {
 			...this.$attrs,
 			id: this.htmlIdLocal,
 			alwaysTranslate: this.alwaysTranslate,
@@ -342,7 +342,7 @@ var b = {
 			style: this.componentStyleHide,
 			type: "dateRange",
 			valueParentClass: ["a_form_element_readonly_value_range", this.readonlyValueParentClass]
-		}, () => [_(l, {
+		}, () => [_(e, {
 			id: this.idFrom,
 			alwaysTranslate: this.alwaysTranslate,
 			format: this.format,
@@ -355,7 +355,7 @@ var b = {
 			readonlyDefault: this.readonlyDefaultFromLocal,
 			shortcuts: this.shortcuts,
 			type: "date"
-		}), _(l, {
+		}), _(e, {
 			id: this.idUntil,
 			alwaysTranslate: this.alwaysTranslate,
 			format: this.format,
@@ -386,7 +386,7 @@ var b = {
 				isLabelFloat: !1,
 				isError: this.isErrors
 			}),
-			_(i, {
+			_(r, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -402,7 +402,7 @@ var b = {
 					isLabelFloat: !1,
 					label: this.labelFrom,
 					isError: this.isErrors
-				}), _(l, {
+				}), _(e, {
 					id: this.idFrom,
 					ref: "from",
 					alwaysTranslate: this.alwaysTranslate,
@@ -434,7 +434,7 @@ var b = {
 					isLabelFloat: !1,
 					label: this.labelUntil,
 					isError: this.isErrors
-				}), _(l, {
+				}), _(e, {
 					id: this.idUntil,
 					ref: "until",
 					alwaysTranslate: this.alwaysTranslate,
@@ -458,7 +458,7 @@ var b = {
 					inputAttr: this.inputAttributesUntilLocal,
 					onChange: this.changeModelUntil
 				})]),
-				_(r, {
+				_(n, {
 					hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 					alwaysTranslate: this.alwaysTranslate,
 					class: "a_datepicker_range__help_text",
@@ -466,7 +466,7 @@ var b = {
 					html: this.helpText,
 					extra: this.extra
 				}),
-				this.isErrors && _(n, {
+				this.isErrors && _(t, {
 					id: this.errorsId,
 					alwaysTranslate: this.alwaysTranslate,
 					errors: this.errors,
@@ -476,5 +476,4 @@ var b = {
 		])]) : null;
 	}
 };
-//#endregion
 export { b as default };

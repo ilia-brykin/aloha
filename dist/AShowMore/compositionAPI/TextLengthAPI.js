@@ -1,6 +1,6 @@
 import { getTranslatedText as e } from "../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as t, ref as n, toRef as r } from "vue";
-//#region src/AShowMore/compositionAPI/TextLengthAPI.js
+// src/AShowMore/compositionAPI/TextLengthAPI.js
 function i(i, { isOpen: a = n(!1) }) {
 	let o = t(() => {
 		let t = e({
@@ -25,5 +25,4 @@ function i(i, { isOpen: a = n(!1) }) {
 		})
 	};
 }
-//#endregion
 export { i as default };

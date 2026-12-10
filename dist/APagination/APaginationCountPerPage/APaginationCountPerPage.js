@@ -1,11 +1,11 @@
-import e from "../../ATranslation/ATranslation.js";
-import t from "../../AElement/AElement.js";
-import n from "../../ui/ASelect/ASelect.js";
+import e from "../../AElement/AElement.js";
+import t from "../../ui/ASelect/ASelect.js";
+import n from "../../ATranslation/ATranslation.js";
 import r from "./compositionAPI/LimitAPI.js";
 import i from "./compositionAPI/MainAPI.js";
 import a from "./compositionAPI/TextsAPI.js";
 import { h as o } from "vue";
-//#region src/APagination/APaginationCountPerPage/APaginationCountPerPage.js
+// src/APagination/APaginationCountPerPage/APaginationCountPerPage.js
 var s = {
 	name: "APaginationCountPerPage",
 	props: {
@@ -82,57 +82,57 @@ var s = {
 	},
 	render() {
 		return o("div", { class: "a_pagination__counts a_pagination_vars" }, this.mode === "inline" || this.mode === "group" ? [
-			this.showTextCountFromTo ? o(e, {
+			this.showTextCountFromTo ? o(n, {
 				class: "a_pagination__count_from_to",
 				html: this.textCountFromTo,
 				extra: this.extraForTranslate
 			}) : "",
-			o(e, {
+			o(n, {
 				tag: "span",
 				class: "a_pagination__count__text",
 				html: this.textCountPerPage
 			}),
-			this.mode === "inline" ? o("div", { class: "a_pagination__count" }, [this.limitsPerPage.map((e) => {
-				let n = +e === this.limit, r = this.isTextCountPerPageItemFunction ? this.getTextCountPerPageItem({ count: e }) : this.textCountPerPageItem;
-				return o("div", { class: "a_pagination__count__item" }, [o(t, {
+			this.mode === "inline" ? o("div", { class: "a_pagination__count" }, [this.limitsPerPage.map((t) => {
+				let n = +t === this.limit, r = this.isTextCountPerPageItemFunction ? this.getTextCountPerPageItem({ count: t }) : this.textCountPerPageItem;
+				return o("div", { class: "a_pagination__count__item" }, [o(e, {
 					"aria-current": n ? !0 : void 0,
 					class: "a_btn a_btn_link a_pagination__count__button",
 					disabled: n || this.disabled,
-					extra: { count: e },
-					text: e,
+					extra: { count: t },
+					text: t,
 					textAriaHidden: !0,
 					textScreenReader: r,
 					title: r,
 					type: "button",
-					onClick: () => this.changeLimit(e)
+					onClick: () => this.changeLimit(t)
 				})]);
-			})]) : o("ul", { class: "a_pagination a_pagination_group" }, [this.limitsPerPage.map((e) => {
-				let n = +e === this.limit, r = this.isTextCountPerPageItemFunction ? this.getTextCountPerPageItem({ count: e }) : this.textCountPerPageItem;
+			})]) : o("ul", { class: "a_pagination a_pagination_group" }, [this.limitsPerPage.map((t) => {
+				let n = +t === this.limit, r = this.isTextCountPerPageItemFunction ? this.getTextCountPerPageItem({ count: t }) : this.textCountPerPageItem;
 				return o("li", { class: ["a_pagination__item", {
 					active: n,
 					disabled: this.disabled
-				}] }, [o(t, {
+				}] }, [o(e, {
 					"aria-current": n ? !0 : void 0,
 					class: "a_pagination__item__link",
 					disabled: this.disabled,
-					extra: { count: e },
+					extra: { count: t },
 					role: "button",
 					tabindex: n || this.disabled ? -1 : 0,
 					tag: "a",
-					text: e,
+					text: t,
 					textAriaHidden: !0,
 					textScreenReader: r,
 					title: r,
 					type: "button",
-					onClick: () => this.changeLimit(e),
-					onKeydown: (t) => this.keyDownChangeLimit(t, e)
+					onClick: () => this.changeLimit(t),
+					onKeydown: (e) => this.keyDownChangeLimit(e, t)
 				})]);
 			})])
-		] : [this.showTextCountFromTo ? o(e, {
+		] : [this.showTextCountFromTo ? o(n, {
 			class: "a_pagination__count_from_to",
 			html: this.textCountFromTo,
 			extra: this.extraForTranslate
-		}) : "", o(n, {
+		}) : "", o(t, {
 			label: this.textCountPerPage,
 			labelClass: "a_sr_only",
 			data: this.limitsPerPage,
@@ -146,5 +146,4 @@ var s = {
 		})]);
 	}
 };
-//#endregion
 export { s as default };

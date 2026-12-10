@@ -1,7 +1,7 @@
 import { AKeyId as e } from "../../const/AKeys.js";
 import { ref as t, toRef as n, watch as r } from "vue";
 import { cloneDeep as i, filter as a, isEqual as o, isUndefined as s, startsWith as c } from "lodash-es";
-//#region src/AAccordion/compositionAPI/ToggleAPI.js
+// src/AAccordion/compositionAPI/ToggleAPI.js
 function l(l, { emit: u }) {
 	let d = n(l, "alwaysOpen"), f = n(l, "disabled"), p = n(l, "idsForOpenDefault"), m = n(l, "modelValue"), h = n(l, "oneItemAlwaysOpen"), g = n(l, "prevent"), _ = n(l, "stop"), v = t([]), y = () => {
 		v.value = s(m.value) ? [...p.value] : [...m.value];
@@ -43,5 +43,4 @@ function l(l, { emit: u }) {
 		}
 	};
 }
-//#endregion
 export { l as default };

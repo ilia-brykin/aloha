@@ -1,7 +1,7 @@
 import { AKeyLabel as e } from "../../../const/AKeys.js";
 import { computed as t, toRef as n } from "vue";
 import { forEach as r, get as i } from "lodash-es";
-//#region src/AMenu/AMenuBreadcrumbs/compositionAPI/ItemsAPI.js
+// src/AMenu/AMenuBreadcrumbs/compositionAPI/ItemsAPI.js
 function a(a) {
 	let o = n(a, "dataKeyById"), s = n(a, "panelParentsOpen");
 	return { breadcrumbsItems: t(() => {
@@ -20,5 +20,4 @@ function a(a) {
 		}), t;
 	}) };
 }
-//#endregion
 export { a as default };

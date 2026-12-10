@@ -1,6 +1,6 @@
 import e from "../../../compositionAPI/ANotificationAPI.js";
 import { computed as t, ref as n, toRef as r } from "vue";
-//#region src/AFilters/AFiltersSaveModal/compositionAPI/SaveAPI.js
+// src/AFilters/AFiltersSaveModal/compositionAPI/SaveAPI.js
 function i(i, { emit: a }, { isUpdate: o = t(() => !1), model: s = n({}) }) {
 	let c = r(i, "changeModelFiltersSaved"), l = r(i, "updateFiltersSaved"), u = n(void 0), { addNotification: d } = e(), f = t(() => !s.value.name), p = () => {
 		a("close");
@@ -34,5 +34,4 @@ function i(i, { emit: a }, { isUpdate: o = t(() => !1), model: s = n({}) }) {
 		}
 	};
 }
-//#endregion
 export { i as default };

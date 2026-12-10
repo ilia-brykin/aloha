@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AWizard/AWizardTab/compositionAPI/VisibilityAPI.js
+// src/AWizard/AWizardTab/compositionAPI/VisibilityAPI.js
 function n(n, { isStepActive: r = e(() => !1) }) {
 	let i = t(n, "stepsVisitedComputed"), a = t(n, "stepIndex"), o = e(() => r.value ? "" : "display: none;");
 	return {
@@ -7,5 +7,4 @@ function n(n, { isStepActive: r = e(() => !1) }) {
 		styleStep: o
 	};
 }
-//#endregion
 export { n as default };

@@ -1,13 +1,13 @@
-import { AKeyId as e } from "../const/AKeys.js";
-import t from "./AAccordionItem/AAccordionItem.js";
-import n from "./compositionAPI/DataAPI.js";
-import r from "./compositionAPI/IndexesForOpenAPI.js";
-import i from "./compositionAPI/ToggleAPI.js";
+import e from "./AAccordionItem/AAccordionItem.js";
+import t from "./compositionAPI/DataAPI.js";
+import n from "./compositionAPI/IndexesForOpenAPI.js";
+import r from "./compositionAPI/ToggleAPI.js";
+import { AKeyId as i } from "../const/AKeys.js";
 import { getPropDefault as a } from "../plugins/AComponentsPlugin.js";
 import { isSkeleton as o, renderSkeleton as s } from "../ASkeleton/utils/renderSkeleton.js";
 import { computed as c, h as l } from "vue";
 import { uniqueId as u } from "lodash-es";
-//#region src/AAccordion/AAccordion.js
+// src/AAccordion/AAccordion.js
 var d = {
 	name: "AAccordion",
 	provide() {
@@ -186,8 +186,8 @@ var d = {
 		}
 	},
 	emits: ["toggle", "update:modelValue"],
-	setup(e, t) {
-		let { idsForOpen: a, initIdsForOpen: o, toggleLocal: s } = i(e, t), { dataWithIds: c } = n(e), { initIdsFromIndexesForOpen: l } = r(e, {
+	setup(e, i) {
+		let { idsForOpen: a, initIdsForOpen: o, toggleLocal: s } = r(e, i), { dataWithIds: c } = t(e), { initIdsFromIndexesForOpen: l } = n(e, {
 			idsForOpen: a,
 			dataWithIds: c
 		});
@@ -201,15 +201,14 @@ var d = {
 		return this.loading && o(this.skeleton) ? l("div", { class: "a_accordion" }, [s(this.skeleton, {
 			title: !1,
 			rows: 3
-		})]) : l("div", { class: ["a_accordion", { a_accordion_one_always_open: this.oneItemAlwaysOpen && !this.alwaysOpen }] }, [this.dataWithIds.map((n, r) => l(t, {
-			key: n[e],
-			item: n,
-			itemIndex: r,
+		})]) : l("div", { class: ["a_accordion", { a_accordion_one_always_open: this.oneItemAlwaysOpen && !this.alwaysOpen }] }, [this.dataWithIds.map((t, n) => l(e, {
+			key: t[i],
+			item: t,
+			itemIndex: n,
 			isParentOpen: !0,
 			itemsCount: this.dataWithIds.length,
 			keyId: this.keyId
 		}, this.$slots))]);
 	}
 };
-//#endregion
 export { d as default };

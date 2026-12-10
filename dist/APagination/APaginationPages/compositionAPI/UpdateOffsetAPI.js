@@ -1,5 +1,5 @@
 import { computed as e, ref as t, toRef as n, watch as r } from "vue";
-//#region src/APagination/APaginationPages/compositionAPI/UpdateOffsetAPI.js
+// src/APagination/APaginationPages/compositionAPI/UpdateOffsetAPI.js
 function i(i, { emit: a }, { currentItem: o = e(() => 1), maxItems: s = e(() => 1) }) {
 	let c = n(i, "disabled"), l = n(i, "limit"), u = t(void 0), d = !1, f = (e) => {
 		if (c.value || e === o.value || e < 1 || e > s.value) return;
@@ -26,5 +26,4 @@ function i(i, { emit: a }, { currentItem: o = e(() => 1), maxItems: s = e(() => 
 		updateOffsetPrevious: () => f(o.value - 1)
 	};
 }
-//#endregion
 export { i as default };

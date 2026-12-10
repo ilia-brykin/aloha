@@ -3,7 +3,7 @@ import { getTranslatedText as n, isPlaceholderTranslate as r } from "../../ATran
 import { AKeyId as i } from "../../const/AKeys.js";
 import { computed as a, toRef as o } from "vue";
 import { cloneDeep as s, forEach as c, get as l, isArray as u, isFunction as d, isNil as f, isString as p, values as m } from "lodash-es";
-//#region src/ui/compositionApi/UIDataGroupAPI.js
+// src/ui/compositionApi/UIDataGroupAPI.js
 function h(h, { data: g = a(() => []) }) {
 	let _ = o(h, "alwaysTranslate"), v = o(h, "keyGroup"), y = o(h, "keyGroupLabelCallback"), b = o(h, "searchTextInHtml"), x = o(h, "sortOrderGroup"), S = o(h, "translateGroup"), C = a(() => u(v.value) ? v.value : p(v.value) ? [v.value] : []), w = a(() => C.value.length > 0), T = a(() => {
 		if (!w.value) return;
@@ -58,5 +58,4 @@ function h(h, { data: g = a(() => []) }) {
 		keyGroupArray: C
 	};
 }
-//#endregion
 export { h as default };

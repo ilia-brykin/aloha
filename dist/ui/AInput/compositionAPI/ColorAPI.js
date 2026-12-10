@@ -1,8 +1,7 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/AInput/compositionAPI/ColorAPI.js
+// src/ui/AInput/compositionAPI/ColorAPI.js
 function n(n) {
 	let r = t(n, "modelValue"), i = t(n, "type");
 	return { modelValueLocal: e(() => i.value === "color" && !r.value ? "#000000" : r.value) };
 }
-//#endregion
 export { n as default };

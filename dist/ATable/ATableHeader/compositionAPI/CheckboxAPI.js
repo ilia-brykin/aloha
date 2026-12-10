@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ATable/ATableHeader/compositionAPI/CheckboxAPI.js
+// src/ATable/ATableHeader/compositionAPI/CheckboxAPI.js
 function n(n, { emit: r }) {
 	let i = t(n, "areAllRowsSelected"), a = t(n, "areAllVisibleRowsSelected"), o = t(n, "areSomeRowsSelected"), s = t(n, "rowsLocalLength"), c = e(() => !!(s.value === 0 || i.value)), l = e(() => o.value && !(a.value || i.value)), u = e(() => a.value || i.value);
 	return {
@@ -12,5 +12,4 @@ function n(n, { emit: r }) {
 		}
 	};
 }
-//#endregion
 export { n as default };

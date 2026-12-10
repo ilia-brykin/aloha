@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isFunction as n, range as r } from "lodash-es";
-//#region src/ui/ADatepicker/panel/APanelTime/compositionAPI/TimesAPI.js
+// src/ui/ADatepicker/panel/APanelTime/compositionAPI/TimesAPI.js
 function i(i) {
 	let a = t(i, "currentLanguage"), o = t(i, "disabledTime"), s = t(i, "id"), c = t(i, "minuteStep"), l = t(i, "timePrecision"), u = t(i, "value"), d = e(() => n(o.value)), f = (e) => ("00" + e).slice(String(e).length), p = e(() => u.value ? new Date(u.value) : (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0)), m = ({ columnIndex: e, rowIndex: t }) => `${s.value}_time_${e}_${t}`, h = e(() => r(24)), g = e(() => u.value ? new Date(u.value).getHours() : 0), _ = e(() => l.value ? l.value : c.value === 0 ? "second" : "minute"), v = e(() => c.value || 1), y = e(() => parseInt(60 / v.value)), b = e(() => _.value === "hour" ? [] : r(0, y.value * v.value, v.value)), x = e(() => u.value ? new Date(u.value).getMinutes() : 0), S = e(() => _.value === "second" ? r(0, 60) : []), C = (e) => {
 		let t = new Date(e);
@@ -54,5 +54,4 @@ function i(i) {
 		})
 	};
 }
-//#endregion
 export { i as default };

@@ -1,4 +1,4 @@
-//#region src/AFilters/i18n/ar.json
+// src/AFilters/i18n/ar.json
 var e = "معيار تصفية جديد", t = "حذف", n = "حذف الفلتر المحدد", r = "لا يمكن حذف الفلتر المحدد. (لم يتم تحديد الفلتر المحفوظ)", i = "حذف الفلتر", a = "إعادة تعيين", o = "الفلاتر الخاصة بي", s = "إغلاق", c = "فلتر:", l = "جديد", u = "حفظ الفلتر", d = "اسم", f = "الرجاء إدخال اسم للفلتر المراد حفظه. عند إدخال اسم موجود، سيتم تحديث الفلتر المحفوظ بالفعل. عند إدخال اسم جديد، سيتم حفظ فلتر جديد.", p = "حفظ الفلتر", m = "تعذر حفظ الفلتر.", h = "الفلاتر المحفوظة", g = "بحث", _ = "إزالة معيار التصفية", v = {
 	_A_FILTERS_ADD_FILTER_: e,
 	"_A_FILTERS_DELETE_FILTER_BODY_{{name}}_": "هل أنت متأكد أنك تريد حذف هذا الفلتر المحفوظ <strong>{{ name }}</strong>؟",
@@ -29,5 +29,4 @@ var e = "معيار تصفية جديد", t = "حذف", n = "حذف الفلتر
 	_A_FILTERS_START_SEARCH_: g,
 	_A_FILTERS_TOP_CLOSE_: _
 };
-//#endregion
 export { e as _A_FILTERS_ADD_FILTER_, t as _A_FILTERS_DELETE_FILTER_BTN_DELETE_, n as _A_FILTERS_DELETE_FILTER_SAVED_BTN_, r as _A_FILTERS_DELETE_FILTER_SAVED_BTN_DISABLED_, i as _A_FILTERS_DELETE_FILTER_SAVED_BTN_TEXT_, a as _A_FILTERS_DESELECT_ALL_, o as _A_FILTERS_FILTER_SAVED_GROUP_MY_, s as _A_FILTERS_HOR_CLOSE_DROPDOWN_, c as _A_FILTERS_HOR_FILTER_HEADER_, l as _A_FILTERS_HOR_FILTER_NEW_, u as _A_FILTERS_SAVE_FILTER_SAVED_BTN_TEXT_, d as _A_FILTERS_SAVE_LABEL_NAME_, f as _A_FILTERS_SAVE_MODAL_BODY_PREPEND_, p as _A_FILTERS_SAVE_MODAL_HEADER_, m as _A_FILTERS_SAVE_MSG_ERROR_, h as _A_FILTERS_SAVE_SELECT_, g as _A_FILTERS_START_SEARCH_, _ as _A_FILTERS_TOP_CLOSE_, v as default };

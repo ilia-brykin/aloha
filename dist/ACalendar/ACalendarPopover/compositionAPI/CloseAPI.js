@@ -1,5 +1,5 @@
 import { nextTick as e, onBeforeUnmount as t, onMounted as n, toRef as r } from "vue";
-//#region src/ACalendar/ACalendarPopover/compositionAPI/CloseAPI.js
+// src/ACalendar/ACalendarPopover/compositionAPI/CloseAPI.js
 function i(i, { emit: a, popoverRef: o }) {
 	let s = r(i, "anchor"), c = ({ isFocusAnchor: e = !0 } = {}) => {
 		a("close", { isFocusAnchor: e });
@@ -17,5 +17,4 @@ function i(i, { emit: a, popoverRef: o }) {
 		onKeydown: l
 	};
 }
-//#endregion
 export { i as default };

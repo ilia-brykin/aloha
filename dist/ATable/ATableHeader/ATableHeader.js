@@ -1,14 +1,14 @@
 import e from "../../ui/AOneCheckbox/AOneCheckbox.js";
-import t from "../compositionAPI/DragAndDropParentAPI.js";
+import t from "../ATableHeaderTh/ATableHeaderTh.js";
 import n from "../ATableHeaderThAction/ATableHeaderThAction.js";
 import r from "./compositionAPI/CheckboxAPI.js";
-import i from "../ATableHeaderTh/ATableHeaderTh.js";
+import i from "../compositionAPI/DragAndDropParentAPI.js";
 import { h as a } from "vue";
-//#region src/ATable/ATableHeader/ATableHeader.js
+// src/ATable/ATableHeader/ATableHeader.js
 var o = {
 	name: "ATableHeader",
 	components: {
-		ATableHeaderTh: i,
+		ATableHeaderTh: t,
 		ATableHeaderThAction: n
 	},
 	props: {
@@ -69,15 +69,15 @@ var o = {
 		"isMobile",
 		"isMultipleActionsActive"
 	],
-	setup(e, n) {
-		let { columnIndexDraggable: i, dragstart: a, dragenter: o, dragleave: s, dragend: c, drop: l, isDragstart: u, root: d } = t({
+	setup(e, t) {
+		let { columnIndexDraggable: n, dragstart: a, dragenter: o, dragleave: s, dragend: c, drop: l, isDragstart: u, root: d } = i({
 			classOver: "a_table__th_over",
 			classOverRight: "a_table__th_over_right",
 			classOverParent: "a_table__th",
 			inHeader: !0
-		}), { isCheckboxDisabled: f, isCheckboxIndeterminate: p, labelCheckbox: m, modelValueCheckboxLocal: h, toggleCheckbox: g } = r(e, n);
+		}), { isCheckboxDisabled: f, isCheckboxIndeterminate: p, labelCheckbox: m, modelValueCheckboxLocal: h, toggleCheckbox: g } = r(e, t);
 		return {
-			columnIndexDraggable: i,
+			columnIndexDraggable: n,
 			dragend: c,
 			dragenter: o,
 			dragleave: s,
@@ -117,10 +117,10 @@ var o = {
 				isLabelTitle: !0,
 				"onUpdate:modelValue": this.toggleCheckbox
 			})]),
-			this.columnsFilteredForRender.map((e, t) => a(i, {
+			this.columnsFilteredForRender.map((e, n) => a(t, {
 				ref: "th",
 				column: e,
-				columnIndex: t,
+				columnIndex: n,
 				columnIndexDraggable: this.columnIndexDraggable,
 				disabledSort: this.disabledSort,
 				hasMultipleActions: this.hasMultipleActions,
@@ -140,5 +140,4 @@ var o = {
 		])]);
 	}
 };
-//#endregion
 export { o as default };

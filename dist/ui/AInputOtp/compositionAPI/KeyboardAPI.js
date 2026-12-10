@@ -1,5 +1,5 @@
 import { toRef as e } from "vue";
-//#region src/ui/AInputOtp/compositionAPI/KeyboardAPI.js
+// src/ui/AInputOtp/compositionAPI/KeyboardAPI.js
 function t(t, { charsLocal: n, clearChar: r = () => {}, focusInput: i = () => {} }) {
 	let a = e(t, "length"), o = (e) => getComputedStyle(e.target).direction === "rtl";
 	return { onKeydown: ({ $event: e, index: t }) => {
@@ -24,5 +24,4 @@ function t(t, { charsLocal: n, clearChar: r = () => {}, focusInput: i = () => {}
 		}
 	} };
 }
-//#endregion
 export { t as default };

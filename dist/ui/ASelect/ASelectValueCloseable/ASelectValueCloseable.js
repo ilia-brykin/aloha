@@ -1,13 +1,13 @@
-import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import e from "../../../AElement/AElement.js";
 import t from "../../../ATranslation/ATranslation.js";
-import n from "../../../AElement/AElement.js";
-import r from "../../../AIcon/Icons/Close.js";
-import i from "../../../filters/filterStripHtml.js";
-import a from "./compositionAPI/CloseAPI.js";
-import o from "./compositionAPI/GroupAPI.js";
-import s from "./compositionAPI/LabelAPI.js";
+import n from "./compositionAPI/CloseAPI.js";
+import r from "./compositionAPI/GroupAPI.js";
+import i from "./compositionAPI/LabelAPI.js";
+import { getTranslatedText as a } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import o from "../../../AIcon/Icons/Close.js";
+import s from "../../../filters/filterStripHtml.js";
 import { h as c } from "vue";
-//#region src/ui/ASelect/ASelectValueCloseable/ASelectValueCloseable.js
+// src/ui/ASelect/ASelectValueCloseable/ASelectValueCloseable.js
 var l = {
 	name: "ASelectValueCloseable",
 	props: {
@@ -70,11 +70,11 @@ var l = {
 	},
 	emits: ["changeModelValue"],
 	setup(e, t) {
-		let { currentLabel: n } = s(e), { closeModel: r } = a(e, t), { groupLabel: i } = o(e);
+		let { currentLabel: a } = i(e), { closeModel: o } = n(e, t), { groupLabel: s } = r(e);
 		return {
-			closeModel: r,
-			currentLabel: n,
-			groupLabel: i
+			closeModel: o,
+			currentLabel: a,
+			groupLabel: s
 		};
 	},
 	render() {
@@ -93,14 +93,14 @@ var l = {
 			tag: "span",
 			html: this.currentLabel,
 			extra: this.data.extra
-		})]), !this.hideDeleteButton && !this.disabled ? c(n, {
+		})]), !this.hideDeleteButton && !this.disabled ? c(e, {
 			class: "a_btn a_btn_link a_select__ul_closeable__item__btn",
 			disabled: this.disabled,
-			iconLeft: r,
+			iconLeft: o,
 			prevent: !0,
 			stop: !0,
 			textScreenReader: "_A_SELECT_REMOVE_{{label}}_",
-			extra: { label: i(e({
+			extra: { label: s(a({
 				placeholder: this.currentLabel,
 				extra: this.data.extra
 			}) || "") },
@@ -109,5 +109,4 @@ var l = {
 		}) : ""]);
 	}
 };
-//#endregion
 export { l as default };

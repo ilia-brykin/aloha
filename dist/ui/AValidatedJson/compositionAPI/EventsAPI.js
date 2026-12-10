@@ -1,4 +1,4 @@
-//#region src/ui/AValidatedJson/compositionAPI/EventsAPI.js
+// src/ui/AValidatedJson/compositionAPI/EventsAPI.js
 function e({ emit: e }) {
 	return {
 		blur: (t) => {
@@ -12,5 +12,4 @@ function e({ emit: e }) {
 		}
 	};
 }
-//#endregion
 export { e as default };

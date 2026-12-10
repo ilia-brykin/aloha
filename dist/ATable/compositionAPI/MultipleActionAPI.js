@@ -1,8 +1,8 @@
-import { setFocusToElement as e } from "../../utils/utilsDOM.js";
-import { getMultipleButtonId as t, getMultiplePanelId as n } from "../utils/utils.js";
+import { getMultipleButtonId as e, getMultiplePanelId as t } from "../utils/utils.js";
+import { setFocusToElement as n } from "../../utils/utilsDOM.js";
 import { computed as r, ref as i, toRef as a } from "vue";
 import { filter as o, get as s, isFunction as c, size as l, times as u } from "lodash-es";
-//#region src/ATable/compositionAPI/MultipleActionAPI.js
+// src/ATable/compositionAPI/MultipleActionAPI.js
 function d(d, { emit: f }, { checkVisibleColumns: p = () => {}, currentMultipleActions: m = i(void 0), isMultipleActionsActive: h = i(void 0), rowsLocalAll: g = r(() => []), rowsLocalLength: _ = r(() => 0) }) {
 	let v = a(d, "id"), y = a(d, "multipleActions"), b = i({}), x = i(!1), S = r(() => y.value.length > 0), C = r(() => c(s(m.value, "isHiddenCallback"))), w = r(() => o(g.value, (e, t) => b.value[t])), T = () => {
 		b.value = {};
@@ -10,10 +10,10 @@ function d(d, { emit: f }, { checkVisibleColumns: p = () => {}, currentMultipleA
 		h.value = !1, m.value = void 0, x.value = !1, T();
 	}, D = () => {
 		if (window.isScrollDisabled) return;
-		let t = n({ tableId: v.value });
-		e({ selector: `#${t}` });
+		let e = t({ tableId: v.value });
+		n({ selector: `#${e}` });
 	}, O = () => {
-		window.isScrollDisabled || e({ selector: `#${t({ tableId: v.value })}` });
+		window.isScrollDisabled || n({ selector: `#${e({ tableId: v.value })}` });
 	}, k = ({ isActive: e, action: t } = {}) => {
 		e ? (h.value = !0, m.value = t, setTimeout(() => {
 			p(), D();
@@ -59,5 +59,4 @@ function d(d, { emit: f }, { checkVisibleColumns: p = () => {}, currentMultipleA
 		toggleMultipleActionsActive: k
 	};
 }
-//#endregion
 export { d as default };

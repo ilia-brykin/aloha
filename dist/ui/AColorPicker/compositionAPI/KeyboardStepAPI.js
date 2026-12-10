@@ -1,5 +1,5 @@
 import { clamp as e } from "../utils/colorUtils.js";
-//#region src/ui/AColorPicker/compositionAPI/KeyboardStepAPI.js
+// src/ui/AColorPicker/compositionAPI/KeyboardStepAPI.js
 function t({ key: t, shiftKey: n, value: r, min: i, max: a, step: o = 1, largeStep: s = 10, isVertical: c = !1 }) {
 	let l = n ? s : o, u;
 	switch (t) {
@@ -31,5 +31,4 @@ function t({ key: t, shiftKey: n, value: r, min: i, max: a, step: o = 1, largeSt
 	}
 	return u === void 0 ? void 0 : e(u, i, a);
 }
-//#endregion
 export { t as getValueForKey };

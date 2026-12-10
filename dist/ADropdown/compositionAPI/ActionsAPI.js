@@ -2,7 +2,7 @@ import { aOrderBy as e } from "../../utils/utils.js";
 import { filterActionsDivider as t, filterActionsHiddenAndDivider as n } from "../../utils/actions.js";
 import { computed as r, toRef as i } from "vue";
 import { filter as a, forEach as o, get as s, isArray as c, isFunction as l, isNil as u, isString as d } from "lodash-es";
-//#region src/ADropdown/compositionAPI/ActionsAPI.js
+// src/ADropdown/compositionAPI/ActionsAPI.js
 function f(f) {
 	let p = i(f, "actions"), m = i(f, "keyGroup"), h = i(f, "keyGroupLabelCallback"), g = i(f, "sortOrderGroup"), _ = r(() => c(m.value) ? m.value : d(m.value) ? [m.value] : []), v = r(() => _.value.length > 0), y = (e) => {
 		let n = [], r;
@@ -65,5 +65,4 @@ function f(f) {
 		keyGroupArray: _
 	};
 }
-//#endregion
 export { f as default };

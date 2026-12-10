@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/ADatepicker/panel/APanelDate/compositionAPI/DatesAPI.js
+// src/ui/ADatepicker/panel/APanelDate/compositionAPI/DatesAPI.js
 function n(n) {
 	let r = t(n, "calendarMonth"), i = t(n, "calendarYear"), a = t(n, "firstDayOfWeek"), o = t(n, "value"), s = e(() => {
 		let e = [], t = new Date(i.value, r.value);
@@ -32,5 +32,4 @@ function n(n) {
 		dayFromValueOrToday: e(() => c.value || (/* @__PURE__ */ new Date()).getDate())
 	};
 }
-//#endregion
 export { n as default };

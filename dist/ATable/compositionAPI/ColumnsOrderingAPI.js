@@ -1,6 +1,6 @@
 import { computed as e, toRef as t, watch as n } from "vue";
 import { cloneDeep as r, forEach as i } from "lodash-es";
-//#region src/ATable/compositionAPI/ColumnsOrderingAPI.js
+// src/ATable/compositionAPI/ColumnsOrderingAPI.js
 function a(a, { emit: o }, { checkVisibleColumns: s = () => {}, columnIdsGroupByLocked: c = e(() => ({
 	true: [],
 	false: [],
@@ -56,5 +56,4 @@ function a(a, { emit: o }, { checkVisibleColumns: s = () => {}, columnIdsGroupBy
 		checkColumnsOrdering: p
 	};
 }
-//#endregion
 export { a as default };

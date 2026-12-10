@@ -1,6 +1,6 @@
 import { computed as e, ref as t } from "vue";
 import { cloneDeep as n, filter as r, find as i, forEach as a } from "lodash-es";
-//#region src/ATable/ATableSortingAdditional/compositionAPI/FormAPI.js
+// src/ATable/ATableSortingAdditional/compositionAPI/FormAPI.js
 function o(o, { columnsAll: s = e(() => []), columnsAllKeyBySortId: c = e(() => ({})), unappliedModelSort: l = t([]) }) {
 	let u = t([]), d = [{
 		label: "_A_TABLE_SORT_ADDITIONAL_DIRECTION_ASC_",
@@ -50,5 +50,4 @@ function o(o, { columnsAll: s = e(() => []), columnsAllKeyBySortId: c = e(() => 
 		}
 	};
 }
-//#endregion
 export { o as default };

@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AProgressCircle/compositionAPI/SvgAPI.js
+// src/AProgressCircle/compositionAPI/SvgAPI.js
 function n(n) {
 	let r = t(n, "rotate"), i = t(n, "strokeWidth"), a = e(() => {
 		let e = 100 + i.value;
@@ -10,5 +10,4 @@ function n(n) {
 		svgViewBox: a
 	};
 }
-//#endregion
 export { n as default };

@@ -1,6 +1,6 @@
 import { getOccurrenceInfo as e } from "../utils/utils.js";
 import { nextTick as t, ref as n, toRef as r, watch as i } from "vue";
-//#region src/ACalendar/compositionAPI/PopoverAPI.js
+// src/ACalendar/compositionAPI/PopoverAPI.js
 function a(a, { eventsNormalized: o = n([]) }) {
 	let s = r(a, "isEventPopover"), c = n(void 0), l = ({ event: t, $event: n }) => {
 		s.value && (c.value = {
@@ -20,5 +20,4 @@ function a(a, { eventsNormalized: o = n([]) }) {
 		popover: c
 	};
 }
-//#endregion
 export { a as default };

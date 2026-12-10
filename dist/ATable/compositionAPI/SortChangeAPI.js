@@ -1,7 +1,7 @@
 import e from "../../utils/EventBus.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { cloneDeep as i } from "lodash-es";
-//#region src/ATable/compositionAPI/SortChangeAPI.js
+// src/ATable/compositionAPI/SortChangeAPI.js
 function a(a, { emit: o }, { modelSortLocal: s = n([]), closePreviewAll: c = () => {} }) {
 	let l = r(a, "id"), u = r(a, "isSortingMultiColumn"), d = r(a, "sortingMultiColumnKey"), f = t(() => `${d.value}Key`), p = (e) => u.value && e[f.value], m = ({ sortId: e }) => {
 		let t = s.value.indexOf(e);
@@ -21,5 +21,4 @@ function a(a, { emit: o }, { modelSortLocal: s = n([]), closePreviewAll: c = () 
 		}), c();
 	} };
 }
-//#endregion
 export { a as default };

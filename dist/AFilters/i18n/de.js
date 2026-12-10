@@ -1,4 +1,4 @@
-//#region src/AFilters/i18n/de.json
+// src/AFilters/i18n/de.json
 var e = "Neues Filterkriterium", t = "Löschen", n = "Ausgewählten Filter löschen", r = "Ausgewählten Filter kann nicht gelöscht werden. (Gespeicherter Filter nicht ausgewählt)", i = "Filter löschen", a = "Zurücksetzen", o = "Meine Filter", s = "Schließen", c = "Filter:", l = "Filter speichern", u = "Name", d = "Bitte geben Sie einen Namen für den zu speichernden Filter ein. Bei Eingabe eines bestehenden Namens wird der bereits gespeicherte Filter aktualisiert. Bei Eingabe eines neuen Namens wird ein neuer Filter gespeichert.", f = "Filter speichern", p = "Filter konnte nicht gespeichert werden.", m = "Gespeicherte Filter", h = "Suchen", g = "Filterkriterium entfernen", _ = {
 	_A_FILTERS_ADD_FILTER_: e,
 	"_A_FILTERS_DELETE_FILTER_BODY_{{name}}_": "Sind Sie sicher, dass Sie diese gespeicherten Filter <strong>{{ name }}</strong> löschen wollen?",
@@ -29,5 +29,4 @@ var e = "Neues Filterkriterium", t = "Löschen", n = "Ausgewählten Filter lösc
 	_A_FILTERS_START_SEARCH_: h,
 	_A_FILTERS_TOP_CLOSE_: g
 };
-//#endregion
 export { e as _A_FILTERS_ADD_FILTER_, t as _A_FILTERS_DELETE_FILTER_BTN_DELETE_, n as _A_FILTERS_DELETE_FILTER_SAVED_BTN_, r as _A_FILTERS_DELETE_FILTER_SAVED_BTN_DISABLED_, i as _A_FILTERS_DELETE_FILTER_SAVED_BTN_TEXT_, a as _A_FILTERS_DESELECT_ALL_, o as _A_FILTERS_FILTER_SAVED_GROUP_MY_, s as _A_FILTERS_HOR_CLOSE_DROPDOWN_, c as _A_FILTERS_HOR_FILTER_HEADER_, l as _A_FILTERS_SAVE_FILTER_SAVED_BTN_TEXT_, u as _A_FILTERS_SAVE_LABEL_NAME_, d as _A_FILTERS_SAVE_MODAL_BODY_PREPEND_, f as _A_FILTERS_SAVE_MODAL_HEADER_, p as _A_FILTERS_SAVE_MSG_ERROR_, m as _A_FILTERS_SAVE_SELECT_, h as _A_FILTERS_START_SEARCH_, g as _A_FILTERS_TOP_CLOSE_, _ as default };

@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AFilters/AFiltersMain/compositionAPI/MainFilterAPI.js
+// src/AFilters/AFiltersMain/compositionAPI/MainFilterAPI.js
 function n(n) {
 	let r = t(n, "filterMain"), i = e(() => !!r.value);
 	return {
@@ -7,5 +7,4 @@ function n(n) {
 		dataMainFilter: e(() => i.value ? [r.value] : [])
 	};
 }
-//#endregion
 export { n as default };

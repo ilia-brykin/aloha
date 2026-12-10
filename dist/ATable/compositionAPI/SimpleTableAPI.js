@@ -1,6 +1,6 @@
 import e from "../../compositionAPI/AMobileAPI.js";
 import { computed as t, ref as n, toRef as r } from "vue";
-//#region src/ATable/compositionAPI/SimpleTableAPI.js
+// src/ATable/compositionAPI/SimpleTableAPI.js
 function i(i) {
 	let a = r(i, "hasMobile"), o = r(i, "isActionColumnVisible"), s = r(i, "isActionIconVisible"), c = r(i, "isColumnsDnd"), l = r(i, "isSimpleTable"), u = r(i, "modelIsTableWithoutScrollStart"), d = r(i, "rowActions"), f = n(void 0), p = () => {
 		f.value = u.value;
@@ -15,5 +15,4 @@ function i(i) {
 		modelIsTableWithoutScrollComputed: t(() => !l.value && f.value)
 	};
 }
-//#endregion
 export { i as default };

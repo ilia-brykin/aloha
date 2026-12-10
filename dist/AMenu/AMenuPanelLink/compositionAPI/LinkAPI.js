@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AMenu/AMenuPanelLink/compositionAPI/LinkAPI.js
+// src/AMenu/AMenuPanelLink/compositionAPI/LinkAPI.js
 function n(n) {
 	let r = t(n, "item"), i = e(() => !!r.value.disabled), a = e(() => i.value ? "#" : r.value.to);
 	return {
@@ -8,5 +8,4 @@ function n(n) {
 		toLocal: a
 	};
 }
-//#endregion
 export { n as default };

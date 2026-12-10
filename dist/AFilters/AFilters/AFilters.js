@@ -1,18 +1,18 @@
-import { getPropDefault as e } from "../../plugins/AComponentsPlugin.js";
-import t from "../AFilersRight/AFilersRight.js";
-import n from "../AFilterCenter/AFilterCenter.js";
-import r from "../AFiltersHorizontal/AFiltersHorizontal.js";
-import i from "../AFiltersMain/AFiltersMain.js";
-import a from "./compositionAPI/CloseFilterAPI.js";
-import o from "./compositionAPI/DataKeyByKeyIdAPI.js";
-import s from "./compositionAPI/ExcludeRenderAttributesAPI.js";
-import c from "./compositionAPI/FiltersAPI.js";
-import l from "./compositionAPI/SaveAPI.js";
-import u from "./compositionAPI/StartSearchAPI.js";
-import d from "./compositionAPI/ToggleAPI.js";
+import e from "../AFilersRight/AFilersRight.js";
+import t from "../AFilterCenter/AFilterCenter.js";
+import n from "../AFiltersHorizontal/AFiltersHorizontal.js";
+import r from "../AFiltersMain/AFiltersMain.js";
+import i from "./compositionAPI/CloseFilterAPI.js";
+import a from "./compositionAPI/DataKeyByKeyIdAPI.js";
+import o from "./compositionAPI/ExcludeRenderAttributesAPI.js";
+import s from "./compositionAPI/FiltersAPI.js";
+import c from "./compositionAPI/SaveAPI.js";
+import l from "./compositionAPI/StartSearchAPI.js";
+import u from "./compositionAPI/ToggleAPI.js";
+import { getPropDefault as d } from "../../plugins/AComponentsPlugin.js";
 import { Teleport as f, h as p, toRef as m, watch as h } from "vue";
 import { uniqueId as g } from "lodash-es";
-//#region src/AFilters/AFilters/AFilters.js
+// src/AFilters/AFilters/AFilters.js
 var _ = {
 	name: "AFilters",
 	props: {
@@ -37,7 +37,7 @@ var _ = {
 		filterCenterBtnCloseAllClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => e({
+			default: () => d({
 				componentName: "AFilters",
 				propName: "filterCenterBtnCloseAllClass",
 				defaultValue: "a_btn a_btn_link a_btn_small"
@@ -46,7 +46,7 @@ var _ = {
 		filterCenterBtnCloseClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => e({
+			default: () => d({
 				componentName: "AFilters",
 				propName: "filterCenterBtnCloseClass",
 				defaultValue: "a_btn a_btn_secondary"
@@ -55,7 +55,7 @@ var _ = {
 		filterCenterBtnGoToClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => e({
+			default: () => d({
 				componentName: "AFilters",
 				propName: "filterCenterBtnGoToClass",
 				defaultValue: "a_btn a_btn_secondary"
@@ -64,7 +64,7 @@ var _ = {
 		filterCenterBtnNotCloseClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => e({
+			default: () => d({
 				componentName: "AFilters",
 				propName: "filterCenterBtnNotCloseClass",
 				defaultValue: "a_btn a_btn_secondary"
@@ -96,7 +96,7 @@ var _ = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => e({
+			default: () => d({
 				componentName: "AFilters",
 				propName: "skeleton",
 				defaultValue: !1
@@ -136,15 +136,15 @@ var _ = {
 		"update:unappliedModel"
 	],
 	setup(e, t) {
-		let n = m(e, "filtersSaved"), { filtersDataKeyById: r, filtersGroup: i, filtersHorizontalRef: f, filtersKeyById: p, filtersVisible: g, filtersVisibleAll: _, filtersVisibleIds: v, hasFilters: y, onUpdateModelFilters: b, setFiltersVisibleIds: x, updateAppliedModel: S, updateMainModel: C } = c(e, t), { closeAllFilters: w, closeFilterValue: T } = a(e, t, {
+		let n = m(e, "filtersSaved"), { filtersDataKeyById: r, filtersGroup: d, filtersHorizontalRef: f, filtersKeyById: p, filtersVisible: g, filtersVisibleAll: _, filtersVisibleIds: v, hasFilters: y, onUpdateModelFilters: b, setFiltersVisibleIds: x, updateAppliedModel: S, updateMainModel: C } = s(e, t), { closeAllFilters: w, closeFilterValue: T } = i(e, t, {
 			filtersHorizontalRef: f,
 			filtersVisibleAll: _,
 			onUpdateModelFilters: b
-		}), { dataKeyByKeyIdPerFilter: E, updateDataKeyByIdFromFilter: D } = o(), { toggleFiltersVisible: O } = d(e, {
+		}), { dataKeyByKeyIdPerFilter: E, updateDataKeyByIdFromFilter: D } = a(), { toggleFiltersVisible: O } = u(e, {
 			dataKeyByKeyIdPerFilter: E,
 			filtersVisibleIds: v,
 			onUpdateModelFilters: b
-		}), { startSearch: k } = u(e, t, { onUpdateModelFilters: b }), { filtersSavedLocal: A, initFiltersSaved: j, updateFiltersSavedLocal: M } = l(e), { excludeRenderAttributesComputed: N } = s(e);
+		}), { startSearch: k } = l(e, t, { onUpdateModelFilters: b }), { filtersSavedLocal: A, initFiltersSaved: j, updateFiltersSavedLocal: M } = c(e), { excludeRenderAttributesComputed: N } = o(e);
 		return h(n, () => {
 			j();
 		}, { deep: !0 }), x(), j(), {
@@ -153,7 +153,7 @@ var _ = {
 			dataKeyByKeyIdPerFilter: E,
 			excludeRenderAttributesComputed: N,
 			filtersDataKeyById: r,
-			filtersGroup: i,
+			filtersGroup: d,
 			filtersHorizontalRef: f,
 			filtersKeyById: p,
 			filtersSavedLocal: A,
@@ -173,7 +173,7 @@ var _ = {
 	},
 	render() {
 		if (this.hasFilters) return p("div", [
-			this.view === "top" && p(i, {
+			this.view === "top" && p(r, {
 				id: this.id,
 				disabled: this.disabled,
 				excludeRenderAttributes: this.excludeRenderAttributesComputed,
@@ -186,7 +186,7 @@ var _ = {
 			this.view === "right" && p(f, {
 				to: this.viewRightTeleportSelector,
 				disabled: !this.viewRightTeleportSelector
-			}, [p(t, {
+			}, [p(e, {
 				id: this.id,
 				disabled: this.disabled,
 				excludeRenderAttributes: this.excludeRenderAttributesComputed,
@@ -197,7 +197,7 @@ var _ = {
 				updateDataKeyByIdFromFilter: this.updateDataKeyByIdFromFilter,
 				onStartSearch: this.startSearch
 			}, this.$slots)]),
-			p(n, {
+			p(t, {
 				id: this.id,
 				appliedModel: this.appliedModel,
 				btnCloseClass: this.filterCenterBtnCloseClass,
@@ -213,7 +213,7 @@ var _ = {
 				filtersVisibleAll: this.filtersVisibleAll,
 				skeleton: this.skeleton
 			}, {
-				filtersHorizontal: () => this.view === "top" ? p(r, {
+				filtersHorizontal: () => this.view === "top" ? p(n, {
 					ref: "filtersHorizontalRef",
 					id: this.id,
 					canSave: this.canSave,
@@ -236,5 +236,4 @@ var _ = {
 		]);
 	}
 };
-//#endregion
 export { _ as default };

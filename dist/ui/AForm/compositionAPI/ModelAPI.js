@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { cloneDeep as n, isFunction as r, set as i } from "lodash-es";
-//#region src/ui/AForm/compositionAPI/ModelAPI.js
+// src/ui/AForm/compositionAPI/ModelAPI.js
 function a(a, { emit: o }) {
 	let s = t(a, "modelValue"), c = e(() => s.value || {});
 	return {
@@ -44,5 +44,4 @@ function a(a, { emit: o }) {
 		}
 	};
 }
-//#endregion
 export { a as default };

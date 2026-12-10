@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AFilters/AFiltersHorizontal/AFiltersHorizontalFilterUi/compositionAPI/UpdateDataAPI.js
+// src/AFilters/AFiltersHorizontal/AFiltersHorizontalFilterUi/compositionAPI/UpdateDataAPI.js
 function n(n) {
 	let r = t(n, "filter"), i = t(n, "updateDataKeyByIdFromFilter"), a = [
 		"select",
@@ -20,5 +20,4 @@ function n(n) {
 		return a.indexOf(r.value.type) !== -1 && (e.onUpdateData = o), e;
 	}) };
 }
-//#endregion
 export { n as default };

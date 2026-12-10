@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/ADatepicker/compositionAPI/TypeAPI.js
+// src/ui/ADatepicker/compositionAPI/TypeAPI.js
 function n(n) {
 	let r = t(n, "format"), i = t(n, "formatSave"), a = t(n, "timePrecision"), o = t(n, "type"), s = {
 		date: "DD.MM.YYYY",
@@ -26,5 +26,4 @@ function n(n) {
 		formatSaveLocal: l
 	};
 }
-//#endregion
 export { n as default };

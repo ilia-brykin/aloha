@@ -2,7 +2,7 @@ import e from "../../../../../const/AKeysCode.js";
 import { getDaysInMonth as t } from "../../../../../utils/utilsDate.js";
 import { setFocusToElement as n } from "../../../../../utils/utilsDOM.js";
 import { computed as r, ref as i, toRef as a } from "vue";
-//#region src/ui/ADatepicker/panel/APanelDate/compositionAPI/FocusAPI.js
+// src/ui/ADatepicker/panel/APanelDate/compositionAPI/FocusAPI.js
 function o(o, { emit: s }, { dayFromValueOrToday: c = r(() => "") }) {
 	let l = a(o, "calendarMonth"), u = a(o, "calendarYear"), d = a(o, "id"), f = i(void 0), p = r(() => f.value ? `${d.value}_${f.value}` : ""), m = r(() => t(u.value, l.value)), h = (e) => {
 		setTimeout(() => {
@@ -35,5 +35,4 @@ function o(o, { emit: s }, { dayFromValueOrToday: c = r(() => "") }) {
 		}
 	};
 }
-//#endregion
 export { o as default };

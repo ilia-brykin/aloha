@@ -1,8 +1,8 @@
 import e from "../../../../../const/AKeysCode.js";
-//#region src/ui/ADatepicker/panel/APanelMonth/compositionAPI/SelectAPI.js
+// src/ui/ADatepicker/panel/APanelMonth/compositionAPI/SelectAPI.js
 function t(t, { emit: n }, { isDisabled: r = () => !1 }) {
 	let i = (e, t, i) => {
-		e.stopPropagation(), e.preventDefault(), !r(t) && n("select", {
+		e.stopPropagation(), e.preventDefault(), r(t) || n("select", {
 			month: t,
 			isButtonClick: i
 		});
@@ -14,5 +14,4 @@ function t(t, { emit: n }, { isDisabled: r = () => !1 }) {
 		selectMonth: i
 	};
 }
-//#endregion
 export { t as default };

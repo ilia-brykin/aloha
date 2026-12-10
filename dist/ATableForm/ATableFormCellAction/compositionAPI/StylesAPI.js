@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ATableForm/ATableFormCellAction/compositionAPI/StylesAPI.js
+// src/ATableForm/ATableFormCellAction/compositionAPI/StylesAPI.js
 function n(n) {
 	let r = t(n, "hasActiveEditRow"), i = t(n, "isDeletable"), a = t(n, "isDeletableConfirm"), o = t(n, "isEditable"), s = t(n, "isActiveEditMode"), c = t(n, "widths");
 	return { columnStyles: e(() => {
@@ -11,5 +11,4 @@ function n(n) {
 		};
 	}) };
 }
-//#endregion
 export { n as default };

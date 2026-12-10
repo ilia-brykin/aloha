@@ -1,14 +1,14 @@
-import e from "../compositionAPI/AMobileAPI.js";
-import t, { getTranslatedText as n } from "../ATranslation/compositionAPI/UtilsAPI.js";
-import { getPropDefault as r } from "../plugins/AComponentsPlugin.js";
-import i from "../AElement/AElement.js";
-import a from "../ADrawer/ADrawer.js";
-import o from "./compositionAPI/OpenAPI.js";
-import s from "./compositionAPI/OverflowAPI.js";
-import c from "./ANavbarItem.js";
+import e from "../ADrawer/ADrawer.js";
+import t from "../AElement/AElement.js";
+import n from "../compositionAPI/AMobileAPI.js";
+import r from "./compositionAPI/OpenAPI.js";
+import i from "./compositionAPI/OverflowAPI.js";
+import a, { getTranslatedText as o } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import s from "./ANavbarItem.js";
+import { getPropDefault as c } from "../plugins/AComponentsPlugin.js";
 import { computed as l, h as u, provide as d, ref as f, toRef as p } from "vue";
 import { uniqueId as m } from "lodash-es";
-//#region src/ANavbar/ANavbar.js
+// src/ANavbar/ANavbar.js
 var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path fill-rule=\"evenodd\" d=\"M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5\"/></svg>", g = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3\"/></svg>", _ = {
 	drawer: "_A_NAVBAR_DRAWER_",
 	more: "_A_NAVBAR_MORE_",
@@ -18,7 +18,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 }, v = (e, t, n) => ({
 	type: e,
 	required: !1,
-	default: () => r({
+	default: () => c({
 		componentName: "ANavbar",
 		propName: t,
 		defaultValue: n
@@ -39,7 +39,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		drawerPlacement: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => c({
 				componentName: "ANavbar",
 				propName: "drawerPlacement",
 				defaultValue: "left"
@@ -84,7 +84,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		overflow: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => c({
 				componentName: "ANavbar",
 				propName: "overflow",
 				defaultValue: "more"
@@ -99,7 +99,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		trigger: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => c({
 				componentName: "ANavbar",
 				propName: "trigger",
 				defaultValue: "click"
@@ -108,50 +108,50 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		}
 	},
 	emits: ["navigate"],
-	setup(r, i) {
-		let a = f(void 0), c = f(void 0), u = f(void 0), m = f(!1), { isMobileWidth: h } = e(), v = l(() => !!(r.isMobileMenu && h.value)), y = l(() => !v.value), { replaceText: b } = t(), x = l(() => ({
+	setup(e, t) {
+		let s = f(void 0), c = f(void 0), u = f(void 0), m = f(!1), { isMobileWidth: h } = n(), v = l(() => !!(e.isMobileMenu && h.value)), y = l(() => !v.value), { replaceText: b } = a(), x = l(() => ({
 			..._,
-			...r.texts
-		})), S = (e, t) => {
-			let i = n({
-				placeholder: x.value[e],
-				extra: t,
-				alwaysTranslate: r.alwaysTranslate
+			...e.texts
+		})), S = (t, n) => {
+			let r = o({
+				placeholder: x.value[t],
+				extra: n,
+				alwaysTranslate: e.alwaysTranslate
 			});
-			return t ? b({
-				text: i,
-				object: t
-			}) : i;
-		}, C = p(r, "id"), w = l(() => `${r.id}_toggle`), T = o(r, { getContainers: () => [a.value, c.value] }), { visibleCount: E } = s(r, {
+			return n ? b({
+				text: r,
+				object: n
+			}) : r;
+		}, C = p(e, "id"), w = l(() => `${e.id}_toggle`), T = r(e, { getContainers: () => [s.value, c.value] }), { visibleCount: E } = i(e, {
 			isBar: y,
 			listRef: u
-		}), D = l(() => r.data.slice(0, E.value)), O = l(() => r.data.slice(E.value)), k = l(() => ({
-			[r.keyId]: "more",
-			[r.keyLabel]: S("more"),
-			[r.keyChildren]: O.value,
+		}), D = l(() => e.data.slice(0, E.value)), O = l(() => e.data.slice(E.value)), k = l(() => ({
+			[e.keyId]: "more",
+			[e.keyLabel]: S("more"),
+			[e.keyChildren]: O.value,
 			icon: g
 		}));
 		return d("aNavbar", {
-			alwaysTranslate: p(r, "alwaysTranslate"),
-			isCloseByButtonInvisibleInViewport: p(r, "isCloseByButtonInvisibleInViewport"),
+			alwaysTranslate: p(e, "alwaysTranslate"),
+			isCloseByButtonInvisibleInViewport: p(e, "isCloseByButtonInvisibleInViewport"),
 			close: T.close,
 			closeLater: T.closeLater,
-			extra: p(r, "extra"),
+			extra: p(e, "extra"),
 			getParentPath: T.getParentPath,
 			isAccordion: v,
-			isHover: l(() => r.trigger === "hover"),
+			isHover: l(() => e.trigger === "hover"),
 			isOpen: T.isOpen,
-			keyChildren: p(r, "keyChildren"),
-			keyId: p(r, "keyId"),
-			keyLabel: p(r, "keyLabel"),
+			keyChildren: p(e, "keyChildren"),
+			keyId: p(e, "keyId"),
+			keyLabel: p(e, "keyLabel"),
 			navId: C,
 			onNavigate: (e) => {
-				i.emit("navigate", { item: e }), T.closeAll(), m.value = !1;
+				t.emit("navigate", { item: e }), T.closeAll(), m.value = !1;
 			},
 			open: T.open,
 			openLater: T.openLater,
-			overflow: p(r, "overflow"),
-			slots: i.slots,
+			overflow: p(e, "overflow"),
+			slots: t.slots,
 			toggle: T.toggle,
 			translate: S
 		}), {
@@ -164,12 +164,12 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			isMobile: v,
 			listRef: u,
 			moreItem: k,
-			navRef: a,
+			navRef: s,
 			onFocusout: T.onFocusout,
-			onKeydown: (e) => {
-				if (e.key !== "Escape" || !T.openPath.value) return;
-				let t = T.openPath.value;
-				T.close(t), document.getElementById(`${r.id}_button_${t}`)?.focus(), e.preventDefault(), e.stopPropagation();
+			onKeydown: (t) => {
+				if (t.key !== "Escape" || !T.openPath.value) return;
+				let n = T.openPath.value;
+				T.close(n), document.getElementById(`${e.id}_button_${n}`)?.focus(), t.preventDefault(), t.stopPropagation();
 			},
 			openDrawer: () => {
 				m.value = !0;
@@ -180,7 +180,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		};
 	},
 	methods: { renderItems(e) {
-		return e.map((e, t) => u(c, {
+		return e.map((e, t) => u(s, {
 			key: `${t}_${e[this.keyId] ?? ""}`,
 			item: e,
 			level: 0,
@@ -188,12 +188,12 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		}));
 	} },
 	render() {
-		let e = this.label || this.translate("navigation"), t = this.$slots.start && u("div", { class: "a_navbar__start" }, this.$slots.start()), n = this.$slots.end && u("div", { class: "a_navbar__end" }, this.$slots.end());
+		let n = this.label || this.translate("navigation"), r = this.$slots.start && u("div", { class: "a_navbar__start" }, this.$slots.start()), i = this.$slots.end && u("div", { class: "a_navbar__end" }, this.$slots.end());
 		return this.isMobile ? u("div", {
 			ref: "navRef",
 			class: ["a_navbar a_navbar_mobile", { a_navbar_sticky: this.isSticky }]
 		}, [
-			u(i, {
+			u(t, {
 				id: this.toggleId,
 				alwaysTranslate: this.alwaysTranslate,
 				"aria-expanded": this.isDrawerOpen ? "true" : "false",
@@ -204,9 +204,9 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				type: "button",
 				onClick: this.openDrawer
 			}),
-			t,
-			this.isEndInDrawer ? null : n,
-			this.isDrawerOpen && u(a, {
+			r,
+			this.isEndInDrawer ? null : i,
+			this.isDrawerOpen && u(e, {
 				close: this.closeDrawer,
 				headerText: this.translate("drawer"),
 				placement: this.drawerPlacement,
@@ -214,15 +214,15 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			}, { modalBody: () => [u("nav", {
 				ref: "drawerNavRef",
 				id: this.id,
-				"aria-label": e,
+				"aria-label": n,
 				class: "a_navbar__drawer",
 				onFocusout: this.onFocusout,
 				onKeydown: this.onKeydown
-			}, [u("ul", { class: "a_navbar__list a_navbar__list_accordion" }, this.renderItems(this.$props.data))]), this.isEndInDrawer ? n : null] })
+			}, [u("ul", { class: "a_navbar__list a_navbar__list_accordion" }, this.renderItems(this.$props.data))]), this.isEndInDrawer ? i : null] })
 		]) : u("nav", {
 			ref: "navRef",
 			id: this.id,
-			"aria-label": e,
+			"aria-label": n,
 			class: [
 				"a_navbar",
 				`a_navbar_overflow_${this.overflow}`,
@@ -231,20 +231,19 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			onFocusout: this.onFocusout,
 			onKeydown: this.onKeydown
 		}, [
-			t,
+			r,
 			u("ul", {
 				ref: "listRef",
 				class: "a_navbar__list"
-			}, [...this.renderItems(this.visibleItems), this.hiddenItems.length > 0 && u(c, {
+			}, [...this.renderItems(this.visibleItems), this.hiddenItems.length > 0 && u(s, {
 				key: "more",
 				isMore: !0,
 				item: this.moreItem,
 				level: 0,
 				path: "more"
 			})]),
-			n
+			i
 		]);
 	}
 };
-//#endregion
 export { _ as TEXTS_DEFAULT, y as default };

@@ -1,17 +1,17 @@
-import e from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import t from "../AErrorsText/AErrorsText.js";
-import n from "../AFormHelpText/AFormHelpText.js";
-import { typesContainer as r } from "../const/AUiTypes.js";
-import i from "../ALabel/ALabel.js";
-import { AFormPluginOptions as a } from "../../plugins/AFormPlugin.js";
-import o, { getHtmlId as s } from "../compositionApi/UiAPI.js";
+import e from "../AErrorsText/AErrorsText.js";
+import t from "../AFormHelpText/AFormHelpText.js";
+import n from "../ALabel/ALabel.js";
+import r from "./compositionAPI/SpecificTypeAPI.js";
+import i from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import a, { getHtmlId as o } from "../compositionApi/UiAPI.js";
+import s from "../compositionApi/UiModelDependenciesProvideAPI.js";
 import c from "../compositionApi/UiStyleHideAPI.js";
-import l from "./compositionAPI/SpecificTypeAPI.js";
-import u from "../compositionApi/UiModelDependenciesProvideAPI.js";
-import d from "../AUiComponents.js";
+import l from "../AUiComponents.js";
+import { AFormPluginOptions as u } from "../../plugins/AFormPlugin.js";
+import { typesContainer as d } from "../const/AUiTypes.js";
 import { computed as f, h as p, toRef as m } from "vue";
 import { cloneDeep as h, get as g, isFunction as _, isNil as v, set as y, uniqueId as b } from "lodash-es";
-//#region src/ui/AGroup/AGroup.js
+// src/ui/AGroup/AGroup.js
 var x = {
 	name: "AGroup",
 	inheritAttrs: !1,
@@ -206,25 +206,25 @@ var x = {
 		"update:modelValue",
 		"updateData"
 	],
-	setup(t, n) {
-		u(m(t, "modelValue"));
-		let { attributesToExcludeFromRender: r } = e(t), i = () => ({
-			...d,
-			...a.components,
-			...a.containerComponents
-		}), { componentStyleHide: p } = c(t), { ariaDescribedbyLocal: g, changeModel: v, clearModel: b, errorsId: x, helpTextId: S, htmlIdLocal: C, isErrors: w } = o(t, n), T = m(t, "change"), E = m(t, "id"), D = m(t, "modelAll"), O = m(t, "modelValue"), k = m(t, "parentId"), A = m(t, "useFlatModel"), j = ({ currentModel: e, id: t, item: r, model: i, props: a, component: o, fullModel: s }) => {
+	setup(e, t) {
+		s(m(e, "modelValue"));
+		let { attributesToExcludeFromRender: n } = i(e), d = () => ({
+			...l,
+			...u.components,
+			...u.containerComponents
+		}), { componentStyleHide: p } = c(e), { ariaDescribedbyLocal: g, changeModel: v, clearModel: b, errorsId: x, helpTextId: S, htmlIdLocal: C, isErrors: w } = a(e, t), T = m(e, "change"), E = m(e, "id"), D = m(e, "modelAll"), O = m(e, "modelValue"), k = m(e, "parentId"), A = m(e, "useFlatModel"), j = ({ currentModel: e, id: n, item: r, model: i, props: a, component: o, fullModel: s }) => {
 			if (s) {
 				let c = h(s);
-				n.emit("update:modelValue", c), T.value({
+				t.emit("update:modelValue", c), T.value({
 					currentModel: e,
-					id: t,
+					id: n,
 					item: r,
 					fullModel: c,
 					model: i,
 					props: a
 				}), _(o.change) && o.change({
 					currentModel: e,
-					id: t,
+					id: n,
 					item: r,
 					fullModel: c,
 					model: i,
@@ -233,47 +233,47 @@ var x = {
 				return;
 			}
 			let c = A.value ? h(O.value || {}) : h(D.value || {});
-			if (A.value) y(c, t, h(i));
+			if (A.value) y(c, n, h(i));
 			else {
 				let e = [
 					...k.value,
 					E.value,
-					t
+					n
 				].join(".");
 				y(c, e, h(i));
 			}
-			n.emit("update:modelValue", c), T.value({
+			t.emit("update:modelValue", c), T.value({
 				currentModel: e,
-				id: t,
+				id: n,
 				item: r,
 				fullModel: c,
 				model: i,
 				props: a
 			}), _(o.change) && o.change({
 				currentModel: e,
-				id: t,
+				id: n,
 				item: r,
 				fullModel: c,
 				model: i,
 				props: a
 			});
-		}, M = ({ item: e, dataKeyByKeyId: t }) => {
-			n.emit("updateData", {
+		}, M = ({ item: e, dataKeyByKeyId: n }) => {
+			t.emit("updateData", {
 				item: e,
-				dataKeyByKeyId: t
+				dataKeyByKeyId: n
 			});
-		}, N = m(t, "children"), P = m(t, "idPrefix"), F = f(() => N.value[0] || {}), I = f(() => s({
+		}, N = m(e, "children"), P = m(e, "idPrefix"), F = f(() => N.value[0] || {}), I = f(() => o({
 			id: F.value.id,
 			idPrefix: F.value.idPrefix || P.value,
 			htmlId: F.value.htmlId
-		})), { specificAttributes: L } = l(t);
+		})), { specificAttributes: L } = r(e);
 		return {
 			ariaDescribedbyLocal: g,
-			attributesToExcludeFromRender: r,
+			attributesToExcludeFromRender: n,
 			changeModel: v,
 			clearModel: b,
 			componentStyleHide: p,
-			componentTypesMapping: i,
+			componentTypesMapping: d,
 			errorsId: x,
 			firstChild: F,
 			helpTextId: S,
@@ -298,7 +298,7 @@ var x = {
 				tabindex: -1,
 				class: [this.inputClass, { a_group_invalid: this.isErrors }],
 				"aria-describedby": this.ariaDescribedbyLocal
-			}, [p("div", { class: [this.classColumns, this.readonly && this.readonlyValueParentClass] }, [this.firstChild.label && p(i, {
+			}, [p("div", { class: [this.classColumns, this.readonly && this.readonlyValueParentClass] }, [this.firstChild.label && p(n, {
 				id: this.htmlIdFirstChild,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -310,29 +310,29 @@ var x = {
 				required: this.required || this.firstChild.required,
 				type: this.firstChild.type
 			}), this.children.map((e, t) => {
-				let n = r.value[e.type], i;
-				v(e.classColumn) ? i = this.classColumnDefault : e.classColumn && (i = e.classColumn);
-				let a;
-				e.isHide && (a = "display: none;");
-				let o = this.componentTypesMapping()[e.type], c = this.useFlatErrors ? g(this.errorsAll, e.id) : g(this.errors, e.id), l;
-				n && (l = h(this.parentId), l.push(this.id));
-				let u = n && !this.useFlatModel || !n ? g(this.modelValue, e.id) : this.modelValue, d = t;
-				return this.useHtmlIdAsKey && (d = s({
+				let n = d.value[e.type], r;
+				v(e.classColumn) ? r = this.classColumnDefault : e.classColumn && (r = e.classColumn);
+				let i;
+				e.isHide && (i = "display: none;");
+				let a = this.componentTypesMapping()[e.type], s = this.useFlatErrors ? g(this.errorsAll, e.id) : g(this.errors, e.id), c;
+				n && (c = h(this.parentId), c.push(this.id));
+				let l = n && !this.useFlatModel || !n ? g(this.modelValue, e.id) : this.modelValue, u = t;
+				return this.useHtmlIdAsKey && (u = o({
 					id: e.id,
 					idPrefix: e.idPrefix || this.idPrefix,
 					htmlId: e.htmlId
 				})), p("div", {
-					key: d,
-					class: i,
-					style: a
-				}, [p(o, {
+					key: u,
+					class: r,
+					style: i
+				}, [p(a, {
 					alwaysTranslate: this.alwaysTranslate,
 					modelAll: n ? this.modelAll : void 0,
-					modelValue: u,
+					modelValue: l,
 					modelDependencies: this.modelValue,
-					errors: c,
+					errors: s,
 					errorsAll: n ? this.errorsAll : void 0,
-					parentId: l,
+					parentId: c,
 					idPrefix: this.idPrefix,
 					onUpdateData: ({ dataKeyByKeyId: t }) => this.onUpdateDataLocal({
 						item: e,
@@ -360,14 +360,14 @@ var x = {
 					itemIndex: t
 				}) : ""]);
 			})])]),
-			p(n, {
+			p(t, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && p(t, {
+			this.isErrors && p(e, {
 				class: "a_px_3",
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -377,5 +377,4 @@ var x = {
 		]) : null;
 	}
 };
-//#endregion
 export { x as default };

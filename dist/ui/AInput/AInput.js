@@ -1,20 +1,20 @@
-import e from "../../AIcon/AIcon.js";
-import t from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
-import n from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import r from "../../AButton/AButton.js";
-import i from "../AErrorsText/AErrorsText.js";
-import a from "../AFormHelpText/AFormHelpText.js";
-import o from "../AFormLabelDescription/AFormLabelDescription.js";
+import e from "../../AButton/AButton.js";
+import t from "../AErrorsText/AErrorsText.js";
+import n from "../AFormElementBtnClear/AFormElementBtnClear.js";
+import r from "../AFormHelpText/AFormHelpText.js";
+import i from "../AFormLabelDescription/AFormLabelDescription.js";
+import a from "../AFormReadonly/AFormReadonly.js";
+import o from "../../AIcon/AIcon.js";
 import s from "../ALabel/ALabel.js";
-import c from "../AFormReadonly/AFormReadonly.js";
-import l from "../AFormElementBtnClear/AFormElementBtnClear.js";
-import u from "./compositionAPI/ClassAPI.js";
-import d from "./compositionAPI/ColorAPI.js";
-import f from "./compositionAPI/FocusAPI.js";
-import p from "./compositionAPI/ModelAPI.js";
-import m from "./compositionAPI/PasswordAPI.js";
-import h from "./compositionAPI/ReadonlyAPI.js";
-import g from "./compositionAPI/TypeAPI.js";
+import c from "./compositionAPI/ClassAPI.js";
+import l from "./compositionAPI/ColorAPI.js";
+import u from "./compositionAPI/FocusAPI.js";
+import d from "./compositionAPI/ModelAPI.js";
+import f from "./compositionAPI/PasswordAPI.js";
+import p from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
+import m from "./compositionAPI/ReadonlyAPI.js";
+import h from "./compositionAPI/TypeAPI.js";
+import g from "../compositionApi/UIExcludeRenderAttributesAPI.js";
 import _ from "../compositionApi/UiAPI.js";
 import v from "../compositionApi/UiClearButtonAPI.js";
 import y from "../compositionApi/UiDisabledAPI.js";
@@ -22,7 +22,7 @@ import b from "../compositionApi/UiInputAutofillAPI.js";
 import x from "../compositionApi/UiStyleHideAPI.js";
 import { h as S, toRef as C, watch as w } from "vue";
 import { isInteger as T, uniqueId as E } from "lodash-es";
-//#region src/ui/AInput/AInput.js
+// src/ui/AInput/AInput.js
 var D = {
 	name: "AInput",
 	inheritAttrs: !1,
@@ -269,28 +269,28 @@ var D = {
 		"focus",
 		"blur"
 	],
-	setup(e, r) {
-		let i = C(e, "type"), { disabledAttribut: a } = y(e), { setTypeLocal: o, typeForInput: s } = g(e), { attributesToExcludeFromRender: c } = n(e), { componentStyleHide: l } = x(e), { inputRef: S, setFocusToInput: T } = f(), { ariaDescribedbyLocal: E, changeModel: D, clearModel: O, errorsId: k, helpTextId: A, htmlIdLocal: j, isErrors: M, isModel: N, labelDescriptionId: P, onBlur: F, onFocus: I, isLabelFloatLocal: L, isLabelInset: R } = _(e, r, { setFocus: T }), { isClearButtonLocal: z } = v(e, { isModel: N }), { onInput: B } = p(e, {
+	setup(e, t) {
+		let n = C(e, "type"), { disabledAttribut: r } = y(e), { setTypeLocal: i, typeForInput: a } = h(e), { attributesToExcludeFromRender: o } = g(e), { componentStyleHide: s } = x(e), { inputRef: S, setFocusToInput: T } = u(), { ariaDescribedbyLocal: E, changeModel: D, clearModel: O, errorsId: k, helpTextId: A, htmlIdLocal: j, isErrors: M, isModel: N, labelDescriptionId: P, onBlur: F, onFocus: I, isLabelFloatLocal: L, isLabelInset: R } = _(e, t, { setFocus: T }), { isClearButtonLocal: z } = v(e, { isModel: N }), { onInput: B } = d(e, {
 			changeModel: D,
 			inputRef: S
-		}), { iconBtnShowPassword: V, isBtnShowPasswordVisible: H, titleBtnShowPassword: U, toggleTypePassword: W } = m(e, {
-			setTypeLocal: o,
-			typeForInput: s
-		}), { isAutofill: G } = b({ inputRef: S }), { hasErrorIcon: K, inputClassBtns: q } = u(e, {
+		}), { iconBtnShowPassword: V, isBtnShowPasswordVisible: H, titleBtnShowPassword: U, toggleTypePassword: W } = f(e, {
+			setTypeLocal: i,
+			typeForInput: a
+		}), { isAutofill: G } = b({ inputRef: S }), { hasErrorIcon: K, inputClassBtns: q } = c(e, {
 			isErrors: M,
 			isBtnShowPasswordVisible: H,
 			isClearButtonLocal: z
-		}), { placeholderAttributes: J } = t(e), { modelValueLocal: Y } = d(e), { modelValueReadonly: X } = h(e);
-		return w(i, () => {
-			o();
-		}), o(), {
+		}), { placeholderAttributes: J } = p(e), { modelValueLocal: Y } = l(e), { modelValueReadonly: X } = m(e);
+		return w(n, () => {
+			i();
+		}), i(), {
 			isLabelFloatLocal: L,
 			isLabelInset: R,
 			ariaDescribedbyLocal: E,
-			attributesToExcludeFromRender: c,
+			attributesToExcludeFromRender: o,
 			clearModel: O,
-			componentStyleHide: l,
-			disabledAttribut: a,
+			componentStyleHide: s,
+			disabledAttribut: r,
 			errorsId: k,
 			hasErrorIcon: K,
 			helpTextId: A,
@@ -312,11 +312,11 @@ var D = {
 			placeholderAttributes: J,
 			titleBtnShowPassword: U,
 			toggleTypePassword: W,
-			typeForInput: s
+			typeForInput: a
 		};
 	},
 	render() {
-		return this.isRender ? this.readonly ? S(c, {
+		return this.isRender ? this.readonly ? S(a, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -357,7 +357,7 @@ var D = {
 				required: this.required,
 				type: this.type
 			}) : "",
-			S(o, {
+			S(i, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -366,11 +366,11 @@ var D = {
 				isLabelFloat: this.isLabelFloatLocal
 			}),
 			S("div", { class: "a_form_element" }, [
-				this.hasErrorIcon ? S(e, {
+				this.hasErrorIcon ? S(o, {
 					icon: this.errorIcon,
 					class: "a_input__icon_error"
 				}) : "",
-				this.iconPrepend && S(e, {
+				this.iconPrepend && S(o, {
 					icon: this.iconPrepend,
 					class: "a_input__icon_prepend"
 				}),
@@ -400,11 +400,11 @@ var D = {
 					onBlur: this.onBlur
 				}),
 				this.iconAppend || this.isBtnShowPasswordVisible || this.isClearButtonLocal ? S("div", { class: "a_form_control__actions" }, [
-					this.iconAppend ? S(e, {
+					this.iconAppend ? S(o, {
 						icon: this.iconAppend,
 						class: "a_input__icon_append"
 					}) : "",
-					this.isBtnShowPasswordVisible ? S(r, {
+					this.isBtnShowPasswordVisible ? S(e, {
 						alwaysTranslate: this.alwaysTranslate,
 						class: "a_btn a_btn_transparent_dark a_btn_small a_form_control__actions__btn",
 						iconLeft: this.iconBtnShowPassword,
@@ -414,7 +414,7 @@ var D = {
 						disabled: this.disabled,
 						onClick: this.toggleTypePassword
 					}) : "",
-					this.isClearButtonLocal ? S(l, {
+					this.isClearButtonLocal ? S(n, {
 						alwaysTranslate: this.alwaysTranslate,
 						disabled: this.disabled,
 						class: this.clearButtonClass,
@@ -422,14 +422,14 @@ var D = {
 					}) : ""
 				]) : ""
 			]),
-			S(a, {
+			S(r, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && S(i, {
+			this.isErrors && S(t, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -438,5 +438,4 @@ var D = {
 		])]) : null;
 	}
 };
-//#endregion
 export { D as default };

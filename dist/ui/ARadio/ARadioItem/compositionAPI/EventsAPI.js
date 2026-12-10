@@ -1,6 +1,6 @@
 import e from "../../../../const/AKeysCode.js";
 import { computed as t, toRef as n } from "vue";
-//#region src/ui/ARadio/ARadioItem/compositionAPI/EventsAPI.js
+// src/ui/ARadio/ARadioItem/compositionAPI/EventsAPI.js
 function r(r, { emit: i }, { disabledElement: a = t(() => void 0), isChecked: o = t(() => !1), valueLocal: s = t(() => void 0) }) {
 	let c = n(r, "dataItem"), l = (e) => {
 		a.value || o.value ? (e.preventDefault(), e.stopPropagation()) : (i("changeModelValue", {
@@ -16,5 +16,4 @@ function r(r, { emit: i }, { disabledElement: a = t(() => void 0), isChecked: o 
 		}
 	};
 }
-//#endregion
 export { r as default };

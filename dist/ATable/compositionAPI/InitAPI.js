@@ -1,7 +1,7 @@
 import { getModelColumnsVisibleDefault as e } from "../utils/utils.js";
 import { ref as t, toRef as n } from "vue";
 import { cloneDeep as r, size as i } from "lodash-es";
-//#region src/ATable/compositionAPI/InitAPI.js
+// src/ATable/compositionAPI/InitAPI.js
 function a(a, { emit: o }, { checkColumnsOrdering: s = () => {}, checkVisibleColumns: c = () => {}, modelColumnsVisibleLocal: l = t({}) }) {
 	let u = n(a, "modelColumnsVisible"), d = n(a, "columns");
 	return { initTable: () => {
@@ -18,5 +18,4 @@ function a(a, { emit: o }, { checkColumnsOrdering: s = () => {}, checkVisibleCol
 		}));
 	} };
 }
-//#endregion
 export { a as default };

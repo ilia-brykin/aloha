@@ -1,7 +1,7 @@
 import { AKeyId as e } from "../../../../const/AKeys.js";
 import { computed as t, toRef as n } from "vue";
 import { forEach as r, isEmpty as i } from "lodash-es";
-//#region src/ui/ACheckbox/ACheckboxLegend/compositionAPI/CheckedAPI.js
+// src/ui/ACheckbox/ACheckboxLegend/compositionAPI/CheckedAPI.js
 function a(a) {
 	let o = n(a, "data"), s = n(a, "modelValueObj"), c = t(() => {
 		let t = {
@@ -20,5 +20,4 @@ function a(a) {
 		isIndeterminate: t(() => c.value.indeterminate)
 	};
 }
-//#endregion
 export { a as default };

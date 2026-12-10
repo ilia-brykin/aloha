@@ -1,6 +1,6 @@
 import e from "../../../utils/EventBus.js";
 import { toRef as t } from "vue";
-//#region src/AFilters/AFiltersHorizontal/compositionAPI/EventBusAPI.js
+// src/AFilters/AFiltersHorizontal/compositionAPI/EventBusAPI.js
 function n(n, { openDropdown: r = () => {} }) {
 	let i = t(n, "id"), a;
 	return {
@@ -15,5 +15,4 @@ function n(n, { openDropdown: r = () => {} }) {
 		}
 	};
 }
-//#endregion
 export { n as default };

@@ -1,7 +1,7 @@
 import { isEven as e } from "../../../utils/utilsMath.js";
 import { computed as t, toRef as n } from "vue";
 import { ceil as r, isNil as i } from "lodash-es";
-//#region src/APagination/APaginationPages/compositionAPI/PaginationItemsAPI.js
+// src/APagination/APaginationPages/compositionAPI/PaginationItemsAPI.js
 function a(a) {
 	let o = n(a, "limit"), s = n(a, "maxPages"), c = n(a, "offset"), l = n(a, "page"), u = n(a, "showEdges"), d = n(a, "totalCount"), f = t(() => e(s.value)), p = t(() => Math.max(r(d.value / o.value), 1)), m = t(() => {
 		let e = i(l.value) ? ((c.value || 0) / o.value | 0) + 1 : l.value;
@@ -47,5 +47,4 @@ function a(a) {
 		paginationItems: y
 	};
 }
-//#endregion
 export { a as default };

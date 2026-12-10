@@ -1,10 +1,10 @@
-import e from "../compositionAPI/PanelAPI.js";
-import t from "./compositionAPI/FocusAPI.js";
-import n from "./compositionAPI/FocusActiveAPI.js";
+import e from "./compositionAPI/FocusAPI.js";
+import t from "./compositionAPI/FocusActiveAPI.js";
+import n from "../compositionAPI/PanelAPI.js";
 import r from "./compositionAPI/SelectAPI.js";
 import i from "./compositionAPI/TimesAPI.js";
 import { h as a, onBeforeUnmount as o } from "vue";
-//#region src/ui/ADatepicker/panel/APanelTime/APanelTime.js
+// src/ui/ADatepicker/panel/APanelTime/APanelTime.js
 var s = {
 	name: "APanelTime",
 	props: {
@@ -58,13 +58,13 @@ var s = {
 	},
 	emits: ["select"],
 	setup(a, s) {
-		let { getCurrentId: c, timesFiltered: l } = i(a), { fullIndexForFocus: u, idForFocus: d, pressButton: f, setDefaultTimeForFocus: p } = t(a, {
+		let { getCurrentId: c, timesFiltered: l } = i(a), { fullIndexForFocus: u, idForFocus: d, pressButton: f, setDefaultTimeForFocus: p } = e(a, {
 			getCurrentId: c,
 			timesFiltered: l
-		}), { keypress: m, selectTime: h } = r(a, s), { attributesForMainElement: g, destroyEventBus: _, destroyListenerForPressButtons: v, idForHeader: y, setEventBus: b, setListenerForPressButtons: x } = e(a, {
+		}), { keypress: m, selectTime: h } = r(a, s), { attributesForMainElement: g, destroyEventBus: _, destroyListenerForPressButtons: v, idForHeader: y, setEventBus: b, setListenerForPressButtons: x } = n(a, {
 			idForFocus: d,
 			pressButton: f
-		}), { setFocusToActiveTime: S } = n({
+		}), { setFocusToActiveTime: S } = t({
 			idForFocus: d,
 			setDefaultTimeForFocus: p,
 			setListenerForPressButtons: x
@@ -108,5 +108,4 @@ var s = {
 		}, e.label))]))]);
 	}
 };
-//#endregion
 export { s as default };

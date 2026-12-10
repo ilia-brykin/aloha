@@ -1,4 +1,4 @@
-//#region src/ui/AInputFile/i18n/de.json
+// src/ui/AInputFile/i18n/de.json
 var e = "Datei auswählen", t = "Dateien auswählen", n = "Dateien hierher ziehen oder", r = "Datei hierher ziehen oder", i = "Dieser Dateityp ist nicht erlaubt", a = "Diese Dateien wurden nicht hinzugefügt", o = "Meldung schließen", s = "Hochgeladen", c = "Hochladen fehlgeschlagen", l = {
 	_A_INPUT_FILE_SELECT_FILE_: e,
 	_A_INPUT_FILE_SELECT_FILES_: t,
@@ -20,5 +20,4 @@ var e = "Datei auswählen", t = "Dateien auswählen", n = "Dateien hierher ziehe
 	_A_INPUT_FILE_UPLOADED_: s,
 	_A_INPUT_FILE_UPLOAD_ERROR_: c
 };
-//#endregion
 export { n as _A_INPUT_FILE_DROP_TEXT_, r as _A_INPUT_FILE_DROP_TEXT_FILE_, i as _A_INPUT_FILE_ERROR_TYPE_, o as _A_INPUT_FILE_REJECTED_CLOSE_, a as _A_INPUT_FILE_REJECTED_HEADER_, t as _A_INPUT_FILE_SELECT_FILES_, e as _A_INPUT_FILE_SELECT_FILE_, s as _A_INPUT_FILE_UPLOADED_, c as _A_INPUT_FILE_UPLOAD_ERROR_, l as default };

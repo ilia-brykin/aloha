@@ -1,5 +1,5 @@
 import { onBeforeUnmount as e, ref as t, toRef as n, watch as r } from "vue";
-//#region src/ANavbar/compositionAPI/OpenAPI.js
+// src/ANavbar/compositionAPI/OpenAPI.js
 function i(i, { getContainers: a = () => [] }) {
 	let o = n(i, "closeDelay"), s = n(i, "openDelay"), c = t(""), l, u = (e) => c.value === e || c.value.startsWith(`${e}.`), d = (e) => e.split(".").slice(0, -1).join("."), f = (e) => {
 		clearTimeout(l), c.value = e;
@@ -35,5 +35,4 @@ function i(i, { getContainers: a = () => [] }) {
 		toggle: h
 	};
 }
-//#endregion
 export { i as default };

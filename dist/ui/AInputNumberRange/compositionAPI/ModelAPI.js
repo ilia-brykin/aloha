@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { cloneDeep as n } from "lodash-es";
-//#region src/ui/AInputNumberRange/compositionAPI/ModelAPI.js
+// src/ui/AInputNumberRange/compositionAPI/ModelAPI.js
 function r(r, { changeModel: i = () => ({}) }) {
 	let a = t(r, "keyMax"), o = t(r, "keyMin"), s = t(r, "modelValue"), c = e(() => s.value?.[o.value]);
 	return {
@@ -16,5 +16,4 @@ function r(r, { changeModel: i = () => ({}) }) {
 		modelValueMin: c
 	};
 }
-//#endregion
 export { r as default };

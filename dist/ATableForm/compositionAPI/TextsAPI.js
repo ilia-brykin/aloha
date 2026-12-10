@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ATableForm/compositionAPI/TextsAPI.js
+// src/ATableForm/compositionAPI/TextsAPI.js
 function n(n) {
 	let r = t(n, "texts");
 	return { textsLocal: e(() => ({
@@ -23,5 +23,4 @@ function n(n) {
 		...r.value
 	})) };
 }
-//#endregion
 export { n as default };

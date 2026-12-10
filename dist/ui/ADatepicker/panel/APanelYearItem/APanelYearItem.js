@@ -1,7 +1,7 @@
 import e from "./compositionAPI/AttributesAPI.js";
 import t from "./compositionAPI/SelectAPI.js";
 import { h as n } from "vue";
-//#region src/ui/ADatepicker/panel/APanelYearItem/APanelYearItem.js
+// src/ui/ADatepicker/panel/APanelYearItem/APanelYearItem.js
 var r = {
 	name: "APanelYearItem",
 	props: {
@@ -54,5 +54,4 @@ var r = {
 		}, this.year);
 	}
 };
-//#endregion
 export { r as default };

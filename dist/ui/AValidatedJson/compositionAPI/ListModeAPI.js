@@ -1,7 +1,7 @@
 import { setFocusToElement as e } from "../../../utils/utilsDOM.js";
 import { computed as t, nextTick as n, ref as r, toRef as i } from "vue";
 import { cloneDeep as a, get as o, isArray as s, set as c } from "lodash-es";
-//#region src/ui/AValidatedJson/compositionAPI/ListModeAPI.js
+// src/ui/AValidatedJson/compositionAPI/ListModeAPI.js
 function l(l, { emit: u }, { htmlIdLocal: d = t(() => void 0) }) {
 	let f = i(l, "change"), p = i(l, "id"), m = i(l, "errors"), h = i(l, "valueKey"), g = i(l, "modelValue"), _ = r(!1), v = t(() => s(g.value) ? g.value : []), y = t(() => h.value ? v.value.map((e) => c({}, h.value, e)) : v.value), b = (e) => h.value ? o(e, h.value) : e, x = (e) => {
 		let t = m.value?.[e];
@@ -71,5 +71,4 @@ function l(l, { emit: u }, { htmlIdLocal: d = t(() => void 0) }) {
 		}
 	};
 }
-//#endregion
 export { l as default };

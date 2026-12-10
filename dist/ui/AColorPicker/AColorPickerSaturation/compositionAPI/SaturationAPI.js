@@ -1,7 +1,7 @@
 import e from "../../compositionAPI/PointerDragAPI.js";
 import { getValueForKey as t } from "../../compositionAPI/KeyboardStepAPI.js";
 import { computed as n, ref as r, toRef as i } from "vue";
-//#region src/ui/AColorPicker/AColorPickerSaturation/compositionAPI/SaturationAPI.js
+// src/ui/AColorPicker/AColorPickerSaturation/compositionAPI/SaturationAPI.js
 function a(a, { emit: o }) {
 	let s = i(a, "brightness"), c = i(a, "hue"), l = i(a, "saturation"), u = r(void 0), d = r(void 0), f = n(() => ({ "--a_color_picker_hue": `hsl(${c.value}, 100%, 50%)` })), p = n(() => ({
 		left: `${l.value}%`,
@@ -44,5 +44,4 @@ function a(a, { emit: o }) {
 		thumbStyle: p
 	};
 }
-//#endregion
 export { a as default };

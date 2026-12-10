@@ -1,14 +1,14 @@
-import e from "../../compositionAPI/AMobileAPI.js";
-import t from "../../ADropdown/ADropdown.js";
-import n from "../../AGroupButtonDropdown/AGroupButtonDropdown.js";
-import r from "../ATableHeaderThAction/compositionAPI/StylesThTdAction.js";
-import i from "../ATableListItem/ATableListItem.js";
-import a from "./compositionAPI/ColumnsCountAPI.js";
-import o from "../compositionAPI/RowActionsAPI.js";
-import s from "./compositionAPI/RowNumberAPI.js";
+import e from "../../ADropdown/ADropdown.js";
+import t from "../../AGroupButtonDropdown/AGroupButtonDropdown.js";
+import n from "../ATableListItem/ATableListItem.js";
+import r from "../../compositionAPI/AMobileAPI.js";
+import i from "./compositionAPI/ColumnsCountAPI.js";
+import a from "../compositionAPI/RowActionsAPI.js";
+import o from "./compositionAPI/RowNumberAPI.js";
+import s from "../ATableHeaderThAction/compositionAPI/StylesThTdAction.js";
 import { h as c } from "vue";
 import { isUndefined as l } from "lodash-es";
-//#region src/ATable/ATableTdAction/ATableTdAction.js
+// src/ATable/ATableTdAction/ATableTdAction.js
 var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-down\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708\"/>\n</svg>", d = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-plus-lg\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2\"/>\n</svg>", f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-three-dots\" viewBox=\"0 0 16 16\">\n  <path d=\"M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3\"/>\n</svg>", p = {
 	name: "ATableTdAction",
 	props: {
@@ -58,14 +58,14 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		"tableId",
 		"useRem"
 	],
-	setup(t) {
-		let { isMobileWidth: n } = e(), { buttonActionsId: i, isRowActionsDropdownVisible: c, rowActionsFiltered: l } = o(t), { columnsScrollInvisibleText: u, countColumnsScrollInvisible: d, isColumnsScrollInvisibleDropdownVisible: f } = a(), { rowNumber: p } = s(t), { stylesThTd: m } = r();
+	setup(e) {
+		let { isMobileWidth: t } = r(), { buttonActionsId: n, isRowActionsDropdownVisible: c, rowActionsFiltered: l } = a(e), { columnsScrollInvisibleText: u, countColumnsScrollInvisible: d, isColumnsScrollInvisibleDropdownVisible: f } = i(), { rowNumber: p } = o(e), { stylesThTd: m } = s();
 		return {
-			buttonActionsId: i,
+			buttonActionsId: n,
 			columnsScrollInvisibleText: u,
 			countColumnsScrollInvisible: d,
 			isColumnsScrollInvisibleDropdownVisible: f,
-			isMobileWidth: n,
+			isMobileWidth: t,
 			isRowActionsDropdownVisible: c,
 			rowActionsFiltered: l,
 			rowNumber: p,
@@ -77,7 +77,7 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			role: "cell",
 			class: ["a_table__td a_table__cell a_table__cell_action", { a_table__cell_action_sticky: this.isRowActionsStickyLocal }],
 			...this.stylesThTd
-		}, [c("div", { class: ["a_table__cell__child", this.rowActionsClass] }, [this.isColumnsScrollInvisibleDropdownVisible && c(t, {
+		}, [c("div", { class: ["a_table__cell__child", this.rowActionsClass] }, [this.isColumnsScrollInvisibleDropdownVisible && c(e, {
 			buttonClass: "a_btn a_btn_link a_text_nowrap",
 			buttonIconLeft: d,
 			buttonIconClass: "a_table__cell_action__additional_icon",
@@ -99,7 +99,7 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			menuWidth: 600,
 			isCloseByClickInside: !1,
 			useRem: this.useRem
-		}, { dropdown: () => [c("dl", { class: "a_list_dl a_list_dl_dt_right" }, [this.columnsScrollInvisible.map((e, t) => c(i, {
+		}, { dropdown: () => [c("dl", { class: "a_list_dl a_list_dl_dt_right" }, [this.columnsScrollInvisible.map((e, t) => c(n, {
 			column: e,
 			columnIndex: t,
 			row: this.row,
@@ -110,7 +110,7 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			row: this.row,
 			rowIndex: this.rowIndex,
 			isFooter: this.isFooter
-		}) : "", this.isRowActionsDropdownVisible ? this.columnActionsView === "dropdown" || this.isMobileWidth && this.columnActionsOnePlusDropdownOptions.indexFirstDropdownActionMobile === 0 ? c(t, {
+		}) : "", this.isRowActionsDropdownVisible ? this.columnActionsView === "dropdown" || this.isMobileWidth && this.columnActionsOnePlusDropdownOptions.indexFirstDropdownActionMobile === 0 ? c(e, {
 			id: this.buttonActionsId,
 			actions: this.rowActionsFiltered,
 			buttonClass: "a_btn a_btn_secondary a_table__cell_action__btn",
@@ -123,7 +123,7 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			inBody: !0,
 			placement: "bottom-end",
 			useRem: this.useRem
-		}, this.$slots) : c(n, {
+		}, this.$slots) : c(t, {
 			class: "a_d_inline_block",
 			style: this.columnActionsBtnGroupMaxWidthStyle,
 			actions: this.rowActionsFiltered,
@@ -148,5 +148,4 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		}, this.$slots) : ""]) : ""])]);
 	}
 };
-//#endregion
 export { p as default };

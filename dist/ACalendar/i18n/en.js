@@ -1,4 +1,4 @@
-//#region src/ACalendar/i18n/en.json
+// src/ACalendar/i18n/en.json
 var e = "Previous month", t = "Next month", n = "Today", r = "Previous week", i = "Next week", a = "View", o = "Month", s = "Week", c = "All day", l = "Previous day", u = "Next day", d = "recurring", f = "Work week", p = "List", m = "No events", h = "not available", g = "tentative", _ = "cancelled", v = "Loading events…", y = "Close", b = "Time", x = "Location", S = "Description", C = "Alt and arrow keys: move the event, Alt, Shift and arrow keys: change its end.", w = {
 	_A_CALENDAR_PREVIOUS_MONTH_: e,
 	_A_CALENDAR_NEXT_MONTH_: t,
@@ -32,5 +32,4 @@ var e = "Previous month", t = "Next month", n = "Today", r = "Previous week", i 
 	"_A_CALENDAR_KEYBOARD_MOVED_{{label}}_{{time}}_": "\"{{label}}\" moved: {{time}}",
 	"_A_CALENDAR_KEYBOARD_RESIZED_{{label}}_{{time}}_": "Duration of \"{{label}}\" changed: {{time}}"
 };
-//#endregion
 export { m as _A_CALENDAR_AGENDA_EMPTY_, c as _A_CALENDAR_ALL_DAY_, h as _A_CALENDAR_DAY_DISABLED_, C as _A_CALENDAR_KEYBOARD_HINT_, v as _A_CALENDAR_LOADING_, u as _A_CALENDAR_NEXT_DAY_, t as _A_CALENDAR_NEXT_MONTH_, i as _A_CALENDAR_NEXT_WEEK_, y as _A_CALENDAR_POPOVER_CLOSE_, S as _A_CALENDAR_POPOVER_DESCRIPTION_, x as _A_CALENDAR_POPOVER_LOCATION_, b as _A_CALENDAR_POPOVER_TIME_, l as _A_CALENDAR_PREVIOUS_DAY_, e as _A_CALENDAR_PREVIOUS_MONTH_, r as _A_CALENDAR_PREVIOUS_WEEK_, d as _A_CALENDAR_RECURRING_, _ as _A_CALENDAR_STATUS_CANCELLED_, g as _A_CALENDAR_STATUS_TENTATIVE_, n as _A_CALENDAR_TODAY_, a as _A_CALENDAR_VIEW_, p as _A_CALENDAR_VIEW_AGENDA_, o as _A_CALENDAR_VIEW_MONTH_, s as _A_CALENDAR_VIEW_WEEK_, f as _A_CALENDAR_VIEW_WORKWEEK_, w as default };

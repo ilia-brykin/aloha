@@ -1,6 +1,6 @@
 import { ref as e, toRef as t } from "vue";
 import { cloneDeep as n, set as r, unset as i } from "lodash-es";
-//#region src/ATableForm/ATableFormRow/compositionAPI/EditAPI.js
+// src/ATableForm/ATableFormRow/compositionAPI/EditAPI.js
 function a(a, { errorsLocal: o = e(void 0) }) {
 	let s = t(a, "changeModel"), c = t(a, "onCancelEditRow"), l = t(a, "row"), u = t(a, "rows"), d = t(a, "rowIndex"), f = t(a, "saveRow"), p = e(!1), m = e(void 0), h = ({ column: e, columnId: t, fullModel: a, id: c, item: u, model: d }) => {
 		m.value ||= n(l.value) || {};
@@ -54,5 +54,4 @@ function a(a, { errorsLocal: o = e(void 0) }) {
 		updateModelLocal: h
 	};
 }
-//#endregion
 export { a as default };

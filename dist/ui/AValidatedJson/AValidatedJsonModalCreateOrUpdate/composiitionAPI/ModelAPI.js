@@ -1,6 +1,6 @@
 import { ref as e, toRef as t } from "vue";
 import { cloneDeep as n } from "lodash-es";
-//#region src/ui/AValidatedJson/AValidatedJsonModalCreateOrUpdate/composiitionAPI/ModelAPI.js
+// src/ui/AValidatedJson/AValidatedJsonModalCreateOrUpdate/composiitionAPI/ModelAPI.js
 function r(r) {
 	let i = t(r, "currentModel"), a = t(r, "isCreate"), o = e({});
 	return {
@@ -13,5 +13,4 @@ function r(r) {
 		}
 	};
 }
-//#endregion
 export { r as default };

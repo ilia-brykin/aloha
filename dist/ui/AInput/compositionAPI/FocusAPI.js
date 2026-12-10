@@ -1,5 +1,5 @@
 import { ref as e } from "vue";
-//#region src/ui/AInput/compositionAPI/FocusAPI.js
+// src/ui/AInput/compositionAPI/FocusAPI.js
 function t() {
 	let t = e(void 0);
 	return {
@@ -9,5 +9,4 @@ function t() {
 		}
 	};
 }
-//#endregion
 export { t as default };

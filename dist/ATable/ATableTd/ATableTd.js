@@ -1,11 +1,11 @@
-import e from "../../ATranslation/ATranslation.js";
-import t from "../../AElement/AElement.js";
+import e from "../../AElement/AElement.js";
+import t from "../../ATranslation/ATranslation.js";
 import n from "./compositionAPI/AttributesAPI.js";
 import r from "./compositionAPI/LinkAPI.js";
 import i from "./compositionAPI/SlotAPI.js";
 import a from "./compositionAPI/TextAPI.js";
 import { h as o, resolveComponent as s } from "vue";
-//#region src/ATable/ATableTd/ATableTd.js
+// src/ATable/ATableTd/ATableTd.js
 var c = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-caret-right-fill\" viewBox=\"0 0 16 16\">\n  <path d=\"m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z\"/>\n</svg>", l = {
 	name: "ATableTd",
 	props: {
@@ -60,7 +60,7 @@ var c = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			"a_table__cell__child",
 			this.column.class,
 			this.column.classRow
-		] }, [this.showIconChildren ? o(t, {
+		] }, [this.showIconChildren ? o(e, {
 			"aria-hidden": !0,
 			class: "a_table__row_level__icon",
 			classDefault: "",
@@ -81,11 +81,10 @@ var c = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			],
 			to: this.toLocal
 		}, () => [this.textOrHtmlRender]) : this.textOrHtmlRender])]);
-		return this.isMobile ? [o(e, {
+		return this.isMobile ? [o(t, {
 			html: this.column.label,
 			tag: "dt"
 		}), o("dd", {}, [n])] : n;
 	}
 };
-//#endregion
 export { l as default };

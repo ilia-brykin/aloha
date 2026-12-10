@@ -1,4 +1,3 @@
-//#region src/ADropdown/i18n/pl.json
+// src/ADropdown/i18n/pl.json
 var e = "Więcej akcji", t = { _A_DROPDOWN_BUTTON_SCREEN_READER_: e };
-//#endregion
 export { e as _A_DROPDOWN_BUTTON_SCREEN_READER_, t as default };

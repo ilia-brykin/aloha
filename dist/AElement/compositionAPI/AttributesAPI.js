@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AElement/compositionAPI/AttributesAPI.js
+// src/AElement/compositionAPI/AttributesAPI.js
 var n = {
 	button: !0,
 	submit: !0,
@@ -20,5 +20,4 @@ function r(r, { isRouterLink: i = e(() => !1), tagLocal: a = e(() => "") }) {
 		typeAttribut: d
 	};
 }
-//#endregion
 export { r as default };

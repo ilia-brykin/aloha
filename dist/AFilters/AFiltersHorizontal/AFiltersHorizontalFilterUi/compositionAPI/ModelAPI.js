@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { cloneDeep as n } from "lodash-es";
-//#region src/AFilters/AFiltersHorizontal/AFiltersHorizontalFilterUi/compositionAPI/ModelAPI.js
+// src/AFilters/AFiltersHorizontal/AFiltersHorizontalFilterUi/compositionAPI/ModelAPI.js
 function r(r, { isContainer: i = e(() => !1) }) {
 	let a = t(r, "filter"), o = t(r, "onUpdateModelFilters"), s = t(r, "unappliedModel");
 	return { onUpdateModelFiltersLocal: (e) => {
@@ -11,5 +11,4 @@ function r(r, { isContainer: i = e(() => !1) }) {
 		}
 	} };
 }
-//#endregion
 export { r as default };

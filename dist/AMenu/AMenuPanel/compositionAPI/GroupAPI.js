@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { forEach as n, get as r, isNil as i } from "lodash-es";
-//#region src/AMenu/AMenuPanel/compositionAPI/GroupAPI.js
+// src/AMenu/AMenuPanel/compositionAPI/GroupAPI.js
 function a(a) {
 	let o = t(a, "panelItems"), s = t(a, "keyGroup"), c = e(() => {
 		let e = [], t = {};
@@ -17,5 +17,4 @@ function a(a) {
 		itemsGroup: c
 	};
 }
-//#endregion
 export { a as default };

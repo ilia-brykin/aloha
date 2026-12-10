@@ -5,7 +5,7 @@ import r from "../compositionAPI/PanelAPI.js";
 import i from "./compositionAPI/SelectAPI.js";
 import a from "./compositionAPI/TableAPI.js";
 import { h as o, onBeforeUnmount as s } from "vue";
-//#region src/ui/ADatepicker/panel/APanelDate/APanelDate.js
+// src/ui/ADatepicker/panel/APanelDate/APanelDate.js
 var c = {
 	name: "APanelDate",
 	props: {
@@ -191,5 +191,4 @@ var c = {
 		])]))]))])]);
 	}
 };
-//#endregion
 export { c as default };

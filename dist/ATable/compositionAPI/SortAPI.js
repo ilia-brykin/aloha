@@ -1,7 +1,7 @@
 import { aOrderBy as e } from "../../utils/utils.js";
 import { computed as t, ref as n, toRef as r, watch as i } from "vue";
 import { cloneDeep as a, forEach as o, isArray as s, isString as c, startsWith as l } from "lodash-es";
-//#region src/ATable/compositionAPI/SortAPI.js
+// src/ATable/compositionAPI/SortAPI.js
 function u(u, { viewCurrent: d = t(() => ({})) }) {
 	let f = r(u, "data"), p = r(u, "isSortingOutside"), m = r(u, "modelSort"), h = r(u, "useAdditionalSorting"), g = n([]), _ = t(() => h.value && (!d.value || d.value.useAdditionalSorting) || !1), v = () => {
 		c(m.value) ? g.value = [m.value] : s(m.value) && (g.value = a(m.value));
@@ -24,5 +24,4 @@ function u(u, { viewCurrent: d = t(() => ({})) }) {
 		useAdditionalSortingLocal: _
 	};
 }
-//#endregion
 export { u as default };

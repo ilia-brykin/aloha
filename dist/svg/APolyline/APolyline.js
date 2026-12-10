@@ -1,6 +1,6 @@
 import e from "../compositionAPI/PointsAPI.js";
 import { h as t } from "vue";
-//#region src/svg/APolyline/APolyline.js
+// src/svg/APolyline/APolyline.js
 var n = {
 	name: "APolyline",
 	props: {
@@ -38,5 +38,4 @@ var n = {
 		});
 	}
 };
-//#endregion
 export { n as default };

@@ -1,6 +1,6 @@
 import { setFocusToElement as e } from "../../../../utils/utilsDOM.js";
 import { computed as t, inject as n, toRef as r } from "vue";
-//#region src/ATable/ATableHeaderThAction/ATableHeaderThActionItem/compositionAPI/MoveColumnAPI.js
+// src/ATable/ATableHeaderThAction/ATableHeaderThActionItem/compositionAPI/MoveColumnAPI.js
 function i(i) {
 	let a = r(i, "columnIndex"), o = n("changeColumnsOrdering"), s = n("columnsOrdered"), c = n("tableId"), l = ({ columnIndex: e, iconKey: t }) => `${c.value}_${t}_${e}`, u = ({ columnIndex: t, iconKey: n, iconKeyFallback: r }) => {
 		window.isScrollDisabled || setTimeout(() => {
@@ -51,5 +51,4 @@ function i(i) {
 		moveColumnUp: d
 	};
 }
-//#endregion
 export { i as default };

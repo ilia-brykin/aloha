@@ -1,17 +1,17 @@
 import e from "../../AIcon/AIcon.js";
-import { getTranslatedText as t } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import n from "../../ATranslation/ATranslation.js";
-import r from "./compositionAPI/ActiveAPI.js";
-import i from "./compositionAPI/AttributesAPI.js";
-import a from "./compositionAPI/DisabledAPI.js";
-import o from "./compositionAPI/ErrorWarningAPI.js";
-import s from "./compositionAPI/EventsAPI.js";
-import c from "./compositionAPI/LinkClassAPI.js";
-import l from "./compositionAPI/NumberAPI.js";
-import u from "./compositionAPI/StatusTextAPI.js";
+import t from "../../ATranslation/ATranslation.js";
+import n from "./compositionAPI/ActiveAPI.js";
+import r from "./compositionAPI/AttributesAPI.js";
+import i from "./compositionAPI/DisabledAPI.js";
+import a from "./compositionAPI/ErrorWarningAPI.js";
+import o from "./compositionAPI/EventsAPI.js";
+import s from "./compositionAPI/LinkClassAPI.js";
+import c from "./compositionAPI/NumberAPI.js";
+import l from "./compositionAPI/StatusTextAPI.js";
+import { getTranslatedText as u } from "../../ATranslation/compositionAPI/UtilsAPI.js";
 import { ExclamationCircleFill as d, XCircleFill as f } from "../utils/icons.js";
 import { h as p } from "vue";
-//#region src/AWizard/AWizardStep/AWizardStep.js
+// src/AWizard/AWizardStep/AWizardStep.js
 var m = {
 	name: "AWizardStep",
 	props: {
@@ -97,19 +97,19 @@ var m = {
 	},
 	emits: ["onStepClick"],
 	setup(e, t) {
-		let { isStepActive: n, isStepBeforeActive: d, isStepVisited: f } = r(e), { stepNumber: p, stepNumberText: m } = l(e, { isStepActive: n }), { isStepDisabled: h } = a(e), { linkClass: g } = c(e, {
-			isStepActive: n,
+		let { isStepActive: u, isStepBeforeActive: d, isStepVisited: f } = n(e), { stepNumber: p, stepNumberText: m } = c(e, { isStepActive: u }), { isStepDisabled: h } = i(e), { linkClass: g } = s(e, {
+			isStepActive: u,
 			isStepBeforeActive: d,
 			isStepDisabled: h,
 			isStepVisited: f
-		}), { onClick: _ } = s(e, t, { isStepDisabled: h }), { stepStatusTextId: v, stepTextId: y } = i(e), { iconErrorWarning: b, titleIconErrorWarning: x } = o(e), { statusText: S } = u(e, {
-			isStepActive: n,
+		}), { onClick: _ } = o(e, t, { isStepDisabled: h }), { stepStatusTextId: v, stepTextId: y } = r(e), { iconErrorWarning: b, titleIconErrorWarning: x } = a(e), { statusText: S } = l(e, {
+			isStepActive: u,
 			isStepVisited: f,
 			titleIconErrorWarning: x
 		});
 		return {
 			iconErrorWarning: b,
-			isStepActive: n,
+			isStepActive: u,
 			isStepDisabled: h,
 			linkClass: g,
 			onClick: _,
@@ -122,7 +122,7 @@ var m = {
 		};
 	},
 	render() {
-		let r = this.step.slotLabel && this.$slots[this.step.slotLabel] ? this.$slots[this.step.slotLabel]({
+		let n = this.step.slotLabel && this.$slots[this.step.slotLabel] ? this.$slots[this.step.slotLabel]({
 			isStepActive: this.isStepActive,
 			isStepDisabled: this.isStepDisabled,
 			step: this.step,
@@ -132,7 +132,7 @@ var m = {
 		}) : [this.isStepNumberVisible && p("span", { class: "a_wizard__step__number" }, [this.step.icon ? p(e, {
 			class: "a_wizard__step__number__icon",
 			icon: this.step.icon
-		}) : p(n, {
+		}) : p(t, {
 			class: "a_wizard__step__number__text",
 			tag: "span",
 			text: this.stepNumberText,
@@ -140,7 +140,7 @@ var m = {
 				stepActive: this.stepNumber,
 				stepsCount: this.stepsCount
 			}
-		})]), p("span", { class: "a_wizard__step__text" }, [p(n, {
+		})]), p("span", { class: "a_wizard__step__text" }, [p(t, {
 			id: this.stepTextId,
 			class: "a_wizard__step__text__child",
 			extra: this.extra,
@@ -150,21 +150,21 @@ var m = {
 			class: "a_wizard__step__text__icon",
 			icon: this.iconErrorWarning,
 			"aria-hidden": "true",
-			title: t({ placeholder: this.titleIconErrorWarning })
+			title: u({ placeholder: this.titleIconErrorWarning })
 		})])];
 		return p("li", { class: ["a_wizard__step", { a_wizard__step_active: this.isStepActive }] }, [
 			this.isStepActive ? p("span", {
 				class: this.linkClass,
 				title: this.step.title,
 				"aria-current": "step"
-			}, r) : p("button", {
+			}, n) : p("button", {
 				type: "button",
 				class: this.linkClass,
 				disabled: this.isStepDisabled,
 				title: this.step.title,
 				"aria-describedby": this.stepStatusTextId,
 				onClick: this.onClick
-			}, r),
+			}, n),
 			p("span", {
 				id: this.stepStatusTextId,
 				class: "a_sr_only"
@@ -176,5 +176,4 @@ var m = {
 		]);
 	}
 };
-//#endregion
 export { m as default };

@@ -1,10 +1,10 @@
-import { toPointer as e, walk as t } from "../utils/jsonPointer.js";
-import { findVariables as n, getSimilarName as r, getWholeVariable as i } from "../utils/variables.js";
-import { getExpectedTypes as a, validateRules as o, validateSchema as s } from "../utils/validate.js";
-import { getAncestorPointers as c } from "../utils/flatten.js";
+import { findVariables as e, getSimilarName as t, getWholeVariable as n } from "../utils/variables.js";
+import { getAncestorPointers as r } from "../utils/flatten.js";
+import { getExpectedTypes as i, validateRules as a, validateSchema as o } from "../utils/validate.js";
+import { toPointer as s, walk as c } from "../utils/jsonPointer.js";
 import { computed as l, ref as u, shallowRef as d, toRef as f, watch as p } from "vue";
 import { isFunction as m, isString as h } from "lodash-es";
-//#region src/ui/AJsonEditor/compositionAPI/ValidationAPI.js
+// src/ui/AJsonEditor/compositionAPI/ValidationAPI.js
 function g(e, t) {
 	return !e || e === !0 ? [] : [].concat(e).filter(Boolean).map((e) => h(e) ? {
 		pointer: t,
@@ -22,9 +22,9 @@ var _ = {
 	info: 2
 };
 function v(v, { emit: y }, { codeError: b = u(null), document: x = d(void 0), getHooks: S = () => [], hasVariablesProp: C = l(() => !1), resolveType: w = () => ({}), unsafeNumbers: T = d(/* @__PURE__ */ new Map()), variablePattern: E = l(() => void 0), variablesByName: D = l(() => /* @__PURE__ */ new Map()) }) {
-	let O = f(v, "allowUnknownVariables"), k = f(v, "maxErrors"), A = f(v, "rules"), j = f(v, "schema"), M = f(v, "validateOn"), N = d([]), P = d([]), F = (e) => h(e) && !!i(e, E.value), I = l(() => {
-		let c = [];
-		b.value && c.push({
+	let O = f(v, "allowUnknownVariables"), k = f(v, "maxErrors"), A = f(v, "rules"), j = f(v, "schema"), M = f(v, "validateOn"), N = d([]), P = d([]), F = (e) => h(e) && !!n(e, E.value), I = l(() => {
+		let r = [];
+		b.value && r.push({
 			pointer: "",
 			level: "error",
 			message: "_A_JSON_EDITOR_ERROR_SYNTAX_",
@@ -35,68 +35,68 @@ function v(v, { emit: y }, { codeError: b = u(null), document: x = d(void 0), ge
 			isSyntax: !0
 		});
 		let l = x.value;
-		if (l === void 0) return c;
-		A.value && c.push(...o(l, A.value, { skip: F })), j.value && c.push(...s(l, j.value, "", { skip: F })), T.value.has(null) && c.push({
+		if (l === void 0) return r;
+		A.value && r.push(...a(l, A.value, { skip: F })), j.value && r.push(...o(l, j.value, "", { skip: F })), T.value.has(null) && r.push({
 			pointer: "",
 			level: "warning",
 			message: "_A_JSON_EDITOR_WARNING_NUMBER_PRECISION_"
 		});
 		let u = S("validateNode");
-		return t(l, (t, o) => {
-			let s = e(o);
-			if (h(t) && C.value) {
-				n(t, E.value).forEach(({ name: e }) => {
+		return c(l, (a, o) => {
+			let c = s(o);
+			if (h(a) && C.value) {
+				e(a, E.value).forEach(({ name: e }) => {
 					if (!D.value.get(e)) {
-						let t = r(e, [...D.value.keys()]);
-						c.push({
-							pointer: s,
+						let n = t(e, [...D.value.keys()]);
+						r.push({
+							pointer: c,
 							level: O.value ? "warning" : "error",
-							message: t ? "_A_JSON_EDITOR_ERROR_UNKNOWN_VARIABLE_SIMILAR_" : "_A_JSON_EDITOR_ERROR_UNKNOWN_VARIABLE_",
+							message: n ? "_A_JSON_EDITOR_ERROR_UNKNOWN_VARIABLE_SIMILAR_" : "_A_JSON_EDITOR_ERROR_UNKNOWN_VARIABLE_",
 							extra: {
 								name: e,
-								similar: t
+								similar: n
 							}
 						});
 					}
 				});
-				let e = i(t, E.value), l = D.value.get(e)?.type, u = l ? a({
+				let s = n(a, E.value), l = D.value.get(s)?.type, u = l ? i({
 					rules: A.value,
 					schema: j.value,
 					tokens: o
 				}) : [];
-				u.length && !u.includes(l) && c.push({
-					pointer: s,
+				u.length && !u.includes(l) && r.push({
+					pointer: c,
 					level: "warning",
 					message: "_A_JSON_EDITOR_WARNING_VARIABLE_TYPE_",
 					extra: {
-						name: e,
+						name: s,
 						type: l,
 						expected: u.join(" / ")
 					}
 				});
 			}
-			typeof t == "number" && T.value.get(s) === t && c.push({
-				pointer: s,
+			typeof a == "number" && T.value.get(c) === a && r.push({
+				pointer: c,
 				level: "warning",
 				message: "_A_JSON_EDITOR_WARNING_NUMBER_PRECISION_"
 			});
 			let d = w({
-				value: t,
-				pointer: s,
+				value: a,
+				pointer: c,
 				tokens: o
 			});
-			m(d.pluginType?.validate) && c.push(...g(d.pluginType.validate(t, {
-				pointer: s,
+			m(d.pluginType?.validate) && r.push(...g(d.pluginType.validate(a, {
+				pointer: c,
 				tokens: o
-			}), s)), u.forEach((e) => {
-				c.push(...g(e({
-					value: t,
-					pointer: s,
+			}), c)), u.forEach((e) => {
+				r.push(...g(e({
+					value: a,
+					pointer: c,
 					tokens: o,
 					document: l
-				}), s));
+				}), c));
 			});
-		}), c;
+		}), r;
 	}), L = async () => (await Promise.all(S("validateDocument").map((e) => e({ document: x.value })))).flatMap((e) => g(e, ""));
 	p(x, async () => {
 		M.value === "change" && S("validateDocument").length && (N.value = await L());
@@ -114,7 +114,7 @@ function v(v, { emit: y }, { codeError: b = u(null), document: x = d(void 0), ge
 		return R.value.forEach((t) => {
 			if (t.level !== "error") return;
 			let n = t.pointer ? t.pointer.slice(1).split("/") : [];
-			c(n).forEach((t) => {
+			r(n).forEach((t) => {
 				e.set(t, (e.get(t) || 0) + 1);
 			});
 		}), e;
@@ -138,5 +138,4 @@ function v(v, { emit: y }, { codeError: b = u(null), document: x = d(void 0), ge
 		}
 	};
 }
-//#endregion
 export { v as default };

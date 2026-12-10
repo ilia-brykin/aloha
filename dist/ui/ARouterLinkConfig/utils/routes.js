@@ -1,5 +1,5 @@
 import { forEach as e } from "lodash-es";
-//#region src/ui/ARouterLinkConfig/utils/routes.js
+// src/ui/ARouterLinkConfig/utils/routes.js
 function t({ routes: t = [], excludedPathRoutes: n = [] } = {}) {
 	let r = [], i = {};
 	return n.length && e(n, (e) => {
@@ -13,5 +13,4 @@ function t({ routes: t = [], excludedPathRoutes: n = [] } = {}) {
 		});
 	}), r;
 }
-//#endregion
 export { t as getRoutesFromRouter };

@@ -1,13 +1,12 @@
-import { isBrowser as e } from "../utils/isBrowser.js";
-import { defaultRemPx as t, remPx as n } from "../compositionAPI/ARemPxAPI.js";
-//#region src/plugins/ARemPxPlugin.js
+import { defaultRemPx as e, remPx as t } from "../compositionAPI/ARemPxAPI.js";
+import { isBrowser as n } from "../utils/isBrowser.js";
+// src/plugins/ARemPxPlugin.js
 var r = { install(r, { changeFontSize: i = () => {}, defaultRemPx: a = 16 } = {}) {
-	if (t.value = a, !e()) return;
+	if (e.value = a, !n()) return;
 	let o = document.createElement("div");
 	o.style.position = "absolute", o.style.visibility = "hidden", o.style.height = "1rem", o.style.width = "1rem", document.body.appendChild(o), new ResizeObserver(() => {
 		let e = o.offsetHeight;
-		e !== n.value && (n.value = e, i(e));
+		e !== t.value && (t.value = e, i(e));
 	}).observe(o);
 } };
-//#endregion
 export { r as default };

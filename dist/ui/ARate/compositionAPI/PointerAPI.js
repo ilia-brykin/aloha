@@ -1,5 +1,5 @@
 import { computed as e, ref as t, toRef as n } from "vue";
-//#region src/ui/ARate/compositionAPI/PointerAPI.js
+// src/ui/ARate/compositionAPI/PointerAPI.js
 function r(r, { allowHalfLocal: i = e(() => !1), hoverValue: a = t(void 0), setValue: o = () => {}, valueLocal: s = e(() => 0) }) {
 	let c = n(r, "clearable"), l = n(r, "disabled"), u = ({ $event: e, index: t }) => {
 		if (!i.value) return t + 1;
@@ -32,5 +32,4 @@ function r(r, { allowHalfLocal: i = e(() => !1), hoverValue: a = t(void 0), setV
 		}
 	};
 }
-//#endregion
 export { r as default };

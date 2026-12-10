@@ -1,6 +1,6 @@
 import { setFocusToElement as e } from "../../../utils/utilsDOM.js";
 import { computed as t, ref as n, toRef as r } from "vue";
-//#region src/ui/ASlider/compositionAPI/DragAndDropAPI.js
+// src/ui/ASlider/compositionAPI/DragAndDropAPI.js
 function i(i, { dragging: a = n(!1), firstValue: o = t(() => 0), getPosition: s = () => {}, htmlIdLocal: c = t(() => ""), resetSize: l = () => {}, secondButtonHtmlId: u = t(() => ""), secondValue: d = t(() => 0), setPosition: f = () => {}, sliderSize: p = n(1) }) {
 	let m = r(i, "disabled"), h = r(i, "vertical"), g = n(0), _ = n(0), v = n(!1), y = n(!1), b = n(!1), x = n(!1), S = n(0), C = n(0), w = n(0), T = n(0), E = (e) => {
 		if (!a.value) return;
@@ -55,5 +55,4 @@ function i(i, { dragging: a = n(!1), firstValue: o = t(() => 0), getPosition: s 
 		removeEventListenersSecondButton: N
 	};
 }
-//#endregion
 export { i as default };

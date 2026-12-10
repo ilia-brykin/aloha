@@ -1,6 +1,6 @@
 import { getCalendarIcs as e } from "../utils/ics.js";
 import { computed as t, toRef as n } from "vue";
-//#region src/ACalendar/compositionAPI/ExportAPI.js
+// src/ACalendar/compositionAPI/ExportAPI.js
 function r(r, { keys: i = t(() => ({})) }) {
 	let a = n(r, "events"), o = ({ calendarName: t, uidDomain: n } = {}) => e({
 		events: a.value,
@@ -19,5 +19,4 @@ function r(r, { keys: i = t(() => ({})) }) {
 		getIcs: o
 	};
 }
-//#endregion
 export { r as default };

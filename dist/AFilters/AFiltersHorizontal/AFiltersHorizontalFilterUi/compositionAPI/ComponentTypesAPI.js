@@ -1,14 +1,13 @@
-import { AFormPluginOptions as e } from "../../../../plugins/AFormPlugin.js";
+import e from "../../../../ui/AUiComponents.js";
 import t from "../../../../ui/AUiContainerComponents.js";
-import n from "../../../../ui/AUiComponents.js";
-//#region src/AFilters/AFiltersHorizontal/AFiltersHorizontalFilterUi/compositionAPI/ComponentTypesAPI.js
+import { AFormPluginOptions as n } from "../../../../plugins/AFormPlugin.js";
+// src/AFilters/AFiltersHorizontal/AFiltersHorizontalFilterUi/compositionAPI/ComponentTypesAPI.js
 function r() {
 	return { componentTypesMapping: () => ({
-		...n,
+		...e,
 		...t,
-		...e.components,
-		...e.containerComponents
+		...n.components,
+		...n.containerComponents
 	}) };
 }
-//#endregion
 export { r as default };

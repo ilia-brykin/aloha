@@ -1,11 +1,11 @@
-import { getTranslatedAttributes as e } from "../ATranslation/compositionAPI/UtilsAPI.js";
-import t from "../AProgress/compositionAPI/ValuePercentAPI.js";
-import n from "../AProgress/compositionAPI/WidthAPI.js";
-import r from "./compositionAPI/CircleAPI.js";
-import i from "./compositionAPI/CircleSizesAPI.js";
-import a from "./compositionAPI/SvgAPI.js";
+import e from "./compositionAPI/CircleAPI.js";
+import t from "./compositionAPI/CircleSizesAPI.js";
+import n from "./compositionAPI/SvgAPI.js";
+import r from "../AProgress/compositionAPI/ValuePercentAPI.js";
+import i from "../AProgress/compositionAPI/WidthAPI.js";
+import { getTranslatedAttributes as a } from "../ATranslation/compositionAPI/UtilsAPI.js";
 import { h as o } from "vue";
-//#region src/AProgressCircle/AProgressCircle.js
+// src/AProgressCircle/AProgressCircle.js
 var s = {
 	name: "AProgressCircle",
 	props: {
@@ -72,8 +72,8 @@ var s = {
 			default: 125
 		}
 	},
-	setup(e) {
-		let { widthPercent: o } = n(e), { valuePercent: s } = t(e, { widthPercent: o }), { circleStyles: c, cxCy: l, radius: u } = r(e, { widthPercent: o }), { svgTransform: d, svgViewBox: f } = a(e), { sizesLocal: p } = i(e);
+	setup(a) {
+		let { widthPercent: o } = i(a), { valuePercent: s } = r(a, { widthPercent: o }), { circleStyles: c, cxCy: l, radius: u } = e(a, { widthPercent: o }), { svgTransform: d, svgViewBox: f } = n(a), { sizesLocal: p } = t(a);
 		return {
 			circleStyles: c,
 			cxCy: l,
@@ -86,12 +86,12 @@ var s = {
 		};
 	},
 	render() {
-		let t;
-		return this.$slots.progressText ? t = o("span", { class: ["a_progress_circle__text", this.valueTextClass] }, [this.$slots.progressText && this.$slots.progressText({ valuePercent: this.valuePercent })]) : this.showValue && (t = o("span", { class: ["a_progress_circle__text", this.valueTextClass] }, this.valuePercent)), o("div", {
+		let e;
+		return this.$slots.progressText ? e = o("span", { class: ["a_progress_circle__text", this.valueTextClass] }, [this.$slots.progressText && this.$slots.progressText({ valuePercent: this.valuePercent })]) : this.showValue && (e = o("span", { class: ["a_progress_circle__text", this.valueTextClass] }, this.valuePercent)), o("div", {
 			class: "a_progress_circle",
 			style: this.sizesLocal,
 			role: "progressbar",
-			...this.ariaLabel ? e({
+			...this.ariaLabel ? a({
 				attr: "aria-label",
 				placeholder: this.ariaLabel
 			}) : {},
@@ -114,8 +114,7 @@ var s = {
 			r: this.radius,
 			"stroke-width": this.strokeWidth,
 			style: this.circleStyles
-		})]), t]);
+		})]), e]);
 	}
 };
-//#endregion
 export { s as default };

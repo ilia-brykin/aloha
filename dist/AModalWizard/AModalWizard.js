@@ -1,14 +1,14 @@
-import { getPropDefault as e } from "../plugins/AComponentsPlugin.js";
-import t from "../AModal/AModal.js";
-import { ExclamationCircleFill as n, XCircleFill as r } from "../AWizard/utils/icons.js";
-import i from "../AWizard/AWizard.js";
-import a from "./compositionAPI/EmitsAPI.js";
-import o from "./compositionAPI/IdsAPI.js";
-import s from "./compositionAPI/ScrollAPI.js";
-import c from "./compositionAPI/VisibleAPI.js";
+import e from "../AModal/AModal.js";
+import t from "../AWizard/AWizard.js";
+import n from "./compositionAPI/EmitsAPI.js";
+import r from "./compositionAPI/IdsAPI.js";
+import i from "./compositionAPI/ScrollAPI.js";
+import a from "./compositionAPI/VisibleAPI.js";
+import { ExclamationCircleFill as o, XCircleFill as s } from "../AWizard/utils/icons.js";
+import { getPropDefault as c } from "../plugins/AComponentsPlugin.js";
 import { computed as l, h as u, ref as d, watch as f } from "vue";
 import { isNil as p, uniqueId as m } from "lodash-es";
-//#region src/AModalWizard/AModalWizard.js
+// src/AModalWizard/AModalWizard.js
 var h = {
 	name: "AModalWizard",
 	inheritAttrs: !1,
@@ -48,7 +48,7 @@ var h = {
 				Object
 			],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "closeButtonClass",
 				defaultValue: "a_btn a_btn_secondary"
@@ -62,7 +62,7 @@ var h = {
 		closeButtonText: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "closeButtonText",
 				defaultValue: "_A_MODAL_BTN_CANCEL_"
@@ -71,7 +71,7 @@ var h = {
 		closeButtonTextScreenReaderFooter: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "closeButtonTextScreenReaderFooter"
 			})
@@ -79,7 +79,7 @@ var h = {
 		closeButtonTextScreenReaderHeader: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "closeButtonTextScreenReaderHeader",
 				defaultValue: "_A_MODAL_BTN_TEXT_SCREEN_READER_CLOSE_HEADER_"
@@ -108,7 +108,7 @@ var h = {
 		headerTag: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "headerTag",
 				defaultValue: "h2"
@@ -126,7 +126,7 @@ var h = {
 		isCloseButtonHide: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "isCloseButtonHide",
 				defaultValue: !1
@@ -135,7 +135,7 @@ var h = {
 		isFooterSticky: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "isFooterSticky",
 				defaultValue: !1
@@ -144,7 +144,7 @@ var h = {
 		isSaveButtonLastStepOnly: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "isSaveButtonLastStepOnly",
 				defaultValue: !1
@@ -153,7 +153,7 @@ var h = {
 		isSaveButtonHide: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "isSaveButtonHide",
 				defaultValue: !1
@@ -170,7 +170,7 @@ var h = {
 		modalClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "modalClass"
 			})
@@ -178,7 +178,7 @@ var h = {
 		modalStyle: {
 			type: [String, Object],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "modalStyle"
 			})
@@ -200,7 +200,7 @@ var h = {
 				Object
 			],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "saveButtonClass",
 				defaultValue: "a_btn a_btn_primary"
@@ -214,7 +214,7 @@ var h = {
 		saveButtonText: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "saveButtonText",
 				defaultValue: "_A_MODAL_BTN_SAVE_"
@@ -223,7 +223,7 @@ var h = {
 		saveButtonTextScreenReader: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "saveButtonTextScreenReader"
 			})
@@ -231,7 +231,7 @@ var h = {
 		selectorClose: {
 			type: [String, Array],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "selectorClose"
 			})
@@ -239,7 +239,7 @@ var h = {
 		selectorCloseIds: {
 			type: [String, Array],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "selectorCloseIds"
 			})
@@ -258,7 +258,7 @@ var h = {
 				"xxl",
 				"fullscreen"
 			].indexOf(e) !== -1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "size"
 			})
@@ -266,7 +266,7 @@ var h = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "skeleton",
 				defaultValue: !1
@@ -279,7 +279,7 @@ var h = {
 		useEscape: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "AModalWizard",
 				propName: "useEscape",
 				defaultValue: !0
@@ -497,7 +497,7 @@ var h = {
 		stepIconError: {
 			type: String,
 			required: !1,
-			default: r
+			default: s
 		},
 		stepIconErrorText: {
 			type: String,
@@ -507,7 +507,7 @@ var h = {
 		stepIconWarning: {
 			type: String,
 			required: !1,
-			default: n
+			default: o
 		},
 		stepIconWarningText: {
 			type: String,
@@ -573,8 +573,8 @@ var h = {
 		"goStepForward"
 	],
 	setup(e, t) {
-		let { footerId: n, wizardId: r } = o(e), { initWizard: i, isWizardVisible: u } = c(), { modalBodyRef: m, scrollToTop: h } = s(e), { changeStepLocal: g, goStepBackLocal: _, goStepForwardLocal: v } = a(t, { scrollToTop: h });
-		i();
+		let { footerId: o, wizardId: s } = r(e), { initWizard: c, isWizardVisible: u } = a(), { modalBodyRef: m, scrollToTop: h } = i(e), { changeStepLocal: g, goStepBackLocal: _, goStepForwardLocal: v } = n(t, { scrollToTop: h });
+		c();
 		let y = d(0);
 		return f(() => e.stepActive, (e) => {
 			p(e) || (y.value = e);
@@ -583,17 +583,17 @@ var h = {
 				y.value = e.stepIndex, g(e);
 			},
 			isSaveButtonHideLocal: l(() => e.isSaveButtonHide ? !0 : e.isSaveButtonLastStepOnly && y.value < e.steps.length - 1),
-			footerId: n,
+			footerId: o,
 			changeStepLocal: g,
 			goStepBackLocal: _,
 			goStepForwardLocal: v,
 			isWizardVisible: u,
 			modalBodyRef: m,
-			wizardId: r
+			wizardId: s
 		};
 	},
 	render() {
-		return u(t, {
+		return u(e, {
 			ref: "modalBodyRef",
 			alwaysTranslate: this.alwaysTranslate,
 			backdropZIndex: this.backdropZIndex,
@@ -637,7 +637,7 @@ var h = {
 			zIndex: this.zIndex
 		}, {
 			...this.$slots || {},
-			modalBody: () => [this.isWizardVisible && u(i, {
+			modalBody: () => [this.isWizardVisible && u(t, {
 				id: this.wizardId,
 				"aria-label": this.ariaLabel,
 				"aria-label-steps": this.ariaLabelSteps,
@@ -703,5 +703,4 @@ var h = {
 		});
 	}
 };
-//#endregion
 export { h as default };

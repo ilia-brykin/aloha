@@ -1,5 +1,5 @@
 import { ref as e } from "vue";
-//#region src/ATable/compositionAPI/ColumnSearchAPI.js
+// src/ATable/compositionAPI/ColumnSearchAPI.js
 function t() {
 	let t = e("");
 	return {
@@ -9,5 +9,4 @@ function t() {
 		}
 	};
 }
-//#endregion
 export { t as default };

@@ -1,4 +1,4 @@
-//#region src/ui/mixins/UiDependenciesMixinProps.js
+// src/ui/mixins/UiDependenciesMixinProps.js
 var e = { props: {
 	dependencies: {
 		type: [Array, Object],
@@ -11,5 +11,4 @@ var e = { props: {
 		default: void 0
 	}
 } };
-//#endregion
 export { e as default };

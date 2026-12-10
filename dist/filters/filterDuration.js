@@ -1,6 +1,6 @@
 import { getTranslatedText as e } from "../ATranslation/compositionAPI/UtilsAPI.js";
 import { isNil as t, padStart as n, toNumber as r } from "lodash-es";
-//#region src/filters/filterDuration.js
+// src/filters/filterDuration.js
 var i = {
 	ms: 1 / 1e3,
 	s: 1,
@@ -45,5 +45,4 @@ function o(o, { sourceUnits: s = "s", format: c = "long", maxUnits: l = 0, showD
 		f -= n * t.seconds, n > 0 && h.push(`${n} ${e({ placeholder: t.placeholder })}`);
 	}), h.length ? `${p}${(l > 0 ? h.slice(0, l) : h).join(" ")}` : `0 ${e({ placeholder: "_A_DURATION_SECONDS_" })}`;
 }
-//#endregion
 export { o as default };

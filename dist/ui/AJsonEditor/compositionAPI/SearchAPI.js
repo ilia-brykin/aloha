@@ -1,8 +1,8 @@
-import { toPointer as e, walk as t } from "../utils/jsonPointer.js";
-import { getAncestorPointers as n } from "../utils/flatten.js";
+import { getAncestorPointers as e } from "../utils/flatten.js";
+import { toPointer as t, walk as n } from "../utils/jsonPointer.js";
 import { computed as r, ref as i, toRef as a, watch as o } from "vue";
 import { escapeRegExp as s, isArray as c, isPlainObject as l } from "lodash-es";
-//#region src/ui/AJsonEditor/compositionAPI/SearchAPI.js
+// src/ui/AJsonEditor/compositionAPI/SearchAPI.js
 function u(u, { document: d = i(void 0) }) {
 	let f = a(u, "searchIn"), p = a(u, "searchCaseSensitive"), m = a(u, "searchRegex"), h = a(u, "searchFilter"), g = i(""), _ = i({
 		caseSensitive: p.value,
@@ -20,24 +20,24 @@ function u(u, { document: d = i(void 0) }) {
 		}
 	}), b = r(() => !!g.value && _.value.regex && !y.value), x = (e) => y.value ? (y.value.lastIndex = 0, y.value.test(`${e}`)) : !1, S = r(() => {
 		if (!y.value || d.value === void 0) return [];
-		let n = [], r = _.value.searchIn !== "values", i = _.value.searchIn !== "keys";
-		return t(d.value, (t, a) => {
+		let e = [], r = _.value.searchIn !== "values", i = _.value.searchIn !== "keys";
+		return n(d.value, (n, a) => {
 			if (!a.length) return;
-			let o = a[a.length - 1], s = !c(t) && !l(t), u = r && !Number.isInteger(o) && x(o), d = i && s && x(t === null ? "null" : t);
-			(u || d) && n.push({
-				pointer: e(a),
+			let o = a[a.length - 1], s = !c(n) && !l(n), u = r && !Number.isInteger(o) && x(o), d = i && s && x(n === null ? "null" : n);
+			(u || d) && e.push({
+				pointer: t(a),
 				tokens: a,
 				inKey: u,
 				inValue: d,
-				value: t
+				value: n
 			});
-		}), n;
+		}), e;
 	}), C = r(() => {
 		if (!_.value.filter || !y.value) return null;
-		let e = /* @__PURE__ */ new Set([""]);
-		return S.value.forEach((t) => {
-			e.add(t.pointer), n(t.tokens).forEach((t) => e.add(t));
-		}), e;
+		let t = /* @__PURE__ */ new Set([""]);
+		return S.value.forEach((n) => {
+			t.add(n.pointer), e(n.tokens).forEach((e) => t.add(e));
+		}), t;
 	}), w = "";
 	o(S, () => {
 		let e = JSON.stringify([g.value, _.value]), t = e !== w;
@@ -86,5 +86,4 @@ function u(u, { document: d = i(void 0) }) {
 		searchOptions: _
 	};
 }
-//#endregion
 export { u as default };

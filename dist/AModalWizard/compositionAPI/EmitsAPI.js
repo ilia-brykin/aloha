@@ -1,4 +1,4 @@
-//#region src/AModalWizard/compositionAPI/EmitsAPI.js
+// src/AModalWizard/compositionAPI/EmitsAPI.js
 function e({ emit: e }, { scrollToTop: t = () => {} } = {}) {
 	return {
 		changeStepLocal: (n) => {
@@ -12,5 +12,4 @@ function e({ emit: e }, { scrollToTop: t = () => {} } = {}) {
 		}
 	};
 }
-//#endregion
 export { e as default };

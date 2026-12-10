@@ -2,7 +2,7 @@ import e from "../../compositionAPI/ARemPxAPI.js";
 import { isColumnVisibleFromModel as t } from "../utils/utils.js";
 import { computed as n, onBeforeUnmount as r, onMounted as i, ref as a, toRef as o, watch as s } from "vue";
 import { cloneDeep as c, debounce as l, forEach as u, isNil as d, isUndefined as f } from "lodash-es";
-//#region src/ATable/compositionAPI/ScrollControlAPI.js
+// src/ATable/compositionAPI/ScrollControlAPI.js
 function p(p, { emit: m }, { columnActionsWidthLocal: h = n(() => 0), columnActionsWidthMinLocal: g = n(() => 0), columnsOrdered: _ = n(() => []), columnsScrollInvisible: v = a([]), columnWidthDefaultRemLocal: y = n(() => 0), indexFirstScrollInvisibleColumn: b = a(void 0), isMobile: x = a(!1), isMultipleActionsActive: S = a(void 0), modelColumnsVisibleLocal: C = a({}), modelIsTableWithoutScroll: w = a(!1), modelIsTableWithoutScrollComputed: T = n(() => !1) }) {
 	let E = o(p, "isActionColumnVisible"), D = o(p, "isSimpleTable"), O = o(p, "resizeDebounce"), k = o(p, "useRem"), { scalePxWithRem: A } = e(), j = a(void 0), M = a(0), N = a(void 0), P = !1, F = (e) => k.value ? A(e) : e, I = n(() => E.value ? g.value : 0), L = n(() => (S.value ? g.value : 0) + (D.value ? 0 : 20)), R = ({ sumGrows: e = 0, freeSpaceWidth: t = 0 }) => {
 		e > 0 ? M.value = t / e : M.value = 0;
@@ -81,5 +81,4 @@ function p(p, { emit: m }, { columnActionsWidthLocal: h = n(() => 0), columnActi
 		}
 	};
 }
-//#endregion
 export { p as default };

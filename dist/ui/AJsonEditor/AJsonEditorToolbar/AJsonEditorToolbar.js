@@ -2,7 +2,7 @@ import e from "../../../AIcon/AIcon.js";
 import { IconCode as t, IconCollapseAll as n, IconExpandAll as r, IconEye as i, IconFullscreen as a, IconFullscreenExit as o, IconHistory as s, IconNext as c, IconPrev as l, IconRedo as u, IconReplace as d, IconReset as f, IconSearch as p, IconSplit as m, IconTree as h, IconUndo as g } from "../utils/icons.js";
 import { computed as _, h as v, inject as y, nextTick as b, ref as x, watch as S } from "vue";
 import { debounce as C } from "lodash-es";
-//#region src/ui/AJsonEditor/AJsonEditorToolbar/AJsonEditorToolbar.js
+// src/ui/AJsonEditor/AJsonEditorToolbar/AJsonEditorToolbar.js
 var w = {
 	tree: h,
 	code: t,
@@ -279,5 +279,4 @@ var w = {
 		]);
 	}
 };
-//#endregion
 export { T as default };

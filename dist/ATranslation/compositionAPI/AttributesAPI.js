@@ -1,5 +1,5 @@
 import { computed as e } from "vue";
-//#region src/ATranslation/compositionAPI/AttributesAPI.js
+// src/ATranslation/compositionAPI/AttributesAPI.js
 function t({ htmlLocalOptions: t = e(() => void 0), textLocalOptions: n = e(() => ({})), titleLocalOptions: r = e(() => ({})) }) {
 	let i = e(() => n.value?.dataTranslateText || t.value?.dataTranslateSafeHtml || t.value?.dataTranslateHtml || r.value?.title);
 	return {
@@ -10,5 +10,4 @@ function t({ htmlLocalOptions: t = e(() => void 0), textLocalOptions: n = e(() =
 		hasAttributesLocal: i
 	};
 }
-//#endregion
 export { t as default };

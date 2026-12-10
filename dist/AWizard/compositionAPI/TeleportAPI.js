@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AWizard/compositionAPI/TeleportAPI.js
+// src/AWizard/compositionAPI/TeleportAPI.js
 function n(n) {
 	let r = t(n, "toolbarBottomTeleportId"), i = e(() => !!r.value);
 	return {
@@ -9,5 +9,4 @@ function n(n) {
 		useTeleportToolbarBottom: i
 	};
 }
-//#endregion
 export { n as default };

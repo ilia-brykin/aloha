@@ -1,8 +1,8 @@
 import e from "../ATranslation/compositionAPI/AriaLabelAPI.js";
-import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
-import n from "./compositionAPI/ClassAPI.js";
+import t from "./compositionAPI/ClassAPI.js";
+import { getPropDefault as n } from "../plugins/AComponentsPlugin.js";
 import { h as r } from "vue";
-//#region src/ASpinner/ASpinner.js
+// src/ASpinner/ASpinner.js
 var i = {
 	name: "ASpinner",
 	props: {
@@ -17,7 +17,7 @@ var i = {
 				Object
 			],
 			required: !1,
-			default: () => t({
+			default: () => n({
 				componentName: "ASpinner",
 				propName: "ariaLabel",
 				defaultValue: "_A_SPINNER_LOADING_"
@@ -26,7 +26,7 @@ var i = {
 		extra: {
 			type: Object,
 			required: !1,
-			default: () => t({
+			default: () => n({
 				componentName: "ASpinner",
 				propName: "extra"
 			})
@@ -34,7 +34,7 @@ var i = {
 		safeHtml: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => n({
 				componentName: "ASpinner",
 				propName: "safeHtml",
 				defaultValue: ""
@@ -43,7 +43,7 @@ var i = {
 		size: {
 			type: [String, Number],
 			required: !1,
-			default: () => t({
+			default: () => n({
 				componentName: "ASpinner",
 				propName: "size"
 			}),
@@ -60,15 +60,15 @@ var i = {
 		tag: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => n({
 				componentName: "ASpinner",
 				propName: "tag",
 				defaultValue: "span"
 			})
 		}
 	},
-	setup(t) {
-		let { ariaLabelAttributes: r } = e(t), { classSize: i } = n(t);
+	setup(n) {
+		let { ariaLabelAttributes: r } = e(n), { classSize: i } = t(n);
 		return {
 			ariaLabelAttributes: r,
 			classSize: i
@@ -83,5 +83,4 @@ var i = {
 		});
 	}
 };
-//#endregion
 export { i as default };

@@ -1,7 +1,7 @@
 import e from "../../svg/ARect/ARect.js";
 import t from "./compositionAPI/SizesAPI.js";
 import { h as n } from "vue";
-//#region src/AScale/AScaleStand/AScaleStand.js
+// src/AScale/AScaleStand/AScaleStand.js
 var r = {
 	name: "AScaleStand",
 	props: {
@@ -57,5 +57,4 @@ var r = {
 		})]);
 	}
 };
-//#endregion
 export { r as default };

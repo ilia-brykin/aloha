@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { forEach as n } from "lodash-es";
-//#region src/ui/ARouterLinkConfig/compositionAPI/ParamAPI.js
+// src/ui/ARouterLinkConfig/compositionAPI/ParamAPI.js
 function r(r, { changeParamModel: i = () => {}, htmlIdLocal: a = e(() => ""), routePathKeyByKeyId: o = e(() => ({})) }) {
 	let s = t(r, "modelValue"), c = t(r, "required"), l = (e) => {
 		let t = /:([a-zA-Z0-9_]+)/g, n = [], r;
@@ -28,5 +28,4 @@ function r(r, { changeParamModel: i = () => {}, htmlIdLocal: a = e(() => ""), ro
 		hasParam: d
 	};
 }
-//#endregion
 export { r as default };

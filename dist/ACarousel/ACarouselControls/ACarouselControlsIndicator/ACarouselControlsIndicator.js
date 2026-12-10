@@ -1,10 +1,10 @@
-import { AKeyChildren as e, AKeyId as t } from "../../../const/AKeys.js";
-import n from "../../../AElement/AElement.js";
-import r from "./compositionAPI/ActiveAPI.js";
-import i from "./compositionAPI/AttributesAPI.js";
-import a from "./compositionAPI/IconAPI.js";
+import e from "../../../AElement/AElement.js";
+import t from "./compositionAPI/ActiveAPI.js";
+import n from "./compositionAPI/AttributesAPI.js";
+import r from "./compositionAPI/IconAPI.js";
+import { AKeyChildren as i, AKeyId as a } from "../../../const/AKeys.js";
 import { h as o, resolveComponent as s } from "vue";
-//#region src/ACarousel/ACarouselControls/ACarouselControlsIndicator/ACarouselControlsIndicator.js
+// src/ACarousel/ACarouselControls/ACarouselControlsIndicator/ACarouselControlsIndicator.js
 var c = {
 	name: "ACarouselControlsIndicator",
 	props: {
@@ -50,21 +50,21 @@ var c = {
 	},
 	emits: ["changeActiveId"],
 	setup(e) {
-		let { indicatorIcon: t } = a(e), { isActive: n, isActiveInChildren: o } = r(e), { ariaControls: s, extraLocal: c, id: l, tabindex: u, tabText: d } = i(e, { isActive: n });
+		let { indicatorIcon: i } = r(e), { isActive: a, isActiveInChildren: o } = t(e), { ariaControls: s, extraLocal: c, id: l, tabindex: u, tabText: d } = n(e, { isActive: a });
 		return {
 			ariaControls: s,
 			extraLocal: c,
 			id: l,
-			indicatorIcon: t,
-			isActive: n,
+			indicatorIcon: i,
+			isActive: a,
 			isActiveInChildren: o,
 			tabindex: u,
 			tabText: d
 		};
 	},
 	render() {
-		let r = this.indicatorsType === "labels";
-		return o("div", { class: "a_carousel__tabs__btn__wrapper" }, [o(n, {
+		let t = this.indicatorsType === "labels";
+		return o("div", { class: "a_carousel__tabs__btn__wrapper" }, [o(e, {
 			id: this.id,
 			"aria-selected": this.isActive ? "true" : "false",
 			"aria-controls": this.ariaControls,
@@ -75,16 +75,16 @@ var c = {
 			}],
 			disabled: this.disabled,
 			extra: this.extraLocal,
-			iconLeft: r ? void 0 : this.indicatorIcon,
+			iconLeft: t ? void 0 : this.indicatorIcon,
 			role: "tab",
 			tabindex: this.tabindex,
-			text: r ? this.tabText : void 0,
-			textScreenReader: r ? void 0 : this.tabText,
-			title: r ? void 0 : this.tabText,
+			text: t ? this.tabText : void 0,
+			textScreenReader: t ? void 0 : this.tabText,
+			title: t ? void 0 : this.tabText,
 			type: "button",
-			onClick: () => this.$emit("changeActiveId", { id: this.data[t] })
-		}), this.data?._a_children?.length ? o("div", { class: ["a_carousel__tabs__btn__children", { a_carousel__tabs__btn__children_active: this.isActiveInChildren }] }, [this.data[e].map((e) => o(s("ACarouselControlsIndicator"), {
-			key: e[t],
+			onClick: () => this.$emit("changeActiveId", { id: this.data[a] })
+		}), this.data?._a_children?.length ? o("div", { class: ["a_carousel__tabs__btn__children", { a_carousel__tabs__btn__children_active: this.isActiveInChildren }] }, [this.data[i].map((e) => o(s("ACarouselControlsIndicator"), {
+			key: e[a],
 			activeId: this.activeId,
 			"aria-disabled": this.ariaDisabled,
 			data: e,
@@ -98,5 +98,4 @@ var c = {
 		}))]) : void 0]);
 	}
 };
-//#endregion
 export { c as default };

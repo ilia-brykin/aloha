@@ -1,5 +1,5 @@
 import { ref as e } from "vue";
-//#region src/compositionAPI/ADropdownGlobalAPI.js
+// src/compositionAPI/ADropdownGlobalAPI.js
 var t = e(!1);
 function n() {
 	return {
@@ -12,5 +12,4 @@ function n() {
 		}
 	};
 }
-//#endregion
 export { n as default };

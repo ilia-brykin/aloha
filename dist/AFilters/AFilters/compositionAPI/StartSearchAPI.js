@@ -1,5 +1,5 @@
 import { toRef as e } from "vue";
-//#region src/AFilters/AFilters/compositionAPI/StartSearchAPI.js
+// src/AFilters/AFilters/compositionAPI/StartSearchAPI.js
 function t(t, { emit: n }, { onUpdateModelFilters: r = () => {} }) {
 	let i = e(t, "appliedModel"), a = e(t, "unappliedModel");
 	return { startSearch: () => {
@@ -8,5 +8,4 @@ function t(t, { emit: n }, { onUpdateModelFilters: r = () => {} }) {
 		});
 	} };
 }
-//#endregion
 export { t as default };

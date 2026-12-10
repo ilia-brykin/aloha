@@ -1,9 +1,9 @@
-import { getTranslatedText as e } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import t from "../../AButton/AButton.js";
-import n from "./compositionAPI/CloseAPI.js";
-import r from "./compositionAPI/PositionAPI.js";
+import e from "../../AButton/AButton.js";
+import t from "./compositionAPI/CloseAPI.js";
+import n from "./compositionAPI/PositionAPI.js";
+import { getTranslatedText as r } from "../../ATranslation/compositionAPI/UtilsAPI.js";
 import { h as i } from "vue";
-//#region src/ACalendar/ACalendarPopover/ACalendarPopover.js
+// src/ACalendar/ACalendarPopover/ACalendarPopover.js
 var a = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z\"/>\n</svg>", o = {
 	name: "ACalendarPopover",
 	props: {
@@ -31,9 +31,9 @@ var a = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		}
 	},
 	emits: ["close"],
-	setup(e, { emit: t }) {
-		let { popoverRef: i, position: a } = r(e, { onReferenceHidden: () => c() }), { close: o, onKeydown: s } = n(e, {
-			emit: t,
+	setup(e, { emit: r }) {
+		let { popoverRef: i, position: a } = n(e, { onReferenceHidden: () => c() }), { close: o, onKeydown: s } = t(e, {
+			emit: r,
 			popoverRef: i
 		});
 		function c() {
@@ -47,11 +47,11 @@ var a = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			position: a
 		};
 	},
-	methods: { renderDetail(t, n) {
-		return n && [i("dt", { class: "a_calendar_popover__term" }, e({ placeholder: t })), i("dd", { class: "a_calendar_popover__value" }, n)];
+	methods: { renderDetail(e, t) {
+		return t && [i("dt", { class: "a_calendar_popover__term" }, r({ placeholder: e })), i("dd", { class: "a_calendar_popover__value" }, t)];
 	} },
 	render() {
-		let n = this.event, r = [n.isRecurring && e({ placeholder: "_A_CALENDAR_RECURRING_" }), n.status && e({ placeholder: `_A_CALENDAR_STATUS_${n.status.toUpperCase()}_` })].filter(Boolean);
+		let t = this.event, n = [t.isRecurring && r({ placeholder: "_A_CALENDAR_RECURRING_" }), t.status && r({ placeholder: `_A_CALENDAR_STATUS_${t.status.toUpperCase()}_` })].filter(Boolean);
 		return i("div", {
 			ref: "popoverRef",
 			id: this.id,
@@ -68,7 +68,7 @@ var a = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			i("div", { class: "a_calendar_popover__header" }, [i("div", {
 				id: `${this.id}_label`,
 				class: "a_calendar_popover__label"
-			}, n.label), i(t, {
+			}, t.label), i(e, {
 				class: "a_btn a_btn_link a_btn_small a_calendar_popover__close",
 				iconLeft: a,
 				textScreenReader: "_A_CALENDAR_POPOVER_CLOSE_",
@@ -77,13 +77,12 @@ var a = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				onClick: () => this.close()
 			})]),
 			this.$slots.body ? this.$slots.body() : i("dl", { class: "a_calendar_popover__details" }, [
-				this.renderDetail("_A_CALENDAR_POPOVER_TIME_", [this.timeText, ...r].join(", ")),
-				this.renderDetail("_A_CALENDAR_POPOVER_LOCATION_", n.location),
-				this.renderDetail("_A_CALENDAR_POPOVER_DESCRIPTION_", n.description)
+				this.renderDetail("_A_CALENDAR_POPOVER_TIME_", [this.timeText, ...n].join(", ")),
+				this.renderDetail("_A_CALENDAR_POPOVER_LOCATION_", t.location),
+				this.renderDetail("_A_CALENDAR_POPOVER_DESCRIPTION_", t.description)
 			]),
 			this.$slots.actions && i("div", { class: "a_calendar_popover__actions" }, this.$slots.actions())
 		]);
 	}
 };
-//#endregion
 export { o as default };

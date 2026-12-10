@@ -1,4 +1,4 @@
-//#region src/ui/AMultiselectOrdered/i18n/ar.json
+// src/ui/AMultiselectOrdered/i18n/ar.json
 var e = "إزالة من القائمة", t = "نقل إلى نهاية القائمة", n = "الإجراءات لـ", r = "نقل إلى بداية القائمة", i = "إلغاء تحديد الكل", a = "إدارة التحديد", o = "ادخالات غير صالحة", s = "اختر عنصراً", c = "لم يتم اختيار عناصر", l = "تحديد الكل", u = {
 	_A_MULTISELECT_ORDERED_BTN_DELETE_: e,
 	_A_MULTISELECT_ORDERED_BTN_DOWN_: t,
@@ -11,5 +11,4 @@ var e = "إزالة من القائمة", t = "نقل إلى نهاية القا
 	_A_MULTISELECT_ORDERED_MODEL_EMPTY_: c,
 	_A_MULTISELECT_ORDERED_SELECT_ALL_: l
 };
-//#endregion
 export { e as _A_MULTISELECT_ORDERED_BTN_DELETE_, t as _A_MULTISELECT_ORDERED_BTN_DOWN_, n as _A_MULTISELECT_ORDERED_BTN_GROUP_ARIA_LABEL_, r as _A_MULTISELECT_ORDERED_BTN_UP_, i as _A_MULTISELECT_ORDERED_DESELECT_ALL_, a as _A_MULTISELECT_ORDERED_GROUP_ALL_, o as _A_MULTISELECT_ORDERED_GROUP_INVALID_ENTRIES_, s as _A_MULTISELECT_ORDERED_LABEL_SELECT_, c as _A_MULTISELECT_ORDERED_MODEL_EMPTY_, l as _A_MULTISELECT_ORDERED_SELECT_ALL_, u as default };

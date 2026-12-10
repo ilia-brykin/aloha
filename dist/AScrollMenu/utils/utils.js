@@ -1,5 +1,5 @@
 import { isBrowser as e } from "../../utils/isBrowser.js";
-//#region src/AScrollMenu/utils/utils.js
+// src/AScrollMenu/utils/utils.js
 function t(t, n) {
 	if (e()) return t ? typeof t == "string" ? document.querySelector(t) || n : t : n;
 }
@@ -36,5 +36,4 @@ function s(t, n) {
 function c() {
 	return e() && typeof globalThis.matchMedia == "function" && globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
-//#endregion
 export { a as cleanDividers, s as getElementById, i as getLabel, o as getLevel, r as isElementHidden, c as isReducedMotion, t as resolveElement, n as slugify };

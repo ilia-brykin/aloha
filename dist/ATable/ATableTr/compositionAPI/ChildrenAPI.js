@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { get as n, isArray as r } from "lodash-es";
-//#region src/ATable/ATableTr/compositionAPI/ChildrenAPI.js
+// src/ATable/ATableTr/compositionAPI/ChildrenAPI.js
 function i(i) {
 	let a = t(i, "isTree"), o = t(i, "keyChildren"), s = t(i, "level"), c = t(i, "row"), l = t(i, "rowIndex"), u = t(i, "rowsLength"), d = e(() => {
 		if (!o.value) return [];
@@ -21,5 +21,4 @@ function i(i) {
 		})
 	};
 }
-//#endregion
 export { i as default };

@@ -1,6 +1,6 @@
 import e from "../../ATranslation/ATranslation.js";
 import { h as t } from "vue";
-//#region src/ui/ARequired/ARequired.js
+// src/ui/ARequired/ARequired.js
 var n = {
 	name: "ARequired",
 	props: {
@@ -22,5 +22,4 @@ var n = {
 		});
 	}
 };
-//#endregion
 export { n as default };

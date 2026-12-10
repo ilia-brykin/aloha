@@ -1,4 +1,4 @@
-//#region src/ui/AColorPicker/i18n/nl.json
+// src/ui/AColorPicker/i18n/nl.json
 var e = "Dekking", t = "Wissen", n = "Kleur kiezen", r = "Geen kleur geselecteerd", i = "Tint", a = "Ongeldige kleurwaarde. Toegestaan: #rrggbb, rgb(), hsl(), hsv().", o = "Vooraf gedefinieerde kleuren", s = "Verzadiging en helderheid", c = {
 	_A_COLOR_PICKER_ALPHA_: e,
 	_A_COLOR_PICKER_CLEAR_: t,
@@ -13,5 +13,4 @@ var e = "Dekking", t = "Wissen", n = "Kleur kiezen", r = "Geen kleur geselecteer
 	_A_COLOR_PICKER_SATURATION_: s,
 	"_A_COLOR_PICKER_SATURATION_VALUE_{{saturation}}_{{brightness}}_": "Verzadiging {{saturation}} %, helderheid {{brightness}} %"
 };
-//#endregion
 export { e as _A_COLOR_PICKER_ALPHA_, t as _A_COLOR_PICKER_CLEAR_, n as _A_COLOR_PICKER_DIALOG_, r as _A_COLOR_PICKER_EMPTY_, i as _A_COLOR_PICKER_HUE_, a as _A_COLOR_PICKER_INVALID_, o as _A_COLOR_PICKER_PREDEFINE_, s as _A_COLOR_PICKER_SATURATION_, c as default };

@@ -1,7 +1,7 @@
 import e from "../../../compositionAPI/AFiltersAPI.js";
 import { computed as t, toRef as n } from "vue";
 import { isFunction as r } from "lodash-es";
-//#region src/ATable/ATablePreviewRight/compositionAPI/RowAPI.js
+// src/ATable/ATablePreviewRight/compositionAPI/RowAPI.js
 function i(i) {
 	let a = n(i, "countAllRows"), o = n(i, "disabledPreviewRowCallback"), s = n(i, "offsetPagination"), c = n(i, "rowIndex"), l = n(i, "rows"), u = n(i, "usePagination"), { filterCurrency: d } = e(), f = t(() => u.value ? (s.value || 0) + c.value + 1 : c.value + 1), p = t(() => l.value[c.value]), m = t(() => {
 		let e = null;
@@ -47,5 +47,4 @@ function i(i) {
 		}))
 	};
 }
-//#endregion
 export { i as default };

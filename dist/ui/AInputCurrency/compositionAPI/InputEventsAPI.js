@@ -1,7 +1,7 @@
 import e from "../../../const/AKeysCode.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { includes as i, isNil as a, times as o } from "lodash-es";
-//#region src/ui/AInputCurrency/compositionAPI/InputEventsAPI.js
+// src/ui/AInputCurrency/compositionAPI/InputEventsAPI.js
 function s(s, { adjustFloatPartAndDivider: c = () => {}, decrease: l = () => {}, getCleanIntValue: u = () => {}, increase: d = () => {}, modelNumber: f = t(() => void 0), modelUndefinedLocal: p = t(() => void 0), normalizeValueFromModel: m = (e) => e, onBlur: h = () => {}, onFocus: g = () => {}, setCurrentValue: _ = () => {} }) {
 	let v = r(s, "decimalDivider"), y = n(void 0), b = r(s, "integerPartMaxLength"), x = r(s, "max"), S = r(s, "min"), C = r(s, "modelValue"), w = r(s, "readonly"), T = r(s, "required"), E = r(s, "skipRequiredModelInit"), D = r(s, "decimalPartLength"), O = r(s, "thousandDivider"), k = r(s, "validationOnChange"), A = n(0), j = navigator.userAgent.indexOf("Firefox") === -1 ? 0 : 1, M = [
 		e.tab,
@@ -290,7 +290,7 @@ function s(s, { adjustFloatPartAndDivider: c = () => {}, decrease: l = () => {},
 					return;
 				}
 			}
-			if (!f && !u && !i(M, t.keyCode) && t.preventDefault(), f && !u && t.keyCode) {
+			if (f || u || i(M, t.keyCode) || t.preventDefault(), f && !u && t.keyCode) {
 				if (S === 0 && o.length && o[0] === "0") {
 					t.preventDefault();
 					let e = `${c}${o.slice(1)}`;
@@ -402,5 +402,4 @@ function s(s, { adjustFloatPartAndDivider: c = () => {}, decrease: l = () => {},
 		}
 	};
 }
-//#endregion
 export { s as default };

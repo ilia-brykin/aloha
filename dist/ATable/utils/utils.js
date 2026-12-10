@@ -1,6 +1,6 @@
 import { isDev as e } from "../../utils/isDev.js";
 import { get as t, isFunction as n, isNil as r } from "lodash-es";
-//#region src/ATable/utils/utils.js
+// src/ATable/utils/utils.js
 function i(e) {
 	let t = {};
 	return e.forEach((e) => {
@@ -72,5 +72,4 @@ function v({ rowAction: e, row: t, rowIndex: r }) {
 		rowIndex: r
 	});
 }
-//#endregion
 export { i as getModelColumnsVisibleDefault, p as getMultipleButtonId, f as getMultiplePanelId, d as getPreviewRightId, h as getRowIdOrIndex, m as getTableLabelId, o as isClickTags, u as isColumnVisible, s as isColumnVisibleFromModel, c as isColumnVisibleWithoutModel, v as isRowActionVisible, _ as warnPreviewSlotMissing };

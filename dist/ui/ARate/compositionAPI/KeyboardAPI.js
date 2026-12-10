@@ -1,5 +1,5 @@
 import { computed as e, ref as t } from "vue";
-//#region src/ui/ARate/compositionAPI/KeyboardAPI.js
+// src/ui/ARate/compositionAPI/KeyboardAPI.js
 function n(n, { clear: r = () => {}, hoverValue: i = t(void 0), maxLocal: a = e(() => 5), setValue: o = () => {}, step: s = e(() => 1), valueLocal: c = e(() => 0), valueMin: l = e(() => 1) }) {
 	return { onKeydown: (e) => {
 		if (n.disabled) return;
@@ -41,5 +41,4 @@ function n(n, { clear: r = () => {}, hoverValue: i = t(void 0), maxLocal: a = e(
 		});
 	} };
 }
-//#endregion
 export { n as default };

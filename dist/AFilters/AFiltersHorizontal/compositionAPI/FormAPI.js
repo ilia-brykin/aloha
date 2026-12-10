@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { cloneDeep as n, forEach as r } from "lodash-es";
-//#region src/AFilters/AFiltersHorizontal/compositionAPI/FormAPI.js
+// src/AFilters/AFiltersHorizontal/compositionAPI/FormAPI.js
 function i(i) {
 	let a = t(i, "filtersGroup"), o = t(i, "filtersVisible"), s = t(i, "updateDataKeyByIdFromFilter"), c = "a_column a_column_12_touch a_column_3_fullhd a_column_3_widescreen a_column_3_desktop", l = "a_columns a_columns_count_12 a_columns_gap_x_2 a_columns_gap_y_2 a_columns_gap_y_1_touch", u = "a_filters__form_element a_column a_column_12_touch a_column_9_fullhd a_column_9_widescreen a_column_9_desktop", d = [
 		"select",
@@ -45,5 +45,4 @@ function i(i) {
 		}), e;
 	}) };
 }
-//#endregion
 export { i as default };

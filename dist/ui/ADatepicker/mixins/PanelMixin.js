@@ -1,5 +1,5 @@
 import e from "../../../utils/EventBus.js";
-//#region src/ui/ADatepicker/mixins/PanelMixin.js
+// src/ui/ADatepicker/mixins/PanelMixin.js
 var t = {
 	props: { id: {
 		type: String,
@@ -50,5 +50,4 @@ var t = {
 		destroyListenerForPressButtonsCallback() {}
 	}
 };
-//#endregion
 export { t as default };

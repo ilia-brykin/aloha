@@ -1,7 +1,7 @@
 import e from "../../ATranslation/ATranslation.js";
 import { computed as t, h as n, toRef as r } from "vue";
 import { isString as i } from "lodash-es";
-//#region src/ui/AErrorsText/AErrorsText.js
+// src/ui/AErrorsText/AErrorsText.js
 var a = {
 	name: "AErrorsText",
 	props: {
@@ -38,5 +38,4 @@ var a = {
 		}))]);
 	}
 };
-//#endregion
 export { a as default };

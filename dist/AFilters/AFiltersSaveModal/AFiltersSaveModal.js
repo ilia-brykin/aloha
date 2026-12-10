@@ -4,7 +4,7 @@ import n from "./compositionAPI/DataFormAPI.js";
 import r from "./compositionAPI/ModelAPI.js";
 import i from "./compositionAPI/SaveAPI.js";
 import { h as a } from "vue";
-//#region src/AFilters/AFiltersSaveModal/AFiltersSaveModal.js
+// src/AFilters/AFiltersSaveModal/AFiltersSaveModal.js
 var o = {
 	name: "AFiltersSaveModal",
 	props: {
@@ -74,5 +74,4 @@ var o = {
 		})] });
 	}
 };
-//#endregion
 export { o as default };

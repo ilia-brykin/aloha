@@ -1,13 +1,13 @@
-import { AKeyParent as e } from "../../const/AKeys.js";
-import { aLast as t } from "../../utils/utilsArray.js";
-import { setFocusToFirstLinkInPanel as n } from "../utils/utils.js";
+import { setFocusToFirstLinkInPanel as e } from "../utils/utils.js";
+import { AKeyParent as t } from "../../const/AKeys.js";
+import { aLast as n } from "../../utils/utilsArray.js";
 import { computed as r, ref as i, toRef as a } from "vue";
-//#region src/AMenu/compositionAPI/PanelsAPI.js
+// src/AMenu/compositionAPI/PanelsAPI.js
 function o(o, { dataKeyById: s = r(() => ({})), resetSearch: c = () => {} }) {
-	let l = a(o, "menuId"), u = i([]), d = r(() => u.value.length > 0), f = ({ parentId: t, panelParentsOpenLocal: n }) => {
-		if (t) {
-			n.unshift(t);
-			let r = s.value[t][e];
+	let l = a(o, "menuId"), u = i([]), d = r(() => u.value.length > 0), f = ({ parentId: e, panelParentsOpenLocal: n }) => {
+		if (e) {
+			n.unshift(e);
+			let r = s.value[e][t];
 			return f({
 				parentId: r,
 				panelParentsOpenLocal: n
@@ -24,8 +24,8 @@ function o(o, { dataKeyById: s = r(() => ({})), resetSearch: c = () => {} }) {
 		setDefaultMenu: () => {
 			c(), u.value = [];
 		},
-		togglePanel: ({ parentIds: e, parentId: r, isLinkInSearchPanel: i, withoutFocus: a }) => {
-			if (e) u.value = e;
+		togglePanel: ({ parentIds: t, parentId: r, isLinkInSearchPanel: i, withoutFocus: a }) => {
+			if (t) u.value = t;
 			else {
 				let e = u.value.indexOf(r), t = f({
 					parentId: r,
@@ -33,12 +33,11 @@ function o(o, { dataKeyById: s = r(() => ({})), resetSearch: c = () => {} }) {
 				});
 				!i && e !== -1 && t.splice(-1, 1), u.value = t;
 			}
-			a || n({
+			a || e({
 				menuId: l.value,
-				panelId: t(u.value) || ""
+				panelId: n(u.value) || ""
 			}), c();
 		}
 	};
 }
-//#endregion
 export { o as default };

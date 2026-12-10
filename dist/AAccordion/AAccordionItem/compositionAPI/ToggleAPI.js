@@ -1,7 +1,7 @@
 import { AKeyId as e } from "../../../const/AKeys.js";
 import { computed as t, inject as n, toRef as r } from "vue";
 import { cloneDeep as i, filter as a } from "lodash-es";
-//#region src/AAccordion/AAccordionItem/compositionAPI/ToggleAPI.js
+// src/AAccordion/AAccordionItem/compositionAPI/ToggleAPI.js
 function o(o) {
 	let s = r(o, "isParentOpen"), c = r(o, "item"), l = r(o, "itemIndex"), u = r(o, "keyId"), d = r(o, "parentsIds"), f = r(o, "parentIndexes"), p = n("idsForOpen"), m = n("toggle"), h = t(() => c.value[e]), g = t(() => s.value ? p.value.indexOf(h.value) !== -1 : !1), _ = t(() => {
 		let e = i(d.value);
@@ -29,5 +29,4 @@ function o(o) {
 		}
 	};
 }
-//#endregion
 export { o as default };

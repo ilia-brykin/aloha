@@ -1,15 +1,15 @@
-import { closePopup as e, openPopup as t } from "../../compositionAPI/APopupAPI.js";
-import { addModal as n, removeModal as r } from "../../AModal/compositionAPI/ModalStackAPI.js";
+import { addModal as e, removeModal as t } from "../../AModal/compositionAPI/ModalStackAPI.js";
+import { closePopup as n, openPopup as r } from "../../compositionAPI/APopupAPI.js";
 import { computed as i, nextTick as a, onBeforeUnmount as o, ref as s, toRef as c, watch as l } from "vue";
 import { isNil as u } from "lodash-es";
-//#region src/APopover/compositionAPI/ToggleAPI.js
+// src/APopover/compositionAPI/ToggleAPI.js
 var d = ["close", "escape"], f = [], p = (e) => {
 	let t = f.lastIndexOf(e);
 	t !== -1 && f.splice(t, 1);
 };
 function m(m, { emit: h }, { getButtonElement: g = () => void 0, isFocusInside: _ = () => !1, isSheet: v = i(() => !1), popoverRef: y = s(void 0), setFocusOnOpen: b = () => {}, setFocusToButton: x = () => {}, startFloating: S = () => {}, stopFloating: C = () => {} }) {
 	let w = c(m, "closeDelay"), T = c(m, "closeOnClickOutside"), E = c(m, "closeOnFocusOut"), D = c(m, "disabled"), O = c(m, "id"), k = c(m, "modelValue"), A = c(m, "openDelay"), j = c(m, "trigger"), M = c(m, "useEscape"), N = s(!1), P = i(() => u(k.value) ? N.value : k.value), F = "model", I, L, R = (e, t) => {
-		clearTimeout(L), !(e === P.value || e && D.value) && (F = t, N.value = e, h("update:modelValue", e));
+		clearTimeout(L), e === P.value || e && D.value || (F = t, N.value = e, h("update:modelValue", e));
 	}, z = ({ trigger: e = "api" } = {}) => R(!0, e), B = ({ trigger: e = "api" } = {}) => R(!1, e), V = ({ trigger: e = "api" } = {}) => R(!P.value, e), H = () => {
 		P.value && I === "hover" ? (I = "click", clearTimeout(L), b()) : V({ trigger: "click" });
 	}, U = () => {
@@ -25,11 +25,11 @@ function m(m, { emit: h }, { getButtonElement: g = () => void 0, isFocusInside: 
 		let t = e.relatedTarget;
 		t && !_(t) && B({ trigger: "focusout" });
 	}, J = () => `popover_${O.value}`, Y = () => {
-		P.value && v.value && y.value ? n({
+		P.value && v.value && y.value ? e({
 			key: J(),
 			getWrapper: () => y.value,
 			useInert: !0
-		}) : r(J());
+		}) : t(J());
 	};
 	l(v, () => {
 		P.value && Y();
@@ -39,16 +39,16 @@ function m(m, { emit: h }, { getButtonElement: g = () => void 0, isFocusInside: 
 	}, Z = () => {
 		document.removeEventListener("keydown", G), document.removeEventListener("pointerdown", K);
 	};
-	return l(P, async (n) => {
-		let r = F;
-		F = "model", n ? (I = r, t({ id: O.value }), f.push(O.value), X(), await a(), S(), Y(), r !== "hover" && b(), h("open", { trigger: r })) : (I = void 0, e({ id: O.value }), p(O.value), Z(), C(), Y(), d.indexOf(r) !== -1 && x(), h("close", { trigger: r }));
+	return l(P, async (e) => {
+		let t = F;
+		F = "model", e ? (I = t, r({ id: O.value }), f.push(O.value), X(), await a(), S(), Y(), t !== "hover" && b(), h("open", { trigger: t })) : (I = void 0, n({ id: O.value }), p(O.value), Z(), C(), Y(), d.indexOf(t) !== -1 && x(), h("close", { trigger: t }));
 	}, { flush: "post" }), o(() => {
-		clearTimeout(L), Z(), C(), e({ id: O.value }), P.value && p(O.value), r(J());
+		clearTimeout(L), Z(), C(), n({ id: O.value }), P.value && p(O.value), t(J());
 	}), {
 		close: B,
 		getButtonElement: g,
 		initOpen: () => {
-			P.value && (I = "model", t({ id: O.value }), f.push(O.value), X(), a(() => {
+			P.value && (I = "model", r({ id: O.value }), f.push(O.value), X(), a(() => {
 				S(), Y();
 			}));
 		},
@@ -62,5 +62,4 @@ function m(m, { emit: h }, { getButtonElement: g = () => void 0, isFocusInside: 
 		toggle: V
 	};
 }
-//#endregion
 export { m as default };

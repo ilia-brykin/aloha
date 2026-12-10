@@ -1,5 +1,5 @@
 import { computed as e, nextTick as t, onBeforeUnmount as n, onMounted as r, ref as i, toRef as a, watch as o } from "vue";
-//#region src/ANavbar/compositionAPI/OverflowAPI.js
+// src/ANavbar/compositionAPI/OverflowAPI.js
 var s = 48;
 function c(c, { isBar: l = e(() => !0), listRef: u = i(void 0) }) {
 	let d = a(c, "data"), f = a(c, "overflow"), p = i(Infinity), m = [], h = s, g, _ = e(() => l.value && f.value === "more"), v = () => u.value ? Array.from(u.value.querySelectorAll(":scope > .a_navbar__item_top")) : [], y = () => {
@@ -36,5 +36,4 @@ function c(c, { isBar: l = e(() => !0), listRef: u = i(void 0) }) {
 		visibleCount: p
 	};
 }
-//#endregion
 export { c as default };

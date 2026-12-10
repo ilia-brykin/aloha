@@ -1,8 +1,8 @@
 import e from "../../AElement/AElement.js";
-import t from "../../AIcon/Icons/Close.js";
-import n from "./compositionAPI/ClearAPI.js";
+import t from "./compositionAPI/ClearAPI.js";
+import n from "../../AIcon/Icons/Close.js";
 import { h as r } from "vue";
-//#region src/ui/AFormElementBtnClear/AFormElementBtnClear.js
+// src/ui/AFormElementBtnClear/AFormElementBtnClear.js
 var i = {
 	name: "AFormElementBtnClear",
 	props: {
@@ -18,7 +18,7 @@ var i = {
 		icon: {
 			type: String,
 			required: !1,
-			default: t
+			default: n
 		},
 		disabled: {
 			type: Boolean,
@@ -46,8 +46,8 @@ var i = {
 		}
 	},
 	emits: ["clear"],
-	setup(e, t) {
-		let { clearLocal: r } = n(t);
+	setup(e, n) {
+		let { clearLocal: r } = t(n);
 		return { clearLocal: r };
 	},
 	render() {
@@ -64,5 +64,4 @@ var i = {
 		});
 	}
 };
-//#endregion
 export { i as default };

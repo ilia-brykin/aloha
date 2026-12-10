@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/AInput/compositionAPI/ClassAPI.js
+// src/ui/AInput/compositionAPI/ClassAPI.js
 function n(n, { isErrors: r = e(() => !1), isBtnShowPasswordVisible: i = e(() => !1), isClearButtonLocal: a = e(() => !1) }) {
 	let o = t(n, "errorIcon"), s = t(n, "iconAppend");
 	return {
@@ -16,5 +16,4 @@ function n(n, { isErrors: r = e(() => !1), isBtnShowPasswordVisible: i = e(() =>
 		})
 	};
 }
-//#endregion
 export { n as default };

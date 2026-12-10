@@ -1,6 +1,6 @@
 import { setFocusToElement as e } from "../../../../../utils/utilsDOM.js";
 import { computed as t } from "vue";
-//#region src/ui/ADatepicker/panel/APanelDate/compositionAPI/FocusActiveAPI.js
+// src/ui/ADatepicker/panel/APanelDate/compositionAPI/FocusActiveAPI.js
 function n({ idForFocus: n = t(() => ""), setDefaultDayForFocusButton: r = () => {}, setListenerForPressButtons: i = () => {} }) {
 	return { setFocusToActiveDay: () => {
 		setTimeout(() => {
@@ -8,5 +8,4 @@ function n({ idForFocus: n = t(() => ""), setDefaultDayForFocusButton: r = () =>
 		});
 	} };
 }
-//#endregion
 export { n as default };

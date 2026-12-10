@@ -1,15 +1,16 @@
-import { getPropDefault as e } from "../../plugins/AComponentsPlugin.js";
-import t from "../../const/placements.js";
-import n from "../../AIcon/Icons/ChevronDown.js";
-import r from "../ASelect/ASelect.js";
-import i from "./ASelectIconSlot/ASelectIconSlot.js";
-import a from "./compositionAPI/EventsAPI.js";
-import o from "./compositionAPI/IconsAPI.js";
-import s from "./compositionAPI/TypeAPI.js";
-import { h as c } from "vue";
-import { uniqueId as l } from "lodash-es";
-//#region src/ui/ASelectIcon/ASelectIcon.js
-var u = {
+import e from "../ASelect/ASelect.js";
+import t from "./ASelectIconSlot/ASelectIconSlot.js";
+import n from "./compositionAPI/EventsAPI.js";
+import r from "./compositionAPI/IconsAPI.js";
+import i from "./compositionAPI/TypeAPI.js";
+import { getVirtualProps as a } from "../../compositionAPI/VirtualListAPI.js";
+import o from "../../const/placements.js";
+import s from "../../AIcon/Icons/ChevronDown.js";
+import { getPropDefault as c } from "../../plugins/AComponentsPlugin.js";
+import { h as l } from "vue";
+import { uniqueId as u } from "lodash-es";
+// src/ui/ASelectIcon/ASelectIcon.js
+var d = {
 	name: "ASelectIcon",
 	inheritAttrs: !1,
 	props: {
@@ -20,7 +21,7 @@ var u = {
 		buttonClass: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "buttonClass"
 			})
@@ -33,10 +34,10 @@ var u = {
 		caretIcon: {
 			type: [String, Object],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "caretIcon",
-				defaultValue: n
+				defaultValue: s
 			})
 		},
 		change: {
@@ -51,7 +52,7 @@ var u = {
 		countMultiselect: {
 			type: Number,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "countMultiselect",
 				defaultValue: 4
@@ -70,7 +71,7 @@ var u = {
 		deselectable: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "deselectable",
 				defaultValue: !0
@@ -93,7 +94,7 @@ var u = {
 		exceededItemsDeletable: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "exceededItemsDeletable",
 				defaultValue: !0
@@ -131,7 +132,7 @@ var u = {
 		id: {
 			type: [String, Number],
 			required: !1,
-			default: () => l("a_select_icon_")
+			default: () => u("a_select_icon_")
 		},
 		idPrefix: {
 			type: String,
@@ -141,7 +142,7 @@ var u = {
 		inBody: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "inBody",
 				defaultValue: !0
@@ -150,7 +151,7 @@ var u = {
 		isCloseByClick: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "isCloseByClick"
 			})
@@ -158,7 +159,7 @@ var u = {
 		isDeselectAll: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "isDeselectAll",
 				defaultValue: !1
@@ -191,7 +192,7 @@ var u = {
 		isSelectAll: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "isSelectAll",
 				defaultValue: !1
@@ -200,7 +201,7 @@ var u = {
 		isSelectionCloseable: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "isSelectionCloseable",
 				defaultValue: !0
@@ -209,7 +210,7 @@ var u = {
 		keyDisabled: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "keyDisabled"
 			})
@@ -226,7 +227,7 @@ var u = {
 				Array
 			],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "keyGroup"
 			})
@@ -254,7 +255,7 @@ var u = {
 		keyTitle: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "keyTitle"
 			})
@@ -292,7 +293,7 @@ var u = {
 		maxCountMultiselect: {
 			type: Number,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "maxCountMultiselect"
 			}),
@@ -301,7 +302,7 @@ var u = {
 		menuWidthType: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "menuWidthType",
 				defaultValue: "as_button"
@@ -320,7 +321,7 @@ var u = {
 		modelValue: {
 			type: [String, Array],
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "modelValue"
 			})
@@ -338,17 +339,17 @@ var u = {
 		placement: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "placement",
 				defaultValue: "bottom-end"
 			}),
-			validator: (e) => t.indexOf(e) !== -1
+			validator: (e) => o.indexOf(e) !== -1
 		},
 		popperContainerId: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "popperContainerId",
 				defaultValue: "a_select_container"
@@ -370,7 +371,7 @@ var u = {
 		readonlyDefault: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "readonlyDefault",
 				defaultValue: ""
@@ -389,7 +390,7 @@ var u = {
 		searchTextInHtml: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "searchTextInHtml",
 				defaultValue: !1
@@ -398,7 +399,7 @@ var u = {
 		searchTimeout: {
 			type: Number,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "searchTimeout",
 				defaultValue: 0
@@ -417,7 +418,7 @@ var u = {
 		sortOrder: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "sortOrder"
 			}),
@@ -426,7 +427,7 @@ var u = {
 		textDeselectAll: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "textDeselectAll",
 				defaultValue: "_A_SELECT_DESELECT_ALL_"
@@ -435,7 +436,7 @@ var u = {
 		textSelectAll: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "textSelectAll",
 				defaultValue: "_A_SELECT_SELECT_ALL_"
@@ -444,7 +445,7 @@ var u = {
 		translateGroup: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "translateGroup",
 				defaultValue: !1
@@ -453,7 +454,7 @@ var u = {
 		type: {
 			type: String,
 			required: !1,
-			default: () => e({
+			default: () => c({
 				componentName: "ASelectIcon",
 				propName: "type",
 				defaultValue: "select"
@@ -464,7 +465,8 @@ var u = {
 				"multiselect",
 				"multiselectIcon"
 			].indexOf(e) !== -1
-		}
+		},
+		...a({ componentName: "ASelectIcon" })
 	},
 	emits: [
 		"blur",
@@ -473,18 +475,18 @@ var u = {
 		"update:modelValue"
 	],
 	setup(e, t) {
-		let { iconsLocal: n } = o(e), { blur: r, focus: i, open: c, updateModelValue: l } = a(t), { typeLocal: u } = s(e);
+		let { iconsLocal: a } = r(e), { blur: o, focus: s, open: c, updateModelValue: l } = n(t), { typeLocal: u } = i(e);
 		return {
-			blur: r,
-			focus: i,
-			iconsLocal: n,
+			blur: o,
+			focus: s,
+			iconsLocal: a,
 			open: c,
 			typeLocal: u,
 			updateModelValue: l
 		};
 	},
 	render() {
-		return c(r, {
+		return l(e, {
 			...this.$props,
 			type: this.typeLocal,
 			data: this.iconsLocal,
@@ -493,15 +495,14 @@ var u = {
 			onOpen: this.open,
 			"onUpdate:modelValue": this.updateModelValue
 		}, {
-			icon: ({ item: e, label: t, labelFiltered: n, inDropdown: r }) => c(i, {
+			icon: ({ item: e, label: n, labelFiltered: r, inDropdown: i }) => l(t, {
 				icon: e.value,
-				label: t,
-				labelFiltered: n,
-				inDropdown: r
+				label: n,
+				labelFiltered: r,
+				inDropdown: i
 			}),
 			...this.$slots
 		});
 	}
 };
-//#endregion
-export { u as default };
+export { d as default };

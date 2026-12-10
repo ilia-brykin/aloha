@@ -1,5 +1,5 @@
 import { h as e } from "vue";
-//#region src/svg/ARect/ARect.js
+// src/svg/ARect/ARect.js
 var t = {
 	name: "ARect",
 	props: {
@@ -59,5 +59,4 @@ var t = {
 		});
 	}
 };
-//#endregion
 export { t as default };

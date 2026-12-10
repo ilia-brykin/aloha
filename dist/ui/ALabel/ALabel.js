@@ -1,11 +1,11 @@
-import e from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import t from "../../AElement/AElement.js";
-import n from "./compositionAPI/ClickAPI.js";
-import r from "./compositionAPI/IdAPI.js";
-import i from "./compositionAPI/LabelAPI.js";
-import a from "./compositionAPI/PropsTypeAPI.js";
+import e from "../../AElement/AElement.js";
+import t from "./compositionAPI/ClickAPI.js";
+import n from "./compositionAPI/IdAPI.js";
+import r from "./compositionAPI/LabelAPI.js";
+import i from "./compositionAPI/PropsTypeAPI.js";
+import a from "../compositionApi/UIExcludeRenderAttributesAPI.js";
 import { h as o } from "vue";
-//#region src/ui/ALabel/ALabel.js
+// src/ui/ALabel/ALabel.js
 var s = {
 	name: "ALabel",
 	props: {
@@ -104,11 +104,11 @@ var s = {
 			required: !1
 		}
 	},
-	setup(t) {
-		let { attributesToExcludeFromRender: o } = e(t), { hideForLocal: s, hideIdLocal: c, preventLocal: l, stopLocal: u } = a(t), { forLabelLocal: d, idLabelLocal: f } = r(t, {
+	setup(e) {
+		let { attributesToExcludeFromRender: o } = a(e), { hideForLocal: s, hideIdLocal: c, preventLocal: l, stopLocal: u } = i(e), { forLabelLocal: d, idLabelLocal: f } = n(e, {
 			hideForLocal: s,
 			hideIdLocal: c
-		}), { isLabel: p, labelLocal: m, textAfterLabel: h, titleLocal: g } = i(t), { onClick: _ } = n(t, {
+		}), { isLabel: p, labelLocal: m, textAfterLabel: h, titleLocal: g } = r(e), { onClick: _ } = t(e, {
 			idLabelLocal: f,
 			preventLocal: l,
 			stopLocal: u
@@ -125,7 +125,7 @@ var s = {
 		};
 	},
 	render() {
-		return o(t, {
+		return o(e, {
 			id: this.idLabelLocal,
 			alwaysTranslate: this.alwaysTranslate,
 			class: [
@@ -154,5 +154,4 @@ var s = {
 		});
 	}
 };
-//#endregion
 export { s as default };

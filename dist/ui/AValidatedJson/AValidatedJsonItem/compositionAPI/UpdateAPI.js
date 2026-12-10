@@ -1,6 +1,6 @@
 import "../../../../const/AKeys.js";
 import { computed as e, ref as t, toRef as n } from "vue";
-//#region src/ui/AValidatedJson/AValidatedJsonItem/compositionAPI/UpdateAPI.js
+// src/ui/AValidatedJson/AValidatedJsonItem/compositionAPI/UpdateAPI.js
 function r(r, { emit: i }) {
 	let a = n(r, "keyId"), o = n(r, "mode"), s = n(r, "modelIndex"), c = n(r, "modelItem"), l = n(r, "parentHtmlId"), u = t(!1);
 	return {
@@ -27,5 +27,4 @@ function r(r, { emit: i }) {
 		}
 	};
 }
-//#endregion
 export { r as default };

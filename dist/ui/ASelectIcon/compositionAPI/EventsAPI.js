@@ -1,4 +1,4 @@
-//#region src/ui/ASelectIcon/compositionAPI/EventsAPI.js
+// src/ui/ASelectIcon/compositionAPI/EventsAPI.js
 function e({ emit: e }) {
 	return {
 		blur: (t) => {
@@ -15,5 +15,4 @@ function e({ emit: e }) {
 		}
 	};
 }
-//#endregion
 export { e as default };

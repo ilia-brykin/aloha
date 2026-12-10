@@ -1,6 +1,6 @@
 import { addToDate as e, endOfDate as t, formatDate as n, setTimeOfDate as r } from "../../utils/utilsDate.js";
 import { normalizeEventItem as i } from "./utils.js";
-//#region src/ACalendar/utils/ics.js
+// src/ACalendar/utils/ics.js
 var a = [
 	"SU",
 	"MO",
@@ -76,5 +76,4 @@ function _({ events: e = [], calendarName: t, uidDomain: n = "aloha-vue", now: r
 		}));
 	}), x.push("END:VCALENDAR"), `${x.map(d).join("\r\n")}\r\n`;
 }
-//#endregion
 export { _ as getCalendarIcs };

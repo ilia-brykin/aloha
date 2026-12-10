@@ -1,6 +1,6 @@
 import { computed as e, inject as t, ref as n } from "vue";
 import { isNil as r } from "lodash-es";
-//#region src/ATable/compositionAPI/DragAndDropParentAPI.js
+// src/ATable/compositionAPI/DragAndDropParentAPI.js
 function i({ classOver: i = "", classOverRight: a = "", classOverParent: o = "", inHeader: s = !1 }) {
 	let c = n(void 0), l = n(void 0), u = n(void 0), d = t("changeColumnsOrdering"), f = e(() => !r(l.value)), p = ({ columnIndex: e }) => {
 		l.value = e;
@@ -32,5 +32,4 @@ function i({ classOver: i = "", classOverRight: a = "", classOverParent: o = "",
 		root: c
 	};
 }
-//#endregion
 export { i as default };

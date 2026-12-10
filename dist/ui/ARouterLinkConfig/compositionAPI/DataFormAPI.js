@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/ARouterLinkConfig/compositionAPI/DataFormAPI.js
+// src/ui/ARouterLinkConfig/compositionAPI/DataFormAPI.js
 function n(n, { changeQueryModel: r = () => {}, changeRouteModel: i = () => {}, changeTargetModel: a = () => {}, childrenForParam: o = e(() => []), hasParam: s = e(() => !1), htmlIdLocal: c = e(() => ""), routesLocal: l = e(() => []) }) {
 	let u = t(n, "attributesRoute"), d = t(n, "helpTextParam"), f = t(n, "helpTextQuery"), p = t(n, "helpTextRoute"), m = t(n, "helpTextTarget"), h = t(n, "keyIdRoute"), g = t(n, "keyLabelCallbackRoute"), _ = t(n, "keyLabelRoute"), v = t(n, "labelParam"), y = t(n, "labelQuery"), b = t(n, "labelRoute"), x = t(n, "labelTarget"), S = t(n, "modelValue"), C = t(n, "readonlyDefaultParam"), w = t(n, "readonlyDefaultQuery"), T = t(n, "readonlyDefaultRoute"), E = t(n, "readonlyDefaultTarget"), D = t(n, "required"), O = t(n, "sortOrderRoute"), k = t(n, "targets");
 	return { dataFormChildren: e(() => [
@@ -62,5 +62,4 @@ function n(n, { changeQueryModel: r = () => {}, changeRouteModel: i = () => {}, 
 		}
 	]) };
 }
-//#endregion
 export { n as default };

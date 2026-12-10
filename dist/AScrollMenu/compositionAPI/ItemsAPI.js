@@ -1,46 +1,46 @@
-import { isBrowser as e } from "../../utils/isBrowser.js";
-import { cleanDividers as t, getElementById as n, getLabel as r, getLevel as i, isElementHidden as a, resolveElement as o, slugify as s } from "../utils/utils.js";
+import { cleanDividers as e, getElementById as t, getLabel as n, getLevel as r, isElementHidden as i, resolveElement as a, slugify as o } from "../utils/utils.js";
+import { isBrowser as s } from "../../utils/isBrowser.js";
 import { computed as c, onBeforeUnmount as l, onMounted as u, ref as d, toRef as f, watch as p } from "vue";
 import { debounce as m, forEach as h, isArray as g } from "lodash-es";
-//#region src/AScrollMenu/compositionAPI/ItemsAPI.js
+// src/AScrollMenu/compositionAPI/ItemsAPI.js
 function _(_, { emit: v }) {
 	let y = f(_, "container"), b = f(_, "debounce"), x = f(_, "items"), S = f(_, "selector"), C = f(_, "selectorDivider"), w = d([]), T, E = c(() => {
 		if (g(x.value)) {
-			let e = 0;
-			return t(x.value.map((t) => t.divider ? (e += 1, {
-				id: t.id || `a_scroll_menu_divider_${e}`,
+			let t = 0;
+			return e(x.value.map((e) => e.divider ? (t += 1, {
+				id: e.id || `a_scroll_menu_divider_${t}`,
 				divider: !0
 			}) : {
-				id: t.id,
-				label: t.label,
-				level: t.level || 2
+				id: e.id,
+				label: e.label,
+				level: e.level || 2
 			}));
 		}
 		return w.value;
-	}), D = c(() => E.value.filter((e) => !e.divider)), O = () => o(y.value, e() ? document.body : void 0), k = (t, n) => {
-		let r = s(t) || "section", i = r, a = 2;
-		for (; n.has(i) || e() && document.getElementById(i);) i = `${r}_${a}`, a += 1;
-		return i;
+	}), D = c(() => E.value.filter((e) => !e.divider)), O = () => a(y.value, s() ? document.body : void 0), k = (e, t) => {
+		let n = o(e) || "section", r = n, i = 2;
+		for (; t.has(r) || s() && document.getElementById(r);) r = `${n}_${i}`, i += 1;
+		return r;
 	}, A = () => {
-		let e = O();
-		if (!e || g(x.value)) return;
-		let n = [], o = /* @__PURE__ */ new Set(), s = C.value ? `${S.value}, ${C.value}` : S.value, c = 0;
-		h(e.querySelectorAll(s), (t) => {
-			if (C.value && t.matches(C.value)) {
-				a(t, e) || (c += 1, n.push({
+		let t = O();
+		if (!t || g(x.value)) return;
+		let a = [], o = /* @__PURE__ */ new Set(), s = C.value ? `${S.value}, ${C.value}` : S.value, c = 0;
+		h(t.querySelectorAll(s), (e) => {
+			if (C.value && e.matches(C.value)) {
+				i(e, t) || (c += 1, a.push({
 					id: `a_scroll_menu_divider_${c}`,
 					divider: !0
 				}));
 				return;
 			}
-			let s = r(t);
-			s && !a(t, e) && (t.id ||= k(s, o), o.add(t.id), n.push({
-				id: t.id,
+			let s = n(e);
+			s && !i(e, t) && (e.id ||= k(s, o), o.add(e.id), a.push({
+				id: e.id,
 				label: s,
-				level: i(t)
+				level: r(e)
 			}));
 		});
-		let l = t(n);
+		let l = e(a);
 		JSON.stringify(w.value) !== JSON.stringify(l) && (w.value = l, v("itemsChange", l));
 	}, j = () => {
 		A();
@@ -67,11 +67,10 @@ function _(_, { emit: v }) {
 		A(), P();
 	}), {
 		getContainerElement: O,
-		getElementByItemId: (e) => n(e, O()),
+		getElementByItemId: (e) => t(e, O()),
 		itemsLinks: D,
 		itemsLocal: E,
 		refresh: j
 	};
 }
-//#endregion
 export { _ as default };

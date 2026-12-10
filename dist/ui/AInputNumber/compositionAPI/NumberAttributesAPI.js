@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/AInputNumber/compositionAPI/NumberAttributesAPI.js
+// src/ui/AInputNumber/compositionAPI/NumberAttributesAPI.js
 function n(n) {
 	let r = t(n, "max"), i = t(n, "min"), a = t(n, "step"), o = t(n, "type"), s = e(() => o.value === "number");
 	return {
@@ -12,5 +12,4 @@ function n(n) {
 		} : {})
 	};
 }
-//#endregion
 export { n as default };

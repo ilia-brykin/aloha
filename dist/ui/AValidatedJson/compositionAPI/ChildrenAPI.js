@@ -1,7 +1,7 @@
 import { AKeyId as e } from "../../../const/AKeys.js";
 import { computed as t, toRef as n } from "vue";
 import { cloneDeep as r, isArray as i } from "lodash-es";
-//#region src/ui/AValidatedJson/compositionAPI/ChildrenAPI.js
+// src/ui/AValidatedJson/compositionAPI/ChildrenAPI.js
 function a(a) {
 	let o = n(a, "children"), s = n(a, "keyId"), c = n(a, "mode"), l = n(a, "readonly"), u = n(a, "showReadonlyChildren"), d = t(() => ({
 		id: e,
@@ -16,5 +16,4 @@ function a(a) {
 		return c.value === "json" && !s.value ? [d.value, ...e] : e;
 	}) };
 }
-//#endregion
 export { a as default };

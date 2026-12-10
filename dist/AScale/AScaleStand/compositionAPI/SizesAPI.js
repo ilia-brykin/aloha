@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AScale/AScaleStand/compositionAPI/SizesAPI.js
+// src/AScale/AScaleStand/compositionAPI/SizesAPI.js
 function n(n) {
 	let r = t(n, "centerX"), i = t(n, "standWidth"), a = t(n, "pipesWidth");
 	return {
@@ -7,5 +7,4 @@ function n(n) {
 		xBottom: e(() => r.value - i.value / 2)
 	};
 }
-//#endregion
 export { n as default };

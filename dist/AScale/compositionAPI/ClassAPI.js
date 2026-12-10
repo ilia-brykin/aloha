@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AScale/compositionAPI/ClassAPI.js
+// src/AScale/compositionAPI/ClassAPI.js
 function n(n) {
 	let r = t(n, "value"), i = t(n, "classNegative"), a = t(n, "classPositive"), o = t(n, "classNeutral");
 	return { cssClass: e(() => {
@@ -10,5 +10,4 @@ function n(n) {
 		} else if (a.value) return a.value;
 	}) };
 }
-//#endregion
 export { n as default };

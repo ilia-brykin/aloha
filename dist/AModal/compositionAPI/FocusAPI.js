@@ -1,6 +1,6 @@
 import { focusableSelector as e } from "../../const/AFocusableElements.js";
 import { ref as t, toRef as n } from "vue";
-//#region src/AModal/compositionAPI/FocusAPI.js
+// src/AModal/compositionAPI/FocusAPI.js
 function r(r) {
 	let i = n(r, "focusStartId"), a = n(r, "useFocusOnStart"), o = t(void 0), s = t(void 0), c = () => {
 		let e = document.getElementById(i.value);
@@ -14,7 +14,7 @@ function r(r) {
 		modalWrapperRef: s,
 		setFocusByShowModal: () => {
 			setTimeout(() => {
-				a.value && (!i.value || !c()) && l();
+				a.value && (i.value && c() || l());
 			});
 		},
 		trapFocus: (t) => {
@@ -28,5 +28,4 @@ function r(r) {
 		}
 	};
 }
-//#endregion
 export { r as default };

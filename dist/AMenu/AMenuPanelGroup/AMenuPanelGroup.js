@@ -2,7 +2,7 @@ import e from "../AMenuPanelLink/AMenuPanelLink.js";
 import t from "./compositionAPI/GroupItemsAPI.js";
 import n from "./compositionAPI/LabelIdAPI.js";
 import { h as r } from "vue";
-//#region src/AMenu/AMenuPanelGroup/AMenuPanelGroup.js
+// src/AMenu/AMenuPanelGroup/AMenuPanelGroup.js
 var i = {
 	name: "AMenuPanelGroup",
 	props: {
@@ -69,5 +69,4 @@ var i = {
 		}, this.$slots)) : null;
 	}
 };
-//#endregion
 export { i as default };

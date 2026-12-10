@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { castArray as n } from "lodash-es";
-//#region src/ACarousel/compositionAPI/ClassAPI.js
+// src/ACarousel/compositionAPI/ClassAPI.js
 function r(r, { slideDirection: i = e(() => "next") }) {
 	let a = t(r, "arrowsPlacement"), o = t(r, "arrowsTrigger"), s = t(r, "direction"), c = t(r, "height"), l = t(r, "indicatorsPlacement"), u = t(r, "motionBlur"), d = t(r, "transition"), f = t(r, "type"), p = e(() => l.value ? `a_carousel_tabs_${l.value}` : void 0), m = e(() => a.value ? `a_carousel_arrows_${a.value}` : void 0), h = e(() => {
 		let e = n(o.value);
@@ -26,5 +26,4 @@ function r(r, { slideDirection: i = e(() => "next") }) {
 		})
 	};
 }
-//#endregion
 export { r as default };

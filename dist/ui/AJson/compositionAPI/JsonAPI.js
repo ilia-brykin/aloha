@@ -1,6 +1,6 @@
 import { ref as e, toRef as t } from "vue";
 import { cloneDeep as n } from "lodash-es";
-//#region src/ui/AJson/compositionAPI/JsonAPI.js
+// src/ui/AJson/compositionAPI/JsonAPI.js
 function r(r, { changeModel: i = () => {} }) {
 	let a = t(r, "disabled"), o = t(r, "modelUndefined"), s = t(r, "modelValue"), c = e(void 0), l = e(""), u = e(""), d = e(void 0), f = () => {
 		c.value = n(s.value) || "";
@@ -53,5 +53,4 @@ function r(r, { changeModel: i = () => {} }) {
 		stringToJSON: h
 	};
 }
-//#endregion
 export { r as default };

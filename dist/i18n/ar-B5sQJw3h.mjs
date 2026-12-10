@@ -1086,5 +1086,4 @@ var e = {
 	...ne,
 	...re
 };
-//#endregion
 export { ie as t };

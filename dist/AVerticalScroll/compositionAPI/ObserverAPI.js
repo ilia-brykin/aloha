@@ -1,6 +1,6 @@
 import { ref as e } from "vue";
 import { debounce as t } from "lodash-es";
-//#region src/AVerticalScroll/compositionAPI/ObserverAPI.js
+// src/AVerticalScroll/compositionAPI/ObserverAPI.js
 function n({ checkScroll: n = () => {}, containerRef: r = e(void 0), scrollContentChildRef: i = e(void 0) }) {
 	let a = e(void 0), o = e(!1), s = e(void 0), c = e(!1), l = e(0), u = e(0), d = (e) => {
 		let t = e[0].contentRect.height;
@@ -40,5 +40,4 @@ function n({ checkScroll: n = () => {}, containerRef: r = e(void 0), scrollConte
 		}
 	};
 }
-//#endregion
 export { n as default };

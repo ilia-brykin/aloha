@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AAlert/compositionAPI/ClassAPI.js
+// src/AAlert/compositionAPI/ClassAPI.js
 function n(n) {
 	let r = t(n, "type");
 	return {
@@ -7,5 +7,4 @@ function n(n) {
 		alertParentClassLocal: e(() => `a_alert__parent_${r.value}`)
 	};
 }
-//#endregion
 export { n as default };

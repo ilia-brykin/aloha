@@ -1,9 +1,9 @@
-import e from "../../directives/ASafeHtml.js";
-import t from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import n from "../compositionApi/UiStyleHideAPI.js";
+import e from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import t from "../compositionApi/UiStyleHideAPI.js";
+import n from "../../directives/ASafeHtml.js";
 import r from "../mixins/UiDependenciesMixinProps.js";
 import { h as i, withDirectives as a } from "vue";
-//#region src/ui/ATemplate/ATemplate.js
+// src/ui/ATemplate/ATemplate.js
 var o = {
 	name: "ATemplate",
 	inheritAttrs: !1,
@@ -127,8 +127,8 @@ var o = {
 			default: void 0
 		}
 	},
-	setup(e) {
-		let { attributesToExcludeFromRender: r } = t(e), { componentStyleHide: i } = n(e);
+	setup(n) {
+		let { attributesToExcludeFromRender: r } = e(n), { componentStyleHide: i } = t(n);
 		return {
 			attributesToExcludeFromRender: r,
 			componentStyleHide: i
@@ -143,8 +143,7 @@ var o = {
 		}, [this.$slots[this.slotName] ? i("div", { class: ["a_template", this.readonly && this.readonlyValueParentClass] }, this.$slots[this.slotName]({
 			options: this.options,
 			props: this.$props
-		})) : "", this.html ? a(i("div", { class: ["a_template", this.readonly && this.readonlyValueParentClass] }), [[e, this.html]]) : ""]) : null;
+		})) : "", this.html ? a(i("div", { class: ["a_template", this.readonly && this.readonlyValueParentClass] }), [[n, this.html]]) : ""]) : null;
 	}
 };
-//#endregion
 export { o as default };

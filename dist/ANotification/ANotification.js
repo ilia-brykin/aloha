@@ -1,11 +1,11 @@
-import e from "../ATranslation/ATranslation.js";
-import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
-import n from "../AButton/AButton.js";
-import r from "../AAlert/AAlert.js";
-import i, { getContainerKey as a } from "../compositionAPI/ANotificationAPI.js";
+import e from "../AAlert/AAlert.js";
+import t from "../AButton/AButton.js";
+import n from "../ATranslation/ATranslation.js";
+import r, { getContainerKey as i } from "../compositionAPI/ANotificationAPI.js";
+import { getPropDefault as a } from "../plugins/AComponentsPlugin.js";
 import { Teleport as o, TransitionGroup as s, computed as c, h as l, nextTick as u, onBeforeUnmount as d, onMounted as f, ref as p, toRef as m, watch as h } from "vue";
 import { isNumber as g } from "lodash-es";
-//#region src/ANotification/ANotification.js
+// src/ANotification/ANotification.js
 var _ = [
 	"top-start",
 	"top-center",
@@ -23,7 +23,7 @@ var _ = [
 		hasProgress: {
 			type: Boolean,
 			required: !1,
-			default: () => t({
+			default: () => a({
 				componentName: "ANotification",
 				propName: "hasProgress",
 				defaultValue: !1
@@ -37,7 +37,7 @@ var _ = [
 		max: {
 			type: Number,
 			required: !1,
-			default: () => t({
+			default: () => a({
 				componentName: "ANotification",
 				propName: "max"
 			})
@@ -46,7 +46,7 @@ var _ = [
 			type: String,
 			required: !1,
 			validator: (e) => _.indexOf(e) !== -1,
-			default: () => t({
+			default: () => a({
 				componentName: "ANotification",
 				propName: "placement",
 				defaultValue: "top-center"
@@ -56,7 +56,7 @@ var _ = [
 			type: String,
 			required: !1,
 			validator: (e) => v.indexOf(e) !== -1,
-			default: () => t({
+			default: () => a({
 				componentName: "ANotification",
 				propName: "size"
 			})
@@ -64,17 +64,17 @@ var _ = [
 		width: {
 			type: [Number, String],
 			required: !1,
-			default: () => t({
+			default: () => a({
 				componentName: "ANotification",
 				propName: "width"
 			})
 		}
 	},
 	setup(e) {
-		let t = m(e, "max"), n = m(e, "name"), r = m(e, "placement"), o = m(e, "size"), s = m(e, "width"), l = p(!1), { notifications: _, pauseNotifications: v, removeNotification: y, resumeNotifications: b } = i(), x = p(!1), S = p(!1), C = c(() => x.value || S.value), w = () => {
+		let t = m(e, "max"), n = m(e, "name"), a = m(e, "placement"), o = m(e, "size"), s = m(e, "width"), l = p(!1), { notifications: _, pauseNotifications: v, removeNotification: y, resumeNotifications: b } = r(), x = p(!1), S = p(!1), C = c(() => x.value || S.value), w = () => {
 			C.value ? v(n.value) : b(n.value);
 		}, T = c(() => {
-			let e = a(n.value);
+			let e = i(n.value);
 			return _.value.filter((t) => t.container === e);
 		}), E = () => {
 			x.value = !0, w();
@@ -101,7 +101,7 @@ var _ = [
 		});
 		let P = c(() => g(s.value) ? `${s.value}px` : s.value || void 0), F = c(() => [
 			"a_notification_parent",
-			`a_notification_parent_${r.value.replace("-", "_")}`,
+			`a_notification_parent_${a.value.replace("-", "_")}`,
 			o.value ? `a_notification_parent_${o.value}` : void 0,
 			{
 				a_notification_parent_fixed_width: !!(o.value || P.value),
@@ -142,55 +142,54 @@ var _ = [
 		}, [l(s, {
 			name: "a_notification",
 			onAfterLeave: this.checkFocus
-		}, () => this.notificationsLocal.map((t) => l(r, {
-			key: t.index,
-			alwaysTranslate: t.alwaysTranslate,
-			announce: t.announce,
-			icon: t.icon,
+		}, () => this.notificationsLocal.map((r) => l(e, {
+			key: r.index,
+			alwaysTranslate: r.alwaysTranslate,
+			announce: r.announce,
+			icon: r.icon,
 			isVisible: !0,
 			closable: !0,
-			type: t.type,
+			type: r.type,
 			alertClass: "a_notification",
-			onClose: () => this.closeNotification(t.index)
+			onClose: () => this.closeNotification(r.index)
 		}, () => [
-			t.title && l(e, {
-				alwaysTranslate: t.alwaysTranslate,
+			r.title && l(n, {
+				alwaysTranslate: r.alwaysTranslate,
 				class: "a_notification__title",
-				extra: t.extra,
-				html: t.title,
+				extra: r.extra,
+				html: r.title,
 				tag: "strong"
 			}),
-			t.component ? l(t.component, {
-				...t.props,
-				notification: t,
-				close: () => this.closeNotification(t.index)
-			}) : l(e, {
-				alwaysTranslate: t.alwaysTranslate,
-				html: t.text,
-				extra: t.extra
+			r.component ? l(r.component, {
+				...r.props,
+				notification: r,
+				close: () => this.closeNotification(r.index)
+			}) : l(n, {
+				alwaysTranslate: r.alwaysTranslate,
+				html: r.text,
+				extra: r.extra
 			}),
-			t.count > 1 && l("span", { class: "a_badge a_notification__count" }, `×${t.count}`),
-			t.actions?.length && l("div", { class: "a_notification__actions" }, t.actions.map(({ onClick: e, ...r }, i) => l(n, {
+			r.count > 1 && l("span", { class: "a_badge a_notification__count" }, `×${r.count}`),
+			r.actions?.length && l("div", { class: "a_notification__actions" }, r.actions.map(({ onClick: e, ...n }, i) => l(t, {
 				key: i,
-				alwaysTranslate: t.alwaysTranslate,
+				alwaysTranslate: r.alwaysTranslate,
 				class: "a_btn a_btn_secondary a_btn_small",
-				extra: t.extra,
+				extra: r.extra,
 				type: "button",
-				...r,
-				onClick: (n) => this.onActionClick({
+				...n,
+				onClick: (t) => this.onActionClick({
 					action: { onClick: e },
-					notification: t,
-					$event: n
+					notification: r,
+					$event: t
 				})
 			}))),
-			this.hasProgress && t.timeout > 0 && l("div", {
-				key: `progress_${t.count}`,
+			this.hasProgress && r.timeout > 0 && l("div", {
+				key: `progress_${r.count}`,
 				"aria-hidden": "true",
 				class: "a_notification__progress",
-				style: { animationDuration: `${t.timeout}ms` }
+				style: { animationDuration: `${r.timeout}ms` }
 			})
 		])))])]);
 	}
 };
-//#endregion
 export { _ as PLACEMENTS, v as SIZES, y as default };

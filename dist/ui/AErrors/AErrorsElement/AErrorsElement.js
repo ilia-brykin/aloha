@@ -1,11 +1,11 @@
 import e from "../../../ATranslation/ATranslation.js";
-import "../../../const/AKeys.js";
 import t from "./compositionAPI/ErrorTypeAPI.js";
 import n from "./compositionAPI/LabelAPI.js";
 import r from "./compositionAPI/LinkAPI.js";
+import "../../../const/AKeys.js";
 import { h as i, resolveComponent as a } from "vue";
 import { uniqueId as o } from "lodash-es";
-//#region src/ui/AErrors/AErrorsElement/AErrorsElement.js
+// src/ui/AErrors/AErrorsElement/AErrorsElement.js
 var s = {
 	name: "AErrorsElement",
 	props: {
@@ -111,5 +111,4 @@ var s = {
 		})) : [])]);
 	}
 };
-//#endregion
 export { s as default };

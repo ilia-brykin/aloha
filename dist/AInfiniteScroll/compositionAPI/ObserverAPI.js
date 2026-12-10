@@ -1,5 +1,5 @@
 import { ref as e, toRef as t, watch as n } from "vue";
-//#region src/AInfiniteScroll/compositionAPI/ObserverAPI.js
+// src/AInfiniteScroll/compositionAPI/ObserverAPI.js
 function r(r) {
 	let i = t(r, "callback"), a = t(r, "disabled"), o = t(r, "rootMargin"), s = t(r, "threshold"), c = {}, l = e(void 0), u, d = () => {
 		c = {
@@ -26,5 +26,4 @@ function r(r) {
 		startObserver: p
 	};
 }
-//#endregion
 export { r as default };

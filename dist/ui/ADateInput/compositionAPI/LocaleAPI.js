@@ -2,7 +2,7 @@ import e from "../../../ATranslation/compositionAPI/ATranslationAPI.js";
 import { getTranslatedText as t } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import { isoWeek as n, quarterOf as r } from "../utils/dateUtils.js";
 import { computed as i, toRef as a } from "vue";
-//#region src/ui/ADateInput/compositionAPI/LocaleAPI.js
+// src/ui/ADateInput/compositionAPI/LocaleAPI.js
 var o = /[‎‏؜]/g, s = new Date(2025, 10, 22);
 function c(e) {
 	return `${e || "de"}-u-nu-latn`;
@@ -94,5 +94,4 @@ function h(o) {
 		unit: y
 	};
 }
-//#endregion
 export { h as default, d as formatDateParts, f as formatTimeParts, l as getDateOrder, m as getFirstDayOfWeek, c as getIntlLocale, u as getOrderOfUnit, p as getUnit };

@@ -1,13 +1,13 @@
-import e, { getTranslationContent as t } from "../ATranslation/compositionAPI/MissingTranslationAPI.js";
-import n from "../ATranslation/ATranslation.js";
-import r from "../AElement/AElement.js";
-import i from "./compositionAPI/BtnAttributesAPI.js";
-import a from "./compositionAPI/IsOpenAPI.js";
+import e from "../AElement/AElement.js";
+import t from "../ATranslation/ATranslation.js";
+import n from "./compositionAPI/BtnAttributesAPI.js";
+import r from "./compositionAPI/IsOpenAPI.js";
+import i, { getTranslationContent as a } from "../ATranslation/compositionAPI/MissingTranslationAPI.js";
 import o from "./compositionAPI/TextOrHtmlAPI.js";
 import s from "./compositionAPI/ToggleAPI.js";
 import { h as c } from "vue";
 import { uniqueId as l } from "lodash-es";
-//#region src/ADisclosure/ADisclosure.js
+// src/ADisclosure/ADisclosure.js
 var u = {
 	name: "ADisclosure",
 	inheritAttrs: !0,
@@ -152,8 +152,8 @@ var u = {
 		}
 	},
 	emits: ["toggle", "update:modelValue"],
-	setup(n, r) {
-		let { expose: c } = r, { initIsOpen: l, isOpen: u } = a(n), { htmlLocal: d, isTextOrHtmlVisible: f, safeHtmlLocal: p, textLocal: m } = o(n, { isOpen: u }), { btnIconLeft: h, btnIconRight: g, btnText: _, btnTitle: v, buttonRef: y, isButtonVisible: b } = i(n, { isOpen: u }), { containerRef: x, toggleButton: S } = s(n, r, {
+	setup(e, t) {
+		let { expose: c } = t, { initIsOpen: l, isOpen: u } = r(e), { htmlLocal: d, isTextOrHtmlVisible: f, safeHtmlLocal: p, textLocal: m } = o(e, { isOpen: u }), { btnIconLeft: h, btnIconRight: g, btnText: _, btnTitle: v, buttonRef: y, isButtonVisible: b } = n(e, { isOpen: u }), { containerRef: x, toggleButton: S } = s(e, t, {
 			isButtonVisible: b,
 			isOpen: u
 		});
@@ -163,14 +163,14 @@ var u = {
 			isOpen: u,
 			toggleButton: S
 		});
-		let { hasMissingTranslation: C } = e(n, { values: () => [t({
-			text: n.textLess,
-			safeHtml: n.safeHtmlLess,
-			html: n.htmlLess
-		}), t({
-			text: n.textMore,
-			safeHtml: n.safeHtmlMore,
-			html: n.htmlMore
+		let { hasMissingTranslation: C } = i(e, { values: () => [a({
+			text: e.textLess,
+			safeHtml: e.safeHtmlLess,
+			html: e.htmlLess
+		}), a({
+			text: e.textMore,
+			safeHtml: e.safeHtmlMore,
+			html: e.htmlMore
 		})] });
 		return {
 			hasMissingTranslation: C,
@@ -193,7 +193,7 @@ var u = {
 		return this.hasMissingTranslation ? null : c("div", { class: ["a_show_more", { a_show_more_open: this.isOpen }] }, [c("div", { class: "a_show_more__wrapper" }, [c("div", {
 			ref: "containerRef",
 			id: this.id
-		}, [this.isTextOrHtmlVisible && c(n, {
+		}, [this.isTextOrHtmlVisible && c(t, {
 			alwaysTranslate: this.alwaysTranslate,
 			html: this.htmlLocal,
 			safeHtml: this.safeHtmlLocal,
@@ -205,7 +205,7 @@ var u = {
 		}) : this.$slots.less && this.$slots.less({
 			isButtonVisible: this.isButtonVisible,
 			isOpen: this.isOpen
-		})])]), this.isButtonVisible && c("div", { class: this.btnParentClass }, [c(r, {
+		})])]), this.isButtonVisible && c("div", { class: this.btnParentClass }, [c(e, {
 			ref: "buttonRef",
 			id: this.btnId,
 			alwaysTranslate: this.alwaysTranslate,
@@ -228,5 +228,4 @@ var u = {
 		}))])]);
 	}
 };
-//#endregion
 export { u as default };

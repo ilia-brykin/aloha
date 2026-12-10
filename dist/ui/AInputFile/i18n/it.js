@@ -1,4 +1,4 @@
-//#region src/ui/AInputFile/i18n/it.json
+// src/ui/AInputFile/i18n/it.json
 var e = "Scegli file", t = "Scegli file", n = "Trascina qui i file oppure", r = "Trascina qui un file oppure", i = "Questo tipo di file non è consentito", a = "Questi file non sono stati aggiunti", o = "Chiudi messaggio", s = "Caricato", c = "Caricamento non riuscito", l = {
 	_A_INPUT_FILE_SELECT_FILE_: e,
 	_A_INPUT_FILE_SELECT_FILES_: t,
@@ -20,5 +20,4 @@ var e = "Scegli file", t = "Scegli file", n = "Trascina qui i file oppure", r = 
 	_A_INPUT_FILE_UPLOADED_: s,
 	_A_INPUT_FILE_UPLOAD_ERROR_: c
 };
-//#endregion
 export { n as _A_INPUT_FILE_DROP_TEXT_, r as _A_INPUT_FILE_DROP_TEXT_FILE_, i as _A_INPUT_FILE_ERROR_TYPE_, o as _A_INPUT_FILE_REJECTED_CLOSE_, a as _A_INPUT_FILE_REJECTED_HEADER_, t as _A_INPUT_FILE_SELECT_FILES_, e as _A_INPUT_FILE_SELECT_FILE_, s as _A_INPUT_FILE_UPLOADED_, c as _A_INPUT_FILE_UPLOAD_ERROR_, l as default };

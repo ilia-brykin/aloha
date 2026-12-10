@@ -1,7 +1,7 @@
-import e from "../ATranslation/ATranslation.js";
-import t from "../AButton/AButton.js";
-import n from "../ui/ARequired/ARequired.js";
-import r from "./ATableFormRow/ATableFormRow.js";
+import e from "../AButton/AButton.js";
+import t from "../ui/ARequired/ARequired.js";
+import n from "./ATableFormRow/ATableFormRow.js";
+import r from "../ATranslation/ATranslation.js";
 import i from "./compositionAPI/ClassesAPI.js";
 import a from "./compositionAPI/ColumnsAPI.js";
 import o from "./compositionAPI/ColumnsGrowAPI.js";
@@ -269,13 +269,13 @@ var C = {
 	},
 	render() {
 		return h("div", { class: "a_table_form" }, [
-			this.$slots.label ? this.$slots.label() : this.label && h(e, {
+			this.$slots.label ? this.$slots.label() : this.label && h(r, {
 				class: ["a_table_form__label", this.labelClass],
 				html: this.label,
 				tag: this.labelTag
 			}),
 			this.$slots.requiredPrepend && this.$slots.requiredPrepend(),
-			this.hasRequiredEditableColumns && h(n),
+			this.hasRequiredEditableColumns && h(t),
 			this.$slots.requiredAppend && this.$slots.requiredAppend(),
 			h("div", { class: "a_table_form__wrapper" }, [h("table", {
 				id: this.id,
@@ -284,7 +284,7 @@ var C = {
 					a_table_form__table_list: this.rowView === "list"
 				}]
 			}, [
-				this.rowView === "table" && h("thead", { class: "a_table_form__head" }, [h(r, {
+				this.rowView === "table" && h("thead", { class: "a_table_form__head" }, [h(n, {
 					id: this.id,
 					actionsClasses: this.actionsClasses,
 					actionsDisabledCallback: this.actionsDisabledCallback,
@@ -327,12 +327,12 @@ var C = {
 					widths: this.widthsLocal
 				}, this.$slots)]),
 				h("tbody", { class: "a_table_form__body" }, this.hasRows || this.isAddRowActive ? [...this.rows.map((e, t) => {
-					let n = this.getRowKey({
+					let r = this.getRowKey({
 						row: e,
 						rowIndex: t
 					});
-					return h(r, {
-						key: n,
+					return h(n, {
+						key: r,
 						id: this.id,
 						actionsClasses: this.actionsClassesLocal,
 						actionsDisabledCallback: this.actionsDisabledCallback,
@@ -345,15 +345,15 @@ var C = {
 						columns: this.columnsVisible,
 						columnsStylesGrow: this.columnsStylesGrow,
 						draggedRowIndex: this.draggedRowIndex,
-						editModel: this.activeEditRowKey === n ? this.activeEditModel : void 0,
-						editFocusColumnId: this.activeEditRowKey === n ? this.activeEditFocusColumnId : void 0,
+						editModel: this.activeEditRowKey === r ? this.activeEditModel : void 0,
+						editFocusColumnId: this.activeEditRowKey === r ? this.activeEditFocusColumnId : void 0,
 						errorIcon: this.errorIcon,
 						extra: this.extra,
 						fullWidthRowCallback: this.fullWidthRowCallback,
 						hasActionsColumn: this.hasActionsColumn,
 						hasActiveEditRow: this.hasActiveEditRow,
 						isActionsSticky: this.isActionsSticky,
-						isActiveEditMode: this.activeEditRowKey === n,
+						isActiveEditMode: this.activeEditRowKey === r,
 						isCreateMode: !1,
 						isDeletable: this.isDeletable,
 						isDeletableConfirm: this.isDeletableConfirm,
@@ -387,7 +387,7 @@ var C = {
 							a_table_form__row_dragging: this.draggedRowIndex === t
 						}]
 					}, this.$slots);
-				}), this.isAddRowActive && h(r, {
+				}), this.isAddRowActive && h(n, {
 					id: this.id,
 					actionsClasses: this.actionsClassesLocal,
 					actionsDisabledCallback: this.actionsDisabledCallback,
@@ -437,11 +437,11 @@ var C = {
 				}, this.$slots)] : [h("tr", { class: "a_table_form__row a_table_form__row_empty" }, [h("td", {
 					class: "a_table_form__cell a_table_form__empty",
 					colspan: this.allColumnsLength
-				}, [h(e, {
+				}, [h(r, {
 					tag: "span",
 					text: this.textsLocal.emptyText
 				})])])]),
-				this.hasRowsFooter && h("tfoot", { class: "a_table_form__foot" }, this.rowsFooter.map((e, t) => h(r, {
+				this.hasRowsFooter && h("tfoot", { class: "a_table_form__foot" }, this.rowsFooter.map((e, t) => h(n, {
 					id: this.id,
 					actionsClasses: this.actionsClassesLocal,
 					actionsDisabledCallback: this.actionsDisabledCallback,
@@ -490,7 +490,7 @@ var C = {
 					trClass: "a_table_form__row a_table_form__row_footer"
 				}, this.$slots)))
 			])]),
-			this.canAddRow && h("div", { class: "a_mt_3 a_text_right" }, [h(t, {
+			this.canAddRow && h("div", { class: "a_mt_3 a_text_right" }, [h(e, {
 				class: this.actionsClassesLocal.addRow,
 				disabled: this.isAddDisabled,
 				extra: this.extra,
@@ -503,5 +503,4 @@ var C = {
 		]);
 	}
 };
-//#endregion
 export { C as default };

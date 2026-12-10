@@ -1,11 +1,11 @@
-import e from "../../ATranslation/ATranslation.js";
-import t from "../../AButton/AButton.js";
-import n from "../compositionAPI/DragAndDropChildAPI.js";
-import r from "./compositionAPI/AttributesAPI.js";
-import i from "../compositionAPI/ColumnStylesAPI.js";
+import e from "../../AButton/AButton.js";
+import t from "../../ATranslation/ATranslation.js";
+import n from "./compositionAPI/AttributesAPI.js";
+import r from "../compositionAPI/ColumnStylesAPI.js";
+import i from "../compositionAPI/DragAndDropChildAPI.js";
 import a from "./compositionAPI/SortAPI.js";
 import { h as o } from "vue";
-//#region src/ATable/ATableHeaderTh/ATableHeaderTh.js
+// src/ATable/ATableHeaderTh/ATableHeaderTh.js
 var s = {
 	name: "ATableHeaderTh",
 	props: {
@@ -65,10 +65,10 @@ var s = {
 		"isLoadingTable"
 	],
 	setup(e, t) {
-		let { columnsStyles: o } = i(e), { attributesForRoot: s, isLocked: c, root: l } = n(e, t, {
+		let { columnsStyles: o } = r(e), { attributesForRoot: s, isLocked: c, root: l } = i(e, t, {
 			classOverString: "a_table__th_over",
 			inDropdown: !1
-		}), { ariaSort: u, attributesForButtonSort: d, columnTextScreenReaderId: f, iconsSortable: p, isSortable: m, isSorting: h, sequenceNumberSort: g, titlesSort: _ } = a(e), { attributesForTh: v, titlesLocal: y } = r(e, {
+		}), { ariaSort: u, attributesForButtonSort: d, columnTextScreenReaderId: f, iconsSortable: p, isSortable: m, isSorting: h, sequenceNumberSort: g, titlesSort: _ } = a(e), { attributesForTh: v, titlesLocal: y } = n(e, {
 			ariaSort: u,
 			attributesForRoot: s,
 			columnsStyles: o,
@@ -91,19 +91,19 @@ var s = {
 	},
 	render() {
 		return o("div", this.attributesForTh, [o("div", { class: ["a_table__cell__child"] }, [
-			this.columnGroupNames && o(e, {
+			this.columnGroupNames && o(t, {
 				html: this.columnGroupNames,
 				tag: "span",
 				class: "a_sr_only"
 			}),
-			o(e, {
+			o(t, {
 				id: this.columnTextScreenReaderId,
 				text: this.titlesLocal,
 				tag: "span",
 				class: "a_sr_only",
 				"aria-hidden": !0
 			}),
-			o(t, {
+			o(e, {
 				class: [
 					"a_table__th__btn",
 					this.column.class,
@@ -122,7 +122,7 @@ var s = {
 			}, () => [this.column.headerSlot && this.$slots[this.column.headerSlot] ? this.$slots[this.column.headerSlot]({
 				column: this.column,
 				columnIndex: this.columnIndex
-			}) : this.column.label && o(e, {
+			}) : this.column.label && o(t, {
 				html: this.column.label,
 				tag: "span",
 				extra: this.column.extra,
@@ -132,5 +132,4 @@ var s = {
 		])]);
 	}
 };
-//#endregion
 export { s as default };

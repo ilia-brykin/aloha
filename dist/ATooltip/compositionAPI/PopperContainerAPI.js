@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ATooltip/compositionAPI/PopperContainerAPI.js
+// src/ATooltip/compositionAPI/PopperContainerAPI.js
 function n(n) {
 	let r = t(n, "popperContainerId");
 	return {
@@ -12,5 +12,4 @@ function n(n) {
 		popperContainerIdSelector: e(() => `#${r.value}`)
 	};
 }
-//#endregion
 export { n as default };

@@ -1,6 +1,6 @@
 import { ref as e, toRef as t } from "vue";
 import { cloneDeep as n, filter as r } from "lodash-es";
-//#region src/AFilters/AFilters/compositionAPI/ToggleAPI.js
+// src/AFilters/AFilters/compositionAPI/ToggleAPI.js
 function i(i, { dataKeyByKeyIdPerFilter: a = e({}), filtersVisibleIds: o = e([]), onUpdateModelFilters: s = () => {} }) {
 	let c = t(i, "unappliedModel");
 	return { toggleFiltersVisible: ({ isAdd: e = !0, filterId: t, filter: i }) => {
@@ -17,5 +17,4 @@ function i(i, { dataKeyByKeyIdPerFilter: a = e({}), filtersVisibleIds: o = e([])
 		}
 	} };
 }
-//#endregion
 export { i as default };

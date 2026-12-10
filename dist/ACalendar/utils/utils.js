@@ -1,7 +1,7 @@
 import { CALENDAR_DAY_FORMAT as e } from "../const/index.js";
 import { addToDate as t, diffDates as n, formatDate as r, getIsoWeek as i, setTimeOfDate as a, startOfDate as o, toDate as s } from "../../utils/utilsDate.js";
 import { get as c, isArray as l, isFunction as u, isNil as d, isPlainObject as f } from "lodash-es";
-//#region src/ACalendar/utils/utils.js
+// src/ACalendar/utils/utils.js
 function p(e) {
 	return d(e) || e === "" ? null : s(e instanceof Date || typeof e == "number" ? e : String(e));
 }
@@ -204,5 +204,4 @@ function N(e) {
 	let t = e.find((e) => e.date.getDay() === 4) || e[0];
 	return t ? i(t.date) : void 0;
 }
-//#endregion
 export { j as CALENDAR_STATUSES, O as countOccurrencesBefore, S as getItemValue, y as getMinutesOfDay, k as getOccurrenceInfo, D as getOccurrences, b as getTimedLayout, v as getWeekDays, N as getWeekNumber, x as getWeekSegments, _ as getWeeks, A as normalizeEventItem, T as normalizeRecurrence, M as normalizeStatus, p as toCalendarDate, m as toDayKey };

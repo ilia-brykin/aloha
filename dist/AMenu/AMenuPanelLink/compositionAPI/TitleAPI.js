@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AMenu/AMenuPanelLink/compositionAPI/TitleAPI.js
+// src/AMenu/AMenuPanelLink/compositionAPI/TitleAPI.js
 function n(n, { isLinkRendered: r = e(() => !1), isLinkOpenPanelMain: i = e(() => !1), isLinkOpenPanelSecondaryMenuClose: a = e(() => !1), labelWithoutFilter: o = e(() => "") }) {
 	let s = t(n, "item"), c = e(() => !!s.value.isTitleHtml), l = e(() => i.value ? "_A_MENU_2_TO_MAIN_MENU_" : a.value ? ["_A_MENU_2_CLOSE_SUBMENU_", s.value.title || o.value] : ["_A_MENU_2_OPEN_SUBMENU_", s.value.title || o.value]);
 	return {
@@ -13,5 +13,4 @@ function n(n, { isLinkRendered: r = e(() => !1), isLinkOpenPanelMain: i = e(() =
 		}))
 	};
 }
-//#endregion
 export { n as default };

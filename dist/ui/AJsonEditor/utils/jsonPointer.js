@@ -1,5 +1,5 @@
 import { isArray as e, isPlainObject as t } from "lodash-es";
-//#region src/ui/AJsonEditor/utils/jsonPointer.js
+// src/ui/AJsonEditor/utils/jsonPointer.js
 function n(e) {
 	return `${e}`.replace(/~/g, "~0").replace(/\//g, "~1");
 }
@@ -116,5 +116,4 @@ function y(e, t) {
 function b(n, r, i = []) {
 	r(n, i), e(n) ? n.forEach((e, t) => b(e, r, [...i, t])) : t(n) && Object.keys(n).forEach((e) => b(n[e], r, [...i, e]));
 }
-//#endregion
 export { n as escapeToken, l as getAt, v as getUniqueKey, m as insertAt, _ as isAncestor, s as isContainer, y as matchesPattern, g as moveSibling, c as normalizeTokens, a as parsePointer, p as removeAt, h as renameAt, d as setAt, o as toDotPath, i as toPointer, r as unescapeToken, b as walk };

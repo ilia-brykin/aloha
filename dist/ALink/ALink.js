@@ -1,9 +1,9 @@
-import e from "../const/placements.js";
-import t from "../AElement/AElement.js";
-import n from "../AButton/compositionAPI/EmitsAPI.js";
+import e from "../AElement/AElement.js";
+import t from "../AButton/compositionAPI/EmitsAPI.js";
+import n from "../const/placements.js";
 import { h as r } from "vue";
 import { isInteger as i, isString as a, uniqueId as o } from "lodash-es";
-//#region src/ALink/ALink.js
+// src/ALink/ALink.js
 var s = {
 	name: "ALink",
 	inheritAttrs: !1,
@@ -265,7 +265,7 @@ var s = {
 			type: String,
 			required: !1,
 			default: "top",
-			validator: (t) => e.indexOf(t) !== -1
+			validator: (e) => n.indexOf(e) !== -1
 		},
 		titleZIndex: {
 			type: [Number, String],
@@ -280,12 +280,12 @@ var s = {
 		}
 	},
 	emits: ["click"],
-	setup(e, t) {
-		let { clickEmit: r } = n(e, t);
+	setup(e, n) {
+		let { clickEmit: r } = t(e, n);
 		return { clickEmit: r };
 	},
 	render() {
-		return r(t, {
+		return r(e, {
 			...this.$attrs,
 			...this.$props,
 			type: "link",
@@ -293,5 +293,4 @@ var s = {
 		}, this.$slots);
 	}
 };
-//#endregion
 export { s as default };

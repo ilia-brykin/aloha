@@ -8,7 +8,7 @@ import o from "./compositionAPI/TextAPI.js";
 import s from "./compositionAPI/TextAfterBeforeAPI.js";
 import c from "./compositionAPI/TitleAPI.js";
 import { h as l } from "vue";
-//#region src/ATranslation/ATranslation.js
+// src/ATranslation/ATranslation.js
 var u = {
 	name: "ATranslation",
 	props: {
@@ -174,5 +174,4 @@ var u = {
 		]);
 	}
 };
-//#endregion
 export { u as default };

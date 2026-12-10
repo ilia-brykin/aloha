@@ -1,5 +1,5 @@
 import e from "../ATranslation/compositionAPI/ATranslationAPI.js";
-//#region src/utils/utilsDate.js
+// src/utils/utilsDate.js
 var t = "en", { language: n } = e();
 function r(e) {
 	return e || n.value || t;
@@ -366,5 +366,4 @@ function U(e, { hours: t, minutes: n, seconds: r, ms: i } = {}) {
 	let a = b(e);
 	return a ? (a.setHours(t ?? a.getHours(), n ?? a.getMinutes(), r ?? a.getSeconds(), i ?? a.getMilliseconds()), a) : /* @__PURE__ */ new Date(NaN);
 }
-//#endregion
 export { z as addToDate, B as diffDates, H as endOfDate, D as formatDate, s as getDaysInMonth, u as getIsoWeek, L as parseDateByFormat, r as resolveLocale, U as setTimeOfDate, V as startOfDate, b as toDate };

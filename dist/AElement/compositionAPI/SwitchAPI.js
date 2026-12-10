@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AElement/compositionAPI/SwitchAPI.js
+// src/AElement/compositionAPI/SwitchAPI.js
 var n = "a_btn a_btn_switch";
 function r(r) {
 	let i = t(r, "isSwitch"), a = t(r, "modelSwitch");
@@ -12,5 +12,4 @@ function r(r) {
 		})
 	};
 }
-//#endregion
 export { r as default };

@@ -1,6 +1,6 @@
 import { getTranslatedText as e, getTranslationAttributes as t } from "../../../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as n, toRef as r } from "vue";
-//#region src/ui/AMultiselectOrdered/AMultiselectOrderedItem/compositionAPI/AttributesAPI.js
+// src/ui/AMultiselectOrdered/AMultiselectOrderedItem/compositionAPI/AttributesAPI.js
 function i(i) {
 	let a = r(i, "btnGroupAriaLabel"), o = r(i, "id"), s = r(i, "index"), c = ({ id: e, index: t }) => `${e}_${t}_up`, l = ({ id: e, index: t }) => `${e}_${t}_down`, u = n(() => `${o.value}_${s.value}_label`), d = n(() => `${o.value}_${s.value}_delete`), f = n(() => c({
 		id: o.value,
@@ -23,5 +23,4 @@ function i(i) {
 		idSelectLabel: u
 	};
 }
-//#endregion
 export { i as default };

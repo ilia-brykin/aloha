@@ -1,24 +1,23 @@
 import { computed as e, ref as t, toRef as n } from "vue";
-//#region src/ATable/ATableTr/compositionAPI/ChildrenToggleAPI.js
-function r(r, { hasChildren: i = e(() => !1) }) {
-	let a = n(r, "isOneOfParentsClose"), o = n(r, "isTreeCollapsible"), s = n(r, "isTreeOpened"), c = t(!1), l = e(() => {
-		if (i.value) return c.value;
-	}), u = e(() => ({
-		a_table__row_has_children: i.value,
-		a_table__row_hide: a.value,
-		a_table__row_level_open: i.value && c.value
+// src/ATable/ATableTr/compositionAPI/ChildrenToggleAPI.js
+function r(r, { emit: i }, { hasChildren: a = e(() => !1) }) {
+	let o = n(r, "isOneOfParentsClose"), s = n(r, "isTreeCollapsible"), c = n(r, "isTreeOpened"), l = n(r, "virtualTreeOpen"), u = t(!1), d = e(() => l.value !== void 0), f = e(() => d.value ? l.value : u.value), p = e(() => {
+		if (a.value) return f.value;
+	}), m = e(() => ({
+		a_table__row_has_children: a.value,
+		a_table__row_hide: o.value,
+		a_table__row_level_open: a.value && f.value
 	}));
 	return {
-		ariaExpanded: l,
+		ariaExpanded: p,
 		initIsChildrenOpen: () => {
-			(!o.value || s.value) && (c.value = !0);
+			(!s.value || c.value) && (u.value = !0);
 		},
-		isOneOfParentsCloseForChildren: e(() => !(!a.value && c.value)),
-		rowClassChildren: u,
+		isOneOfParentsCloseForChildren: e(() => !(!o.value && f.value)),
+		rowClassChildren: m,
 		toggleChildren: () => {
-			c.value = !c.value;
+			d.value ? i("toggleVirtualTree") : u.value = !u.value;
 		}
 	};
 }
-//#endregion
 export { r as default };

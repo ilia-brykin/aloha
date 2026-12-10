@@ -1,6 +1,6 @@
 import e from "../../compositionAPI/ARemPxAPI.js";
 import { computed as t, toRef as n } from "vue";
-//#region src/ATable/compositionAPI/WidthAPI.js
+// src/ATable/compositionAPI/WidthAPI.js
 function r(r) {
 	let i = n(r, "columnActionsWidth"), a = n(r, "columnActionsWidthDefaults"), o = n(r, "columnActionsWidthMin"), s = n(r, "columnWidthDefault"), c = n(r, "previewBoxWidth"), l = n(r, "useRem"), { scalePxWithRem: u } = e(), d = t(() => l.value ? u(i.value) : i.value), f = t(() => l.value ? u(o.value) : o.value), p = t(() => l.value ? u(s.value) : s.value), m = t(() => l.value ? u(c.value) : c.value);
 	return {
@@ -17,5 +17,4 @@ function r(r) {
 		previewBoxWidthRemLocal: m
 	};
 }
-//#endregion
 export { r as default };

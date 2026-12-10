@@ -1,7 +1,7 @@
 import e from "../../../compositionAPI/AConfirmAPI.js";
 import t from "../../../compositionAPI/ANotificationAPI.js";
 import { computed as n, ref as r, toRef as i } from "vue";
-//#region src/AFilters/AFiltersHorizontal/compositionAPI/FiltersSavedDeleteAPI.js
+// src/AFilters/AFiltersHorizontal/compositionAPI/FiltersSavedDeleteAPI.js
 function a(a, { changeModelFiltersSaved: o = () => {}, idFilterTop: s = n(() => ""), isModelFilterSavedNew: c = n(() => !1), modelFiltersSaved: l = r(void 0) }) {
 	let u = i(a, "id"), d = i(a, "updateFiltersSaved"), { changeConfirmOptions: f, closeConfirm: p, isModalHidden: m, openConfirm: h } = e(), { addNotification: g } = t(), _ = n(() => `${u.value}btn_save`), v = n(() => c.value ? "_A_FILTERS_DELETE_FILTER_SAVED_BTN_DISABLED_" : { mobile: "_A_FILTERS_DELETE_FILTER_SAVED_BTN_" }), y = n(() => c.value ? "_A_FILTERS_DELETE_FILTER_SAVED_BTN_DISABLED_" : "_A_FILTERS_DELETE_FILTER_SAVED_BTN_"), b = async () => {
 		f({ loading: !0 });
@@ -46,5 +46,4 @@ function a(a, { changeModelFiltersSaved: o = () => {}, idFilterTop: s = n(() => 
 		titleButtonDeleteFiltersSaved: v
 	};
 }
-//#endregion
 export { a as default };

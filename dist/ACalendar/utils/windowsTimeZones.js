@@ -1,4 +1,4 @@
-//#region src/ACalendar/utils/windowsTimeZones.js
+// src/ACalendar/utils/windowsTimeZones.js
 var e = {
 	"Afghanistan Standard Time": "Asia/Kabul",
 	"Alaskan Standard Time": "America/Anchorage",
@@ -143,5 +143,4 @@ var e = {
 	"Yakutsk Standard Time": "Asia/Yakutsk",
 	"Yukon Standard Time": "America/Whitehorse"
 };
-//#endregion
 export { e as WINDOWS_TIME_ZONES };

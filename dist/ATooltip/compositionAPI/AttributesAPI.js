@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isNil as n, isNumber as r } from "lodash-es";
-//#region src/ATooltip/compositionAPI/AttributesAPI.js
+// src/ATooltip/compositionAPI/AttributesAPI.js
 var i = (e) => r(e) ? `${e}px` : e;
 function a(r) {
 	let a = t(r, "id"), o = t(r, "minWidth"), s = t(r, "width"), c = t(r, "maxWidth"), l = e(() => `${a.value}_title`);
@@ -13,5 +13,4 @@ function a(r) {
 		})
 	};
 }
-//#endregion
 export { a as default };

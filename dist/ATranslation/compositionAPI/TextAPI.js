@@ -3,7 +3,7 @@ import t from "./ATranslationAPI.js";
 import n from "./UtilsAPI.js";
 import { computed as r, toRef as i } from "vue";
 import { forEach as a, isArray as o, isPlainObject as s, isUndefined as c } from "lodash-es";
-//#region src/ATranslation/compositionAPI/TextAPI.js
+// src/ATranslation/compositionAPI/TextAPI.js
 function l(l) {
 	let u = i(l, "alwaysTranslate"), d = i(l, "extra"), f = i(l, "text"), { isPlaceholderTranslate: p, getTranslatedText: m } = n(), { isMobileWidth: h } = e(), { translationChanges: g } = t(), _ = r(() => s(f.value) ? h.value ? f.value.mobile : f.value.desktop : f.value), v = r(() => o(f.value)), y = r(() => v.value ? f.value.length > 0 : !c(_.value));
 	return {
@@ -28,5 +28,4 @@ function l(l) {
 		})
 	};
 }
-//#endregion
 export { l as default };

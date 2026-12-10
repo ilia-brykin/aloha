@@ -1,4 +1,4 @@
-//#region src/ACalendar/i18n/it.json
+// src/ACalendar/i18n/it.json
 var e = "Mese precedente", t = "Mese successivo", n = "Oggi", r = "Settimana precedente", i = "Settimana successiva", a = "Vista", o = "Mese", s = "Settimana", c = "Tutto il giorno", l = "Giorno precedente", u = "Giorno successivo", d = "Giorno", f = "ricorrente", p = "Settimana lavorativa", m = "Elenco", h = "Nessun appuntamento", g = "Sett.", _ = "non disponibile", v = "provvisorio", y = "annullato", b = "Caricamento degli appuntamenti…", x = "Chiudi", S = "Orario", C = "Luogo", w = "Descrizione", T = "Alt e frecce: sposta l'appuntamento, Alt, Maiusc e frecce: cambia la fine.", E = {
 	_A_CALENDAR_PREVIOUS_MONTH_: e,
 	_A_CALENDAR_NEXT_MONTH_: t,
@@ -32,5 +32,4 @@ var e = "Mese precedente", t = "Mese successivo", n = "Oggi", r = "Settimana pre
 	"_A_CALENDAR_KEYBOARD_MOVED_{{label}}_{{time}}_": "\"{{label}}\" spostato: {{time}}",
 	"_A_CALENDAR_KEYBOARD_RESIZED_{{label}}_{{time}}_": "Durata di \"{{label}}\" modificata: {{time}}"
 };
-//#endregion
 export { h as _A_CALENDAR_AGENDA_EMPTY_, c as _A_CALENDAR_ALL_DAY_, _ as _A_CALENDAR_DAY_DISABLED_, T as _A_CALENDAR_KEYBOARD_HINT_, b as _A_CALENDAR_LOADING_, u as _A_CALENDAR_NEXT_DAY_, t as _A_CALENDAR_NEXT_MONTH_, i as _A_CALENDAR_NEXT_WEEK_, x as _A_CALENDAR_POPOVER_CLOSE_, w as _A_CALENDAR_POPOVER_DESCRIPTION_, C as _A_CALENDAR_POPOVER_LOCATION_, S as _A_CALENDAR_POPOVER_TIME_, l as _A_CALENDAR_PREVIOUS_DAY_, e as _A_CALENDAR_PREVIOUS_MONTH_, r as _A_CALENDAR_PREVIOUS_WEEK_, f as _A_CALENDAR_RECURRING_, y as _A_CALENDAR_STATUS_CANCELLED_, v as _A_CALENDAR_STATUS_TENTATIVE_, n as _A_CALENDAR_TODAY_, a as _A_CALENDAR_VIEW_, m as _A_CALENDAR_VIEW_AGENDA_, d as _A_CALENDAR_VIEW_DAY_, o as _A_CALENDAR_VIEW_MONTH_, s as _A_CALENDAR_VIEW_WEEK_, p as _A_CALENDAR_VIEW_WORKWEEK_, g as _A_CALENDAR_WEEK_NUMBER_SHORT_, E as default };

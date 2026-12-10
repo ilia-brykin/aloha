@@ -1,22 +1,22 @@
-import { isBrowser as e } from "./isBrowser.js";
-import { focusableSelector as t } from "../const/AFocusableElements.js";
-//#region src/utils/utilsDOM.js
-function n({ element: t, isMiddleOfScreen: n = !0, behavior: r = "smooth" }) {
-	e() && (n ? window.scroll({
-		top: t.offsetTop - window.innerHeight / 2,
+import { focusableSelector as e } from "../const/AFocusableElements.js";
+import { isBrowser as t } from "./isBrowser.js";
+// src/utils/utilsDOM.js
+function n({ element: e, isMiddleOfScreen: n = !0, behavior: r = "smooth" }) {
+	t() && (n ? window.scroll({
+		top: e.offsetTop - window.innerHeight / 2,
 		behavior: r
-	}) : t.scrollIntoView());
+	}) : e.scrollIntoView());
 }
 function r({ element: n, selector: r }) {
-	if (!e()) return;
+	if (!t()) return;
 	let i = n || document.querySelector(r);
 	if (i) {
-		if (i.matches(t)) {
+		if (i.matches(e)) {
 			i.focus();
 			return;
 		}
-		let e = i.hasAttribute("tabindex"), n = () => i.removeAttribute("tabindex");
-		e || (i.setAttribute("tabindex", "-1"), i.addEventListener("blur", n, { once: !0 })), i.focus(), !e && document.activeElement !== i && (i.removeEventListener("blur", n), n());
+		let t = i.hasAttribute("tabindex"), n = () => i.removeAttribute("tabindex");
+		t || (i.setAttribute("tabindex", "-1"), i.addEventListener("blur", n, { once: !0 })), i.focus(), !t && document.activeElement !== i && (i.removeEventListener("blur", n), n());
 	}
 }
 function i(e) {
@@ -25,8 +25,8 @@ function i(e) {
 	return t.width > 0 && t.height > 0;
 }
 function a({ element: n } = {}) {
-	if (!e()) return;
-	let r = document.querySelectorAll(t), a = n || document.activeElement, o = Array.from(r).indexOf(a);
+	if (!t()) return;
+	let r = document.querySelectorAll(e), a = n || document.activeElement, o = Array.from(r).indexOf(a);
 	if (o !== -1) {
 		let e = o + 1;
 		e >= r.length && (e = 0);
@@ -36,8 +36,8 @@ function a({ element: n } = {}) {
 	}
 }
 function o({ element: n } = {}) {
-	if (!e()) return;
-	let r = document.querySelectorAll(t), a = n || document.activeElement, o = Array.from(r).indexOf(a);
+	if (!t()) return;
+	let r = document.querySelectorAll(e), a = n || document.activeElement, o = Array.from(r).indexOf(a);
 	if (o !== -1) {
 		let e = o - 1;
 		e < 0 && (e = r.length - 1);
@@ -57,5 +57,4 @@ function s({ element: e }) {
 	}
 	return t.join(" > ");
 }
-//#endregion
 export { s as getUniqueSelector, n as scrollToElement, r as setFocusToElement, a as setFocusToNextFocusableElement, o as setFocusToPreviousFocusableElement };

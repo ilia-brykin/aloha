@@ -2,7 +2,7 @@ import { formatJson as e, parseJson as t } from "../utils/format.js";
 import { getAt as n, parsePointer as r } from "../utils/jsonPointer.js";
 import { computed as i, ref as a, shallowRef as o, toRef as s, watch as c } from "vue";
 import { isEqual as l, isFunction as u, isString as d } from "lodash-es";
-//#region src/ui/AJsonEditor/compositionAPI/DocumentAPI.js
+// src/ui/AJsonEditor/compositionAPI/DocumentAPI.js
 function f(f, { changeModel: p = () => {}, formatOptions: m = i(() => ({})) }) {
 	let h = s(f, "modelValue"), g = s(f, "modelType"), _ = s(f, "resetValue"), v = s(f, "undoLimit"), y = o(void 0), b = o(void 0), x = o([]), S = a(0), C = a(null), w = o(/* @__PURE__ */ new Map()), T, E = 0, D = (e) => {
 		let i = t(e, { bigNumbers: f.bigNumbers });
@@ -53,5 +53,4 @@ function f(f, { changeModel: p = () => {}, formatOptions: m = i(() => ({})) }) {
 		unsafeNumbers: w
 	};
 }
-//#endregion
 export { f as default };

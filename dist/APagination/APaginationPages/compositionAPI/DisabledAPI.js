@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/APagination/APaginationPages/compositionAPI/DisabledAPI.js
+// src/APagination/APaginationPages/compositionAPI/DisabledAPI.js
 function n(n, { currentItem: r = e(() => 1), maxItems: i = e(() => 1) }) {
 	let a = t(n, "disabled");
 	return {
@@ -7,5 +7,4 @@ function n(n, { currentItem: r = e(() => 1), maxItems: i = e(() => 1) }) {
 		disabledButtonLastPage: e(() => a.value || r.value === i.value)
 	};
 }
-//#endregion
 export { n as default };

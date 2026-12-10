@@ -1,33 +1,33 @@
-import e from "../../AIcon/AIcon.js";
-import { getTranslatedText as t } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import { hasMissingTranslation as n } from "../../ATranslation/compositionAPI/MissingTranslationAPI.js";
-import r from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
-import { getPropDefault as i } from "../../plugins/AComponentsPlugin.js";
-import { FLOATING_PROP_NAMES as a, getFloatingProps as o } from "../../compositionAPI/AFloatingAPI.js";
-import s from "../../ATooltip/compositionAPI/PopperContainerAPI.js";
-import c from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import l from "../../AIcon/Icons/Close.js";
-import u from "../AErrorsText/AErrorsText.js";
-import d from "../AFormHelpText/AFormHelpText.js";
-import f from "../AFormLabelDescription/AFormLabelDescription.js";
-import p from "../ALabel/ALabel.js";
-import m from "../AFormReadonly/AFormReadonly.js";
+import e from "./ADateInputDialog/ADateInputDialog.js";
+import t from "./ADateInputTimeList/ADateInputTimeList.js";
+import n from "../AErrorsText/AErrorsText.js";
+import r from "../AFormHelpText/AFormHelpText.js";
+import i from "../AFormLabelDescription/AFormLabelDescription.js";
+import a from "../AFormReadonly/AFormReadonly.js";
+import o from "../../AIcon/AIcon.js";
+import s from "../ALabel/ALabel.js";
+import c from "./compositionAPI/DialogAPI.js";
+import l from "./compositionAPI/FieldsAPI.js";
+import u from "./compositionAPI/LocaleAPI.js";
+import d from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
+import f from "../../ATooltip/compositionAPI/PopperContainerAPI.js";
+import p from "./compositionAPI/TimeListAPI.js";
+import m from "../compositionApi/UIExcludeRenderAttributesAPI.js";
 import h from "../compositionApi/UiAPI.js";
-import g from "../compositionApi/UiDisabledAPI.js";
-import _ from "../compositionApi/UiStyleHideAPI.js";
-import { compareByUnit as v } from "./utils/dateUtils.js";
-import ee from "./compositionAPI/LocaleAPI.js";
-import te from "../../AIcon/Icons/ChevronDown.js";
-import y from "./ADateInputDialog/ADateInputDialog.js";
-import b from "./ADateInputTimeList/ADateInputTimeList.js";
-import x from "./compositionAPI/DialogAPI.js";
-import S from "./compositionAPI/FieldsAPI.js";
-import C from "./compositionAPI/TimeListAPI.js";
-import w from "../../AIcon/Icons/Calendar.js";
-import { Teleport as T, computed as E, h as D, onMounted as ne, ref as O, watch as re } from "vue";
-import { isFunction as ie, isNil as ae, pick as k, uniqueId as A } from "lodash-es";
-//#region src/ui/ADateInput/ADateInput.js
-var j = {
+import ee from "../compositionApi/UiDisabledAPI.js";
+import g from "../compositionApi/UiStyleHideAPI.js";
+import { getTranslatedText as _ } from "../../ATranslation/compositionAPI/UtilsAPI.js";
+import { hasMissingTranslation as v } from "../../ATranslation/compositionAPI/MissingTranslationAPI.js";
+import y from "../../AIcon/Icons/Calendar.js";
+import b from "../../AIcon/Icons/ChevronDown.js";
+import x from "../../AIcon/Icons/Close.js";
+import { compareByUnit as S } from "./utils/dateUtils.js";
+import { FLOATING_PROP_NAMES as C, getFloatingProps as w } from "../../compositionAPI/AFloatingAPI.js";
+import { getPropDefault as T } from "../../plugins/AComponentsPlugin.js";
+import { Teleport as E, computed as D, h as O, onMounted as te, ref as k, watch as ne } from "vue";
+import { isFunction as re, isNil as ie, pick as A, uniqueId as j } from "lodash-es";
+// src/ui/ADateInput/ADateInput.js
+var M = {
 	name: "ADateInput",
 	inheritAttrs: !1,
 	props: {
@@ -105,7 +105,7 @@ var j = {
 		id: {
 			type: [String, Number],
 			required: !1,
-			default: () => A("a_date_input_")
+			default: () => j("a_date_input_")
 		},
 		idPrefix: {
 			type: String,
@@ -125,13 +125,13 @@ var j = {
 		inBody: {
 			type: Boolean,
 			required: !1,
-			default: () => i({
+			default: () => T({
 				componentName: "ADateInput",
 				propName: "inBody",
 				defaultValue: !0
 			})
 		},
-		...o({
+		...w({
 			componentName: "ADateInput",
 			floatingOffset: 4
 		}),
@@ -294,7 +294,7 @@ var j = {
 		popperContainerId: {
 			type: String,
 			required: !1,
-			default: () => i({
+			default: () => T({
 				componentName: "ADateInput",
 				propName: "popperContainerId",
 				defaultValue: "a_date_input_container"
@@ -363,148 +363,148 @@ var j = {
 		"open",
 		"update:modelValue"
 	],
-	setup(e, i) {
-		let { disabledAttribut: a } = g(e), { placeholderAttributes: o } = r(e), { attributesToExcludeFromRender: l } = c(e), { componentStyleHide: u } = _(e), { changeModel: d, errorsId: f, helpTextId: p, htmlIdLocal: m, isErrors: te, isLabelFloatLocal: y, isLabelInset: b, labelDescriptionId: w } = h(e, i), { dateFormatHint: T, dateOrder: D, firstDayOfWeekLocale: k, formatDate: A, formatDateLong: j, formatMonthTitle: oe, unit: M } = ee(e), { addPopperContainerInBody: se, popperContainerIdSelector: ce } = s(e);
-		ne(() => {
-			se({ className: "a_popup_container" });
+	setup(e, t) {
+		let { disabledAttribut: n } = ee(e), { placeholderAttributes: r } = d(e), { attributesToExcludeFromRender: i } = m(e), { componentStyleHide: a } = g(e), { changeModel: o, errorsId: s, helpTextId: y, htmlIdLocal: b, isErrors: x, isLabelFloatLocal: C, isLabelInset: w, labelDescriptionId: T } = h(e, t), { dateFormatHint: E, dateOrder: O, firstDayOfWeekLocale: A, formatDate: j, formatDateLong: M, formatMonthTitle: ae, unit: N } = u(e), { addPopperContainerInBody: oe, popperContainerIdSelector: se } = f(e);
+		te(() => {
+			oe({ className: "a_popup_container" });
 		});
-		let le = E(() => e.mode === "week" ? 1 : ae(e.firstDayOfWeek) ? k.value : e.firstDayOfWeek), { applyModel: ue, clearField: de, commit: N, errorsAll: fe, fields: P, getAriaInvalid: pe, getDateOfIndex: F, getFieldText: I, getTimeOptions: me, hasDate: L, hasTime: he, inputFields: R, isErrorsAll: z, isRangeSingle: B, maxDate: ge, minDate: _e, onInput: ve, onKeydown: ye, texts: V } = S(e, {
-			changeModel: d,
-			dateOrder: D,
-			formatDate: A,
-			htmlIdLocal: m,
-			isErrors: te,
-			unit: M
-		}), { buttonRefs: be, closeDialog: H, fieldRefs: xe, openDialog: Se, openIndex: U, selectDate: W, toggleDialog: Ce } = x(i, {
-			commit: N,
-			formatDate: A,
-			htmlIdLocal: m,
-			texts: V
-		}), { closeTimeList: we, openTimeKey: G, selectTime: Te, timeButtonRefs: Ee, toggleTimeList: De } = C({
-			commit: N,
-			htmlIdLocal: m,
-			texts: V
-		}), Oe = {}, K = O(0), q = O(""), J = (e) => M.value === "year" ? `${e.year}` : M.value === "week" ? A(e) : M.value === "month" ? oe(e) : j(e), ke = (e, n) => {
-			q.value = t({
+		let ce = D(() => e.mode === "week" ? 1 : ie(e.firstDayOfWeek) ? A.value : e.firstDayOfWeek), { applyModel: le, clearField: ue, commit: P, errorsAll: de, fields: F, getAriaInvalid: fe, getDateOfIndex: I, getFieldText: L, getTimeOptions: pe, hasDate: R, hasTime: me, inputFields: z, isErrorsAll: B, isRangeSingle: V, maxDate: he, minDate: ge, onInput: _e, onKeydown: ve, texts: H } = l(e, {
+			changeModel: o,
+			dateOrder: O,
+			formatDate: j,
+			htmlIdLocal: b,
+			isErrors: x,
+			unit: N
+		}), { buttonRefs: ye, closeDialog: U, fieldRefs: be, openDialog: xe, openIndex: W, selectDate: G, toggleDialog: Se } = c(t, {
+			commit: P,
+			formatDate: j,
+			htmlIdLocal: b,
+			texts: H
+		}), { closeTimeList: Ce, openTimeKey: K, selectTime: we, timeButtonRefs: Te, toggleTimeList: Ee } = p({
+			commit: P,
+			htmlIdLocal: b,
+			texts: H
+		}), De = {}, q = k(0), J = k(""), Y = (e) => N.value === "year" ? `${e.year}` : N.value === "week" ? j(e) : N.value === "month" ? ae(e) : M(e), Oe = (e, t) => {
+			J.value = _({
 				placeholder: "_A_DATE_INPUT_RANGE_ANNOUNCE_",
 				extra: {
-					start: J(e),
-					end: J(n)
+					start: Y(e),
+					end: Y(t)
 				}
 			});
-		}, Y = (e) => {
-			q.value = t({
+		}, ke = (e) => {
+			J.value = _({
 				placeholder: "_A_DATE_INPUT_RANGE_START_ANNOUNCE_",
-				extra: { date: J(e) }
+				extra: { date: Y(e) }
 			});
-		}, X = (e, t) => {
-			let [n, r] = v(t, e, M.value) < 0 ? [t, e] : [e, t];
-			V.value.date0 = A(n), V.value.date1 = A(r), ke(n, r);
-		}, Ae = (t) => {
+		}, Ae = (e, t) => {
+			let [n, r] = S(t, e, N.value) < 0 ? [t, e] : [e, t];
+			H.value.date0 = j(n), H.value.date1 = j(r), Oe(n, r);
+		}, je = (t) => {
 			if (!e.range) {
-				W(0, t);
+				G(0, t);
 				return;
 			}
-			let n = F(0), r = F(1);
-			K.value === 1 && n ? (X(n, t), K.value = 0) : (V.value.date0 = A(t), r && v(r, t, M.value) < 0 && (V.value.date1 = ""), K.value = 1, Y(t)), N();
-		}, Z = O(null);
-		re(U, () => {
-			Z.value = null;
+			let n = I(0), r = I(1);
+			q.value === 1 && n ? (Ae(n, t), q.value = 0) : (H.value.date0 = j(t), r && S(r, t, N.value) < 0 && (H.value.date1 = ""), q.value = 1, ke(t)), P();
+		}, X = k(null);
+		ne(W, () => {
+			X.value = null;
 		});
-		let je = (e) => {
-			let t = Z.value;
-			t ? (X(t, e), H(), N()) : (Z.value = e, Y(e));
-		}, Me = (e) => {
-			ue(ie(e.value) ? e.value() : e.value), H();
+		let Me = (e) => {
+			let t = X.value;
+			t ? (Ae(t, e), U(), P()) : (X.value = e, ke(e));
 		}, Ne = (e) => {
-			de(e), document.getElementById(e.id)?.focus();
-		}, Pe = E(() => `${m.value}_format`), Fe = E(() => {
-			let n = [];
-			return L.value && n.push(T.value), he.value && n.push(t({ placeholder: e.withSeconds ? "_A_DATE_INPUT_TIME_SECONDS_LETTERS_" : "_A_DATE_INPUT_TIME_LETTERS_" })), t({
+			le(re(e.value) ? e.value() : e.value), U();
+		}, Pe = (e) => {
+			ue(e), document.getElementById(e.id)?.focus();
+		}, Z = D(() => `${b.value}_format`), Fe = D(() => {
+			let t = [];
+			return R.value && t.push(E.value), me.value && t.push(_({ placeholder: e.withSeconds ? "_A_DATE_INPUT_TIME_SECONDS_LETTERS_" : "_A_DATE_INPUT_TIME_LETTERS_" })), _({
 				placeholder: "_A_DATE_INPUT_FORMAT_",
-				extra: { format: n.join(", ") }
+				extra: { format: t.join(", ") }
 			});
-		}), Q = E(() => R.value.length > 1), $ = E(() => y.value && !Q.value), Ie = E(() => !$.value || P.value.some((e) => V.value[e.key]) || U.value !== null || !!G.value), Le = E(() => b.value && !Q.value), Re = E(() => [
-			Pe.value,
-			e.labelDescription && !$.value && !(e.hideLabelDescriptionWithoutTranslation && n([e.labelDescription])) ? w.value : void 0,
-			e.helpText && !(e.hideHelpTextWithoutTranslation && n([e.helpText])) ? p.value : void 0,
-			z.value ? f.value : void 0
-		].filter(Boolean).join(" ")), ze = E(() => L.value && !e.disabled && !e.readonly && !e.inline), Be = (e = 0) => {
-			ze.value && Se(B.value ? 0 : e);
-		}, Ve = () => H({ focusButton: !1 }), He = E(() => (e.range ? [0, 1] : [0]).map((e) => P.value.filter((t) => t.index === e).map((e) => V.value[e.key]).filter(Boolean).join(", ")).filter(Boolean).join(" – "));
-		return i.expose({
+		}), Q = D(() => z.value.length > 1), $ = D(() => C.value && !Q.value), Ie = D(() => !$.value || F.value.some((e) => H.value[e.key]) || W.value !== null || !!K.value), Le = D(() => w.value && !Q.value), Re = D(() => [
+			Z.value,
+			e.labelDescription && !$.value && !(e.hideLabelDescriptionWithoutTranslation && v([e.labelDescription])) ? T.value : void 0,
+			e.helpText && !(e.hideHelpTextWithoutTranslation && v([e.helpText])) ? y.value : void 0,
+			B.value ? s.value : void 0
+		].filter(Boolean).join(" ")), ze = D(() => R.value && !e.disabled && !e.readonly && !e.inline), Be = (e = 0) => {
+			ze.value && xe(V.value ? 0 : e);
+		}, Ve = () => U({ focusButton: !1 }), He = D(() => (e.range ? [0, 1] : [0]).map((e) => F.value.filter((t) => t.index === e).map((e) => H.value[e.key]).filter(Boolean).join(", ")).filter(Boolean).join(" – "));
+		return t.expose({
 			close: Ve,
 			focus: () => {
-				document.getElementById(m.value)?.focus();
+				document.getElementById(b.value)?.focus();
 			},
 			open: Be
 		}), {
-			announcement: q,
-			labelSpaceStyle: E(() => {
-				let t = R.value[0];
+			announcement: J,
+			labelSpaceStyle: D(() => {
+				let t = z.value[0];
 				if (t) return {
-					"--a_date_input_label_buttons": (e.clearable && !e.disabled && I(t) ? 1 : 0) + +(t.kind === "date" && !e.inline) + (e.showTimeList && t.kind === "time" ? 1 : 0),
+					"--a_date_input_label_buttons": (e.clearable && !e.disabled && L(t) ? 1 : 0) + +(t.kind === "date" && !e.inline) + (e.showTimeList && t.kind === "time" ? 1 : 0),
 					"--a_date_input_label_width": `var(--a_date_input_${t.isRange ? "range" : t.kind}_width)`
 				};
 			}),
-			placeholderAttributes: o,
-			closeTimeList: we,
-			controlRefs: Oe,
-			firstDayOfWeekLocal: le,
-			getTimeOptions: me,
-			inlineIndex: K,
-			openTimeKey: G,
-			popperContainerIdSelector: ce,
-			selectInline: Ae,
-			selectTime: Te,
-			timeButtonRefs: Ee,
-			toggleTimeList: De,
+			placeholderAttributes: r,
+			closeTimeList: Ce,
+			controlRefs: De,
+			firstDayOfWeekLocal: ce,
+			getTimeOptions: pe,
+			inlineIndex: q,
+			openTimeKey: K,
+			popperContainerIdSelector: se,
+			selectInline: je,
+			selectTime: we,
+			timeButtonRefs: Te,
+			toggleTimeList: Ee,
 			ariaDescribedbyInput: Re,
 			isGroup: Q,
 			isLabelFloatEffective: $,
 			isLabelUp: Ie,
 			isLabelInsetEffective: Le,
-			clearFieldAndFocus: Ne,
-			formatSelected: J,
-			selectShortcut: Me,
-			unit: M,
-			attributesToExcludeFromRender: l,
-			buttonRefs: be,
-			closeDialog: H,
-			commit: N,
-			componentStyleHide: u,
-			disabledAttribut: a,
-			errorsAll: fe,
-			errorsId: f,
-			fieldRefs: xe,
-			fields: P,
+			clearFieldAndFocus: Pe,
+			formatSelected: Y,
+			selectShortcut: Ne,
+			unit: N,
+			attributesToExcludeFromRender: i,
+			buttonRefs: ye,
+			closeDialog: U,
+			commit: P,
+			componentStyleHide: a,
+			disabledAttribut: n,
+			errorsAll: de,
+			errorsId: s,
+			fieldRefs: be,
+			fields: F,
 			formatHint: Fe,
-			formatHintId: Pe,
-			getAriaInvalid: pe,
-			getDateOfIndex: F,
-			getFieldText: I,
-			helpTextId: p,
-			htmlIdLocal: m,
-			inputFields: R,
-			isErrorsAll: z,
-			isRangeSingle: B,
-			labelDescriptionId: w,
-			maxDate: ge,
-			minDate: _e,
-			onInput: ve,
-			onKeydown: ye,
-			openIndex: U,
-			rangePending: Z,
+			formatHintId: Z,
+			getAriaInvalid: fe,
+			getDateOfIndex: I,
+			getFieldText: L,
+			helpTextId: y,
+			htmlIdLocal: b,
+			inputFields: z,
+			isErrorsAll: B,
+			isRangeSingle: V,
+			labelDescriptionId: T,
+			maxDate: he,
+			minDate: ge,
+			onInput: _e,
+			onKeydown: ve,
+			openIndex: W,
+			rangePending: X,
 			readonlyText: He,
-			selectDate: W,
-			selectRangePopup: je,
-			texts: V,
-			toggleDialog: Ce
+			selectDate: G,
+			selectRangePopup: Me,
+			texts: H,
+			toggleDialog: Se
 		};
 	},
 	render() {
 		if (!this.isRender) return null;
-		if (this.readonly) return D(m, {
+		if (this.readonly) return O(a, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -521,42 +521,42 @@ var j = {
 			required: this.required,
 			style: this.componentStyleHide
 		});
-		let n = this.isGroup, r = this.isLabelFloatEffective, i = D("div", {
+		let c = this.isGroup, l = this.isLabelFloatEffective, u = O("div", {
 			id: this.formatHintId,
 			class: "a_date_input__format"
-		}, this.formatHint), o = (e) => {
-			let n = this.getDateOfIndex(e.index), r = e.subLabel ? `${t({ placeholder: e.subLabel })}: ` : "", i = e.isRange ? [n, this.getDateOfIndex(1)].map((e) => e ? this.formatSelected(e) : "").join(" – ").replace(/^ – $/, "") : n && this.formatSelected(n);
+		}, this.formatHint), d = (e) => {
+			let t = this.getDateOfIndex(e.index), n = e.subLabel ? `${_({ placeholder: e.subLabel })}: ` : "", r = e.isRange ? [t, this.getDateOfIndex(1)].map((e) => e ? this.formatSelected(e) : "").join(" – ").replace(/^ – $/, "") : t && this.formatSelected(t);
 			return {
-				SELECTED: n,
-				BUTTON_LABEL: r + t(i ? {
+				SELECTED: t,
+				BUTTON_LABEL: n + _(r ? {
 					placeholder: "_A_DATE_INPUT_CHANGE_DATE_",
-					extra: { date: i }
+					extra: { date: r }
 				} : { placeholder: "_A_DATE_INPUT_CHOOSE_DATE_" }),
 				DIALOG_ID: `${e.id}_dialog`,
 				IS_OPEN: this.openIndex === e.index
 			};
-		}, s = (t) => {
-			let { BUTTON_LABEL: n, DIALOG_ID: r, IS_OPEN: i } = o(t);
-			return D("button", {
-				ref: (e) => {
-					this.buttonRefs[t.index] = e;
+		}, f = (e) => {
+			let { BUTTON_LABEL: t, DIALOG_ID: n, IS_OPEN: r } = d(e);
+			return O("button", {
+				ref: (t) => {
+					this.buttonRefs[e.index] = t;
 				},
 				type: "button",
 				class: "a_date_input__toggle",
 				disabled: this.disabledAttribut,
-				"aria-label": n,
-				title: n,
+				"aria-label": t,
+				title: t,
 				"aria-haspopup": "dialog",
-				"aria-expanded": i ? "true" : "false",
-				"aria-controls": i ? r : void 0,
-				onClick: () => this.toggleDialog(t.index)
-			}, [D(e, {
-				icon: w,
+				"aria-expanded": r ? "true" : "false",
+				"aria-controls": r ? n : void 0,
+				onClick: () => this.toggleDialog(e.index)
+			}, [O(o, {
+				icon: y,
 				class: "a_date_input__toggle__icon"
 			})]);
-		}, c = {};
-		this.$slots.day && (c.day = this.$slots.day), this.$slots.footer && (c.footer = this.$slots.footer);
-		let h = (e) => ({
+		}, p = {};
+		this.$slots.day && (p.day = this.$slots.day), this.$slots.footer && (p.footer = this.$slots.footer);
+		let m = (e) => ({
 			firstDayOfWeek: this.firstDayOfWeekLocal,
 			isDateDisabled: this.isDateDisabled,
 			locale: this.locale,
@@ -572,10 +572,10 @@ var j = {
 			showWeekNumbers: this.showWeekNumbers || this.mode === "week",
 			unit: this.unit,
 			onShortcut: this.selectShortcut
-		}), g = (e) => D(T, {
+		}), h = (e) => O(E, {
 			to: this.popperContainerIdSelector,
 			disabled: !this.inBody
-		}, [e]), _ = () => {
+		}, [e]), ee = () => {
 			let e = this.rangePending;
 			return {
 				months: Math.max(this.months, 2),
@@ -586,121 +586,121 @@ var j = {
 				selected: e || this.getDateOfIndex(0),
 				onSelect: this.selectRangePopup
 			};
-		}, v = (e) => {
-			let { SELECTED: t, BUTTON_LABEL: n, DIALOG_ID: r, IS_OPEN: i } = o(e);
-			return i && g(D(y, {
-				...h(e.index),
-				id: r,
-				label: n,
+		}, g = (t) => {
+			let { SELECTED: n, BUTTON_LABEL: r, DIALOG_ID: i, IS_OPEN: a } = d(t);
+			return a && h(O(e, {
+				...m(t.index),
+				id: i,
+				label: r,
 				inBody: this.inBody,
-				...k(this.$props, a),
-				getReference: () => this.controlRefs[e.key],
-				selected: t,
-				onSelect: (t) => this.selectDate(e.index, t),
+				...A(this.$props, C),
+				getReference: () => this.controlRefs[t.key],
+				selected: n,
+				onSelect: (e) => this.selectDate(t.index, e),
 				onClose: (e) => this.closeDialog(e),
-				...e.isRange ? _() : {}
-			}, c));
-		}, ee = () => {
+				...t.isRange ? ee() : {}
+			}, p));
+		}, v = () => {
 			if (!this.inline || !this.fields.some((e) => e.kind === "date") || this.disabled) return null;
-			let e = this.range ? this.inlineIndex : 0;
-			return D("div", { class: "a_date_input__inline" }, [D(y, {
-				...h(e),
+			let t = this.range ? this.inlineIndex : 0;
+			return O("div", { class: "a_date_input__inline" }, [O(e, {
+				...m(t),
 				id: `${this.htmlIdLocal}_calendar`,
-				label: t({ placeholder: "_A_DATE_INPUT_CHOOSE_DATE_" }),
+				label: _({ placeholder: "_A_DATE_INPUT_CHOOSE_DATE_" }),
 				inline: !0,
 				rangeBackwards: this.range,
-				selected: this.getDateOfIndex(e),
+				selected: this.getDateOfIndex(t),
 				onSelect: this.selectInline
-			}, c)]);
-		}, x = (n) => {
-			if (!this.showTimeList || n.kind !== "time") return null;
-			let r = `${n.id}_times`, i = this.openTimeKey === n.key, a = (n.subLabel ? `${t({ placeholder: n.subLabel })}: ` : "") + t({ placeholder: "_A_DATE_INPUT_TIME_LIST_" });
-			return D("button", {
-				ref: (e) => {
-					this.timeButtonRefs[n.key] = e;
+			}, p)]);
+		}, S = (e) => {
+			if (!this.showTimeList || e.kind !== "time") return null;
+			let t = `${e.id}_times`, n = this.openTimeKey === e.key, r = (e.subLabel ? `${_({ placeholder: e.subLabel })}: ` : "") + _({ placeholder: "_A_DATE_INPUT_TIME_LIST_" });
+			return O("button", {
+				ref: (t) => {
+					this.timeButtonRefs[e.key] = t;
 				},
 				type: "button",
 				class: "a_date_input__toggle",
 				disabled: this.disabledAttribut,
-				"aria-label": a,
-				title: a,
+				"aria-label": r,
+				title: r,
 				"aria-haspopup": "listbox",
-				"aria-expanded": i ? "true" : "false",
-				"aria-controls": i ? r : void 0,
-				onClick: () => this.toggleTimeList(n)
-			}, [D(e, {
-				icon: te,
+				"aria-expanded": n ? "true" : "false",
+				"aria-controls": n ? t : void 0,
+				onClick: () => this.toggleTimeList(e)
+			}, [O(o, {
+				icon: b,
 				class: "a_date_input__toggle__icon"
 			})]);
-		}, S = (e) => this.openTimeKey === e.key ? g(D(b, {
+		}, w = (e) => this.openTimeKey === e.key ? h(O(t, {
 			id: `${e.id}_times`,
-			label: (e.subLabel ? `${t({ placeholder: e.subLabel })}: ` : "") + t({ placeholder: "_A_DATE_INPUT_TIME_LIST_" }),
+			label: (e.subLabel ? `${_({ placeholder: e.subLabel })}: ` : "") + _({ placeholder: "_A_DATE_INPUT_TIME_LIST_" }),
 			options: this.getTimeOptions(e.index),
 			selected: this.texts[e.key],
 			inBody: this.inBody,
-			...k(this.$props, a),
+			...A(this.$props, C),
 			getReference: () => this.controlRefs[e.key],
 			ownerId: this.htmlIdLocal,
 			onSelect: (t) => this.selectTime(e, t),
 			onClose: (e) => this.closeTimeList(e)
-		})) : null, C = (n) => {
-			if (!this.clearable || this.disabled || !this.getFieldText(n)) return null;
-			let r = t({
+		})) : null, T = (e) => {
+			if (!this.clearable || this.disabled || !this.getFieldText(e)) return null;
+			let t = _({
 				placeholder: "_A_DATE_INPUT_CLEAR_",
-				extra: { label: t({
-					placeholder: n.subLabel || `${this.label ?? this.labelScreenReader ?? ""}`,
+				extra: { label: _({
+					placeholder: e.subLabel || `${this.label ?? this.labelScreenReader ?? ""}`,
 					extra: this.extra
 				}) }
 			});
-			return D("button", {
+			return O("button", {
 				type: "button",
 				class: "a_date_input__clear",
-				"aria-label": r,
-				title: r,
-				onClick: () => this.clearFieldAndFocus(n)
-			}, [D(e, {
-				icon: l,
+				"aria-label": t,
+				title: t,
+				onClick: () => this.clearFieldAndFocus(e)
+			}, [O(o, {
+				icon: x,
 				class: "a_date_input__toggle__icon"
 			})]);
 		};
-		return D("div", {
+		return O("div", {
 			...this.$attrs,
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
-		}, [D("div", {
+		}, [O("div", {
 			class: ["a_form_element__parent a_date_input__parent", {
-				a_form_element__parent_float: r,
+				a_form_element__parent_float: l,
 				a_form_element__parent_inset: this.isLabelInsetEffective,
 				a_form_element__parent_not_empty: this.isLabelUp
 			}],
-			style: r ? this.labelSpaceStyle : void 0
+			style: l ? this.labelSpaceStyle : void 0
 		}, [
-			(this.label || this.labelScreenReader) && D(p, {
+			(this.label || this.labelScreenReader) && O(s, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
-				hideFor: n,
+				hideFor: c,
 				isError: this.isErrorsAll,
-				isLabelFloat: r,
+				isLabelFloat: l,
 				label: this.label,
 				labelClass: this.labelClass,
 				labelScreenReader: this.labelScreenReader,
 				required: this.required
 			}),
-			D(f, {
+			O(i, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.labelDescription,
 				extra: this.extra,
-				isLabelFloat: r
+				isLabelFloat: l
 			}),
-			!r && i,
-			D("div", {
+			!l && u,
+			O("div", {
 				class: ["a_date_input", { a_date_input_range: this.range }],
-				role: n ? "group" : void 0,
-				"aria-labelledby": n && (this.label || this.labelScreenReader) ? `${this.htmlIdLocal}_label` : void 0
-			}, this.inputFields.map((e) => D("div", {
+				role: c ? "group" : void 0,
+				"aria-labelledby": c && (this.label || this.labelScreenReader) ? `${this.htmlIdLocal}_label` : void 0
+			}, this.inputFields.map((e) => O("div", {
 				key: e.key,
 				ref: e.kind === "date" ? (t) => {
 					this.fieldRefs[e.index] = t;
@@ -711,11 +711,11 @@ var j = {
 					{ a_date_input__field_range: e.isRange }
 				]
 			}, [
-				n && D("label", {
+				c && O("label", {
 					for: e.id,
 					class: "a_date_input__sub_label"
-				}, t({ placeholder: e.subLabel })),
-				D("div", {
+				}, _({ placeholder: e.subLabel })),
+				O("div", {
 					ref: (t) => {
 						this.controlRefs[e.key] = t;
 					},
@@ -724,7 +724,7 @@ var j = {
 						disabled: this.disabled
 					}]
 				}, [
-					D("input", {
+					O("input", {
 						id: e.id,
 						type: "text",
 						class: ["a_date_input__input", this.inputClass],
@@ -741,27 +741,27 @@ var j = {
 						onChange: this.commit,
 						onKeydown: this.onKeydown
 					}),
-					C(e),
-					e.kind === "date" && !this.inline && s(e),
-					x(e)
+					T(e),
+					e.kind === "date" && !this.inline && f(e),
+					S(e)
 				]),
-				e.kind === "date" && v(e),
-				S(e)
+				e.kind === "date" && g(e),
+				w(e)
 			]))),
-			ee(),
-			this.range && D("span", {
+			v(),
+			this.range && O("span", {
 				class: "a_sr_only",
 				role: "status"
 			}, this.announcement),
-			r && i,
-			D(d, {
+			l && u,
+			O(r, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrorsAll && D(u, {
+			this.isErrorsAll && O(n, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errorsAll,
@@ -770,5 +770,4 @@ var j = {
 		])]);
 	}
 };
-//#endregion
-export { j as default };
+export { M as default };

@@ -1,21 +1,25 @@
-import e from "../../../compositionAPI/AFloatingAPI.js";
-import t from "../../../compositionAPI/AEventOutsideAPI.js";
+import e from "../../../compositionAPI/AEventOutsideAPI.js";
+import t from "../../../compositionAPI/AFloatingAPI.js";
 import { computed as n, onBeforeUnmount as r, ref as i, toRef as a } from "vue";
-//#region src/ui/ASelect/compositionAPI/ToggleAPI.js
+// src/ui/ASelect/compositionAPI/ToggleAPI.js
 var o = ".a_select__element_clickable:not([disabled]):not([data-hide])";
-function s(s, { emit: c }, { closePopup: l = () => {}, htmlIdLocal: u = n(() => ""), openPopup: d = () => {} }) {
-	let f = a(s, "disabled"), p = a(s, "menuWidthType"), m = i(void 0), h = i(void 0), g = () => h.value || m.value, _ = i(!1), v = i(void 0), y = i(void 0), b = i(void 0), x = n(() => [
-		h.value,
-		m.value,
-		v.value
-	]), S = n(() => {
-		if (p.value === "as_button") return g().clientWidth;
-	}), { setEventClickOutside: C, destroyEventClickOutside: w } = t({
-		$elements: x,
-		clickOutsideCallback: W
-	}), T = () => Array.from(y.value?.querySelectorAll(o) || []), E = ({ key: e }) => {
-		let t = T();
+function s(s, { emit: c }, { closePopup: l = () => {}, htmlIdLocal: u = n(() => ""), moveFocusVirtual: d = () => !1, onShowVirtual: f = () => {}, openPopup: p = () => {} }) {
+	let m = a(s, "disabled"), h = a(s, "menuWidthType"), g = i(void 0), _ = i(void 0), v = () => _.value || g.value, y = i(!1), b = i(void 0), x = i(void 0), S = i(void 0), C = n(() => [
+		_.value,
+		g.value,
+		b.value
+	]), w = n(() => {
+		if (h.value === "as_button") return v().clientWidth;
+	}), { setEventClickOutside: T, destroyEventClickOutside: E } = e({
+		$elements: C,
+		clickOutsideCallback: K
+	}), D = () => Array.from(x.value?.querySelectorAll(o) || []), O = ({ key: e }) => {
+		let t = D();
 		if (t.length === 0) return !1;
+		if (d({
+			key: e,
+			elements: t
+		})) return !0;
 		let n = t.indexOf(document.activeElement), r = t.length, i;
 		if (e === "ArrowDown") i = n === -1 ? t[0] : t[(n + 1) % r];
 		else if (e === "ArrowUp") i = n === -1 ? t[r - 1] : t[(n - 1 + r) % r];
@@ -32,69 +36,73 @@ function s(s, { emit: c }, { closePopup: l = () => {}, htmlIdLocal: u = n(() => 
 			}
 		}
 		return i ? (i.focus(), !0) : !1;
-	}, D = () => {
-		m.value?.focus();
-	}, O = () => {
+	}, k = () => {
+		g.value?.focus();
+	}, A = () => {
 		let e = document.activeElement;
-		return !!e && (!!g()?.contains(e) || !!v.value?.contains(e));
-	}, k = (e) => e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey, A = (e) => {
+		return !!e && (!!v()?.contains(e) || !!b.value?.contains(e));
+	}, j = (e) => e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey, M = (e) => {
 		if (e.key === "Escape") {
-			W(), D(), e.preventDefault(), e.stopPropagation();
+			K(), k(), e.preventDefault(), e.stopPropagation();
 			return;
 		}
-		if (!O()) return;
+		if (!A()) return;
 		let t = ["INPUT", "TEXTAREA"].indexOf(document.activeElement?.tagName) !== -1;
-		["ArrowDown", "ArrowUp"].indexOf(e.key) !== -1 || !t && (["Home", "End"].indexOf(e.key) !== -1 || k(e)) ? E({ key: e.key }) && e.preventDefault() : e.key === "Tab" && (W(), D());
-	}, { isFloatingStarted: j, startFloating: M, stopFloating: N } = e(s, {}, {
-		floatingRef: y,
-		getReference: g,
+		["ArrowDown", "ArrowUp"].indexOf(e.key) !== -1 || !t && ([
+			"Home",
+			"End",
+			"PageUp",
+			"PageDown"
+		].indexOf(e.key) !== -1 || j(e)) ? O({ key: e.key }) && e.preventDefault() : e.key === "Tab" && (K(), k());
+	}, { isFloatingStarted: N, startFloating: P, stopFloating: F } = t(s, {}, {
+		floatingRef: x,
+		getReference: v,
 		onPositioned: () => {
-			g()?.clientWidth ? S.value && Object.assign(y.value.style, {
-				maxWidth: `${S.value}px`,
-				minWidth: `${S.value}px`
-			}) : W();
+			v()?.clientWidth ? w.value && Object.assign(x.value.style, {
+				maxWidth: `${w.value}px`,
+				minWidth: `${w.value}px`
+			}) : K();
 		},
 		onReferenceHidden: ({ isFocusInside: e }) => {
-			W(), e && m.value?.focus({ preventScroll: !0 });
+			K(), e && g.value?.focus({ preventScroll: !0 });
 		}
-	}), P = () => {
-		N();
-	}, F = () => {
-		d({ id: u.value }), c("open");
-	}, I = () => {
-		let e = y.value.querySelector(o);
-		e && e.focus();
+	}), I = () => {
+		F();
 	}, L = () => {
-		b.value || (b.value = !0, document.addEventListener("keydown", A));
+		p({ id: u.value }), c("open");
 	}, R = () => {
-		F(), setTimeout(() => {
-			I(), L();
-		});
+		let e = x.value.querySelector(o);
+		e && e.focus();
 	}, z = () => {
-		!j() && m.value && y.value && (M(), R());
+		S.value || (S.value = !0, document.addEventListener("keydown", M));
 	}, B = () => {
-		f.value || (_.value = !0, z(), setTimeout(() => {
-			C();
-		}, 100));
+		L(), setTimeout(() => {
+			f(), R(), z();
+		});
 	}, V = () => {
-		_.value ? (W(), D()) : B();
-	}, H = (e) => {
-		e.key === "Enter" || e.key === " " ? (V(), e.preventDefault()) : !_.value && (e.key === "ArrowUp" || e.key === "ArrowDown") && (B(), e.preventDefault(), e.stopPropagation());
+		!N() && g.value && x.value && (P(), B());
+	}, H = () => {
+		m.value || (y.value = !0, V(), setTimeout(() => {
+			T();
+		}, 100));
 	}, U = () => {
-		b.value && (b.value = !1, document.removeEventListener("keydown", A));
+		y.value ? (K(), k()) : H();
+	}, W = (e) => {
+		e.key === "Enter" || e.key === " " ? (U(), e.preventDefault()) : y.value || e.key !== "ArrowUp" && e.key !== "ArrowDown" || (H(), e.preventDefault(), e.stopPropagation());
+	}, G = () => {
+		S.value && (S.value = !1, document.removeEventListener("keydown", M));
 	};
-	function W() {
-		_.value = !1, P(), w(), U(), l({ id: u.value });
+	function K() {
+		y.value = !1, I(), E(), G(), l({ id: u.value });
 	}
-	return r(() => U()), {
-		buttonRef: m,
-		handleKeydown: H,
-		isOpen: _,
-		menuParentRef: v,
-		menuRef: y,
-		togglePopover: V,
-		toggleRef: h
+	return r(() => G()), {
+		buttonRef: g,
+		handleKeydown: W,
+		isOpen: y,
+		menuParentRef: b,
+		menuRef: x,
+		togglePopover: U,
+		toggleRef: _
 	};
 }
-//#endregion
 export { s as default };

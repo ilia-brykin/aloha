@@ -1,7 +1,7 @@
-import { CALENDAR_COLORS as e } from "../const/index.js";
-import { getOccurrences as t, getWeekSegments as n, normalizeEventItem as r, toDayKey as i } from "../utils/utils.js";
+import { getOccurrences as e, getWeekSegments as t, normalizeEventItem as n, toDayKey as r } from "../utils/utils.js";
+import { CALENDAR_COLORS as i } from "../const/index.js";
 import { computed as a, toRef as o } from "vue";
-//#region src/ACalendar/compositionAPI/EventsAPI.js
+// src/ACalendar/compositionAPI/EventsAPI.js
 function s(s, { range: c = a(() => ({})), weeks: l = a(() => []) }) {
 	let u = o(s, "colorDefault"), d = o(s, "events"), f = o(s, "keyColor"), p = o(s, "keyDescription"), m = o(s, "keyLocation"), h = o(s, "keyStatus"), g = o(s, "keyEnd"), _ = o(s, "keyId"), v = o(s, "keyIsAllDay"), y = o(s, "keyLabel"), b = o(s, "keyRecurrence"), x = o(s, "keyStart"), S = o(s, "maxEventsPerDay"), C = a(() => ({
 		keyColor: f.value,
@@ -15,10 +15,10 @@ function s(s, { range: c = a(() => ({})), weeks: l = a(() => []) }) {
 		keyRecurrence: b.value,
 		keyStart: x.value
 	})), w = a(() => {
-		let e = [];
-		return (d.value || []).forEach((n, a) => {
-			let o = r({
-				item: n,
+		let t = [];
+		return (d.value || []).forEach((i, a) => {
+			let o = n({
+				item: i,
 				index: a,
 				keys: C.value,
 				colorDefault: u.value
@@ -26,40 +26,40 @@ function s(s, { range: c = a(() => ({})), weeks: l = a(() => []) }) {
 			if (!o) return;
 			o.baseKey = o.key;
 			let s = o.recurrence;
-			s ? t({
+			s ? e({
 				start: o.start,
 				end: o.end,
 				recurrence: s,
 				rangeStart: c.value.start,
 				rangeEnd: c.value.end
-			}).forEach((t) => {
-				e.push({
+			}).forEach((e) => {
+				t.push({
 					...o,
-					key: `${o.key}__${t.date}`,
-					start: t.start,
-					end: t.end,
-					startDay: t.date,
-					endDay: i(t.end),
-					startTime: t.start.getTime(),
+					key: `${o.key}__${e.date}`,
+					start: e.start,
+					end: e.end,
+					startDay: e.date,
+					endDay: r(e.end),
+					startTime: e.start.getTime(),
 					isRecurring: !0,
-					occurrenceDate: t.date
+					occurrenceDate: e.date
 				});
-			}) : e.push(o);
-		}), e;
+			}) : t.push(o);
+		}), t;
 	}), T = a(() => S.value > 0);
 	return {
 		eventsNormalized: w,
 		keys: C,
-		getEventColorAttributes: (t) => e.indexOf(t.color) === -1 ? {
+		getEventColorAttributes: (e) => i.indexOf(e.color) === -1 ? {
 			class: "a_calendar__event_custom",
-			style: { "--a_calendar_event_accent": t.color }
-		} : { class: `a_calendar__event_${t.color}` },
+			style: { "--a_calendar_event_accent": e.color }
+		} : { class: `a_calendar__event_${e.color}` },
 		getEventsForDay: (e) => w.value.filter((t) => t.startDay <= e && t.endDay >= e).sort((e, t) => e.startTime - t.startTime),
 		weeksWithEvents: a(() => l.value.map((e) => {
-			let { segments: t, countsByDay: r } = n({
+			let { segments: n, countsByDay: r } = t({
 				week: e,
 				events: w.value
-			}), i = T.value ? t.filter((e) => e.lane < S.value) : t, a = e.map(() => 0);
+			}), i = T.value ? n.filter((e) => e.lane < S.value) : n, a = e.map(() => 0);
 			i.forEach((e) => {
 				for (let t = e.start; t < e.start + e.span; t++) a[t]++;
 			});
@@ -77,5 +77,4 @@ function s(s, { range: c = a(() => ({})), weeks: l = a(() => []) }) {
 		}))
 	};
 }
-//#endregion
 export { s as default };

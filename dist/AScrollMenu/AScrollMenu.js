@@ -1,20 +1,20 @@
-import { isBrowser as e } from "../utils/isBrowser.js";
-import { getTranslatedText as t } from "../ATranslation/compositionAPI/UtilsAPI.js";
-import n from "../ATranslation/ATranslation.js";
-import { getPropDefault as r } from "../plugins/AComponentsPlugin.js";
-import i from "./compositionAPI/ActiveAPI.js";
-import a from "./compositionAPI/ClickAPI.js";
-import o from "./compositionAPI/ItemsAPI.js";
+import e from "../ATranslation/ATranslation.js";
+import t from "./compositionAPI/ActiveAPI.js";
+import n from "./compositionAPI/ClickAPI.js";
+import r from "./compositionAPI/ItemsAPI.js";
+import { getTranslatedText as i } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import { getPropDefault as a } from "../plugins/AComponentsPlugin.js";
+import { isBrowser as o } from "../utils/isBrowser.js";
 import { h as s, nextTick as c, onMounted as l, watch as u } from "vue";
 import { find as d } from "lodash-es";
-//#region src/AScrollMenu/AScrollMenu.js
+// src/AScrollMenu/AScrollMenu.js
 var f = {
 	name: "AScrollMenu",
 	props: {
 		ariaLabel: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "ariaLabel",
 				defaultValue: "_A_SCROLL_MENU_ARIA_LABEL_"
@@ -23,7 +23,7 @@ var f = {
 		container: {
 			type: [String, Object],
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "container",
 				defaultValue: "#main"
@@ -32,7 +32,7 @@ var f = {
 		debounce: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "debounce",
 				defaultValue: 100
@@ -41,7 +41,7 @@ var f = {
 		isFocusAfterClick: {
 			type: Boolean,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "isFocusAfterClick",
 				defaultValue: !0
@@ -50,7 +50,7 @@ var f = {
 		isHashUpdate: {
 			type: Boolean,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "isHashUpdate",
 				defaultValue: !0
@@ -59,7 +59,7 @@ var f = {
 		items: {
 			type: Array,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "items"
 			})
@@ -67,7 +67,7 @@ var f = {
 		minItems: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "minItems",
 				defaultValue: 2
@@ -81,7 +81,7 @@ var f = {
 		offset: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "offset",
 				defaultValue: 0
@@ -90,7 +90,7 @@ var f = {
 		scrollBehavior: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "scrollBehavior",
 				defaultValue: "smooth"
@@ -100,7 +100,7 @@ var f = {
 		scrollContainer: {
 			type: [String, Object],
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "scrollContainer"
 			})
@@ -108,7 +108,7 @@ var f = {
 		selector: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "selector",
 				defaultValue: "h2, h3"
@@ -117,7 +117,7 @@ var f = {
 		selectorDivider: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "selectorDivider"
 			})
@@ -125,7 +125,7 @@ var f = {
 		title: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => a({
 				componentName: "AScrollMenu",
 				propName: "title",
 				defaultValue: "_A_SCROLL_MENU_TITLE_"
@@ -137,27 +137,27 @@ var f = {
 		"itemsChange",
 		"update:modelValue"
 	],
-	setup(t, n) {
-		let { getElementByItemId: r, itemsLinks: s, itemsLocal: f, refresh: p } = o(t, n), { activeId: m, lock: h } = i(t, n, {
-			getElementByItemId: r,
+	setup(e, i) {
+		let { getElementByItemId: a, itemsLinks: s, itemsLocal: f, refresh: p } = r(e, i), { activeId: m, lock: h } = t(e, i, {
+			getElementByItemId: a,
 			itemsLocal: s
-		}), { onClick: g, scrollTo: _ } = a(t, n, {
-			getElementByItemId: r,
+		}), { onClick: g, scrollTo: _ } = n(e, i, {
+			getElementByItemId: a,
 			lock: h
 		}), v = !1, y = () => {
-			if (v || !e() || !f.value.length) return;
-			let t = globalThis.location.hash;
-			if (!t || t.startsWith("#/")) {
+			if (v || !o() || !f.value.length) return;
+			let e = globalThis.location.hash;
+			if (!e || e.startsWith("#/")) {
 				v = !0;
 				return;
 			}
-			let n = t.slice(1);
+			let t = e.slice(1);
 			try {
-				n = decodeURIComponent(n);
+				t = decodeURIComponent(t);
 			} catch {}
-			v = !0, d(s.value, { id: n }) && c(() => _(n, { isInstant: !0 }));
+			v = !0, d(s.value, { id: t }) && c(() => _(t, { isInstant: !0 }));
 		};
-		return l(y), u(f, y), n.expose({
+		return l(y), u(f, y), i.expose({
 			activeId: m,
 			refresh: p,
 			scrollTo: _
@@ -171,12 +171,12 @@ var f = {
 	render() {
 		return this.itemsLinks.length < this.minItems ? null : s("nav", {
 			class: "a_scroll_menu",
-			"aria-label": this.ariaLabel ? t({ placeholder: this.ariaLabel }) : void 0
+			"aria-label": this.ariaLabel ? i({ placeholder: this.ariaLabel }) : void 0
 		}, [this.renderTitle(), s("ul", { class: "a_scroll_menu__list" }, this.itemsLocal.map((e) => this.renderItem(e)))]);
 	},
 	methods: {
 		renderTitle() {
-			return this.$slots.title ? s("div", { class: "a_scroll_menu__title" }, this.$slots.title({ title: this.title })) : this.title ? s(n, {
+			return this.$slots.title ? s("div", { class: "a_scroll_menu__title" }, this.$slots.title({ title: this.title })) : this.title ? s(e, {
 				class: "a_scroll_menu__title",
 				tag: "p",
 				text: this.title,
@@ -212,5 +212,4 @@ var f = {
 		}
 	}
 };
-//#endregion
 export { f as default };

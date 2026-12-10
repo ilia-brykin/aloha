@@ -1,9 +1,9 @@
 import { updateI18nForLanguage as e } from "../../../ATranslation/compositionAPI/ATranslationAPI.js";
-import { getWholeVariable as t } from "../utils/variables.js";
-import { getJsonType as n } from "../utils/types.js";
+import { getJsonType as t } from "../utils/types.js";
+import { getWholeVariable as n } from "../utils/variables.js";
 import { computed as r, toRef as i } from "vue";
 import { forEach as a, isFunction as o } from "lodash-es";
-//#region src/ui/AJsonEditor/compositionAPI/PluginsAPI.js
+// src/ui/AJsonEditor/compositionAPI/PluginsAPI.js
 var s = { plugins: [] }, c = /* @__PURE__ */ new WeakSet();
 function l(t) {
 	t?.i18n && !c.has(t) && (c.add(t), a(t.i18n, (t, n) => {
@@ -39,7 +39,7 @@ function f(e, { variablePattern: a = r(() => void 0) }) {
 		pluginToolbar: m,
 		pluginTypes: f,
 		resolveType: ({ value: e, pointer: r, tokens: i }) => {
-			let s = n(e), c;
+			let s = t(e), c;
 			for (let t of h("getValueType")) if (c = t({
 				value: e,
 				pointer: r,
@@ -55,7 +55,7 @@ function f(e, { variablePattern: a = r(() => void 0) }) {
 				label: l.label || l.name,
 				pluginType: l
 			};
-			!c && s === "string" && t(e, a.value) && (c = "variable");
+			!c && s === "string" && n(e, a.value) && (c = "variable");
 			let u = c || s;
 			return {
 				name: u,
@@ -65,5 +65,4 @@ function f(e, { variablePattern: a = r(() => void 0) }) {
 		}
 	};
 }
-//#endregion
 export { u as AJsonEditorPlugin, s as AJsonEditorPluginOptions, d as BUILT_IN_TYPE_LABELS, f as default, l as registerPluginI18n };

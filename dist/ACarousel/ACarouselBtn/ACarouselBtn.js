@@ -2,7 +2,7 @@ import e from "../../AElement/AElement.js";
 import t from "./compositionAPI/ClassAPI.js";
 import n from "./compositionAPI/TextAPI.js";
 import { h as r } from "vue";
-//#region src/ACarousel/ACarouselBtn/ACarouselBtn.js
+// src/ACarousel/ACarouselBtn/ACarouselBtn.js
 var i = {
 	name: "ACarouselBtn",
 	props: {
@@ -62,5 +62,4 @@ var i = {
 		});
 	}
 };
-//#endregion
 export { i as default };

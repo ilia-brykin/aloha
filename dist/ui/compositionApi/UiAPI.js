@@ -1,15 +1,15 @@
-import { hasMissingTranslation as e } from "../../ATranslation/compositionAPI/MissingTranslationAPI.js";
-import t from "./UiErrorsAPI.js";
-import n from "./UiLabelPositionAPI.js";
+import e from "./UiErrorsAPI.js";
+import t from "./UiLabelPositionAPI.js";
+import { hasMissingTranslation as n } from "../../ATranslation/compositionAPI/MissingTranslationAPI.js";
 import { computed as r, ref as i, toRef as a, toRefs as o } from "vue";
 import { isUndefined as s } from "lodash-es";
-//#region src/ui/compositionApi/UiAPI.js
+// src/ui/compositionApi/UiAPI.js
 function c(c, { emit: u }, { setFocus: d = () => {} } = {}) {
-	let f = a(c, "change"), p = a(c, "default"), m = a(c, "disabled"), h = a(c, "helpText"), g = a(c, "htmlId"), _ = a(c, "id"), v = a(c, "idPrefix"), y = a(c, "labelDescription"), b = a(c, "modelUndefined"), x = a(c, "modelValue"), { isLabelFloatLocal: S, isLabelInset: C, labelPositionLocal: w } = n(c), T = i(!1), E = i(!1), D = i(void 0), O = r(() => l({
+	let f = a(c, "change"), p = a(c, "default"), m = a(c, "disabled"), h = a(c, "helpText"), g = a(c, "htmlId"), _ = a(c, "id"), v = a(c, "idPrefix"), y = a(c, "labelDescription"), b = a(c, "modelUndefined"), x = a(c, "modelValue"), { isLabelFloatLocal: S, isLabelInset: C, labelPositionLocal: w } = t(c), T = i(!1), E = i(!1), D = i(void 0), O = r(() => l({
 		id: _.value,
 		idPrefix: v.value,
 		htmlId: g.value
-	})), { errorsId: k, isErrors: A } = t(c, { htmlIdLocal: O }), j = ({ model: e, currentModel: t, item: n, init: r, trigger: i = "change", triggerDetails: a } = {}) => {
+	})), { errorsId: k, isErrors: A } = e(c, { htmlIdLocal: O }), j = ({ model: e, currentModel: t, item: n, init: r, trigger: i = "change", triggerDetails: a } = {}) => {
 		u("update:modelValue", e);
 		let s = {
 			currentModel: t,
@@ -29,8 +29,8 @@ function c(c, { emit: u }, { setFocus: d = () => {} } = {}) {
 	}, P = r(() => `${O.value}_help_text`), F = r(() => `${O.value}_label_description`);
 	return {
 		ariaDescribedbyLocal: r(() => {
-			let t = [];
-			return y.value && !S.value && !(c.hideLabelDescriptionWithoutTranslation && e([y.value])) && t.push(F.value), h.value && !(c.hideHelpTextWithoutTranslation && e([h.value])) && t.push(P.value), A.value && t.push(k.value), t.join(" ") || void 0;
+			let e = [];
+			return y.value && !S.value && !(c.hideLabelDescriptionWithoutTranslation && n([y.value])) && e.push(F.value), h.value && !(c.hideHelpTextWithoutTranslation && n([h.value])) && e.push(P.value), A.value && e.push(k.value), e.join(" ") || void 0;
 		}),
 		changeModel: j,
 		clearModel: N,
@@ -83,5 +83,4 @@ function c(c, { emit: u }, { setFocus: d = () => {} } = {}) {
 function l({ id: e, idPrefix: t, htmlId: n }) {
 	return n || `${t || ""}${e}`;
 }
-//#endregion
 export { c as default, l as getHtmlId };

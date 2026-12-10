@@ -1,31 +1,31 @@
-import e from "../AIcon/AIcon.js";
-import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
-import n from "../ASkeleton/ASkeletonItem/ASkeletonItem.js";
-import { getSkeletonProps as r, isSkeleton as i } from "../ASkeleton/utils/renderSkeleton.js";
-import a from "../AButton/AButton.js";
-import o from "./ACalendarPopover/ACalendarPopover.js";
-import s from "../ALoading/ALoading.js";
-import { CALENDAR_VIEWS as c, CALENDAR_VIEWS_DEFAULT as l } from "./const/index.js";
-import { getWeekNumber as u } from "./utils/utils.js";
-import ee from "./compositionAPI/AgendaAPI.js";
-import te from "./compositionAPI/ClickAPI.js";
-import ne from "./compositionAPI/DisabledAPI.js";
-import re from "./compositionAPI/DragAPI.js";
-import ie from "./compositionAPI/EventsAPI.js";
-import d from "./compositionAPI/ExportAPI.js";
-import f from "./compositionAPI/FocusAPI.js";
-import p from "./compositionAPI/KeyboardEventAPI.js";
-import m from "./compositionAPI/PeriodAPI.js";
-import h from "./compositionAPI/PopoverAPI.js";
-import g from "./compositionAPI/ResizeAPI.js";
-import _ from "./compositionAPI/SelectAPI.js";
-import v from "./compositionAPI/TextsAPI.js";
-import ae from "./compositionAPI/WeekViewAPI.js";
-import { ArrowRepeat as y, ChevronLeft as b, ChevronRight as x } from "./utils/icons.js";
-import { h as S } from "vue";
-import { uniqueId as C } from "lodash-es";
-//#region src/ACalendar/ACalendar.js
-var w = {
+import e from "../AButton/AButton.js";
+import t from "./ACalendarPopover/ACalendarPopover.js";
+import n from "../AIcon/AIcon.js";
+import r from "../ALoading/ALoading.js";
+import i from "../ASkeleton/ASkeletonItem/ASkeletonItem.js";
+import { getWeekNumber as a } from "./utils/utils.js";
+import o from "./compositionAPI/AgendaAPI.js";
+import s from "./compositionAPI/ClickAPI.js";
+import c from "./compositionAPI/DisabledAPI.js";
+import l from "./compositionAPI/DragAPI.js";
+import u from "./compositionAPI/EventsAPI.js";
+import ee from "./compositionAPI/ExportAPI.js";
+import te from "./compositionAPI/FocusAPI.js";
+import ne from "./compositionAPI/KeyboardEventAPI.js";
+import re from "./compositionAPI/PeriodAPI.js";
+import ie from "./compositionAPI/PopoverAPI.js";
+import ae from "./compositionAPI/ResizeAPI.js";
+import d from "./compositionAPI/SelectAPI.js";
+import f from "./compositionAPI/TextsAPI.js";
+import p from "./compositionAPI/WeekViewAPI.js";
+import { ChevronLeft as m, ChevronRight as h } from "./utils/icons.js";
+import { CALENDAR_VIEWS as g, CALENDAR_VIEWS_DEFAULT as _ } from "./const/index.js";
+import { getPropDefault as v } from "../plugins/AComponentsPlugin.js";
+import { getSkeletonProps as y, isSkeleton as b } from "../ASkeleton/utils/renderSkeleton.js";
+import { h as x } from "vue";
+import { uniqueId as S } from "lodash-es";
+// src/ACalendar/ACalendar.js
+var C = {
 	name: "ACalendar",
 	props: {
 		colorDefault: {
@@ -51,10 +51,10 @@ var w = {
 		firstDayOfWeek: {
 			type: Number,
 			required: !1,
-			default: () => t({
+			default: () => v({
 				componentName: "ACalendar",
 				propName: "firstDayOfWeek",
-				defaultValue: t({
+				defaultValue: v({
 					componentName: "ADatepicker",
 					propName: "firstDayOfWeek",
 					defaultValue: 1
@@ -77,7 +77,7 @@ var w = {
 		id: {
 			type: String,
 			required: !1,
-			default: () => C("a_calendar_")
+			default: () => S("a_calendar_")
 		},
 		isDraggable: {
 			type: [Boolean, Function],
@@ -195,7 +195,7 @@ var w = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => t({
+			default: () => v({
 				componentName: "ACalendar",
 				propName: "skeleton",
 				defaultValue: !1
@@ -210,13 +210,13 @@ var w = {
 			type: String,
 			required: !1,
 			default: "month",
-			validator: (e) => c.indexOf(e) !== -1
+			validator: (e) => g.indexOf(e) !== -1
 		},
 		views: {
 			type: Array,
 			required: !1,
-			default: () => l,
-			validator: (e) => e.every((e) => c.indexOf(e) !== -1)
+			default: () => _,
+			validator: (e) => e.every((e) => g.indexOf(e) !== -1)
 		},
 		workingHours: {
 			type: Object,
@@ -249,51 +249,51 @@ var w = {
 		"update:view"
 	],
 	setup(e, { emit: t, expose: n }) {
-		let { changeView: r, focusableDayKeys: i, goToDate: a, goToNext: o, goToPrevious: s, goToToday: c, isAgendaView: l, isDayVisible: u, isTimeGridView: y, modelValueKey: b, range: x, title: S, viewLocal: C, agendaDays: w, timeGridDays: T, timeGridWeekdays: E, weekdays: D, weeks: O } = m(e, { emit: t }), { isDayDisabled: k } = ne(e), { eventsNormalized: A, getEventColorAttributes: j, getEventsForDay: M, keys: N, weeksWithEvents: P } = ie(e, {
+		let { changeView: r, focusableDayKeys: i, goToDate: a, goToNext: m, goToPrevious: h, goToToday: g, isAgendaView: _, isDayVisible: v, isTimeGridView: y, modelValueKey: b, range: x, title: S, viewLocal: C, agendaDays: w, timeGridDays: T, timeGridWeekdays: E, weekdays: D, weeks: O } = re(e, { emit: t }), { isDayDisabled: k } = c(e), { eventsNormalized: A, getEventColorAttributes: j, getEventsForDay: M, keys: N, weeksWithEvents: P } = u(e, {
 			range: x,
 			weeks: O
-		}), { closePopover: F, openPopover: I, popover: L } = h(e, { eventsNormalized: A }), { agendaGroups: R } = ee(e, {
+		}), { closePopover: F, openPopover: I, popover: L } = ie(e, { eventsNormalized: A }), { agendaGroups: R } = o(e, {
 			agendaDays: w,
 			getEventsForDay: M
-		}), { getMinutesAtY: z, getTimedStyle: B, getWorkingHoursStyle: V, hours: H, minuteEnd: U, minuteStart: W, minutesCount: G, nowStyle: K, onClickTime: q, setTimeScrollElement: J, timeStepLocal: Y, weekView: oe } = ae(e, {
+		}), { getMinutesAtY: z, getTimedStyle: B, getWorkingHoursStyle: V, hours: H, minuteEnd: U, minuteStart: W, minutesCount: G, nowStyle: K, onClickTime: q, setTimeScrollElement: J, timeStepLocal: Y, weekView: oe } = p(e, {
 			emit: t,
 			eventsNormalized: A,
 			isDayDisabled: k,
 			isTimeGridView: y,
 			timeGridDays: T
-		}), { getTimedItemWithPreview: se, isEventResizable: X, resizePreview: ce, startResize: le } = g(e, {
+		}), { getTimedItemWithPreview: se, isEventResizable: X, resizePreview: ce, startResize: le } = ae(e, {
 			emit: t,
 			isDayDisabled: k,
 			minuteEnd: U,
 			minuteStart: W,
 			minutesCount: G,
 			timeStepLocal: Y
-		}), { daySelection: ue, isDayInSelection: de, onPointerdownDay: fe, onPointerdownTime: pe, timeSelection: me } = _(e, {
+		}), { daySelection: ue, isDayInSelection: de, onPointerdownDay: fe, onPointerdownTime: pe, timeSelection: me } = d(e, {
 			emit: t,
 			isDayDisabled: k,
 			minuteEnd: U,
 			minuteStart: W,
 			minutesCount: G,
 			timeStepLocal: Y
-		}), { draggingKey: he, dropPreview: ge, dropTargetKey: _e, isEventDraggable: Z, onPointerdownEvent: ve } = re(e, {
+		}), { draggingKey: he, dropPreview: ge, dropTargetKey: _e, isEventDraggable: Z, onPointerdownEvent: ve } = l(e, {
 			emit: t,
 			getMinutesAtY: z,
 			isDayDisabled: k,
 			minuteStart: W,
 			minutesCount: G
-		}), { focusDay: ye, onFocusDay: be, onKeydownDay: xe, setDayElement: Se, tabbableKey: Ce } = f(e, {
+		}), { focusDay: ye, onFocusDay: be, onKeydownDay: xe, setDayElement: Se, tabbableKey: Ce } = te(e, {
 			focusableDayKeys: i,
 			goToDate: a,
-			isDayVisible: u,
+			isDayVisible: v,
 			isTimeGridView: y,
 			modelValueKey: b
-		}), { onClickDay: we, onClickEvent: Te, onClickMore: Ee } = te(e, {
+		}), { onClickDay: we, onClickEvent: Te, onClickMore: Ee } = s(e, {
 			emit: t,
 			getEventsForDay: M,
 			goToDate: a,
 			isDayDisabled: k,
 			openPopover: I
-		}), { getPopoverTimeText: Q, getAgendaDayText: De, getAgendaTimeText: $, getDayAriaLabel: Oe, getEventAriaLabel: ke, getEventTimeRangeText: Ae, getEventTimeText: je, getHourText: Me, getMoreText: Ne, getText: Pe } = v(e), { downloadIcs: Fe, getIcs: Ie } = d(e, { keys: N }), { liveText: Le, onKeydownEvent: Re } = p(e, {
+		}), { getPopoverTimeText: Q, getAgendaDayText: De, getAgendaTimeText: $, getDayAriaLabel: Oe, getEventAriaLabel: ke, getEventTimeRangeText: Ae, getEventTimeText: je, getHourText: Me, getMoreText: Ne, getText: Pe } = f(e), { downloadIcs: Fe, getIcs: Ie } = ee(e, { keys: N }), { liveText: Le, onKeydownEvent: Re } = ne(e, {
 			emit: t,
 			getPopoverTimeText: Q,
 			goToDate: a,
@@ -310,11 +310,11 @@ var w = {
 			getIcs: Ie,
 			focusDay: ye,
 			goToDate: a,
-			goToNext: o,
-			goToPrevious: s,
-			goToToday: c,
-			goToNextMonth: o,
-			goToPreviousMonth: s
+			goToNext: m,
+			goToPrevious: h,
+			goToToday: g,
+			goToNextMonth: m,
+			goToPreviousMonth: h
 		}), {
 			agendaGroups: R,
 			changeView: r,
@@ -338,11 +338,11 @@ var w = {
 			getTimedItemWithPreview: se,
 			getTimedStyle: B,
 			getWorkingHoursStyle: V,
-			goToNext: o,
-			goToPrevious: s,
-			goToToday: c,
+			goToNext: m,
+			goToPrevious: h,
+			goToToday: g,
 			hours: H,
-			isAgendaView: l,
+			isAgendaView: _,
 			isDayDisabled: k,
 			isDayInSelection: de,
 			isEventDraggable: Z,
@@ -391,46 +391,46 @@ var w = {
 				goToNextMonth: this.goToNext,
 				goToPreviousMonth: this.goToPrevious
 			});
-			let e = {
+			let t = {
 				workweek: "WEEK",
 				agenda: "MONTH"
-			}[this.viewLocal] || this.viewLocal.toUpperCase(), t = `_A_CALENDAR_PREVIOUS_${e}_`, n = `_A_CALENDAR_NEXT_${e}_`;
-			return S("div", { class: "a_calendar__header" }, [S("div", {
+			}[this.viewLocal] || this.viewLocal.toUpperCase(), n = `_A_CALENDAR_PREVIOUS_${t}_`, r = `_A_CALENDAR_NEXT_${t}_`;
+			return x("div", { class: "a_calendar__header" }, [x("div", {
 				id: `${this.id}_title`,
 				class: "a_calendar__title",
 				"aria-live": "polite"
-			}, this.title), S("div", { class: "a_calendar__header_actions" }, [
-				this.views.length > 1 && S("div", {
+			}, this.title), x("div", { class: "a_calendar__header_actions" }, [
+				this.views.length > 1 && x("div", {
 					class: "a_calendar__views",
 					role: "group",
 					"aria-label": this.getText("_A_CALENDAR_VIEW_")
-				}, this.views.map((e) => S(a, {
-					key: e,
-					class: ["a_btn a_btn_small", this.viewLocal === e ? "a_btn_secondary" : "a_btn_outline_secondary"],
-					text: `_A_CALENDAR_VIEW_${e.toUpperCase()}_`,
+				}, this.views.map((t) => x(e, {
+					key: t,
+					class: ["a_btn a_btn_small", this.viewLocal === t ? "a_btn_secondary" : "a_btn_outline_secondary"],
+					text: `_A_CALENDAR_VIEW_${t.toUpperCase()}_`,
 					type: "button",
-					attributes: { "aria-pressed": this.viewLocal === e ? "true" : "false" },
-					onClick: () => this.changeView(e)
+					attributes: { "aria-pressed": this.viewLocal === t ? "true" : "false" },
+					onClick: () => this.changeView(t)
 				}))),
-				S(a, {
+				x(e, {
 					class: "a_btn a_btn_outline_secondary a_btn_small",
-					iconLeft: b,
-					textScreenReader: t,
-					title: t,
+					iconLeft: m,
+					textScreenReader: n,
+					title: n,
 					type: "button",
 					onClick: this.goToPrevious
 				}),
-				S(a, {
+				x(e, {
 					class: "a_btn a_btn_outline_secondary a_btn_small",
 					text: "_A_CALENDAR_TODAY_",
 					type: "button",
 					onClick: this.goToToday
 				}),
-				S(a, {
+				x(e, {
 					class: "a_btn a_btn_outline_secondary a_btn_small",
-					iconLeft: x,
-					textScreenReader: n,
-					title: n,
+					iconLeft: h,
+					textScreenReader: r,
+					title: r,
 					type: "button",
 					onClick: this.goToNext
 				})
@@ -464,7 +464,7 @@ var w = {
 			};
 		},
 		renderResizeHandle(e, t, n) {
-			return this.isEventResizable(e) ? S("span", {
+			return this.isEventResizable(e) ? x("span", {
 				class: [
 					"a_calendar__resize_handle",
 					`a_calendar__resize_handle_${t}`,
@@ -493,7 +493,7 @@ var w = {
 		},
 		renderDay(e, t, { className: n = "a_calendar__day", gridColumn: r = t + 1, content: i } = {}) {
 			let a = e.key === this.modelValueKey, o = this.isDayDisabled(e.key);
-			return S("button", {
+			return x("button", {
 				key: e.key,
 				ref: (t) => this.setDayElement(e.key, t),
 				type: "button",
@@ -524,29 +524,29 @@ var w = {
 			}, this.$slots.day ? this.$slots.day({
 				day: e,
 				events: this.getEventsForDay(e.key).map((e) => e.item)
-			}) : i || S("span", { class: "a_calendar__day_number" }, e.day));
+			}) : i || x("span", { class: "a_calendar__day_number" }, e.day));
 		},
-		renderEventContent({ event: t, isStart: n = !0, isEnd: r = !0, time: i }) {
+		renderEventContent({ event: e, isStart: t = !0, isEnd: r = !0, time: i }) {
 			return this.$slots.event ? this.$slots.event({
-				event: t.item,
-				start: t.start,
-				end: t.end,
-				isStart: n,
+				event: e.item,
+				start: e.start,
+				end: e.end,
+				isStart: t,
 				isEnd: r,
-				isRecurring: !!t.isRecurring
+				isRecurring: !!e.isRecurring
 			}) : [
-				t.isRecurring && S(e, {
+				e.isRecurring && x(n, {
 					class: "a_calendar__event_recurring",
-					icon: y,
+					icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z\"/>\n</svg>",
 					"aria-hidden": "true"
 				}),
-				i && S("span", { class: "a_calendar__event_time" }, i),
-				S("span", { class: "a_calendar__event_label" }, t.label)
+				i && x("span", { class: "a_calendar__event_time" }, i),
+				x("span", { class: "a_calendar__event_label" }, e.label)
 			];
 		},
 		renderEvent(e, { days: t, gridColumnOffset: n = 0 }) {
 			let r = e.event, i = this.getEventColorAttributes(r);
-			return S("button", {
+			return x("button", {
 				key: `${r.key}_${e.start}`,
 				type: "button",
 				class: [
@@ -585,7 +585,7 @@ var w = {
 			]);
 		},
 		renderMore(e, t, n, { count: r = e.hiddenCount, gridColumnOffset: i = 0 } = {}) {
-			return S("button", {
+			return x("button", {
 				key: `more_${e.key}`,
 				type: "button",
 				class: "a_calendar__more",
@@ -600,8 +600,8 @@ var w = {
 			}, this.getMoreText(r));
 		},
 		renderWeekNumber(e, { className: t, style: n } = {}) {
-			let r = u(e);
-			return S("div", {
+			let r = a(e);
+			return x("div", {
 				key: `week_number_${e[0]?.key}`,
 				class: ["a_calendar__week_number", t],
 				style: n,
@@ -611,17 +611,17 @@ var w = {
 		},
 		renderMonth() {
 			let e = +!!this.isWeekNumbers;
-			return S("div", {
+			return x("div", {
 				class: "a_calendar__month",
 				role: "group",
 				"aria-labelledby": this.$slots.header ? void 0 : `${this.id}_title`
-			}, [S("div", {
+			}, [x("div", {
 				class: "a_calendar__weekdays",
 				"aria-hidden": "true"
-			}, [this.isWeekNumbers && S("div", { class: "a_calendar__weekday a_calendar__week_number_head" }, this.getText("_A_CALENDAR_WEEK_NUMBER_SHORT_")), ...this.weekdays.map((e) => S("div", {
+			}, [this.isWeekNumbers && x("div", { class: "a_calendar__weekday a_calendar__week_number_head" }, this.getText("_A_CALENDAR_WEEK_NUMBER_SHORT_")), ...this.weekdays.map((e) => x("div", {
 				class: ["a_calendar__weekday", { a_calendar__weekday_weekend: e.isWeekend }],
 				title: e.long
-			}, e.short))]), ...this.weeksWithEvents.map((t) => S("div", {
+			}, e.short))]), ...this.weeksWithEvents.map((t) => x("div", {
 				key: t.key,
 				class: "a_calendar__week",
 				style: { "--a_calendar_lanes": t.lanesCount }
@@ -640,7 +640,7 @@ var w = {
 		},
 		renderTimedEvent(e) {
 			let t = this.getTimedItemWithPreview(e), n = t.event, r = this.getEventColorAttributes(n), i = t.end - t.start <= 45;
-			return S("button", {
+			return x("button", {
 				key: n.key,
 				type: "button",
 				class: [
@@ -680,12 +680,12 @@ var w = {
 		renderPopover() {
 			let e = this.popover;
 			if (!e) return null;
-			let t = {
+			let n = {
 				event: e.event.item,
 				occurrence: e.occurrence,
 				close: () => this.closePopover({ isFocusAnchor: !0 })
 			};
-			return S(o, {
+			return x(t, {
 				key: e.event.key,
 				anchor: e.anchor,
 				colorAttributes: this.getEventColorAttributes(e.event),
@@ -694,24 +694,24 @@ var w = {
 				timeText: this.getPopoverTimeText(e.event),
 				onClose: ({ isFocusAnchor: e }) => this.closePopover({ isFocusAnchor: e })
 			}, {
-				body: this.$slots.popover ? () => this.$slots.popover(t) : void 0,
-				actions: this.$slots.popoverActions ? () => this.$slots.popoverActions(t) : void 0
+				body: this.$slots.popover ? () => this.$slots.popover(n) : void 0,
+				actions: this.$slots.popoverActions ? () => this.$slots.popoverActions(n) : void 0
 			});
 		},
 		renderAgenda() {
-			return S("div", {
+			return x("div", {
 				class: "a_calendar__agenda",
 				role: "group",
 				"aria-labelledby": this.$slots.header ? void 0 : `${this.id}_title`
-			}, this.agendaGroups.length ? S("ul", { class: "a_calendar__agenda_list" }, this.agendaGroups.map((e) => S("li", {
+			}, this.agendaGroups.length ? x("ul", { class: "a_calendar__agenda_list" }, this.agendaGroups.map((e) => x("li", {
 				key: e.day.key,
 				class: ["a_calendar__agenda_day", { a_calendar__agenda_day_today: e.day.isToday }]
-			}, [S("div", {
+			}, [x("div", {
 				class: "a_calendar__agenda_date",
 				"aria-current": e.day.isToday ? "date" : void 0
-			}, this.getAgendaDayText(e.day)), S("ul", { class: "a_calendar__agenda_events" }, e.events.map((e) => {
+			}, this.getAgendaDayText(e.day)), x("ul", { class: "a_calendar__agenda_events" }, e.events.map((e) => {
 				let t = this.getEventColorAttributes(e);
-				return S("li", { key: e.key }, S("button", {
+				return x("li", { key: e.key }, x("button", {
 					type: "button",
 					class: [
 						"a_calendar__agenda_event",
@@ -725,37 +725,37 @@ var w = {
 						$event: t
 					})
 				}, [
-					S("span", { class: "a_calendar__agenda_time" }, this.getAgendaTimeText(e)),
+					x("span", { class: "a_calendar__agenda_time" }, this.getAgendaTimeText(e)),
 					this.renderEventContent({ event: e }),
-					e.location && S("span", { class: "a_calendar__agenda_location" }, e.location)
+					e.location && x("span", { class: "a_calendar__agenda_location" }, e.location)
 				]));
-			}))]))) : S("p", { class: "a_calendar__agenda_empty" }, this.getText("_A_CALENDAR_AGENDA_EMPTY_")));
+			}))]))) : x("p", { class: "a_calendar__agenda_empty" }, this.getText("_A_CALENDAR_AGENDA_EMPTY_")));
 		},
 		renderTimeGrid() {
 			let e = this.weekView;
-			return S("div", {
+			return x("div", {
 				class: "a_calendar__week_view",
 				style: { "--a_calendar_days": e.days.length },
 				role: "group",
 				"aria-labelledby": this.$slots.header ? void 0 : `${this.id}_title`
 			}, [
-				S("div", { class: "a_calendar__week_head" }, [this.isWeekNumbers ? this.renderWeekNumber(e.days, { className: "a_calendar__gutter" }) : S("div", {
+				x("div", { class: "a_calendar__week_head" }, [this.isWeekNumbers ? this.renderWeekNumber(e.days, { className: "a_calendar__gutter" }) : x("div", {
 					class: "a_calendar__gutter",
 					"aria-hidden": "true"
 				}), ...e.days.map((e, t) => this.renderDay(e, t, {
 					className: "a_calendar__week_day",
 					gridColumn: t + 2,
-					content: [S("span", {
+					content: [x("span", {
 						class: "a_calendar__week_day_name",
 						"aria-hidden": "true"
-					}, this.timeGridWeekdays[t]), S("span", { class: "a_calendar__day_number" }, e.day)]
+					}, this.timeGridWeekdays[t]), x("span", { class: "a_calendar__day_number" }, e.day)]
 				}))]),
-				S("div", {
+				x("div", {
 					class: "a_calendar__all_day",
 					style: { "--a_calendar_lanes": e.allDayLanesCount }
 				}, [
-					S("div", { class: "a_calendar__gutter a_calendar__all_day_label" }, this.getText("_A_CALENDAR_ALL_DAY_")),
-					...e.days.map((e, t) => S("div", {
+					x("div", { class: "a_calendar__gutter a_calendar__all_day_label" }, this.getText("_A_CALENDAR_ALL_DAY_")),
+					...e.days.map((e, t) => x("div", {
 						key: e.key,
 						class: ["a_calendar__all_day_cell", {
 							a_calendar__day_weekend: e.isWeekend,
@@ -775,19 +775,19 @@ var w = {
 						gridColumnOffset: 1
 					}) : null)
 				]),
-				S("div", {
+				x("div", {
 					ref: this.setTimeScrollElement,
 					class: "a_calendar__time_scroll"
-				}, [S("div", {
+				}, [x("div", {
 					class: "a_calendar__time_grid",
 					style: { "--a_calendar_hours": this.hours.length }
-				}, [S("div", {
+				}, [x("div", {
 					class: "a_calendar__gutter a_calendar__hours",
 					"aria-hidden": "true"
-				}, this.hours.map((e) => S("div", {
+				}, this.hours.map((e) => x("div", {
 					key: e,
 					class: "a_calendar__hour"
-				}, this.getHourText(e)))), ...e.days.map((e) => S("div", {
+				}, this.getHourText(e)))), ...e.days.map((e) => x("div", {
 					key: e.key,
 					class: ["a_calendar__time_column", {
 						a_calendar__day_weekend: e.isWeekend,
@@ -807,17 +807,17 @@ var w = {
 					})
 				}, [
 					...e.timed.map((e) => this.renderTimedEvent(e)),
-					this.dropPreview?.dayKey === e.key && S("div", {
+					this.dropPreview?.dayKey === e.key && x("div", {
 						class: "a_calendar__drop_preview",
 						style: this.dropPreview.style,
 						"aria-hidden": "true"
 					}, this.getEventTimeRangeText(this.dropPreview)),
-					this.timeSelection?.dayKey === e.key && S("div", {
+					this.timeSelection?.dayKey === e.key && x("div", {
 						class: "a_calendar__drop_preview a_calendar__time_selection",
 						style: this.timeSelection.style,
 						"aria-hidden": "true"
 					}, this.getEventTimeRangeText(this.timeSelection)),
-					e.isToday && this.nowStyle && S("div", {
+					e.isToday && this.nowStyle && x("div", {
 						class: "a_calendar__now",
 						style: this.nowStyle,
 						"aria-hidden": "true"
@@ -826,22 +826,22 @@ var w = {
 			]);
 		},
 		renderSkeleton() {
-			let e = r(this.skeleton), t = this.isTimeGridView, i = 7;
-			this.viewLocal === "day" ? i = 1 : this.viewLocal === "workweek" ? i = 5 : this.isAgendaView && (i = 1);
-			let a = e.rows || (this.isAgendaView ? 6 : t ? 1 : 5), o = this.isAgendaView ? 40 : t ? 320 : 84, s = [];
-			for (let e = 0; e < i * a; e += 1) s.push(S(n, {
+			let e = y(this.skeleton), t = this.isTimeGridView, n = 7;
+			this.viewLocal === "day" ? n = 1 : this.viewLocal === "workweek" ? n = 5 : this.isAgendaView && (n = 1);
+			let r = e.rows || (this.isAgendaView ? 6 : t ? 1 : 5), a = this.isAgendaView ? 40 : t ? 320 : 84, o = [];
+			for (let e = 0; e < n * r; e += 1) o.push(x(i, {
 				key: e,
 				variant: "rect",
-				height: o
+				height: a
 			}));
-			return S("div", {
+			return x("div", {
 				class: ["a_skeleton", { a_skeleton_animated: e.animated !== !1 }],
 				style: {
 					display: "grid",
-					gridTemplateColumns: `repeat(${i}, minmax(0, 1fr))`,
+					gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,
 					gap: "4px"
 				}
-			}, [...s, S("span", {
+			}, [...o, x("span", {
 				class: "a_sr_only",
 				role: "status"
 			}, this.getText("_A_CALENDAR_LOADING_"))]);
@@ -849,7 +849,7 @@ var w = {
 	},
 	render() {
 		let e;
-		return e = this.isTimeGridView ? this.renderTimeGrid() : this.isAgendaView ? this.renderAgenda() : this.renderMonth(), S("div", {
+		return e = this.isTimeGridView ? this.renderTimeGrid() : this.isAgendaView ? this.renderAgenda() : this.renderMonth(), x("div", {
 			id: this.id,
 			class: [
 				"a_calendar",
@@ -864,21 +864,20 @@ var w = {
 			"aria-busy": this.isLoading ? "true" : void 0
 		}, [
 			this.renderHeader(),
-			S("div", { class: "a_calendar__body" }, [this.isLoading && i(this.skeleton) ? this.renderSkeleton() : S(s, {
+			x("div", { class: "a_calendar__body" }, [this.isLoading && b(this.skeleton) ? this.renderSkeleton() : x(r, {
 				isLoading: this.isLoading,
 				text: "_A_CALENDAR_LOADING_"
 			}, () => e)]),
 			this.renderPopover(),
-			(this.isDraggable || this.isResizable) && S("span", {
+			(this.isDraggable || this.isResizable) && x("span", {
 				id: `${this.id}_keyboard`,
 				class: "a_sr_only"
 			}, this.getText("_A_CALENDAR_KEYBOARD_HINT_")),
-			S("div", {
+			x("div", {
 				class: "a_sr_only",
 				"aria-live": "polite"
 			}, this.liveText)
 		]);
 	}
 };
-//#endregion
-export { w as default };
+export { C as default };

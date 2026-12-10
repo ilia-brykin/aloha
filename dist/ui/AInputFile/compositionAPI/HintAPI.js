@@ -1,7 +1,7 @@
 import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import t from "../../../filters/filterFileSize.js";
 import { computed as n, toRef as r } from "vue";
-//#region src/ui/AInputFile/compositionAPI/HintAPI.js
+// src/ui/AInputFile/compositionAPI/HintAPI.js
 function i(i, { htmlIdLocal: a }) {
 	let o = r(i, "accept"), s = r(i, "acceptText"), c = r(i, "isHint"), l = r(i, "isMultiple"), u = r(i, "maxFiles"), d = r(i, "maxSize"), f = n(() => d.value > 0 ? t(d.value, {
 		units: "",
@@ -26,5 +26,4 @@ function i(i, { htmlIdLocal: a }) {
 		maxSizeText: f
 	};
 }
-//#endregion
 export { i as default };

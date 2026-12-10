@@ -1,7 +1,7 @@
 import { AKeyId as e, AKeyLabel as t, AKeyLabelSearch as n } from "../../const/AKeys.js";
 import { computed as r, ref as i, toRef as a } from "vue";
 import { escapeRegExp as o, forEach as s, get as c, isEmpty as l, isNil as u, toLower as d } from "lodash-es";
-//#region src/ui/compositionApi/UiSearchAPI.js
+// src/ui/compositionApi/UiSearchAPI.js
 function f(f, { emit: p }, { data: m = r(() => []), dataExtra: h = r(() => []), exclusiveOption: g = r(() => void 0), groupsForLever: _ = r(() => void 0), groupsForLeverExtra: v = r(() => void 0), hasKeyGroup: y = r(() => !1), htmlIdLocal: b = r(() => ""), keyGroupArray: x = r(() => []), onSearchInApi: S = () => {}, searchApiLocal: C = r(() => !1) }) {
 	let w = a(f, "searchInGroup"), T = a(f, "searchOutside"), E = a(f, "searchTextInHtml"), D = a(f, "searchTimeout"), O = i(!1), k = i(""), A = i(""), j = i(!1), M = i({}), N = i({}), P = i({}), F = i({}), I = i({}), L = i(void 0), R = r(() => !!(T.value || C.value)), z = r(() => `${b.value}_search_global`), B = r(() => d(k.value || "")), V = r(() => o(B.value)), H = r(() => new RegExp(V.value, "gi")), U = () => {
 		let e = !1;
@@ -84,5 +84,4 @@ function f(f, { emit: p }, { data: m = r(() => []), dataExtra: h = r(() => []), 
 		}
 	};
 }
-//#endregion
 export { f as default };

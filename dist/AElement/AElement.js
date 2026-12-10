@@ -1,25 +1,25 @@
 import e from "../AIcon/AIcon.js";
-import t from "../ATranslation/compositionAPI/AriaLabelAPI.js";
-import n, { getTranslationContent as r } from "../ATranslation/compositionAPI/MissingTranslationAPI.js";
-import i from "../ATranslation/ATranslation.js";
-import a from "../ASpinner/ASpinner.js";
-import o from "./compositionAPI/AttributesAPI.js";
-import s from "./compositionAPI/ClickAPI.js";
-import c from "../const/placements.js";
-import l from "./compositionAPI/ComponentLocalAPI.js";
-import u from "./compositionAPI/DisabledAPI.js";
-import d from "./compositionAPI/HtmlTitleAPI.js";
-import f from "./compositionAPI/KeydownAPI.js";
-import p from "./compositionAPI/LoadingAPI.js";
-import m from "./compositionAPI/RouterLinkAPI.js";
-import h from "./compositionAPI/SwitchAPI.js";
-import g from "./compositionAPI/TagAPI.js";
-import _ from "./compositionAPI/TextAPI.js";
-import v from "./compositionAPI/TitleAPI.js";
-import y from "../ui/compositionApi/UIExcludeRenderAttributesAPI.js";
+import t from "../ASpinner/ASpinner.js";
+import n from "../ATranslation/ATranslation.js";
+import r from "../ATranslation/compositionAPI/AriaLabelAPI.js";
+import i from "./compositionAPI/AttributesAPI.js";
+import a from "./compositionAPI/ClickAPI.js";
+import o from "./compositionAPI/ComponentLocalAPI.js";
+import s from "./compositionAPI/DisabledAPI.js";
+import c from "./compositionAPI/HtmlTitleAPI.js";
+import l from "./compositionAPI/KeydownAPI.js";
+import u from "./compositionAPI/LoadingAPI.js";
+import d, { getTranslationContent as f } from "../ATranslation/compositionAPI/MissingTranslationAPI.js";
+import p from "./compositionAPI/RouterLinkAPI.js";
+import m from "./compositionAPI/SwitchAPI.js";
+import h from "./compositionAPI/TagAPI.js";
+import g from "./compositionAPI/TextAPI.js";
+import _ from "./compositionAPI/TitleAPI.js";
+import v from "../ui/compositionApi/UIExcludeRenderAttributesAPI.js";
+import y from "../const/placements.js";
 import { h as b } from "vue";
 import { isInteger as x, isString as S, uniqueId as C } from "lodash-es";
-//#region src/AElement/AElement.js
+// src/AElement/AElement.js
 var w = {
 	name: "AElement",
 	inheritAttrs: !1,
@@ -311,7 +311,7 @@ var w = {
 			type: String,
 			required: !1,
 			default: "top",
-			validator: (e) => c.indexOf(e) !== -1
+			validator: (e) => y.indexOf(e) !== -1
 		},
 		titleZIndex: {
 			type: [Number, String],
@@ -338,18 +338,18 @@ var w = {
 		}
 	},
 	emits: ["click"],
-	setup(e, i) {
-		let { attributesToExcludeFromRender: a } = y(e), { isRouterLink: c } = m(e), { disabledLocal: b } = u(e), { tagLocal: x } = g(e, { isRouterLink: c }), { toHrefAttributes: S, typeAttribut: C } = o(e, {
-			isRouterLink: c,
+	setup(e, t) {
+		let { attributesToExcludeFromRender: n } = v(e), { isRouterLink: y } = p(e), { disabledLocal: b } = s(e), { tagLocal: x } = h(e, { isRouterLink: y }), { toHrefAttributes: S, typeAttribut: C } = i(e, {
+			isRouterLink: y,
 			tagLocal: x
-		}), { isLoadingLeft: w, isLoadingRight: T } = p(e), { isTextOrHtmlVisible: E, isTextOrHtmlScreenReaderVisible: D } = _(e), { isTitleScreenReaderFallback: O, isTitleVisible: k } = v(e, {
+		}), { isLoadingLeft: w, isLoadingRight: T } = u(e), { isTextOrHtmlVisible: E, isTextOrHtmlScreenReaderVisible: D } = g(e), { isTitleScreenReaderFallback: O, isTitleVisible: k } = _(e, {
 			isTextOrHtmlScreenReaderVisible: D,
 			isTextOrHtmlVisible: E
-		}), { onClick: A } = s(e, i), { componentLocal: j } = l(e, { tagLocal: x }), { elementRef: M, htmlTitleAttributes: N } = d(e, { tagLocal: x }), { ariaLabelAttributes: P } = t(e), { isSwitchActive: F, switchClass: I } = h(e), { onKeydown: L } = f(e, i), { hasMissingTranslation: R } = n(e, { values: () => [
-			r(e),
+		}), { onClick: A } = a(e, t), { componentLocal: j } = o(e, { tagLocal: x }), { elementRef: M, htmlTitleAttributes: N } = c(e, { tagLocal: x }), { ariaLabelAttributes: P } = r(e), { isSwitchActive: F, switchClass: I } = m(e), { onKeydown: L } = l(e, t), { hasMissingTranslation: R } = d(e, { values: () => [
+			f(e),
 			e.textBefore,
 			e.textAfter,
-			r({
+			f({
 				text: e.textScreenReader,
 				safeHtml: e.safeHtmlScreenReader,
 				html: e.htmlScreenReader
@@ -360,7 +360,7 @@ var w = {
 		return {
 			hasMissingTranslation: R,
 			ariaLabelAttributes: P,
-			attributesToExcludeFromRender: a,
+			attributesToExcludeFromRender: n,
 			componentLocal: j,
 			disabledLocal: b,
 			elementRef: M,
@@ -406,7 +406,7 @@ var w = {
 			...this.attributesToExcludeFromRender
 		}, {
 			default: () => [
-				!this.isTitleHtml && this.isTitleVisible ? b(i, {
+				!this.isTitleHtml && this.isTitleVisible ? b(n, {
 					tag: "span",
 					alwaysTranslate: this.alwaysTranslate,
 					"aria-hidden": !0,
@@ -416,7 +416,7 @@ var w = {
 					style: { zIndex: this.titleZIndex },
 					...this.titleAttributes
 				}) : "",
-				this.isTextOrHtmlScreenReaderVisible ? b(i, {
+				this.isTextOrHtmlScreenReaderVisible ? b(n, {
 					alwaysTranslate: this.alwaysTranslate,
 					class: ["a_sr_only", this.classDefaultHidden],
 					tag: "span",
@@ -424,7 +424,7 @@ var w = {
 					html: this.htmlScreenReader,
 					safeHtml: this.safeHtmlScreenReader,
 					extra: this.extra
-				}) : this.isTitleScreenReaderFallback && !this.$slots.default ? b(i, {
+				}) : this.isTitleScreenReaderFallback && !this.$slots.default ? b(n, {
 					alwaysTranslate: this.alwaysTranslate,
 					class: ["a_sr_only", this.classDefaultHidden],
 					tag: "span",
@@ -433,7 +433,7 @@ var w = {
 					extra: this.extra
 				}) : "",
 				this.$slots.buttonPrepend ? this.$slots.buttonPrepend({ extraData: this.extraData }) : "",
-				this.isLoadingLeft ? b(a, { class: ["a_button__spinner_left", this.loadingClass] }) : "",
+				this.isLoadingLeft ? b(t, { class: ["a_button__spinner_left", this.loadingClass] }) : "",
 				b(e, {
 					icon: this.iconLeft,
 					iconTag: this.iconTag,
@@ -441,7 +441,7 @@ var w = {
 					...this.iconAttributes
 				}),
 				this.$slots.default ? this.$slots.default({ extraData: this.extraData }) : "",
-				this.isTextOrHtmlVisible ? b(i, {
+				this.isTextOrHtmlVisible ? b(n, {
 					alwaysTranslate: this.alwaysTranslate,
 					"aria-hidden": this.textAriaHidden,
 					class: this.textClass,
@@ -459,10 +459,10 @@ var w = {
 					class: ["a_button__icon_right", this.iconClass],
 					...this.iconAttributes
 				}),
-				this.isLoadingRight ? b(a, { class: ["a_button__spinner_right", this.loadingClass] }) : "",
+				this.isLoadingRight ? b(t, { class: ["a_button__spinner_right", this.loadingClass] }) : "",
 				this.$slots.buttonAppend ? this.$slots.buttonAppend({ extraData: this.extraData }) : ""
 			],
-			title: !this.isTitleHtml || !this.title && !this.$slots.buttonTitle ? () => "" : () => [this.isTitleVisible ? b(i, {
+			title: !this.isTitleHtml || !this.title && !this.$slots.buttonTitle ? () => "" : () => [this.isTitleVisible ? b(n, {
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.title,
 				tag: "span",
@@ -471,5 +471,4 @@ var w = {
 		});
 	}
 };
-//#endregion
 export { w as default };

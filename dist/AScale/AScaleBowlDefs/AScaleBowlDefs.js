@@ -2,7 +2,7 @@ import e from "../../svg/APath/APath.js";
 import t from "../../svg/APolyline/APolyline.js";
 import n from "./compositionAPI/SizesAPI.js";
 import { h as r } from "vue";
-//#region src/AScale/AScaleBowlDefs/AScaleBowlDefs.js
+// src/AScale/AScaleBowlDefs/AScaleBowlDefs.js
 var i = {
 	name: "AScaleBowlDefs",
 	props: {
@@ -48,5 +48,4 @@ var i = {
 		})])]);
 	}
 };
-//#endregion
 export { i as default };

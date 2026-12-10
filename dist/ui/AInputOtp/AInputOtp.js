@@ -1,23 +1,23 @@
-import { getTranslatedText as e } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import t from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import n from "../AErrorsText/AErrorsText.js";
-import r from "../AFormHelpText/AFormHelpText.js";
-import i from "../AFormLabelDescription/AFormLabelDescription.js";
-import a from "../ALabel/ALabel.js";
-import o from "../AFormReadonly/AFormReadonly.js";
-import s from "../compositionApi/UiAPI.js";
-import c from "../compositionApi/UiDisabledAPI.js";
-import l from "../compositionApi/UiStyleHideAPI.js";
-import u from "./compositionAPI/AttributesAPI.js";
-import d from "./compositionAPI/CharsAPI.js";
-import f from "./compositionAPI/FocusAPI.js";
-import p from "./compositionAPI/InputAPI.js";
-import m from "./compositionAPI/KeyboardAPI.js";
-import h from "./compositionAPI/ReadonlyAPI.js";
-import g from "./compositionAPI/SeparatorAPI.js";
+import e from "../AErrorsText/AErrorsText.js";
+import t from "../AFormHelpText/AFormHelpText.js";
+import n from "../AFormLabelDescription/AFormLabelDescription.js";
+import r from "../AFormReadonly/AFormReadonly.js";
+import i from "../ALabel/ALabel.js";
+import a from "./compositionAPI/AttributesAPI.js";
+import o from "./compositionAPI/CharsAPI.js";
+import s from "./compositionAPI/FocusAPI.js";
+import c from "./compositionAPI/InputAPI.js";
+import l from "./compositionAPI/KeyboardAPI.js";
+import u from "./compositionAPI/ReadonlyAPI.js";
+import d from "./compositionAPI/SeparatorAPI.js";
+import f from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import p from "../compositionApi/UiAPI.js";
+import m from "../compositionApi/UiDisabledAPI.js";
+import h from "../compositionApi/UiStyleHideAPI.js";
+import { getTranslatedText as g } from "../../ATranslation/compositionAPI/UtilsAPI.js";
 import { h as _ } from "vue";
 import { isInteger as v, uniqueId as y } from "lodash-es";
-//#region src/ui/AInputOtp/AInputOtp.js
+// src/ui/AInputOtp/AInputOtp.js
 var b = {
 	name: "AInputOtp",
 	inheritAttrs: !1,
@@ -257,28 +257,28 @@ var b = {
 		"focus",
 		"update:modelValue"
 	],
-	setup(e, n) {
-		let { disabledAttribut: r } = c(e), { attributesToExcludeFromRender: i } = t(e), { componentStyleHide: a } = l(e), { ariaDescribedbyLocal: o, changeModel: _, errorsId: v, helpTextId: y, htmlIdLocal: b, isErrors: x, isModel: S, labelDescriptionId: C } = s(e, n), { charsLocal: w, clearChar: T, indexes: E, indexFirstEmpty: D, isComplete: O, setText: k } = d(e, n, { changeModel: _ }), { blur: A, clickLabel: j, focus: M, focusInput: N, onBlurInput: P, onFocusInput: F, rootRef: I, setInputRef: L } = f(e, n, { indexFirstEmpty: D }), { onInput: R, onPaste: z } = p(e, {
+	setup(e, t) {
+		let { disabledAttribut: n } = m(e), { attributesToExcludeFromRender: r } = f(e), { componentStyleHide: i } = h(e), { ariaDescribedbyLocal: g, changeModel: _, errorsId: v, helpTextId: y, htmlIdLocal: b, isErrors: x, isModel: S, labelDescriptionId: C } = p(e, t), { charsLocal: w, clearChar: T, indexes: E, indexFirstEmpty: D, isComplete: O, setText: k } = o(e, t, { changeModel: _ }), { blur: A, clickLabel: j, focus: M, focusInput: N, onBlurInput: P, onFocusInput: F, rootRef: I, setInputRef: L } = s(e, t, { indexFirstEmpty: D }), { onInput: R, onPaste: z } = c(e, {
 			charsLocal: w,
 			clearChar: T,
 			focusInput: N,
 			setText: k
-		}), { onKeydown: B } = m(e, {
+		}), { onKeydown: B } = l(e, {
 			charsLocal: w,
 			clearChar: T,
 			focusInput: N
-		}), { classLocal: V, getAutocomplete: H, inputmodeLocal: U, typeLocal: W } = u(e), { getSeparator: G } = g(e, n), { modelValueReadonly: K } = h(e);
-		return n.expose({
+		}), { classLocal: V, getAutocomplete: H, inputmodeLocal: U, typeLocal: W } = a(e), { getSeparator: G } = d(e, t), { modelValueReadonly: K } = u(e);
+		return t.expose({
 			blur: A,
 			focus: M
 		}), {
-			ariaDescribedbyLocal: o,
-			attributesToExcludeFromRender: i,
+			ariaDescribedbyLocal: g,
+			attributesToExcludeFromRender: r,
 			charsLocal: w,
 			classLocal: V,
 			clickLabel: j,
-			componentStyleHide: a,
-			disabledAttribut: r,
+			componentStyleHide: i,
+			disabledAttribut: n,
 			errorsId: v,
 			getAutocomplete: H,
 			getSeparator: G,
@@ -303,7 +303,7 @@ var b = {
 	},
 	render() {
 		if (!this.isRender) return null;
-		if (this.readonly) return _(o, {
+		if (this.readonly) return _(r, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -320,19 +320,19 @@ var b = {
 			required: this.required,
 			style: this.componentStyleHide
 		});
-		let t = !!(this.label || this.labelScreenReader), s = [];
-		return this.indexes.forEach((t) => {
-			s.push(_("input", {
-				ref: (e) => this.setInputRef({
-					element: e,
-					index: t
+		let a = !!(this.label || this.labelScreenReader), o = [];
+		return this.indexes.forEach((e) => {
+			o.push(_("input", {
+				ref: (t) => this.setInputRef({
+					element: t,
+					index: e
 				}),
-				key: `${this.htmlIdLocal}_${t}`,
-				id: t === 0 ? this.htmlIdLocal : `${this.htmlIdLocal}_${t}`,
-				value: this.charsLocal[t] || "",
+				key: `${this.htmlIdLocal}_${e}`,
+				id: e === 0 ? this.htmlIdLocal : `${this.htmlIdLocal}_${e}`,
+				value: this.charsLocal[e] || "",
 				type: this.typeLocal,
 				inputmode: this.inputmodeLocal,
-				autocomplete: this.getAutocomplete({ index: t }),
+				autocomplete: this.getAutocomplete({ index: e }),
 				autocapitalize: "off",
 				spellcheck: !1,
 				placeholder: this.placeholder,
@@ -341,15 +341,15 @@ var b = {
 					this.inputClass,
 					{
 						a_form_control_invalid: this.isErrors,
-						a_input_otp__cell_filled: !!this.charsLocal[t]
+						a_input_otp__cell_filled: !!this.charsLocal[e]
 					}
 				],
 				disabled: this.disabledAttribut,
-				"aria-label": e({
+				"aria-label": g({
 					placeholder: "_A_INPUT_OTP_CHAR_{{index}}_{{length}}_",
 					alwaysTranslate: this.alwaysTranslate,
 					extra: {
-						index: t + 1,
+						index: e + 1,
 						length: this.length
 					}
 				}),
@@ -357,33 +357,33 @@ var b = {
 				"aria-invalid": this.isErrors ? "true" : void 0,
 				"aria-describedby": this.ariaDescribedbyLocal,
 				...this.inputAttributes,
-				onInput: (e) => this.onInput({
-					$event: e,
-					index: t
+				onInput: (t) => this.onInput({
+					$event: t,
+					index: e
 				}),
-				onKeydown: (e) => this.onKeydown({
-					$event: e,
-					index: t
+				onKeydown: (t) => this.onKeydown({
+					$event: t,
+					index: e
 				}),
-				onPaste: (e) => this.onPaste({
-					$event: e,
-					index: t
+				onPaste: (t) => this.onPaste({
+					$event: t,
+					index: e
 				}),
 				onFocus: this.onFocusInput,
 				onBlur: this.onBlurInput
 			}));
-			let n = this.getSeparator({ index: t });
-			n && s.push(_("span", {
-				key: `${this.htmlIdLocal}_separator_${t}`,
+			let t = this.getSeparator({ index: e });
+			t && o.push(_("span", {
+				key: `${this.htmlIdLocal}_separator_${e}`,
 				class: "a_input_otp__separator",
 				"aria-hidden": "true"
-			}, n));
+			}, t));
 		}), _("div", {
 			...this.$attrs,
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
 		}, [_("div", { class: ["a_form_element__parent", { a_form_element__parent_not_empty: this.isModel }] }, [
-			t ? _(a, {
+			a ? _(i, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				clickLabel: this.clickLabel,
@@ -396,7 +396,7 @@ var b = {
 				required: this.required,
 				tag: "div"
 			}) : "",
-			_(i, {
+			_(n, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -411,17 +411,17 @@ var b = {
 					a_input_otp_complete: this.isComplete
 				}],
 				role: "group",
-				"aria-labelledby": t ? `${this.htmlIdLocal}_label` : void 0,
+				"aria-labelledby": a ? `${this.htmlIdLocal}_label` : void 0,
 				"aria-describedby": this.ariaDescribedbyLocal
-			}, s)]),
-			_(r, {
+			}, o)]),
+			_(t, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && _(n, {
+			this.isErrors && _(e, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -430,5 +430,4 @@ var b = {
 		])]);
 	}
 };
-//#endregion
 export { b as default };

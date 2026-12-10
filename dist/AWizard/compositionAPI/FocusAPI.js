@@ -1,5 +1,5 @@
 import { nextTick as e, toRef as t } from "vue";
-//#region src/AWizard/compositionAPI/FocusAPI.js
+// src/AWizard/compositionAPI/FocusAPI.js
 function n(n) {
 	let r = t(n, "hasFocusJump"), i = t(n, "id"), a = (e) => document.getElementById(`${i.value}_${e}_heading`);
 	return {
@@ -15,5 +15,4 @@ function n(n) {
 		}
 	};
 }
-//#endregion
 export { n as default };

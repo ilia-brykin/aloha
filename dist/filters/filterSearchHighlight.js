@@ -1,5 +1,5 @@
 import { escapeRegExp as e, isNil as t } from "lodash-es";
-//#region src/filters/filterSearchHighlight.js
+// src/filters/filterSearchHighlight.js
 function n(n, { searchModel: a = "", searchClass: o = "a_search_highlight", tag: s = "mark", attributes: c = [], caseSensitive: l = !1, isHtml: u = !1 } = {}) {
 	if (!n) return "";
 	if (a === "" || t(a)) return n;
@@ -42,5 +42,4 @@ function i({ node: e, re: t, tag: n, searchClass: a, attributesString: o }) {
 		attributesString: o
 	}));
 }
-//#endregion
 export { n as default };

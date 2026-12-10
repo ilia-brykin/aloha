@@ -1,4 +1,4 @@
-//#region src/ui/ARate/i18n/uk.json
+// src/ui/ARate/i18n/uk.json
 var e = "Оцінка", t = "Без оцінки", n = "Дуже погано", r = "Погано", i = "Нормально", a = "Добре", o = "Чудово", s = {
 	_A_RATE_ARIA_LABEL_: e,
 	_A_RATE_NO_VALUE_: t,
@@ -10,5 +10,4 @@ var e = "Оцінка", t = "Без оцінки", n = "Дуже погано", 
 	_A_RATE_TEXT_4_: a,
 	_A_RATE_TEXT_5_: o
 };
-//#endregion
 export { e as _A_RATE_ARIA_LABEL_, t as _A_RATE_NO_VALUE_, n as _A_RATE_TEXT_1_, r as _A_RATE_TEXT_2_, i as _A_RATE_TEXT_3_, a as _A_RATE_TEXT_4_, o as _A_RATE_TEXT_5_, s as default };

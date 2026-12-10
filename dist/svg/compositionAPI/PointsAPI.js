@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isArray as n, isString as r, map as i } from "lodash-es";
-//#region src/svg/compositionAPI/PointsAPI.js
+// src/svg/compositionAPI/PointsAPI.js
 function a(a) {
 	let o = t(a, "points"), s = (e) => i(e, (e) => {
 		let t = "";
@@ -8,5 +8,4 @@ function a(a) {
 	}).join(" ");
 	return { pointsLocal: e(() => r(o.value) ? o.value : n(o.value) ? s(o.value) : "") };
 }
-//#endregion
 export { a as default };

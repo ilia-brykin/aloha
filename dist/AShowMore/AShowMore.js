@@ -1,10 +1,10 @@
-import e, { getTranslationContent as t } from "../ATranslation/compositionAPI/MissingTranslationAPI.js";
-import n from "../ATranslation/ATranslation.js";
-import r from "../AButton/AButton.js";
-import i from "./compositionAPI/BtnAttributesAPI.js";
-import a from "./compositionAPI/ExpandedAPI.js";
-import o from "./compositionAPI/HeightAPI.js";
-import s from "./compositionAPI/IsOpenAPI.js";
+import e from "../AButton/AButton.js";
+import t from "../ATranslation/ATranslation.js";
+import n from "./compositionAPI/BtnAttributesAPI.js";
+import r from "./compositionAPI/ExpandedAPI.js";
+import i from "./compositionAPI/HeightAPI.js";
+import a from "./compositionAPI/IsOpenAPI.js";
+import o, { getTranslationContent as s } from "../ATranslation/compositionAPI/MissingTranslationAPI.js";
 import c from "./compositionAPI/ObservingAPI.js";
 import l from "./compositionAPI/ScreenReaderAPI.js";
 import u from "./compositionAPI/TextLengthAPI.js";
@@ -12,7 +12,7 @@ import d from "./compositionAPI/TextOrHtmlAPI.js";
 import f from "./compositionAPI/ToggleAPI.js";
 import { h as p, onBeforeUnmount as m, watch as h } from "vue";
 import { uniqueId as g } from "lodash-es";
-//#region src/AShowMore/AShowMore.js
+// src/AShowMore/AShowMore.js
 var _ = {
 	name: "AShowMore",
 	inheritAttrs: !0,
@@ -149,27 +149,27 @@ var _ = {
 		}
 	},
 	emits: ["toggle", "update:modelValue"],
-	setup(n, r) {
-		let { expose: p } = r, { initIsOpen: g, isOpen: _ } = s(n);
+	setup(e, t) {
+		let { expose: p } = t, { initIsOpen: g, isOpen: _ } = a(e);
 		g();
-		let { hasTextAndLength: v, isBtnHiddenDependentOnTextLength: y, isTextShorterThanTextLength: b, textLocal: x } = u(n, { isOpen: _ }), { isTextOrHtmlVisible: S } = d(n, { textLocal: x }), { checkHeight: C, containerRef: w, isMoreButtonObservingVisible: T, startObservingMutation: E, stopObservingMutation: D } = c(n, { isBtnHiddenDependentOnTextLength: y }), { btnIconLeft: O, btnIconRight: k, btnText: A, btnTitle: j, buttonRef: M, isButtonVisible: N } = i(n, {
+		let { hasTextAndLength: v, isBtnHiddenDependentOnTextLength: y, isTextShorterThanTextLength: b, textLocal: x } = u(e, { isOpen: _ }), { isTextOrHtmlVisible: S } = d(e, { textLocal: x }), { checkHeight: C, containerRef: w, isMoreButtonObservingVisible: T, startObservingMutation: E, stopObservingMutation: D } = c(e, { isBtnHiddenDependentOnTextLength: y }), { btnIconLeft: O, btnIconRight: k, btnText: A, btnTitle: j, buttonRef: M, isButtonVisible: N } = n(e, {
 			hasTextAndLength: v,
 			isMoreButtonObservingVisible: T,
 			isOpen: _,
 			isTextShorterThanTextLength: b
-		}), { onFocusinContent: P, toggleButton: F } = f(n, r, {
+		}), { onFocusinContent: P, toggleButton: F } = f(e, t, {
 			containerRef: w,
 			hasTextAndLength: v,
 			isButtonVisible: N,
 			isOpen: _,
 			stopObservingMutation: D
-		}), { maxHeightStyle: I } = o(n, {
+		}), { maxHeightStyle: I } = i(e, {
 			hasTextAndLength: v,
 			isOpen: _
 		}), { textScreenReaderLocal: L } = l({
 			hasTextAndLength: v,
 			isOpen: _
-		}), { ariaExpanded: R } = a({
+		}), { ariaExpanded: R } = r({
 			hasTextAndLength: v,
 			isOpen: _
 		});
@@ -183,7 +183,7 @@ var _ = {
 		}, { flush: "post" }), m(() => {
 			D();
 		});
-		let { hasMissingTranslation: z } = e(n, { values: () => [t(n)] });
+		let { hasMissingTranslation: z } = o(e, { values: () => [s(e)] });
 		return {
 			hasMissingTranslation: z,
 			ariaExpanded: R,
@@ -212,7 +212,7 @@ var _ = {
 		}, [p("div", {
 			ref: "containerRef",
 			id: this.id
-		}, [this.isTextOrHtmlVisible && p(n, {
+		}, [this.isTextOrHtmlVisible && p(t, {
 			alwaysTranslate: this.alwaysTranslate,
 			tag: "div",
 			text: this.textLocal,
@@ -221,7 +221,7 @@ var _ = {
 		}), this.$slots.default && this.$slots.default({
 			isButtonVisible: this.isButtonVisible,
 			isOpen: this.isOpen
-		})])]), this.isButtonVisible && p("div", { class: this.btnParentClass }, [p(r, {
+		})])]), this.isButtonVisible && p("div", { class: this.btnParentClass }, [p(e, {
 			ref: "buttonRef",
 			id: this.btnId,
 			alwaysTranslate: this.alwaysTranslate,
@@ -245,5 +245,4 @@ var _ = {
 		}))])]);
 	}
 };
-//#endregion
 export { _ as default };

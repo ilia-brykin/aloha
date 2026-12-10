@@ -1,23 +1,23 @@
-import e from "../../AIcon/AIcon.js";
-import t from "../../ATranslation/ATranslation.js";
-import n from "../../const/placements.js";
-import r from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import i from "../../AElement/AElement.js";
-import a from "../AErrorsText/AErrorsText.js";
-import o from "../AFormHelpText/AFormHelpText.js";
-import s from "../AFormLabelDescription/AFormLabelDescription.js";
-import c from "../ALabel/ALabel.js";
-import l from "../AFormReadonly/AFormReadonly.js";
-import u from "../compositionApi/UiAPI.js";
-import d from "../compositionApi/UiDisabledAPI.js";
-import f from "../compositionApi/UiStyleHideAPI.js";
-import p from "./compositionAPI/CheckedAPI.js";
-import m from "./compositionAPI/LabelAPI.js";
-import h from "./compositionAPI/ModelAPI.js";
-import g from "./compositionAPI/OnInputAPI.js";
+import e from "../../AElement/AElement.js";
+import t from "../AErrorsText/AErrorsText.js";
+import n from "../AFormHelpText/AFormHelpText.js";
+import r from "../AFormLabelDescription/AFormLabelDescription.js";
+import i from "../AFormReadonly/AFormReadonly.js";
+import a from "../../AIcon/AIcon.js";
+import o from "../ALabel/ALabel.js";
+import s from "../../ATranslation/ATranslation.js";
+import c from "./compositionAPI/CheckedAPI.js";
+import l from "./compositionAPI/LabelAPI.js";
+import u from "./compositionAPI/ModelAPI.js";
+import d from "./compositionAPI/OnInputAPI.js";
+import f from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import p from "../compositionApi/UiAPI.js";
+import m from "../compositionApi/UiDisabledAPI.js";
+import h from "../compositionApi/UiStyleHideAPI.js";
+import g from "../../const/placements.js";
 import { computed as _, h as v, toRef as y } from "vue";
 import { uniqueId as b } from "lodash-es";
-//#region src/ui/ASwitch/ASwitch.js
+// src/ui/ASwitch/ASwitch.js
 var x = {
 	name: "ASwitch",
 	inheritAttrs: !1,
@@ -247,7 +247,7 @@ var x = {
 			type: String,
 			required: !1,
 			default: "top",
-			validator: (e) => n.indexOf(e) !== -1
+			validator: (e) => g.indexOf(e) !== -1
 		},
 		trueLabel: {
 			type: String,
@@ -270,13 +270,13 @@ var x = {
 		"update:modelValue"
 	],
 	setup(e, t) {
-		let n = y(e, "errorIcon"), i = y(e, "label"), a = y(e, "labelScreenReader"), { disabledAttribut: o } = d(e), { attributesToExcludeFromRender: s } = r(e), { componentStyleHide: c } = f(e), { ariaDescribedbyLocal: l, changeModel: v, clearModel: b, errorsId: x, helpTextId: S, htmlIdLocal: C, initDefaultModel: w, isErrors: T, isModel: E, labelDescriptionId: D, onBlur: O, onFocus: k } = u(e, t), { isModelDefault: A, isModelFalse: j, isModelTrue: M } = h(e), { labelValueLocal: N } = m(e, {
+		let n = y(e, "errorIcon"), r = y(e, "label"), i = y(e, "labelScreenReader"), { disabledAttribut: a } = m(e), { attributesToExcludeFromRender: o } = f(e), { componentStyleHide: s } = h(e), { ariaDescribedbyLocal: g, changeModel: v, clearModel: b, errorsId: x, helpTextId: S, htmlIdLocal: C, initDefaultModel: w, isErrors: T, isModel: E, labelDescriptionId: D, onBlur: O, onFocus: k } = p(e, t), { isModelDefault: A, isModelFalse: j, isModelTrue: M } = u(e), { labelValueLocal: N } = l(e, {
 			isModelFalse: j,
 			isModelTrue: M
-		}), { isChecked: P } = p({
+		}), { isChecked: P } = c({
 			isModelFalse: j,
 			isModelTrue: M
-		}), { onInput: F, onKeydown: I } = g(e, {
+		}), { onInput: F, onKeydown: I } = d(e, {
 			changeModel: v,
 			isModelFalse: j,
 			isModelTrue: M
@@ -284,12 +284,12 @@ var x = {
 		w();
 		let L = _(() => !!(T.value && n.value));
 		return {
-			ariaDescribedbyLocal: l,
-			ariaLabelledbyLocal: _(() => i.value || a.value ? `${C.value}_label` : void 0),
-			attributesToExcludeFromRender: s,
+			ariaDescribedbyLocal: g,
+			ariaLabelledbyLocal: _(() => r.value || i.value ? `${C.value}_label` : void 0),
+			attributesToExcludeFromRender: o,
 			clearModel: b,
-			componentStyleHide: c,
-			disabledAttribut: o,
+			componentStyleHide: s,
+			disabledAttribut: a,
 			errorsId: x,
 			hasErrorIcon: L,
 			helpTextId: S,
@@ -307,7 +307,7 @@ var x = {
 		};
 	},
 	render() {
-		return this.isRender ? this.readonly ? v(l, {
+		return this.isRender ? this.readonly ? v(i, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -329,7 +329,7 @@ var x = {
 			type: void 0,
 			...this.attributesToExcludeFromRender
 		}, [v("div", { class: ["a_form_element__parent", { a_form_element__parent_not_empty: this.isModel }] }, [
-			this.label || this.labelScreenReader ? v(c, {
+			this.label || this.labelScreenReader ? v(o, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -339,17 +339,17 @@ var x = {
 				required: this.required,
 				isError: this.isErrors
 			}) : "",
-			v(s, {
+			v(r, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.labelDescription,
 				extra: this.extra
 			}),
-			v("div", { class: ["a_switch__wrapper", { a_switch__wrapper_has_error_icon: this.hasErrorIcon }] }, [this.hasErrorIcon && v(e, {
+			v("div", { class: ["a_switch__wrapper", { a_switch__wrapper_has_error_icon: this.hasErrorIcon }] }, [this.hasErrorIcon && v(a, {
 				icon: this.errorIcon,
 				class: "a_input__icon_error a_switch__error_icon"
-			}), v(i, {
+			}), v(e, {
 				class: ["a_switch", {
 					a_switch_undefined: this.isModelDefault,
 					a_switch_invalid: this.isErrors,
@@ -378,7 +378,7 @@ var x = {
 				onKeydown: this.onKeydown,
 				onFocus: this.onFocus,
 				onBlur: this.onBlur
-			}), v(t, {
+			}), v(s, {
 				alwaysTranslate: this.alwaysTranslate,
 				tag: "label",
 				class: ["a_switch__label", { a_switch__label_full: this.fullWidth }],
@@ -386,14 +386,14 @@ var x = {
 				extra: this.extra,
 				html: this.labelValueLocal
 			})] })]),
-			v(o, {
+			v(n, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && v(a, {
+			this.isErrors && v(t, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -402,5 +402,4 @@ var x = {
 		])]) : null;
 	}
 };
-//#endregion
 export { x as default };

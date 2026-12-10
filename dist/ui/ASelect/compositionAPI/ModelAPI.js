@@ -1,7 +1,7 @@
 import { AKeyLabel as e } from "../../../const/AKeys.js";
 import { computed as t, toRef as n } from "vue";
 import { filter as r, isArray as i, isNil as a } from "lodash-es";
-//#region src/ui/ASelect/compositionAPI/ModelAPI.js
+// src/ui/ASelect/compositionAPI/ModelAPI.js
 function o(o, { dataKeyByKeyIdLocal: s = t(() => ({})) }) {
 	let c = n(o, "countMultiselect"), l = n(o, "exclusiveOptionValue"), u = n(o, "modelValue"), d = n(o, "showNotFound"), f = n(o, "type"), p = t(() => f.value === "multiselect"), m = t(() => !p.value || !u.value || !i(u.value) ? [] : r(u.value, (e) => e in s.value || e === l.value || d.value)), h = t(() => p.value ? m.value.length > 0 : !a(u.value)), g = t(() => m.value?.length || 0);
 	return {
@@ -16,5 +16,4 @@ function o(o, { dataKeyByKeyIdLocal: s = t(() => ({})) }) {
 		modelValueMultiselectFiltered: m
 	};
 }
-//#endregion
 export { o as default };

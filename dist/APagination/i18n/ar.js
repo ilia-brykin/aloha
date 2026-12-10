@@ -1,4 +1,4 @@
-//#region src/APagination/i18n/ar.json
+// src/APagination/i18n/ar.json
 var e = "لكل صفحة:", t = "إلى الصفحة الأولى", n = "إلى الصفحة الأخيرة", r = "تحميل المزيد", i = "التنقل بين الصفحات", a = "إلى الصفحة التالية", o = "إلى الصفحة السابقة", s = "انتقال", c = "الانتقال إلى الصفحة", l = {
 	_A_COUNT_PER_PAGE_: e,
 	"_A_COUNT_PER_PAGE_ITEM_{{count}}_": "عناصر لكل صفحة: {{ count }}",
@@ -16,5 +16,4 @@ var e = "لكل صفحة:", t = "إلى الصفحة الأولى", n = "إلى 
 	_A_PAGINATION_JUMPER_LABEL_: c,
 	"_A_PAGINATION_JUMPER_OF_{{allPages}}_": "من {{ allPages }}"
 };
-//#endregion
 export { e as _A_COUNT_PER_PAGE_, t as _A_PAGINATION_FIRST_PAGE_, s as _A_PAGINATION_JUMPER_BUTTON_, c as _A_PAGINATION_JUMPER_LABEL_, n as _A_PAGINATION_LAST_PAGE_, r as _A_PAGINATION_LOAD_MORE_, i as _A_PAGINATION_NAVIGATION_, a as _A_PAGINATION_NEXT_PAGE_, o as _A_PAGINATION_PREVIOUS_PAGE_, l as default };

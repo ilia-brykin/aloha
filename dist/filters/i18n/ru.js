@@ -17,5 +17,4 @@ var e = "КБ", t = "МБ", n = "ГБ", r = "ТБ", i = "ПБ", a = "ЭБ", o = 
 	_A_NUMBER_COMPACT_BILLION_: d,
 	_A_NUMBER_COMPACT_TRILLION_: f
 };
-//#endregion
 export { c as _A_DURATION_MINUTES_, a as _A_FILE_SIZE_EB_, n as _A_FILE_SIZE_GB_, e as _A_FILE_SIZE_KB_, t as _A_FILE_SIZE_MB_, i as _A_FILE_SIZE_PB_, r as _A_FILE_SIZE_TB_, s as _A_FILE_SIZE_YB_, o as _A_FILE_SIZE_ZB_, d as _A_NUMBER_COMPACT_BILLION_, u as _A_NUMBER_COMPACT_MILLION_, l as _A_NUMBER_COMPACT_THOUSAND_, f as _A_NUMBER_COMPACT_TRILLION_, p as default };

@@ -1,9 +1,9 @@
-import { getTranslatedText as e } from "../ATranslation/compositionAPI/UtilsAPI.js";
-import { AVATAR_GROUP_KEY as t, AVATAR_SHAPES as n, AVATAR_SIZES as r } from "../AAvatar/const/index.js";
-import i from "../AAvatar/AAvatar.js";
+import e from "../AAvatar/AAvatar.js";
+import { getTranslatedText as t } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import { AVATAR_GROUP_KEY as n, AVATAR_SHAPES as r, AVATAR_SIZES as i } from "../AAvatar/const/index.js";
 import { Comment as a, Fragment as o, computed as s, h as c, provide as l, toRef as u } from "vue";
 import { isNumber as d } from "lodash-es";
-//#region src/AAvatarGroup/AAvatarGroup.js
+// src/AAvatarGroup/AAvatarGroup.js
 var f = (e) => {
 	let t = [];
 	return (e || []).forEach((e) => {
@@ -31,13 +31,13 @@ var f = (e) => {
 			type: String,
 			required: !1,
 			default: void 0,
-			validator: (e) => n.indexOf(e) !== -1
+			validator: (e) => r.indexOf(e) !== -1
 		},
 		size: {
 			type: [String, Number],
 			required: !1,
 			default: void 0,
-			validator: (e) => d(e) || r.indexOf(e) !== -1
+			validator: (e) => d(e) || i.indexOf(e) !== -1
 		},
 		tag: {
 			type: String,
@@ -45,29 +45,28 @@ var f = (e) => {
 			default: "div"
 		}
 	},
-	setup(n) {
-		let r = u(n, "label"), i = u(n, "shape"), a = u(n, "size");
-		return l(t, {
+	setup(e) {
+		let r = u(e, "label"), i = u(e, "shape"), a = u(e, "size");
+		return l(n, {
 			shape: i,
 			size: a
-		}), { labelTranslated: s(() => r.value ? e({ placeholder: r.value }) : void 0) };
+		}), { labelTranslated: s(() => r.value ? t({ placeholder: r.value }) : void 0) };
 	},
 	render() {
-		let t = f(this.$slots.default?.()), n = this.max > 0 && t.length > this.max, r = n ? t.slice(0, this.max) : t, a = t.length - r.length;
+		let n = f(this.$slots.default?.()), r = this.max > 0 && n.length > this.max, i = r ? n.slice(0, this.max) : n, a = n.length - i.length;
 		return c(this.tag, {
 			class: "a_avatar_group",
 			role: "group",
 			"aria-label": this.labelTranslated
-		}, [...r, n && c(i, {
+		}, [...i, r && c(e, {
 			class: "a_avatar_group__more",
 			color: "gray",
 			initials: `+${a}`,
-			alt: e({
+			alt: t({
 				placeholder: this.moreText,
 				extra: { count: a }
 			})
 		})]);
 	}
 };
-//#endregion
 export { p as default };

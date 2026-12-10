@@ -1,8 +1,8 @@
-import e from "../../../const/AKeysCode.js";
-import { isClickTags as t } from "../../utils/utils.js";
+import { isClickTags as e } from "../../utils/utils.js";
+import t from "../../../const/AKeysCode.js";
 import { computed as n, inject as r, toRef as i } from "vue";
 import { isFunction as a } from "lodash-es";
-//#region src/ATable/ATableTr/compositionAPI/AttributesAPI.js
+// src/ATable/ATableTr/compositionAPI/AttributesAPI.js
 function o(o, { hasChildren: s = n(() => !1), hasPreviewLocal: c = n(() => !1), rowClassChildren: l = n(() => void 0), rowClassLevelChildren: u = n(() => void 0), rowClassPreview: d = n(() => void 0), toggleChildren: f = () => {} }) {
 	let p = i(o, "disabledPreview"), m = i(o, "disabledPreviewRowCallback"), h = i(o, "isFooter"), g = i(o, "isTreeCollapsible"), _ = i(o, "level"), v = i(o, "row"), y = i(o, "rowClass"), b = i(o, "rowIndex"), x = i(o, "rowIndexPath"), S = r("isMobile"), C = r("onTogglePreview"), w = r("tableId"), T = n(() => {
 		let e = h.value ? "_footer" : "", t = x.value || b.value;
@@ -20,9 +20,9 @@ function o(o, { hasChildren: s = n(() => !1), hasPreviewLocal: c = n(() => !1), 
 	]), O = n(() => S.value ? "listitem" : "row"), k = n(() => a(m.value) ? m.value({
 		row: v.value,
 		rowIndex: b.value
-	}) : p.value), A = (e) => {
-		t({
-			$event: e,
+	}) : p.value), A = (t) => {
+		e({
+			$event: t,
 			tagsName: [
 				"A",
 				"BUTTON",
@@ -34,8 +34,8 @@ function o(o, { hasChildren: s = n(() => !1), hasPreviewLocal: c = n(() => !1), 
 			row: v.value,
 			rowIndex: b.value
 		}));
-	}, j = (t) => {
-		t.keyCode === e.enter && A(t);
+	}, j = (e) => {
+		e.keyCode === t.enter && A(e);
 	};
 	return {
 		disabledPreviewRow: k,
@@ -49,5 +49,4 @@ function o(o, { hasChildren: s = n(() => !1), hasPreviewLocal: c = n(() => !1), 
 		rowHtmlId: T
 	};
 }
-//#endregion
 export { o as default };

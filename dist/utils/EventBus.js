@@ -1,4 +1,4 @@
-//#region src/utils/EventBus.js
+// src/utils/EventBus.js
 var e = /* @__PURE__ */ new Map(), t = (t, n, r, i = n) => {
 	let a = e.get(t) || [];
 	a.push({
@@ -32,5 +32,4 @@ var e = /* @__PURE__ */ new Map(), t = (t, n, r, i = n) => {
 	$off: (...e) => n.off(...e),
 	$emit: (...e) => n.emit(...e)
 };
-//#endregion
 export { r as default };

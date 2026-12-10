@@ -1,5 +1,5 @@
 import { onBeforeUnmount as e, ref as t, toRef as n, watch as r } from "vue";
-//#region src/ASkeleton/compositionAPI/ThrottleAPI.js
+// src/ASkeleton/compositionAPI/ThrottleAPI.js
 function i(i) {
 	let a = n(i, "loading"), o = n(i, "throttle"), s = t(!1), c, l = () => {
 		c &&= (clearTimeout(c), void 0);
@@ -10,5 +10,4 @@ function i(i) {
 		}, o.value)) : s.value = !0 : s.value = !1;
 	}, { immediate: !0 }), e(l), { isSkeletonVisible: s };
 }
-//#endregion
 export { i as default };

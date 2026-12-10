@@ -1,11 +1,11 @@
-import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
-import t from "../../../compositionAPI/AConfirmAPI.js";
-import { getMultipleButtonId as n } from "../../utils/utils.js";
+import e from "../../../compositionAPI/AConfirmAPI.js";
+import { getMultipleButtonId as t } from "../../utils/utils.js";
+import { getTranslatedText as n } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as r, inject as i, toRef as a } from "vue";
 import { cloneDeep as o, forEach as s, isFunction as c } from "lodash-es";
-//#region src/ATable/ATableTopPanel/compositionAPI/ActionsAPI.js
+// src/ATable/ATableTopPanel/compositionAPI/ActionsAPI.js
 function l(l, { emit: u }) {
-	let d = a(l, "areAllRowsSelected"), f = a(l, "closeMultipleActionsActive"), p = a(l, "multipleActions"), m = a(l, "selectedRows"), h = a(l, "tableActions"), g = i("tableId"), _ = i("currentMultipleActions"), v = i("rowsLocalAll"), { changeConfirmOptions: y, closeConfirm: b, openConfirm: x } = t(), S = !1, C = r(() => n({ tableId: g.value })), w = r(() => {
+	let d = a(l, "areAllRowsSelected"), f = a(l, "closeMultipleActionsActive"), p = a(l, "multipleActions"), m = a(l, "selectedRows"), h = a(l, "tableActions"), g = i("tableId"), _ = i("currentMultipleActions"), v = i("rowsLocalAll"), { changeConfirmOptions: y, closeConfirm: b, openConfirm: x } = e(), S = !1, C = r(() => t({ tableId: g.value })), w = r(() => {
 		let e = [];
 		return s(o(h.value), (t) => {
 			if (!t.isHidden) {
@@ -75,7 +75,7 @@ function l(l, { emit: u }) {
 				bodyHtml: "_A_TABLE_EXECUTE_MULTIPLE_ACTION_BODY_HTML_{{action}}_{{selectedRows}}_",
 				saveButtonText: "_A_TABLE_EXECUTE_MULTIPLE_ACTION_BTN_SAVE_",
 				extra: {
-					action: e({ placeholder: _.value.text }),
+					action: n({ placeholder: _.value.text }),
 					selectedRows: m.value.length
 				},
 				save: O
@@ -91,5 +91,4 @@ function l(l, { emit: u }) {
 		tableActionsFiltered: w
 	};
 }
-//#endregion
 export { l as default };

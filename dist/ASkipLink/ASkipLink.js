@@ -1,6 +1,6 @@
 import e from "../ATranslation/ATranslation.js";
 import { h as t } from "vue";
-//#region src/ASkipLink/ASkipLink.js
+// src/ASkipLink/ASkipLink.js
 var n = {
 	name: "ASkipLink",
 	props: {
@@ -41,5 +41,4 @@ var n = {
 		})]);
 	}
 };
-//#endregion
 export { n as default };

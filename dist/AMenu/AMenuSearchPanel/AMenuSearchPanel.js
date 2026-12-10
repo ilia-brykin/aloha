@@ -1,10 +1,10 @@
-import e from "../../ATranslation/ATranslation.js";
-import "../../const/AKeys.js";
-import t from "../AMenuSearchPanelBreadcrumbs/AMenuSearchPanelBreadcrumbs.js";
+import e from "../AMenuSearchPanelBreadcrumbs/AMenuSearchPanelBreadcrumbs.js";
+import t from "../../ATranslation/ATranslation.js";
 import n from "./compositionAPI/NoneFoundAPI.js";
 import r from "./compositionAPI/TextAPI.js";
+import "../../const/AKeys.js";
 import { h as i, provide as a } from "vue";
-//#region src/AMenu/AMenuSearchPanel/AMenuSearchPanel.js
+// src/AMenu/AMenuSearchPanel/AMenuSearchPanel.js
 var o = {
 	name: "AMenuSearchPanel",
 	props: {
@@ -53,21 +53,20 @@ var o = {
 		};
 	},
 	render() {
-		return this.isSearchActive ? i("div", { class: "a_menu__panels__main a_menu__panel_search" }, [i("div", { class: "a_menu__navbar_top_sub" }, [i(e, {
+		return this.isSearchActive ? i("div", { class: "a_menu__panels__main a_menu__panel_search" }, [i("div", { class: "a_menu__navbar_top_sub" }, [i(t, {
 			class: "a_menu__navbar_top_sub__text",
 			tag: "strong",
 			text: this.textLocal,
 			extra: { count: this.itemsWithSearch.length }
-		})]), !this.isNoneFound && i("div", { class: "a_vertical_scroll" }, [i("div", { class: "a_scroll_content" }, [i("ul", { class: "a_menu__listview" }, [this.itemsWithSearch.map((e) => i(t, {
-			key: e._a_id,
+		})]), !this.isNoneFound && i("div", { class: "a_vertical_scroll" }, [i("div", { class: "a_scroll_content" }, [i("ul", { class: "a_menu__listview" }, [this.itemsWithSearch.map((t) => i(e, {
+			key: t._a_id,
 			breadcrumbsLinkClass: this.breadcrumbsLinkClass,
 			breadcrumbsTruncatedDropdownProps: this.breadcrumbsTruncatedDropdownProps,
 			dataProParentChildren: this.dataProParentChildren,
-			item: e,
+			item: t,
 			menuId: this.menuId,
 			modelSearch: this.modelSearch
 		}, this.$slots))])])])]) : null;
 	}
 };
-//#endregion
 export { o as default };

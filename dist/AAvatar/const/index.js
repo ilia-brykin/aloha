@@ -1,4 +1,4 @@
-//#region src/AAvatar/const/index.js
+// src/AAvatar/const/index.js
 var e = [
 	"primary",
 	"secondary",
@@ -22,5 +22,4 @@ var e = [
 	"busy",
 	"offline"
 ], o = Symbol("AAvatarGroup");
-//#endregion
 export { e as AVATAR_COLORS, n as AVATAR_COLORS_ALL, t as AVATAR_COLORS_AUTO, o as AVATAR_GROUP_KEY, r as AVATAR_SHAPES, i as AVATAR_SIZES, a as AVATAR_STATUSES };

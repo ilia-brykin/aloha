@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { forEach as r } from "lodash-es";
-//#region src/ADropdown/compositionAPI/EventsAPI.js
+// src/ADropdown/compositionAPI/EventsAPI.js
 function i(i, { onToggle: a = () => {}, onKeydown: o = () => {}, onOpen: s = () => {}, onClose: c = () => {}, timerCloseHover: l = t(void 0), triggerOpen: u = t(void 0) }) {
 	let d = n(i, "readonly"), f = n(i, "triggers"), p = e(() => {
 		let e = {};
@@ -23,5 +23,4 @@ function i(i, { onToggle: a = () => {}, onKeydown: o = () => {}, onOpen: s = () 
 		})
 	};
 }
-//#endregion
 export { i as default };

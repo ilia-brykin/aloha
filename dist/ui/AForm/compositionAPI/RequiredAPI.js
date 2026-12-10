@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { forEach as n } from "lodash-es";
-//#region src/ui/AForm/compositionAPI/RequiredAPI.js
+// src/ui/AForm/compositionAPI/RequiredAPI.js
 function r(r) {
 	let i = t(r, "data"), a = t(r, "isRequired"), o = t(r, "readonly");
 	return { isRequiredLocal: e(() => {
@@ -12,5 +12,4 @@ function r(r) {
 		}), e;
 	}) };
 }
-//#endregion
 export { r as default };

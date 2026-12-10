@@ -1,6 +1,6 @@
 import { formatDate as e, toDate as t } from "../utils/utilsDate.js";
 import { isFunction as n, isNil as r } from "lodash-es";
-//#region src/filters/filterDate.js
+// src/filters/filterDate.js
 var i = {
 	date: () => "DD.MM.YYYY",
 	datetime: () => "DD.MM.YYYY HH:mm",
@@ -13,5 +13,4 @@ function a(a, { format: o = "date", locale: s } = {}) {
 	let c = t(a);
 	return c ? (n(i[o]) && (o = i[o]()), e(c, o, { locale: s })) : a;
 }
-//#endregion
 export { a as default };

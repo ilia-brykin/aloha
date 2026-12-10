@@ -1,7 +1,7 @@
 import e, { getTranslatedText as t } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as n, nextTick as r, onBeforeUnmount as i, ref as a, toRef as o } from "vue";
 import { escapeRegExp as s, isArray as c, isFunction as l, isString as u } from "lodash-es";
-//#region src/ui/AInputTags/compositionAPI/TagsAPI.js
+// src/ui/AInputTags/compositionAPI/TagsAPI.js
 var d = 700;
 function f(f, { changeModel: ee = () => {}, getLabel: p = (e) => String(e), isInData: te = () => !0, textsLocal: m = n(() => ({})), toValue: ne = (e) => e }) {
 	let re = o(f, "addOnBlur"), ie = o(f, "allowDuplicates"), ae = o(f, "alwaysTranslate"), h = o(f, "disabled"), oe = o(f, "isOnlyFromList"), g = o(f, "isSortable"), _ = o(f, "maxlength"), v = o(f, "maxTags"), y = o(f, "modelUndefined"), b = o(f, "modelValue"), x = o(f, "separators"), S = o(f, "transform"), C = o(f, "validator"), w = a(void 0), T = a(void 0), E = a(""), D = a(""), O = a(""), k = a(-1), A = a(-1), j, M, N = -1, { replaceText: P } = e(), F = n(() => c(b.value) ? b.value : []), se = n(() => !!v.value && F.value.length >= v.value), I = n(() => {
@@ -150,5 +150,4 @@ function f(f, { changeModel: ee = () => {}, getLabel: p = (e) => String(e), isIn
 		translate: R
 	};
 }
-//#endregion
 export { f as default };

@@ -1,7 +1,6 @@
-//#region src/ui/AFieldset/i18n/fr.json
+// src/ui/AFieldset/i18n/fr.json
 var e = "Ouvrir", t = "Fermer", n = {
 	_A_FIELDSET_COLLAPSE_OPEN_: e,
 	_A_FIELDSET_COLLAPSE_CLOSE_: t
 };
-//#endregion
 export { t as _A_FIELDSET_COLLAPSE_CLOSE_, e as _A_FIELDSET_COLLAPSE_OPEN_, n as default };

@@ -2,7 +2,7 @@ import e from "../AIcon/AIcon.js";
 import t from "../ATranslation/ATranslation.js";
 import { getPropDefault as n } from "../plugins/AComponentsPlugin.js";
 import { h as r } from "vue";
-//#region src/AEmptyState/AEmptyState.js
+// src/AEmptyState/AEmptyState.js
 var i = {
 	name: "AEmptyState",
 	props: {
@@ -68,5 +68,4 @@ var i = {
 		]);
 	}
 };
-//#endregion
 export { i as default };

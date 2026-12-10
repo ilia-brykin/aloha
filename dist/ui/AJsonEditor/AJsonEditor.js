@@ -1,32 +1,32 @@
-import { getTranslatedText as e } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import { getPropDefault as t } from "../../plugins/AComponentsPlugin.js";
-import n from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import r from "../AErrorsText/AErrorsText.js";
-import i from "../AFormHelpText/AFormHelpText.js";
-import a from "../AFormLabelDescription/AFormLabelDescription.js";
-import o from "../ALabel/ALabel.js";
-import ee from "../compositionApi/UiAPI.js";
-import te from "../compositionApi/UiStyleHideAPI.js";
-import { DEFAULT_FORMAT_OPTIONS as ne, formatJson as re, minifyJson as ie } from "./utils/format.js";
-import s from "./AJsonEditorCode/AJsonEditorCode.js";
-import ae from "./AJsonEditorErrorSummary/AJsonEditorErrorSummary.js";
-import { getAt as c, normalizeTokens as oe, parsePointer as se, setAt as ce, toPointer as l } from "./utils/jsonPointer.js";
-import u from "./AJsonEditorStatusBar/AJsonEditorStatusBar.js";
-import le from "./AJsonEditorToolbar/AJsonEditorToolbar.js";
-import { resolveVariables as ue } from "./utils/variables.js";
-import de from "./compositionAPI/OperationsAPI.js";
-import d from "./AJsonEditorTree/AJsonEditorTree.js";
-import fe from "./compositionAPI/DocumentAPI.js";
+import e from "../AErrorsText/AErrorsText.js";
+import t from "../AFormHelpText/AFormHelpText.js";
+import n from "../AFormLabelDescription/AFormLabelDescription.js";
+import r from "./AJsonEditorCode/AJsonEditorCode.js";
+import i from "./AJsonEditorErrorSummary/AJsonEditorErrorSummary.js";
+import a from "./AJsonEditorStatusBar/AJsonEditorStatusBar.js";
+import o from "./AJsonEditorToolbar/AJsonEditorToolbar.js";
+import s from "./AJsonEditorTree/AJsonEditorTree.js";
+import ee from "../ALabel/ALabel.js";
+import c from "./compositionAPI/DocumentAPI.js";
+import l from "./compositionAPI/ExpandAPI.js";
+import te from "./compositionAPI/OperationsAPI.js";
+import ne from "./compositionAPI/PluginsAPI.js";
+import re from "./compositionAPI/SearchAPI.js";
+import ie from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import ae from "../compositionApi/UiAPI.js";
+import oe from "../compositionApi/UiStyleHideAPI.js";
+import se from "./compositionAPI/ValidationAPI.js";
+import ce from "./compositionAPI/VariablesAPI.js";
+import { getTranslatedText as le } from "../../ATranslation/compositionAPI/UtilsAPI.js";
+import { DEFAULT_FORMAT_OPTIONS as ue, formatJson as de, minifyJson as fe } from "./utils/format.js";
 import { flattenRows as pe } from "./utils/flatten.js";
-import me from "./compositionAPI/ExpandAPI.js";
-import he from "./compositionAPI/PluginsAPI.js";
-import ge from "./compositionAPI/SearchAPI.js";
-import _e from "./compositionAPI/ValidationAPI.js";
-import ve from "./compositionAPI/VariablesAPI.js";
+import { getAt as u, normalizeTokens as me, parsePointer as he, setAt as ge, toPointer as d } from "./utils/jsonPointer.js";
+import { getPropDefault as _e } from "../../plugins/AComponentsPlugin.js";
+import { resolveVariables as ve } from "./utils/variables.js";
 import { computed as f, h as p, nextTick as m, onBeforeUnmount as ye, onMounted as be, provide as xe, ref as h, watch as g } from "vue";
 import { isNil as Se, uniqueId as _ } from "lodash-es";
-//#region src/ui/AJsonEditor/AJsonEditor.js
-var Ce = Object.keys(ne), v = (e = !1) => ({
+// src/ui/AJsonEditor/AJsonEditor.js
+var Ce = Object.keys(ue), v = (e = !1) => ({
 	type: Boolean,
 	required: !1,
 	default: e
@@ -38,13 +38,13 @@ var Ce = Object.keys(ne), v = (e = !1) => ({
 	type: e,
 	required: !1,
 	default: t
-}), x = (e, n, r) => ({
+}), x = (e, t, n) => ({
 	type: e,
 	required: !1,
-	default: () => t({
+	default: () => _e({
 		componentName: "AJsonEditor",
-		propName: n,
-		defaultValue: typeof r == "function" ? r() : r
+		propName: t,
+		defaultValue: typeof n == "function" ? n() : n
 	})
 }), S = {
 	name: "AJsonEditor",
@@ -256,259 +256,259 @@ var Ce = Object.keys(ne), v = (e = !1) => ({
 		"update:modelValue",
 		"validate"
 	],
-	setup(t, r) {
-		let { attributesToExcludeFromRender: i } = n(t), { componentStyleHide: a } = te(t), { changeModel: o, errorsId: s, helpTextId: ae, htmlIdLocal: u, isErrors: le, labelDescriptionId: d } = ee(t, r), p = (n, r) => e({
-			placeholder: n,
+	setup(e, t) {
+		let { attributesToExcludeFromRender: n } = ie(e), { componentStyleHide: r } = oe(e), { changeModel: i, errorsId: a, helpTextId: o, htmlIdLocal: s, isErrors: ee, labelDescriptionId: _e } = ae(e, t), p = (t, n) => le({
+			placeholder: t,
 			extra: {
-				...t.extra || {},
-				...r || {}
+				...e.extra || {},
+				...n || {}
 			}
 		}), _ = f(() => {
-			let e = {
-				...ne,
-				...t.formatOptions
+			let t = {
+				...ue,
+				...e.formatOptions
 			};
 			return Ce.forEach((n) => {
-				Se(t[n]) || (e[n] = t[n]);
-			}), e;
-		}), { canRedo: v, canReset: y, canUndo: b, commit: x, document: S, goToHistory: we, history: Te, historyIndex: Ee, modelParseError: De, parseText: Oe, redo: ke, reset: Ae, undo: je, unsafeNumbers: Me } = fe(t, {
-			changeModel: o,
+				Se(e[n]) || (t[n] = e[n]);
+			}), t;
+		}), { canRedo: v, canReset: y, canUndo: b, commit: x, document: S, goToHistory: we, history: Te, historyIndex: Ee, modelParseError: De, parseText: Oe, redo: ke, reset: Ae, undo: je, unsafeNumbers: Me } = c(e, {
+			changeModel: i,
 			formatOptions: _
-		}), { findVariables: Ne, hasVariables: Pe, variablePattern: C, variablesByName: Fe, variablesList: Ie } = ve(t), { getHooks: w, pluginActions: Le, pluginToolbar: Re, resolveType: ze } = he(t, { variablePattern: C }), { collapse: Be, collapseAll: Ve, expand: He, expandAll: Ue, expanded: We, expandPath: T, expandPointers: Ge, expandToLevel: Ke, isExpanded: E, pageLimits: qe, showMore: Je } = me(t, { document: S }), { currentIndex: Ye, currentMatch: Xe, filterSet: Ze, getHighlightParts: Qe, getReplacements: $e, isRegexInvalid: et, matches: D, moveMatch: tt, query: O, searchOptions: nt } = ge(t, { document: S }), rt = h(""), k = (e) => {
-			rt.value = rt.value === e ? `${e} ` : e;
-		}, { add: it, canAddInside: at, canAddSibling: ot, canChangeType: st, canEditValue: ct, canMove: lt, canRemove: ut, canRename: dt, changeType: ft, clipboard: pt, copyNodes: A, duplicate: mt, isReadonly: ht, isReadonlyAll: j, lastRemoved: gt, loadChildren: _t, move: vt, moveBefore: yt, moveMany: bt, paste: xt, pathText: St, remove: Ct, removeMany: wt, rename: Tt, replaceDocument: Et, replaceMany: Dt, runAction: Ot, setValue: kt, sortKeys: At, typesAllowed: jt } = de(t, {
-			announce: k,
+		}), { findVariables: Ne, hasVariables: Pe, variablePattern: C, variablesByName: Fe, variablesList: Ie } = ce(e), { getHooks: w, pluginActions: Le, pluginToolbar: Re, resolveType: ze } = ne(e, { variablePattern: C }), { collapse: Be, collapseAll: Ve, expand: He, expandAll: Ue, expanded: We, expandPath: T, expandPointers: Ge, expandToLevel: Ke, isExpanded: E, pageLimits: qe, showMore: Je } = l(e, { document: S }), { currentIndex: Ye, currentMatch: Xe, filterSet: Ze, getHighlightParts: Qe, getReplacements: $e, isRegexInvalid: et, matches: D, moveMatch: tt, query: O, searchOptions: nt } = re(e, { document: S }), k = h(""), A = (e) => {
+			k.value = k.value === e ? `${e} ` : e;
+		}, { add: rt, canAddInside: it, canAddSibling: at, canChangeType: ot, canEditValue: st, canMove: ct, canRemove: lt, canRename: ut, changeType: dt, clipboard: ft, copyNodes: j, duplicate: pt, isReadonly: mt, isReadonlyAll: M, lastRemoved: ht, loadChildren: gt, move: _t, moveBefore: vt, moveMany: yt, paste: bt, pathText: xt, remove: St, removeMany: Ct, rename: wt, replaceDocument: Tt, replaceMany: Et, runAction: Dt, setValue: Ot, sortKeys: kt, typesAllowed: At } = te(e, {
+			announce: A,
 			commit: x,
 			document: S,
 			getHooks: w,
 			translate: p
-		}), Mt = h(null), Nt = f(() => Mt.value || De.value), { errorCountsInside: Pt, errors: M, errorsByPointer: Ft, isValid: It, validate: N } = _e(t, r, {
-			codeError: Nt,
+		}), jt = h(null), Mt = f(() => jt.value || De.value), { errorCountsInside: Nt, errors: N, errorsByPointer: Pt, isValid: Ft, validate: P } = se(e, t, {
+			codeError: Mt,
 			document: S,
 			getHooks: w,
-			hasVariablesProp: f(() => !!t.variables),
+			hasVariablesProp: f(() => !!e.variables),
 			resolveType: ze,
 			unsafeNumbers: Me,
 			variablePattern: C,
 			variablesByName: Fe
-		}), P = h(t.mode);
-		g(() => t.mode, (e) => {
-			P.value = e;
+		}), F = h(e.mode);
+		g(() => e.mode, (e) => {
+			F.value = e;
 		});
-		let F = (e) => {
-			t.modes.includes(e) && e !== P.value && (P.value = e, r.emit("modeChange", { mode: e }));
-		}, I = h(t.showResolved);
-		g(() => t.showResolved, (e) => {
-			I.value = e;
+		let I = (n) => {
+			e.modes.includes(n) && n !== F.value && (F.value = n, t.emit("modeChange", { mode: n }));
+		}, L = h(e.showResolved);
+		g(() => e.showResolved, (e) => {
+			L.value = e;
 		});
-		let Lt = f(() => {
-			if (I.value && S.value !== void 0) return ue(S.value, t.variableValues || {}, C.value);
-		}), Rt = f(() => p(t.rootName)), zt = f(() => S.value === void 0 ? [] : pe(S.value, {
+		let It = f(() => {
+			if (L.value && S.value !== void 0) return ve(S.value, e.variableValues || {}, C.value);
+		}), Lt = f(() => p(e.rootName)), Rt = f(() => S.value === void 0 ? [] : pe(S.value, {
 			expanded: We.value,
 			filter: Ze.value,
-			hiddenPaths: t.hiddenPaths,
+			hiddenPaths: e.hiddenPaths,
 			pageLimits: qe.value,
-			pageSize: t.arrayPageSize,
-			rootName: Rt.value
-		})), L = h(""), R = h(null), Bt = () => {}, Vt = (e) => {
-			Bt = e;
-		}, z = (e) => oe(S.value, se(e)), B = (e, { focus: t = !1 } = {}) => {
-			let n = L.value !== e;
-			if (L.value = e, n) {
-				let t = z(e), n = c(S.value, t);
-				r.emit("select", {
+			pageSize: e.arrayPageSize,
+			rootName: Lt.value
+		})), R = h(""), z = h(null), B = () => {}, zt = (e) => {
+			B = e;
+		}, V = (e) => me(S.value, he(e)), H = (e, { focus: n = !1 } = {}) => {
+			let r = R.value !== e;
+			if (R.value = e, r) {
+				let n = V(e), r = u(S.value, n);
+				t.emit("select", {
 					path: e,
-					tokens: t,
-					value: n
-				}), w("onSelect").forEach((r) => r({
+					tokens: n,
+					value: r
+				}), w("onSelect").forEach((t) => t({
 					path: e,
-					tokens: t,
-					value: n
+					tokens: n,
+					value: r
 				}));
 			}
-			t && m(() => Bt(e));
-		}, V = (e) => {
-			let t = Array.isArray(e) ? e : z(e);
-			P.value === "code" && F("tree"), T(t), B(l(t), { focus: !0 });
-		}, Ht = (e, t = "value", n = {}) => {
-			R.value = {
+			n && m(() => B(e));
+		}, U = (e) => {
+			let t = Array.isArray(e) ? e : V(e);
+			F.value === "code" && I("tree"), T(t), H(d(t), { focus: !0 });
+		}, Bt = (e, t = "value", n = {}) => {
+			z.value = {
 				pointer: e,
 				part: t,
 				error: null,
 				...n
 			};
-		}, Ut = ({ focus: e = !0 } = {}) => {
-			let t = R.value?.pointer;
-			R.value = null, e && t !== void 0 && B(t, { focus: !0 });
-		}, H = (e) => (e && (T(e), B(l(e), { focus: !0 })), e), Wt = async (e, { expandOnly: t, collapseOnly: n } = {}) => {
-			E(e) && !t ? (Be(e), r.emit("collapse", { path: e })) : !E(e) && !n && (await _t(z(e)), He(e), r.emit("expand", { path: e }));
-		}, Gt = () => {
-			Ue(), k(p("_A_JSON_EDITOR_ANNOUNCE_EXPANDED_ALL_"));
-		}, Kt = () => {
-			Ve(), B(""), k(p("_A_JSON_EDITOR_ANNOUNCE_COLLAPSED_ALL_"));
-		}, U = h(/* @__PURE__ */ new Set()), W = h(null), qt = f(() => zt.value.filter((e) => !e.isMore && e.tokens.length)), G = (e) => {
-			U.value = new Set(e), r.emit("selectionChange", { paths: [...U.value] }), U.value.size && k(p("_A_JSON_EDITOR_ANNOUNCE_SELECTED_", { count: U.value.size }));
-		}, Jt = (e) => U.value.has(e), Yt = (e) => {
-			if (!t.selectable || e === "") return;
-			let n = new Set(U.value);
-			n.has(e) ? n.delete(e) : n.add(e), W.value = e, G(n);
-		}, Xt = (e) => {
-			if (!t.selectable) return;
-			let n = qt.value.map((e) => e.pointer), r = n.indexOf(W.value ?? L.value), i = n.indexOf(e);
+		}, Vt = ({ focus: e = !0 } = {}) => {
+			let t = z.value?.pointer;
+			z.value = null, e && t !== void 0 && H(t, { focus: !0 });
+		}, W = (e) => (e && (T(e), H(d(e), { focus: !0 })), e), Ht = async (e, { expandOnly: n, collapseOnly: r } = {}) => {
+			E(e) && !n ? (Be(e), t.emit("collapse", { path: e })) : !E(e) && !r && (await gt(V(e)), He(e), t.emit("expand", { path: e }));
+		}, Ut = () => {
+			Ue(), A(p("_A_JSON_EDITOR_ANNOUNCE_EXPANDED_ALL_"));
+		}, Wt = () => {
+			Ve(), H(""), A(p("_A_JSON_EDITOR_ANNOUNCE_COLLAPSED_ALL_"));
+		}, G = h(/* @__PURE__ */ new Set()), K = h(null), Gt = f(() => Rt.value.filter((e) => !e.isMore && e.tokens.length)), q = (e) => {
+			G.value = new Set(e), t.emit("selectionChange", { paths: [...G.value] }), G.value.size && A(p("_A_JSON_EDITOR_ANNOUNCE_SELECTED_", { count: G.value.size }));
+		}, Kt = (e) => G.value.has(e), qt = (t) => {
+			if (!e.selectable || t === "") return;
+			let n = new Set(G.value);
+			n.has(t) ? n.delete(t) : n.add(t), K.value = t, q(n);
+		}, Jt = (t) => {
+			if (!e.selectable) return;
+			let n = Gt.value.map((e) => e.pointer), r = n.indexOf(K.value ?? R.value), i = n.indexOf(t);
 			if (i === -1) return;
 			let a = r === -1 ? i : Math.min(r, i), o = r === -1 ? i : Math.max(r, i);
-			W.value === null && (W.value = n[r] ?? e), G(n.slice(a, o + 1));
-		}, Zt = () => {
-			t.selectable && G(qt.value.map((e) => e.pointer));
-		}, K = ({ silent: e = !1 } = {}) => {
-			W.value = null, U.value.size && (U.value = /* @__PURE__ */ new Set(), r.emit("selectionChange", { paths: [] }), e || k(p("_A_JSON_EDITOR_ANNOUNCE_SELECTION_CLEARED_")));
-		}, q = (e) => {
-			let t = l(e);
-			return U.value.size && U.value.has(t) ? [...U.value].map(z).filter((e) => c(S.value, e) !== void 0) : [e];
-		}, J = h(!1), Y = h(void 0), X = () => !!Y.value?.requestFullscreen && globalThis.document.fullscreenEnabled !== !1, Qt = (e) => {
-			e !== J.value && (X() && (e ? Y.value.requestFullscreen()?.catch?.(() => {
-				J.value = !0;
-			}) : globalThis.document.fullscreenElement && globalThis.document.exitFullscreen()), J.value = e, globalThis.document.documentElement.classList.toggle("a_json_editor_fullscreen_open", e && !X()), r.emit("fullscreen", { isFullscreen: e }), k(p(e ? "_A_JSON_EDITOR_ANNOUNCE_FULLSCREEN_ON_" : "_A_JSON_EDITOR_ANNOUNCE_FULLSCREEN_OFF_")));
-		}, $t = () => {
-			J.value && globalThis.document.fullscreenElement !== Y.value && X() && (J.value = !1, r.emit("fullscreen", { isFullscreen: !1 }));
+			K.value === null && (K.value = n[r] ?? t), q(n.slice(a, o + 1));
+		}, Yt = () => {
+			e.selectable && q(Gt.value.map((e) => e.pointer));
+		}, J = ({ silent: e = !1 } = {}) => {
+			K.value = null, G.value.size && (G.value = /* @__PURE__ */ new Set(), t.emit("selectionChange", { paths: [] }), e || A(p("_A_JSON_EDITOR_ANNOUNCE_SELECTION_CLEARED_")));
+		}, Y = (e) => {
+			let t = d(e);
+			return G.value.size && G.value.has(t) ? [...G.value].map(V).filter((e) => u(S.value, e) !== void 0) : [e];
+		}, X = h(!1), Z = h(void 0), Xt = () => !!Z.value?.requestFullscreen && globalThis.document.fullscreenEnabled !== !1, Zt = (e) => {
+			e !== X.value && (Xt() && (e ? Z.value.requestFullscreen()?.catch?.(() => {
+				X.value = !0;
+			}) : globalThis.document.fullscreenElement && globalThis.document.exitFullscreen()), X.value = e, globalThis.document.documentElement.classList.toggle("a_json_editor_fullscreen_open", e && !Xt()), t.emit("fullscreen", { isFullscreen: e }), A(p(e ? "_A_JSON_EDITOR_ANNOUNCE_FULLSCREEN_ON_" : "_A_JSON_EDITOR_ANNOUNCE_FULLSCREEN_OFF_")));
+		}, Qt = () => {
+			X.value && globalThis.document.fullscreenElement !== Z.value && Xt() && (X.value = !1, t.emit("fullscreen", { isFullscreen: !1 }));
 		};
-		be(() => globalThis.document.addEventListener("fullscreenchange", $t)), ye(() => {
-			globalThis.document.removeEventListener("fullscreenchange", $t), globalThis.document.documentElement.classList.remove("a_json_editor_fullscreen_open");
+		be(() => globalThis.document.addEventListener("fullscreenchange", Qt)), ye(() => {
+			globalThis.document.removeEventListener("fullscreenchange", Qt), globalThis.document.documentElement.classList.remove("a_json_editor_fullscreen_open");
 		});
-		let Z = (e, t) => {
+		let Q = (e, t) => {
 			if (e()) {
-				R.value = null;
+				z.value = null;
 				let e = Te.value[Ee.value];
-				k(p(t, { step: p(e.label, e.extra) })), c(S.value, z(L.value)) === void 0 && B("");
+				A(p(t, { step: p(e.label, e.extra) })), u(S.value, V(R.value)) === void 0 && H("");
 			}
-		}, Q = () => Z(je, "_A_JSON_EDITOR_ANNOUNCE_UNDO_"), en = () => Z(ke, "_A_JSON_EDITOR_ANNOUNCE_REDO_"), tn = () => Z(Ae, "_A_JSON_EDITOR_ANNOUNCE_RESET_"), nn = (e) => Z(() => we(e), "_A_JSON_EDITOR_ANNOUNCE_HISTORY_"), rn = (e) => {
+		}, $t = () => Q(je, "_A_JSON_EDITOR_ANNOUNCE_UNDO_"), en = () => Q(ke, "_A_JSON_EDITOR_ANNOUNCE_REDO_"), tn = () => Q(Ae, "_A_JSON_EDITOR_ANNOUNCE_RESET_"), nn = (e) => Q(() => we(e), "_A_JSON_EDITOR_ANNOUNCE_HISTORY_"), rn = (e) => {
 			let t = tt(e);
-			t && (V(t.tokens), k(p("_A_JSON_EDITOR_SEARCH_COUNT_", {
+			t && (U(t.tokens), A(p("_A_JSON_EDITOR_SEARCH_COUNT_", {
 				current: Ye.value + 1,
 				count: D.value.length
 			})));
 		};
 		g([O, () => D.value.length], () => {
-			r.emit("search", {
+			t.emit("search", {
 				query: O.value,
 				count: D.value.length
-			}), O.value && D.value.length && Ge(D.value.flatMap((e) => e.tokens.map((t, n) => l(e.tokens.slice(0, n)))));
+			}), O.value && D.value.length && Ge(D.value.flatMap((e) => e.tokens.map((t, n) => d(e.tokens.slice(0, n)))));
 		});
 		let $ = h(-1), an = (e) => {
-			let t = M.value.filter((e) => !e.isSyntax);
-			t.length && ($.value = ($.value + e + t.length) % t.length, V(t[$.value].pointer), k(p(t[$.value].message, t[$.value].extra)));
-		}, on = (e) => c(S.value, z(e)), sn = h(!1), cn = f(() => t.searchable && t.allowReplace && t.showToolbar && !j.value), ln = (e, { all: t = !1 } = {}) => j.value ? Promise.resolve({
+			let t = N.value.filter((e) => !e.isSyntax);
+			t.length && ($.value = ($.value + e + t.length) % t.length, U(t[$.value].pointer), A(p(t[$.value].message, t[$.value].extra)));
+		}, on = (e) => u(S.value, V(e)), sn = h(!1), cn = f(() => e.searchable && e.allowReplace && e.showToolbar && !M.value), ln = (e, { all: t = !1 } = {}) => M.value ? Promise.resolve({
 			count: 0,
 			skipped: 0
-		}) : Dt($e(`${e ?? ""}`, { all: t })), un = {
-			collapseAll: Kt,
-			expandAll: Gt,
-			expandPath: (e) => T(Array.isArray(e) ? e : z(e)),
+		}) : Et($e(`${e ?? ""}`, { all: t })), un = {
+			collapseAll: Wt,
+			expandAll: Ut,
+			expandPath: (e) => T(Array.isArray(e) ? e : V(e)),
 			expandToLevel: Ke,
-			focusPath: V,
-			format: () => Et(S.value),
-			get: (e) => c(S.value, Array.isArray(e) ? e : z(e)),
-			getText: () => re(S.value, _.value),
-			minify: () => ie(S.value),
+			focusPath: U,
+			format: () => Tt(S.value),
+			get: (e) => u(S.value, Array.isArray(e) ? e : V(e)),
+			getText: () => de(S.value, _.value),
+			minify: () => fe(S.value),
 			redo: en,
-			remove: (e) => Ct(Array.isArray(e) ? e : z(e)),
+			remove: (e) => St(Array.isArray(e) ? e : V(e)),
 			reset: tn,
 			search: (e) => {
 				O.value = e;
 			},
 			replace: (e, { all: t = !0 } = {}) => ln(e, { all: t }),
-			set: (e, t) => x(ce(S.value, Array.isArray(e) ? e : z(e), t), {
+			set: (e, t) => x(ge(S.value, Array.isArray(e) ? e : V(e), t), {
 				label: "_A_JSON_EDITOR_HISTORY_SET_",
-				extra: { path: St(Array.isArray(e) ? e : z(e)) }
+				extra: { path: xt(Array.isArray(e) ? e : V(e)) }
 			}),
-			setMode: F,
-			undo: Q,
-			validate: N
+			setMode: I,
+			undo: $t,
+			validate: P
 		};
-		r.expose(un);
-		let dn = (e) => {
-			let n = e.target, r = [
+		t.expose(un);
+		let dn = (t) => {
+			let n = t.target, r = [
 				"INPUT",
 				"TEXTAREA",
 				"SELECT"
-			].includes(n.tagName) || n.isContentEditable, i = e.ctrlKey || e.metaKey, a = e.key.toLowerCase();
-			i && a === "f" && t.searchable ? (e.preventDefault(), S.value !== void 0 && globalThis.document.getElementById(`${u.value}_search`)?.focus()) : i && a === "h" && cn.value ? (e.preventDefault(), sn.value = !0, m(() => globalThis.document.getElementById(`${u.value}_replace`)?.focus())) : a === "f3" || e.key === "F3" ? (e.preventDefault(), rn(e.shiftKey ? -1 : 1)) : e.key === "F8" ? (e.preventDefault(), an(e.shiftKey ? -1 : 1)) : e.key === "Escape" && !r ? U.value.size ? (e.preventDefault(), e.stopPropagation(), K()) : J.value && (e.preventDefault(), e.stopPropagation(), Qt(!1), m(() => Bt(L.value))) : !r && i && (a === "z" && !e.shiftKey ? (e.preventDefault(), Q()) : (a === "y" || a === "z" && e.shiftKey) && (e.preventDefault(), en()));
-		}, fn = h(void 0), pn = (e) => {
-			fn.value?.contains(e.relatedTarget) || t.validateOn === "blur" && N();
+			].includes(n.tagName) || n.isContentEditable, i = t.ctrlKey || t.metaKey, a = t.key.toLowerCase();
+			i && a === "f" && e.searchable ? (t.preventDefault(), S.value !== void 0 && globalThis.document.getElementById(`${s.value}_search`)?.focus()) : i && a === "h" && cn.value ? (t.preventDefault(), sn.value = !0, m(() => globalThis.document.getElementById(`${s.value}_replace`)?.focus())) : a === "f3" || t.key === "F3" ? (t.preventDefault(), rn(t.shiftKey ? -1 : 1)) : t.key === "F8" ? (t.preventDefault(), an(t.shiftKey ? -1 : 1)) : t.key === "Escape" && !r ? G.value.size ? (t.preventDefault(), t.stopPropagation(), J()) : X.value && (t.preventDefault(), t.stopPropagation(), Zt(!1), m(() => B(R.value))) : !r && i && (a === "z" && !t.shiftKey ? (t.preventDefault(), $t()) : (a === "y" || a === "z" && t.shiftKey) && (t.preventDefault(), en()));
+		}, fn = h(void 0), pn = (t) => {
+			fn.value?.contains(t.relatedTarget) || e.validateOn === "blur" && P();
 		}, mn = {
-			activePointer: L,
-			isFullscreen: J,
-			selected: U,
-			announcement: rt,
-			clipboard: pt,
-			codeError: Mt,
+			activePointer: R,
+			isFullscreen: X,
+			selected: G,
+			announcement: k,
+			clipboard: ft,
+			codeError: jt,
 			currentMatch: Xe,
 			document: S,
-			editState: R,
-			errorCountsInside: Pt,
-			errorsByPointer: Ft,
+			editState: z,
+			errorCountsInside: Nt,
+			errorsByPointer: Pt,
 			expanded: We,
 			filterSet: Ze,
 			formatOptions: _,
 			hasVariables: Pe,
 			history: Te,
 			historyIndex: Ee,
-			htmlIdLocal: u,
-			isReadonlyAll: j,
+			htmlIdLocal: s,
+			isReadonlyAll: M,
 			isRegexInvalid: et,
-			isValid: It,
-			lastRemoved: gt,
+			isValid: Ft,
+			lastRemoved: ht,
 			matches: D,
-			mode: P,
+			mode: F,
 			canReplace: cn,
 			isReplaceOpen: sn,
 			modelParseError: De,
 			pluginActions: Le,
 			pluginToolbar: Re,
-			props: t,
-			resolvedDocument: Lt,
-			rootNameText: Rt,
-			rows: zt,
+			props: e,
+			resolvedDocument: It,
+			rootNameText: Lt,
+			rows: Rt,
 			searchIndex: Ye,
 			searchOptions: nt,
 			searchQuery: O,
-			showResolved: I,
-			slots: r.slots,
-			typesAllowed: jt,
-			validationErrors: M,
+			showResolved: L,
+			slots: t.slots,
+			typesAllowed: At,
+			validationErrors: N,
 			variablePattern: C,
 			variablesByName: Fe,
 			variablesList: Ie,
 			canRedo: v,
 			canReset: y,
 			canUndo: b,
-			add: async (e, t) => H(await it(e, t)),
-			clearSelection: K,
-			isSelected: Jt,
-			selectAll: Zt,
-			selectRange: Xt,
-			setFullscreen: Qt,
-			toggleSelected: Yt,
-			selectionAnchor: W,
-			announce: k,
-			canAddInside: at,
-			canAddSibling: ot,
-			canChangeType: st,
-			canEditValue: ct,
-			canMove: lt,
-			canRemove: ut,
-			canRename: dt,
-			changeType: async (e, t) => H(await ft(e, t)),
-			collapseAll: Kt,
-			copyNode: (e) => A(q(e)),
+			add: async (e, t) => W(await rt(e, t)),
+			clearSelection: J,
+			isSelected: Kt,
+			selectAll: Yt,
+			selectRange: Jt,
+			setFullscreen: Zt,
+			toggleSelected: qt,
+			selectionAnchor: K,
+			announce: A,
+			canAddInside: it,
+			canAddSibling: at,
+			canChangeType: ot,
+			canEditValue: st,
+			canMove: ct,
+			canRemove: lt,
+			canRename: ut,
+			changeType: async (e, t) => W(await dt(e, t)),
+			collapseAll: Wt,
+			copyNode: (e) => j(Y(e)),
 			cutNode: async (e) => {
-				let t = H(await A(q(e), { cut: !0 }));
-				return K({ silent: !0 }), t;
+				let t = W(await j(Y(e), { cut: !0 }));
+				return J({ silent: !0 }), t;
 			},
-			duplicate: async (e) => H(await mt(e)),
-			expandAll: Gt,
+			duplicate: async (e) => W(await pt(e)),
+			expandAll: Ut,
 			findVariables: (e) => Ne(e, (e) => p(e)),
-			focusPath: V,
+			focusPath: U,
 			getHighlightParts: Qe,
 			getHooks: w,
 			getValue: on,
@@ -516,81 +516,81 @@ var Ce = Object.keys(ne), v = (e = !1) => ({
 			goToHistory: nn,
 			goToMatch: rn,
 			isExpanded: E,
-			isReadonly: ht,
+			isReadonly: mt,
 			move: async (e, t) => {
-				let n = q(e);
-				if (n.length < 2) return H(await vt(e, t));
-				let r = await bt(n, t);
+				let n = Y(e);
+				if (n.length < 2) return W(await _t(e, t));
+				let r = await yt(n, t);
 				if (!r) return null;
-				let i = n.findIndex((t) => l(t) === l(e));
-				return U.value = new Set(r.map(l)), H(r[Math.max(0, i)] || r[0]);
+				let i = n.findIndex((t) => d(t) === d(e));
+				return G.value = new Set(r.map(d)), W(r[Math.max(0, i)] || r[0]);
 			},
-			moveBefore: async (e, t) => H(await yt(e, t)),
-			paste: async (e) => H(await xt(e, { isExpanded: E(l(e)) })),
+			moveBefore: async (e, t) => W(await vt(e, t)),
+			paste: async (e) => W(await bt(e, { isExpanded: E(d(e)) })),
 			parseText: Oe,
-			pathText: (e) => t.pathFormat === "pointer" ? l(e) || "/" : St(e),
+			pathText: (t) => e.pathFormat === "pointer" ? d(t) || "/" : xt(t),
 			redo: en,
-			registerTreeFocus: Vt,
+			registerTreeFocus: zt,
 			remove: async (e) => {
-				let t = q(e), n = H(await (t.length > 1 ? wt(t) : Ct(e)));
-				return n && K({ silent: !0 }), n;
+				let t = Y(e), n = W(await (t.length > 1 ? Ct(t) : St(e)));
+				return n && J({ silent: !0 }), n;
 			},
 			removeSelected: async () => {
-				let e = H(await wt([...U.value].map(z)));
-				return K({ silent: !0 }), e;
+				let e = W(await Ct([...G.value].map(V)));
+				return J({ silent: !0 }), e;
 			},
-			copySelected: () => A([...U.value].map(z)),
-			rename: Tt,
-			replaceDocument: Et,
+			copySelected: () => j([...G.value].map(V)),
+			rename: wt,
+			replaceDocument: Tt,
 			replaceMatches: ln,
 			reset: tn,
 			resolveType: ze,
-			runAction: async (e, t) => H(await Ot(e, t)),
-			setActive: B,
-			setMode: F,
-			setValue: kt,
+			runAction: async (e, t) => W(await Dt(e, t)),
+			setActive: H,
+			setMode: I,
+			setValue: Ot,
 			showMore: Je,
-			sortKeys: async (e, t) => H(await At(e, t)),
-			startEdit: Ht,
-			stopEdit: Ut,
-			toggleNode: Wt,
-			tokensOf: z,
+			sortKeys: async (e, t) => W(await kt(e, t)),
+			startEdit: Bt,
+			stopEdit: Vt,
+			toggleNode: Ht,
+			tokensOf: V,
 			translate: p,
-			undo: Q,
-			validate: N
+			undo: $t,
+			validate: P
 		};
 		return xe("aJsonEditor", mn), {
 			API: mn,
-			attributesToExcludeFromRender: i,
-			componentStyleHide: a,
-			errorsId: s,
-			helpTextId: ae,
-			htmlIdLocal: u,
-			isErrors: le,
-			labelDescriptionId: d,
-			modeLocal: P,
-			editorRef: Y,
-			isFullscreen: J,
+			attributesToExcludeFromRender: n,
+			componentStyleHide: r,
+			errorsId: a,
+			helpTextId: o,
+			htmlIdLocal: s,
+			isErrors: ee,
+			labelDescriptionId: _e,
+			modeLocal: F,
+			editorRef: Z,
+			isFullscreen: X,
 			onFocusout: pn,
 			onKeydown: dn,
 			rootRef: fn,
 			translate: p,
-			validationErrors: M
+			validationErrors: N
 		};
 	},
 	render() {
 		if (!this.isRender) return null;
-		let e = `${this.htmlIdLocal}_label`, t = this.showErrorSummary && p(ae), n = {
-			tree: () => p(d, { labelId: e }),
-			code: () => p(s, { labelId: e }),
-			split: () => p("div", { class: "a_json_editor__split" }, [p(d, { labelId: e }), p(s, { labelId: e })])
+		let c = `${this.htmlIdLocal}_label`, l = this.showErrorSummary && p(i), te = {
+			tree: () => p(s, { labelId: c }),
+			code: () => p(r, { labelId: c }),
+			split: () => p("div", { class: "a_json_editor__split" }, [p(s, { labelId: c }), p(r, { labelId: c })])
 		};
 		return p("div", {
 			...this.$attrs,
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
 		}, [p("div", { class: "a_form_element__parent a_form_element__parent_not_empty" }, [
-			(this.label || this.labelScreenReader) && p(o, {
+			(this.label || this.labelScreenReader) && p(ee, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -601,7 +601,7 @@ var Ce = Object.keys(ne), v = (e = !1) => ({
 				labelScreenReader: this.labelScreenReader,
 				required: this.required
 			}),
-			p(a, {
+			p(n, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -626,11 +626,11 @@ var Ce = Object.keys(ne), v = (e = !1) => ({
 				onKeydown: this.onKeydown,
 				onFocusout: this.onFocusout
 			}, [
-				this.showToolbar && p(le),
-				this.errorSummaryPosition === "top" && t,
-				n[this.modeLocal](),
-				this.errorSummaryPosition === "bottom" && t,
-				this.showStatusBar && p(u),
+				this.showToolbar && p(o),
+				this.errorSummaryPosition === "top" && l,
+				te[this.modeLocal](),
+				this.errorSummaryPosition === "bottom" && l,
+				this.showStatusBar && p(a),
 				p("p", {
 					id: `${this.htmlIdLocal}_keyboard_hint`,
 					class: "a_sr_only"
@@ -640,14 +640,14 @@ var Ce = Object.keys(ne), v = (e = !1) => ({
 					role: "status"
 				}, this.API.announcement.value)
 			]),
-			p(i, {
+			p(t, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && p(r, {
+			this.isErrors && p(e, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -656,5 +656,4 @@ var Ce = Object.keys(ne), v = (e = !1) => ({
 		])]);
 	}
 };
-//#endregion
 export { S as default };

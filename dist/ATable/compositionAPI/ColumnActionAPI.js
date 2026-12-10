@@ -1,7 +1,7 @@
 import { isRowActionVisible as e } from "../utils/utils.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { isUndefined as i } from "lodash-es";
-//#region src/ATable/compositionAPI/ColumnActionAPI.js
+// src/ATable/compositionAPI/ColumnActionAPI.js
 function a(a, { columnActionsWidthDefaultsRemLocal: o = t(() => ({})), columnActionsWidthMinRemLocal: s = () => void 0, columnActionsWidthRemLocal: c = () => void 0, isMobile: l = t(() => !1), rowsLocal: u = n([]) }) {
 	let d = r(a, "columnActionsView"), f = r(a, "rowActions"), p = t(() => d.value === "onePlusDropdown"), m = t(() => {
 		let t = !1;
@@ -31,5 +31,4 @@ function a(a, { columnActionsWidthDefaultsRemLocal: o = t(() => ({})), columnAct
 		isColumnActionWide: h
 	};
 }
-//#endregion
 export { a as default };

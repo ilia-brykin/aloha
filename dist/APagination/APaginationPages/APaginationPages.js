@@ -1,5 +1,5 @@
-import e from "../../ATranslation/ATranslation.js";
-import t from "../../AElement/AElement.js";
+import e from "../../AElement/AElement.js";
+import t from "../../ATranslation/ATranslation.js";
 import n from "./compositionAPI/DisabledAPI.js";
 import r from "./compositionAPI/JumperAPI.js";
 import i from "./compositionAPI/LoadMoreAPI.js";
@@ -8,7 +8,7 @@ import o from "./compositionAPI/TextsAPI.js";
 import s from "./compositionAPI/UpdateOffsetAPI.js";
 import { h as c } from "vue";
 import { isFunction as l, isInteger as u, uniqueId as d } from "lodash-es";
-//#region src/APagination/APaginationPages/APaginationPages.js
+// src/APagination/APaginationPages/APaginationPages.js
 var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-double-left\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M8.354 1.646a.5.5 0 0 1 0 .708L2.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0\"/>\n  <path fill-rule=\"evenodd\" d=\"M12.354 1.646a.5.5 0 0 1 0 .708L6.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0\"/>\n</svg>", p = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-double-right\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708\"/>\n  <path fill-rule=\"evenodd\" d=\"M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708\"/>\n</svg>", m = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-left\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0\"/>\n</svg>", h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-right\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708\"/>\n</svg>", g = {
 	large: "a_pagination__parent_large",
 	small: "a_pagination__parent_small"
@@ -190,9 +190,9 @@ var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				class: "a_pagination__item__slot"
 			}, this.$slots[e](t)) } : void 0;
 		},
-		renderArrow({ slot: e, icon: n, text: r, isDisabled: i, onClick: a }) {
-			let o = this.renderSlot(e, { disabled: i });
-			return c("li", { class: ["a_pagination__item", { disabled: i }] }, [c(t, {
+		renderArrow({ slot: t, icon: n, text: r, isDisabled: i, onClick: a }) {
+			let o = this.renderSlot(t, { disabled: i });
+			return c("li", { class: ["a_pagination__item", { disabled: i }] }, [c(e, {
 				class: "a_pagination__item__link a_pagination__item__link_arrow",
 				disabled: i,
 				iconLeft: o ? void 0 : n,
@@ -202,28 +202,28 @@ var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				onClick: a
 			}, o)]);
 		},
-		renderPage(e) {
-			let n = e === this.currentItem, r = this.isTextToPageFunction ? this.getTextToPage({ page: e }) : this.textToPage, i = this.renderSlot("page", {
-				page: e,
+		renderPage(t) {
+			let n = t === this.currentItem, r = this.isTextToPageFunction ? this.getTextToPage({ page: t }) : this.textToPage, i = this.renderSlot("page", {
+				page: t,
 				isActive: n
 			});
 			return c("li", {
-				key: e,
+				key: t,
 				class: ["a_pagination__item", {
 					active: n,
 					disabled: this.disabled
 				}]
-			}, [c(t, {
+			}, [c(e, {
 				"aria-current": n ? "page" : void 0,
 				class: ["a_pagination__item__link", { active: n }],
 				disabled: this.disabled,
-				extra: { page: e },
-				text: i ? void 0 : e,
+				extra: { page: t },
+				text: i ? void 0 : t,
 				textAriaHidden: !0,
 				textScreenReader: r,
 				title: r,
 				type: "button",
-				onClick: () => this.updateOffset(e)
+				onClick: () => this.updateOffset(t)
 			}, i)]);
 		},
 		renderJumper() {
@@ -233,7 +233,7 @@ var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				novalidate: !0,
 				onSubmit: this.onJumperSubmit
 			}, [
-				c(e, {
+				c(t, {
 					class: "a_pagination__jumper__label",
 					for: n,
 					tag: "label",
@@ -251,20 +251,20 @@ var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					value: this.jumperValue,
 					onInput: this.onJumperInput
 				}),
-				c(e, {
+				c(t, {
 					id: `${n}_of`,
 					class: "a_pagination__jumper__of",
 					extra: i,
 					tag: "span",
 					text: this.textJumperOf
 				}),
-				c(t, {
+				c(e, {
 					class: "a_btn a_btn_outline_primary a_pagination__jumper__button",
 					disabled: this.disabled,
 					text: this.textJumperButton,
 					type: "submit"
 				}),
-				this.isJumperError ? c(e, {
+				this.isJumperError ? c(t, {
 					id: r,
 					class: "a_pagination__jumper__error",
 					extra: i,
@@ -285,11 +285,11 @@ var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				class: "a_pagination__load_more__status",
 				role: "status",
 				tabindex: -1
-			}, [c(e, {
+			}, [c(t, {
 				tag: "span",
 				html: l(this.textCountFromTo) ? this.textCountFromTo(n) : this.textCountFromTo,
 				extra: n
-			})]), this.isAllShown ? "" : c(t, {
+			})]), this.isAllShown ? "" : c(e, {
 				ref: "loadMoreButtonRef",
 				class: "a_btn a_btn_primary a_pagination__load_more__btn",
 				disabled: this.disabled,
@@ -299,9 +299,9 @@ var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			})]);
 		},
 		renderPages() {
-			let t = this.mode === "short";
+			let e = this.mode === "short";
 			return c("ul", { class: "a_pagination" }, [
-				t ? "" : this.renderArrow({
+				e ? "" : this.renderArrow({
 					slot: "first",
 					icon: this.iconFirst,
 					text: this.textFirstPage,
@@ -315,7 +315,7 @@ var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					isDisabled: this.disabledButtonFirstPage,
 					onClick: this.updateOffsetPrevious
 				}),
-				t ? c("li", { class: "a_pagination__item" }, [c(e, {
+				e ? c("li", { class: "a_pagination__item" }, [c(t, {
 					class: "a_pagination__item__text",
 					html: this.textMobile,
 					extra: {
@@ -334,7 +334,7 @@ var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					isDisabled: this.disabledButtonLastPage,
 					onClick: this.updateOffsetNext
 				}),
-				t ? "" : this.renderArrow({
+				e ? "" : this.renderArrow({
 					slot: "last",
 					icon: this.iconLast,
 					text: this.textLastPage,
@@ -346,15 +346,14 @@ var f = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	render() {
 		if (this.hideOnSinglePage && this.maxItems <= 1) return null;
-		let t = this.mode === "loadMore" || this.mode === "infinite";
-		return c(e, {
+		let e = this.mode === "loadMore" || this.mode === "infinite";
+		return c(t, {
 			id: this.id,
 			ref: "navRef",
 			tag: "nav",
 			class: ["a_pagination_vars a_pagination__nav", g[this.size]],
 			"aria-label": this.textNavigation
-		}, { default: () => t ? this.renderLoadMore() : [this.renderPages(), this.showJumper ? this.renderJumper() : ""] });
+		}, { default: () => e ? this.renderLoadMore() : [this.renderPages(), this.showJumper ? this.renderJumper() : ""] });
 	}
 };
-//#endregion
 export { _ as default };

@@ -1,7 +1,7 @@
-import { isBrowser as e } from "../../utils/isBrowser.js";
-import { resolveElement as t } from "../utils/utils.js";
+import { resolveElement as e } from "../utils/utils.js";
+import { isBrowser as t } from "../../utils/isBrowser.js";
 import { onBeforeUnmount as n, onMounted as r, ref as i, toRef as a, watch as o } from "vue";
-//#region src/AScrollMenu/compositionAPI/ActiveAPI.js
+// src/AScrollMenu/compositionAPI/ActiveAPI.js
 var s = 150, c = 2;
 function l(l, { emit: u }, { getElementByItemId: d = () => void 0, itemsLocal: f = i([]) }) {
 	let p = a(l, "modelValue"), m = a(l, "offset"), h = a(l, "scrollContainer"), g = i(p.value), _, v, y, b, x = (e) => {
@@ -53,9 +53,9 @@ function l(l, { emit: u }, { getElementByItemId: d = () => void 0, itemsLocal: f
 	}, D = (e) => {
 		_ = e, x(e), clearTimeout(v), v = setTimeout(T, 750);
 	}, O = () => {
-		b && b.removeEventListener("scroll", E), e() && globalThis.removeEventListener("resize", w), b = void 0;
+		b && b.removeEventListener("scroll", E), t() && globalThis.removeEventListener("resize", w), b = void 0;
 	}, k = () => {
-		O(), e() && (b = t(h.value, globalThis.window), b.addEventListener("scroll", E, { passive: !0 }), globalThis.addEventListener("resize", w));
+		O(), t() && (b = e(h.value, globalThis.window), b.addEventListener("scroll", E, { passive: !0 }), globalThis.addEventListener("resize", w));
 	};
 	return r(() => {
 		k(), C();
@@ -69,5 +69,4 @@ function l(l, { emit: u }, { getElementByItemId: d = () => void 0, itemsLocal: f
 		recalculate: C
 	};
 }
-//#endregion
 export { l as default };

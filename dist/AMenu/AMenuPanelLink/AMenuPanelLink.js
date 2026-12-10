@@ -1,5 +1,5 @@
-import e from "../../AIcon/AIcon.js";
-import t from "../../AButton/AButton.js";
+import e from "../../AButton/AButton.js";
+import t from "../../AIcon/AIcon.js";
 import n from "../../ALink/ALink.js";
 import r from "./compositionAPI/ActiveAPI.js";
 import i from "./compositionAPI/AttributesAPI.js";
@@ -14,7 +14,7 @@ import f from "./compositionAPI/SplitAPI.js";
 import p from "./compositionAPI/TabindexAPI.js";
 import m from "./compositionAPI/TitleAPI.js";
 import { h } from "vue";
-//#region src/AMenu/AMenuPanelLink/AMenuPanelLink.js
+// src/AMenu/AMenuPanelLink/AMenuPanelLink.js
 var g = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-right\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708\"/>\n</svg>", _ = {
 	name: "AMenuPanelLink",
 	inject: ["isPanelMain", "showCountChildren"],
@@ -93,7 +93,7 @@ var g = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	methods: {
 		renderCounter() {
-			return h("span", { class: "a_menu__link__counter a_element__ml_0" }, [this.showCountChildren && h("span", { "aria-hidden": !0 }, this.countChildren), h(e, {
+			return h("span", { class: "a_menu__link__counter a_element__ml_0" }, [this.showCountChildren && h("span", { "aria-hidden": !0 }, this.countChildren), h(t, {
 				class: "a_menu__link__counter__icon",
 				icon: g
 			})]);
@@ -126,7 +126,7 @@ var g = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			});
 		},
 		renderToggle() {
-			return h(t, {
+			return h(e, {
 				id: this.toggleId,
 				class: ["a_menu__link a_menu__link_btn a_menu__link_toggle", { a_menu__link_open: this.isLinkOpen }],
 				role: "button",
@@ -159,7 +159,7 @@ var g = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			onKeydown: this.onKeydown,
 			openSubMenu: this.openSubMenu,
 			tabindex: this.tabindex
-		}) : this.isSplit ? [this.renderLink(), this.renderToggle()] : this.isLinkRendered ? this.renderLink() : h(t, {
+		}) : this.isSplit ? [this.renderLink(), this.renderToggle()] : this.isLinkRendered ? this.renderLink() : h(e, {
 			id: this.linkId,
 			class: [
 				"a_menu__link a_menu__link_btn a_menu__link__text_truncated",
@@ -188,5 +188,4 @@ var g = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		}, () => [this.renderCounter()])]);
 	}
 };
-//#endregion
 export { _ as default };

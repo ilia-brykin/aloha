@@ -1,6 +1,6 @@
 import { focusableSelector as e } from "../../../const/AFocusableElements.js";
 import { computed as t } from "vue";
-//#region src/ATableForm/ATableFormRow/compositionAPI/FocusAPI.js
+// src/ATableForm/ATableFormRow/compositionAPI/FocusAPI.js
 function n({ idTr: n = t(() => "") }) {
 	return {
 		focusEditableElementByColumnId: (t) => {
@@ -14,5 +14,4 @@ function n({ idTr: n = t(() => "") }) {
 		}
 	};
 }
-//#endregion
 export { n as default };

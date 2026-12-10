@@ -1,4 +1,4 @@
-//#region src/AWizard/i18n/en.json
+// src/AWizard/i18n/en.json
 var e = "Wizard", t = "Next", n = "Next step", r = "Previous", i = "Previous step", a = "Step current", o = "Step error", s = "Step upcoming", c = "Step visited", l = "Step warning", u = "Wizard steps", d = "Finish", f = {
 	_A_WIZARD_ARIA_LABEL_: e,
 	_A_WIZARD_NEXT_: t,
@@ -16,5 +16,4 @@ var e = "Wizard", t = "Next", n = "Next step", r = "Previous", i = "Previous ste
 	_A_WIZARD_FINISH_: d,
 	"_A_WIZARD_STEP_HEADING_{{stepNumber}}_{{stepsCount}}_{{label}}_": "Step {{ stepNumber }} of {{ stepsCount }}: {{ label }}"
 };
-//#endregion
 export { e as _A_WIZARD_ARIA_LABEL_, d as _A_WIZARD_FINISH_, t as _A_WIZARD_NEXT_, n as _A_WIZARD_NEXT_TITLE_, r as _A_WIZARD_PREVIOUS_, i as _A_WIZARD_PREVIOUS_TITLE_, u as _A_WIZARD_STEPS_ARIA_LABEL_, a as _A_WIZARD_STEP_ACTIVE_, o as _A_WIZARD_STEP_ERROR_, s as _A_WIZARD_STEP_UPCOMING_, c as _A_WIZARD_STEP_VISITED_, l as _A_WIZARD_STEP_WARNING_, f as default };

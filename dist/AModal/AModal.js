@@ -1,26 +1,26 @@
-import { getTranslatedAttributes as e } from "../ATranslation/compositionAPI/UtilsAPI.js";
-import t from "../ATranslation/ATranslation.js";
-import { getPropDefault as n } from "../plugins/AComponentsPlugin.js";
-import { isSkeleton as r, renderSkeleton as i } from "../ASkeleton/utils/renderSkeleton.js";
-import a from "../AElement/AElement.js";
-import o from "../AIcon/Icons/Close.js";
-import s from "../ALoading/ALoading.js";
-import c from "./compositionAPI/AttributesAPI.js";
-import l from "./compositionAPI/BackdropAPI.js";
-import u from "./compositionAPI/BodyHtmlAPI.js";
-import d from "./compositionAPI/CloseFromOutsideAPI.js";
-import f from "./compositionAPI/DisabledAPI.js";
-import p from "./compositionAPI/EscapeAPI.js";
-import m from "./compositionAPI/FocusAPI.js";
-import h from "../compositionAPI/FocusByDestroyAPI.js";
-import g from "./compositionAPI/KeydownAPI.js";
-import _ from "./compositionAPI/ShowModalAPI.js";
-import v from "./compositionAPI/SizeAPI.js";
-import y from "./compositionAPI/WrapperAPI.js";
-import b from "./compositionAPI/ZIndexAPI.js";
+import e from "../AElement/AElement.js";
+import t from "../ALoading/ALoading.js";
+import n from "../ATranslation/ATranslation.js";
+import r from "./compositionAPI/AttributesAPI.js";
+import i from "./compositionAPI/BackdropAPI.js";
+import a from "./compositionAPI/BodyHtmlAPI.js";
+import o from "./compositionAPI/CloseFromOutsideAPI.js";
+import s from "./compositionAPI/DisabledAPI.js";
+import c from "./compositionAPI/EscapeAPI.js";
+import l from "./compositionAPI/FocusAPI.js";
+import u from "../compositionAPI/FocusByDestroyAPI.js";
+import d from "./compositionAPI/KeydownAPI.js";
+import f from "./compositionAPI/ShowModalAPI.js";
+import p from "./compositionAPI/SizeAPI.js";
+import m from "./compositionAPI/WrapperAPI.js";
+import h from "./compositionAPI/ZIndexAPI.js";
+import { getTranslatedAttributes as g } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import _ from "../AIcon/Icons/Close.js";
+import { getPropDefault as v } from "../plugins/AComponentsPlugin.js";
+import { isSkeleton as y, renderSkeleton as b } from "../ASkeleton/utils/renderSkeleton.js";
 import { Teleport as x, h as S, mergeProps as C, onBeforeUnmount as w, onMounted as T, onUnmounted as E, toRef as D, watch as O } from "vue";
 import { uniqueId as k } from "lodash-es";
-//#region src/AModal/AModal.js
+// src/AModal/AModal.js
 var A = {
 	name: "AModal",
 	inheritAttrs: !1,
@@ -74,7 +74,7 @@ var A = {
 				Object
 			],
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "closeButtonClass",
 				defaultValue: "a_btn a_btn_secondary"
@@ -88,7 +88,7 @@ var A = {
 		closeOnBackdrop: {
 			type: Boolean,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "closeOnBackdrop",
 				defaultValue: !1
@@ -97,7 +97,7 @@ var A = {
 		closeButtonText: {
 			type: String,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "closeButtonText",
 				defaultValue: "_A_MODAL_BTN_CANCEL_"
@@ -106,7 +106,7 @@ var A = {
 		closeButtonTextScreenReaderFooter: {
 			type: String,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "closeButtonTextScreenReaderFooter"
 			})
@@ -114,7 +114,7 @@ var A = {
 		closeButtonTextScreenReaderHeader: {
 			type: String,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "closeButtonTextScreenReaderHeader",
 				defaultValue: "_A_MODAL_BTN_TEXT_SCREEN_READER_CLOSE_HEADER_"
@@ -143,7 +143,7 @@ var A = {
 		headerTag: {
 			type: String,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "headerTag",
 				defaultValue: "h2"
@@ -170,7 +170,7 @@ var A = {
 		isCloseButtonHide: {
 			type: Boolean,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "isCloseButtonHide",
 				defaultValue: !1
@@ -183,7 +183,7 @@ var A = {
 		isFooterSticky: {
 			type: Boolean,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "isFooterSticky",
 				defaultValue: !1
@@ -197,7 +197,7 @@ var A = {
 		isSaveButtonHide: {
 			type: Boolean,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "isSaveButtonHide",
 				defaultValue: !1
@@ -214,7 +214,7 @@ var A = {
 		modalClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "modalClass"
 			})
@@ -222,7 +222,7 @@ var A = {
 		modalStyle: {
 			type: [String, Object],
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "modalStyle"
 			})
@@ -244,7 +244,7 @@ var A = {
 				Object
 			],
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "saveButtonClass",
 				defaultValue: "a_btn a_btn_primary"
@@ -258,7 +258,7 @@ var A = {
 		saveButtonText: {
 			type: String,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "saveButtonText",
 				defaultValue: "_A_MODAL_BTN_SAVE_"
@@ -267,7 +267,7 @@ var A = {
 		saveButtonTextScreenReader: {
 			type: String,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "saveButtonTextScreenReader"
 			})
@@ -275,7 +275,7 @@ var A = {
 		selectorClose: {
 			type: [String, Array],
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "selectorClose"
 			})
@@ -283,7 +283,7 @@ var A = {
 		selectorCloseIds: {
 			type: [String, Array],
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "selectorCloseIds"
 			})
@@ -302,7 +302,7 @@ var A = {
 				"xxl",
 				"fullscreen"
 			].indexOf(e) !== -1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "size"
 			})
@@ -310,7 +310,7 @@ var A = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "skeleton",
 				defaultValue: !1
@@ -323,7 +323,7 @@ var A = {
 		teleportSelector: {
 			type: String,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "teleportSelector",
 				defaultValue: "body"
@@ -332,7 +332,7 @@ var A = {
 		useEscape: {
 			type: Boolean,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "useEscape",
 				defaultValue: !0
@@ -346,7 +346,7 @@ var A = {
 		useInert: {
 			type: Boolean,
 			required: !1,
-			default: () => n({
+			default: () => v({
 				componentName: "AModal",
 				propName: "useInert",
 				defaultValue: !0
@@ -359,31 +359,31 @@ var A = {
 		}
 	},
 	setup(e) {
-		let t = D(e, "isModalHidden"), n = Symbol("AModal"), { stylesBackdrop: r, stylesZIndexModal: i } = b(e, { modalKey: n }), { bodyHtmlId: a } = u(e), { destroyEventBusCloseFromOutside: o, initEventBusCloseFromOutside: s } = d(e), { headerId: x } = c(e), { sizeClass: S } = v(e), { disabledLocal: C } = f(e), { modalRef: k, modalWrapperRef: A, setFocusByShowModal: j, trapFocus: M } = m(e), { setFocusByDestroy: N } = h(e), { pressEscape: P } = p(e), { setListenerForKeydown: F, removeListenerForKeydown: I } = g({
+		let t = D(e, "isModalHidden"), n = Symbol("AModal"), { stylesBackdrop: g, stylesZIndexModal: _ } = h(e, { modalKey: n }), { bodyHtmlId: v } = a(e), { destroyEventBusCloseFromOutside: y, initEventBusCloseFromOutside: b } = o(e), { headerId: x } = r(e), { sizeClass: S } = p(e), { disabledLocal: C } = s(e), { modalRef: k, modalWrapperRef: A, setFocusByShowModal: j, trapFocus: M } = l(e), { setFocusByDestroy: N } = u(e), { pressEscape: P } = c(e), { setListenerForKeydown: F, removeListenerForKeydown: I } = d({
 			modalKey: n,
 			pressEscape: P,
 			trapFocus: M
-		}), { hideModal: L, showModal: R } = _(e, {
+		}), { hideModal: L, showModal: R } = f(e, {
 			modalKey: n,
 			modalWrapperRef: A,
 			removeListenerForKeydown: I,
 			setFocusByDestroy: N,
 			setFocusByShowModal: j,
 			setListenerForKeydown: F
-		}), { onClickModal: z, onMousedownModal: B } = l(e, {
+		}), { onClickModal: z, onMousedownModal: B } = i(e, {
 			disabledLocal: C,
 			modalRef: k
-		}), { clickWrapperStoppPropagationEventMap: V } = y(e);
+		}), { clickWrapperStoppPropagationEventMap: V } = m(e);
 		return O(t, () => {
 			t.value ? L() : R();
-		}), s(), T(() => {
+		}), b(), T(() => {
 			R();
 		}), w(() => {
-			o();
+			y();
 		}), E(() => {
 			L();
 		}), {
-			bodyHtmlId: a,
+			bodyHtmlId: v,
 			clickWrapperStoppPropagationEventMap: V,
 			disabledLocal: C,
 			headerId: x,
@@ -392,20 +392,20 @@ var A = {
 			onClickModal: z,
 			onMousedownModal: B,
 			sizeClass: S,
-			stylesBackdrop: r,
-			stylesZIndexModal: i
+			stylesBackdrop: g,
+			stylesZIndexModal: _
 		};
 	},
 	render() {
-		let n = this.hideFooter ? "" : S("div", {
+		let r = this.hideFooter ? "" : S("div", {
 			ref: "modal_footer",
 			class: ["a_modal_footer", { a_modal_footer_sticky: this.isFooterSticky }]
-		}, [S(s, {
+		}, [S(t, {
 			alwaysTranslate: this.alwaysTranslate,
 			isLoading: this.loading
 		}, () => [S("div", { class: "a_modal_footer_actions" }, [
 			this.$slots.modalFooterPrepend && this.$slots.modalFooterPrepend(),
-			!this.isSaveButtonHide && this.save && S(a, {
+			!this.isSaveButtonHide && this.save && S(e, {
 				id: this.saveButtonId,
 				alwaysTranslate: this.alwaysTranslate,
 				class: this.saveButtonClass,
@@ -418,7 +418,7 @@ var A = {
 				...this.saveButtonAttributes,
 				onClick: this.save
 			}),
-			!this.isCloseButtonHide && S(a, {
+			!this.isCloseButtonHide && S(e, {
 				id: this.closeButtonId,
 				alwaysTranslate: this.alwaysTranslate,
 				class: this.closeButtonClass,
@@ -452,7 +452,7 @@ var A = {
 			"aria-modal": "true",
 			"aria-labelledby": this.headerId,
 			"aria-describedby": this.bodyHtmlId,
-			...e({
+			...g({
 				attr: "aria-label",
 				placeholder: this.ariaLabel,
 				extra: this.extra
@@ -464,16 +464,16 @@ var A = {
 			this.hideHeader ? "" : S("div", {
 				ref: "modal_header",
 				class: "a_modal_header"
-			}, [S("div", { id: this.headerId }, [this.$slots.modalHeader ? this.$slots.modalHeader() : "", this.headerText ? S(this.headerTag, { class: "a_modal_title" }, [S(t, {
+			}, [S("div", { id: this.headerId }, [this.$slots.modalHeader ? this.$slots.modalHeader() : "", this.headerText ? S(this.headerTag, { class: "a_modal_title" }, [S(n, {
 				alwaysTranslate: this.alwaysTranslate,
 				tag: "span",
 				html: this.headerText,
 				extra: this.extra
-			})]) : ""]), this.showCloseButtonHeader ? S(a, {
+			})]) : ""]), this.showCloseButtonHeader ? S(e, {
 				alwaysTranslate: this.alwaysTranslate,
 				class: "a_btn_close",
 				disabled: this.disabledLocal,
-				iconLeft: o,
+				iconLeft: _,
 				textScreenReader: this.closeButtonTextScreenReaderHeader,
 				title: this.closeButtonTextScreenReaderHeader,
 				type: "button",
@@ -485,22 +485,21 @@ var A = {
 			}, [S("div", {
 				ref: "modal_body_content",
 				class: "a_modal_body__content"
-			}, this.isLoadingContent && r(this.skeleton) ? [i(this.skeleton, {
+			}, this.isLoadingContent && y(this.skeleton) ? [b(this.skeleton, {
 				title: !1,
 				rows: 4
-			})] : [this.bodyHtml && S(t, {
+			})] : [this.bodyHtml && S(n, {
 				id: this.bodyHtmlId,
 				alwaysTranslate: this.alwaysTranslate,
 				class: this.bodyHtmlClass,
 				html: this.bodyHtml,
 				extra: this.extra
-			}), this.$slots.modalBody && this.$slots.modalBody()]), this.isFooterSticky ? n : ""]),
-			this.isFooterSticky ? "" : n
+			}), this.$slots.modalBody && this.$slots.modalBody()]), this.isFooterSticky ? r : ""]),
+			this.isFooterSticky ? "" : r
 		])])])]), !this.isModalHidden && S("div", {
 			class: ["a_backdrop a_backdrop_fade a_backdrop_show", { a_backdrop_confirm: this.isConfirm }],
 			style: this.stylesBackdrop
 		})]);
 	}
 };
-//#endregion
 export { A as default };

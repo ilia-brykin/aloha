@@ -1,7 +1,7 @@
 import { createListFromObject as e } from "../utils/utils.js";
 import { computed as t, markRaw as n, ref as r } from "vue";
 import { find as i, forEach as a, isEqual as o, isNil as s, isPlainObject as c, values as l } from "lodash-es";
-//#region src/compositionAPI/ANotificationAPI.js
+// src/compositionAPI/ANotificationAPI.js
 var u = 5e3, d = r({}), f = t(() => l(d.value)), p = 0, m = {}, h = /* @__PURE__ */ new Set();
 function g() {
 	return {
@@ -92,5 +92,4 @@ function T({ container: e } = {}) {
 		(s(e) || t.container === v(e)) && w(t.index);
 	});
 }
-//#endregion
 export { y as addNotification, T as clearNotifications, g as default, v as getContainerKey, S as pauseNotifications, w as removeNotification, C as resumeNotifications, _ as setNotificationTimeout };

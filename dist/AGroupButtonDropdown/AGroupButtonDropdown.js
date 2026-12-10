@@ -1,8 +1,8 @@
-import { getPropDefault as e } from "../plugins/AComponentsPlugin.js";
-import t from "./AGroupButtonDropdownItem/AGroupButtonDropdownItem.js";
-import n from "./compositionAPI/ActionsAPI.js";
+import e from "./AGroupButtonDropdownItem/AGroupButtonDropdownItem.js";
+import t from "./compositionAPI/ActionsAPI.js";
+import { getPropDefault as n } from "../plugins/AComponentsPlugin.js";
 import { h as r, watch as i } from "vue";
-//#region src/AGroupButtonDropdown/AGroupButtonDropdown.js
+// src/AGroupButtonDropdown/AGroupButtonDropdown.js
 var a = {
 	name: "AGroupButtonDropdown",
 	props: {
@@ -14,7 +14,7 @@ var a = {
 		actionsClasses: {
 			type: Array,
 			required: !1,
-			default: () => e({
+			default: () => n({
 				componentName: "AGroupButtonDropdown",
 				propName: "actionsClasses",
 				defaultValue: ["a_btn a_btn_primary", "a_btn a_btn_secondary"]
@@ -41,7 +41,7 @@ var a = {
 		dropdownAttributes: {
 			type: Object,
 			required: !1,
-			default: () => e({
+			default: () => n({
 				componentName: "AGroupButtonDropdown",
 				propName: "dropdownAttributes",
 				defaultValue: {}
@@ -50,7 +50,7 @@ var a = {
 		hasDividerBeforeDropdown: {
 			type: Boolean,
 			required: !1,
-			default: () => e({
+			default: () => n({
 				componentName: "AGroupButtonDropdown",
 				propName: "hasDividerBeforeDropdown",
 				defaultValue: !0
@@ -59,7 +59,7 @@ var a = {
 		indexFirstDropdownAction: {
 			type: Number,
 			required: !1,
-			default: () => e({
+			default: () => n({
 				componentName: "AGroupButtonDropdown",
 				propName: "indexFirstDropdownAction",
 				defaultValue: 1
@@ -69,7 +69,7 @@ var a = {
 		indexFirstDropdownActionMobile: {
 			type: Number,
 			required: !1,
-			default: () => e({
+			default: () => n({
 				componentName: "AGroupButtonDropdown",
 				propName: "indexFirstDropdownActionMobile",
 				defaultValue: 0
@@ -79,7 +79,7 @@ var a = {
 		minDropdownActions: {
 			type: Number,
 			required: !1,
-			default: () => e({
+			default: () => n({
 				componentName: "AGroupButtonDropdown",
 				propName: "minDropdownActions",
 				defaultValue: 2
@@ -91,10 +91,10 @@ var a = {
 		}
 	},
 	emits: ["update:innerFlagHasActions"],
-	setup(e, { emit: t }) {
-		let { actionsAllWithClassesFiltered: r, actionsGrouped: a, hasActionsAllFiltered: o, hasDropdownActions: s } = n(e);
+	setup(e, { emit: n }) {
+		let { actionsAllWithClassesFiltered: r, actionsGrouped: a, hasActionsAllFiltered: o, hasDropdownActions: s } = t(e);
 		return i(o, (e) => {
-			t("update:innerFlagHasActions", e);
+			n("update:innerFlagHasActions", e);
 		}, { immediate: !0 }), {
 			actionsAllWithClassesFiltered: r,
 			actionsGrouped: a,
@@ -103,9 +103,9 @@ var a = {
 		};
 	},
 	render() {
-		if (this.hasActionsAllFiltered) return r("div", { class: "a_group_btn_dropdown" }, [...this.actionsGrouped.buttons.map((e, n) => r(t, {
+		if (this.hasActionsAllFiltered) return r("div", { class: "a_group_btn_dropdown" }, [...this.actionsGrouped.buttons.map((t, n) => r(e, {
 			btnGroupClass: this.btnGroupClass,
-			data: e,
+			data: t,
 			disabled: this.disabled,
 			actionsDropdown: this.actionsGrouped.dropdown,
 			hasDropdownActions: this.hasDropdownActions,
@@ -117,5 +117,4 @@ var a = {
 		}, this.$slots))]);
 	}
 };
-//#endregion
 export { a as default };

@@ -1,7 +1,7 @@
 import { AKeyId as e } from "../../../../const/AKeys.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { cloneDeep as i, forEach as a, get as o, some as s } from "lodash-es";
-//#region src/ui/AValidatedJson/AValidatedJsonModalCreateOrUpdate/composiitionAPI/SaveAPI.js
+// src/ui/AValidatedJson/AValidatedJsonModalCreateOrUpdate/composiitionAPI/SaveAPI.js
 function c(c, { deleteErrorsLocal: l = () => {}, errorsLocal: u = n(void 0), isAnyRequiredElementEmpty: d = t(() => !1), model: f = n({}) }) {
 	let p = r(c, "close"), m = r(c, "currentIndex"), h = r(c, "isCreate"), g = r(c, "keyId"), _ = r(c, "mode"), v = r(c, "modelAll"), y = r(c, "uniqueChildrenIds"), b = t(() => _.value === "json" ? g.value && !y.value.includes(g.value) ? [...y.value, g.value] : [...y.value, e] : y.value), x = t(() => {
 		if (h.value) return v.value;
@@ -26,5 +26,4 @@ function c(c, { deleteErrorsLocal: l = () => {}, errorsLocal: u = n(void 0), isA
 		e ? p.value({ model: f.value }) : u.value = t;
 	} };
 }
-//#endregion
 export { c as default };

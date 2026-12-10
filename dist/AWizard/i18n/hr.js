@@ -1,4 +1,4 @@
-//#region src/AWizard/i18n/hr.json
+// src/AWizard/i18n/hr.json
 var e = "Čarobnjak", t = "Dalje", n = "Sljedeći korak", r = "Natrag", i = "Prethodni korak", a = "Trenutni korak", o = "Pogreška koraka", s = "Preostali koraci", c = "Posjećeni korak", l = "Upozorenje koraka", u = "Koraci čarobnjaka", d = "Završi", f = {
 	_A_WIZARD_ARIA_LABEL_: e,
 	_A_WIZARD_NEXT_: t,
@@ -16,5 +16,4 @@ var e = "Čarobnjak", t = "Dalje", n = "Sljedeći korak", r = "Natrag", i = "Pre
 	_A_WIZARD_FINISH_: d,
 	"_A_WIZARD_STEP_HEADING_{{stepNumber}}_{{stepsCount}}_{{label}}_": "Korak {{ stepNumber }} od {{ stepsCount }}: {{ label }}"
 };
-//#endregion
 export { e as _A_WIZARD_ARIA_LABEL_, d as _A_WIZARD_FINISH_, t as _A_WIZARD_NEXT_, n as _A_WIZARD_NEXT_TITLE_, r as _A_WIZARD_PREVIOUS_, i as _A_WIZARD_PREVIOUS_TITLE_, u as _A_WIZARD_STEPS_ARIA_LABEL_, a as _A_WIZARD_STEP_ACTIVE_, o as _A_WIZARD_STEP_ERROR_, s as _A_WIZARD_STEP_UPCOMING_, c as _A_WIZARD_STEP_VISITED_, l as _A_WIZARD_STEP_WARNING_, f as default };

@@ -1,14 +1,14 @@
-import e from "../../ATranslation/ATranslation.js";
-import t from "../../ALink/ALink.js";
-import n from "../AMenuBreadcrumbs/AMenuBreadcrumbs.js";
-import r from "../AMenuPanelGroup/AMenuPanelGroup.js";
+import e from "../../ALink/ALink.js";
+import t from "../AMenuBreadcrumbs/AMenuBreadcrumbs.js";
+import n from "../AMenuPanelGroup/AMenuPanelGroup.js";
+import r from "../../ATranslation/ATranslation.js";
 import i from "./compositionAPI/GroupAPI.js";
 import a from "./compositionAPI/HeaderAPI.js";
 import o from "./compositionAPI/IdAPI.js";
 import s from "./compositionAPI/LevelAPI.js";
 import c from "./compositionAPI/PanelOpenAPI.js";
 import { h as l, inject as u, provide as d, toRef as f } from "vue";
-//#region src/AMenu/AMenuPanel/AMenuPanel.js
+// src/AMenu/AMenuPanel/AMenuPanel.js
 var p = {
 	name: "AMenuPanel",
 	props: {
@@ -104,7 +104,7 @@ var p = {
 			}],
 			style: this.styleZIndex
 		}, [
-			!this.isPanelMain && this.isPanelOpen && l(n, {
+			!this.isPanelMain && this.isPanelOpen && l(t, {
 				breadcrumbsLinkClass: this.breadcrumbsLinkClass,
 				breadcrumbsTruncatedDropdownProps: this.breadcrumbsTruncatedDropdownProps,
 				dataKeyById: this.dataKeyById,
@@ -113,17 +113,17 @@ var p = {
 				isSearchActive: this.isSearchActive,
 				panelParentsOpen: this.panelParentsOpen
 			}),
-			this.isHeaderPanelVisible && l("div", { class: "a_menu__panel_header" }, [this.parentTo ? l(t, {
+			this.isHeaderPanelVisible && l("div", { class: "a_menu__panel_header" }, [this.parentTo ? l(e, {
 				class: "a_menu__panel_header__text a_menu__panel_header__link",
 				html: this.parentLabel,
 				to: this.parentTo,
 				onClick: this.clickHeaderLink
-			}) : l(e, {
+			}) : l(r, {
 				class: "a_menu__panel_header__text",
 				html: this.parentLabel,
 				tag: "strong"
 			})]),
-			l("ul", { class: "a_menu__listview" }, [this.isItemsWithoutGroup && l(r, {
+			l("ul", { class: "a_menu__listview" }, [this.isItemsWithoutGroup && l(n, {
 				dataProParentChildren: this.dataProParentChildren,
 				groupItems: this.itemsGroup.withoutGroup,
 				isPanelOpen: this.isPanelOpen,
@@ -131,7 +131,7 @@ var p = {
 				menuId: this.menuId,
 				paneIndex: this.paneIndex,
 				groupIndex: "00"
-			}, this.$slots), Object.keys(this.itemsGroup.withGroup).map((e, t) => l(r, {
+			}, this.$slots), Object.keys(this.itemsGroup.withGroup).map((e, t) => l(n, {
 				key: e,
 				dataProParentChildren: this.dataProParentChildren,
 				groupIndex: t,
@@ -145,5 +145,4 @@ var p = {
 		]);
 	}
 };
-//#endregion
 export { p as default };

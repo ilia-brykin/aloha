@@ -1,9 +1,9 @@
-import { setFocusToNextFocusableElement as e, setFocusToPreviousFocusableElement as t } from "../../utils/utilsDOM.js";
-import n from "../../compositionAPI/ADropdownGlobalAPI.js";
+import e from "../../compositionAPI/ADropdownGlobalAPI.js";
+import { setFocusToNextFocusableElement as t, setFocusToPreviousFocusableElement as n } from "../../utils/utilsDOM.js";
 import { ref as r, toRef as i } from "vue";
-//#region src/ADropdown/compositionAPI/ToggleAPI.js
+// src/ADropdown/compositionAPI/ToggleAPI.js
 function a(a, { emit: o }, { closePopup: s = () => {}, dropdownButtonRef: c = r(void 0), dropdownRef: l = r(void 0), destroyPopover: u = () => {}, getElementsForArrows: d = () => [], openPopup: f = () => {}, setFocusToFirstElement: p = () => {}, setFocusToLastElement: m = () => {}, startPopper: h = () => {} }) {
-	let g = i(a, "disabled"), _ = i(a, "dropdownRenderDefault"), v = i(a, "id"), y = i(a, "isCloseByClickInside"), b = i(a, "isCloseByClickOutside"), x = i(a, "isListWidthSameWithButton"), S = i(a, "lockArrowsNavigation"), C = i(a, "lockTabNavigation"), w = i(a, "persist"), T = i(a, "useEscape"), E = r(void 0), D = r(!1), O = r(!1), k = r(void 0), A = r(void 0), j = r(!1), { closeDropdownGlobal: M, openDropdownGlobal: N } = n(), P = () => {
+	let g = i(a, "disabled"), _ = i(a, "dropdownRenderDefault"), v = i(a, "id"), y = i(a, "isCloseByClickInside"), b = i(a, "isCloseByClickOutside"), x = i(a, "isListWidthSameWithButton"), S = i(a, "lockArrowsNavigation"), C = i(a, "lockTabNavigation"), w = i(a, "persist"), T = i(a, "useEscape"), E = r(void 0), D = r(!1), O = r(!1), k = r(void 0), A = r(void 0), j = r(!1), { closeDropdownGlobal: M, openDropdownGlobal: N } = e(), P = () => {
 		j.value = _.value || !1;
 	}, F = ({ key: e }) => {
 		let t = d();
@@ -29,30 +29,30 @@ function a(a, { emit: o }, { closePopup: s = () => {}, dropdownButtonRef: c = r(
 	}, R = () => {
 		let e = document.activeElement, t = I();
 		return !!e && (t && (t === e || t.contains?.(e)) || !!l.value?.contains(e));
-	}, z = (e) => e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey, B = (n) => {
-		if (n.key === "Escape") T.value && (X({ trigger: "click" }), n.preventDefault(), n.stopPropagation());
+	}, z = (e) => e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey, B = (e) => {
+		if (e.key === "Escape") T.value && (X({ trigger: "click" }), e.preventDefault(), e.stopPropagation());
 		else if (R()) {
 			if ([
 				"ArrowDown",
 				"ArrowUp",
 				"Home",
 				"End"
-			].indexOf(n.key) !== -1 || z(n)) {
+			].indexOf(e.key) !== -1 || z(e)) {
 				if (!S.value) return;
-				let e = [
+				let t = [
 					"INPUT",
 					"TEXTAREA",
 					"SELECT"
 				].indexOf(document.activeElement?.tagName) !== -1;
-				if (z(n) && e) return;
-				F({ key: n.key }) && (n.preventDefault(), n.stopPropagation());
-			} else if (n.key === "Tab") {
+				if (z(e) && t) return;
+				F({ key: e.key }) && (e.preventDefault(), e.stopPropagation());
+			} else if (e.key === "Tab") {
 				if (!C.value) return;
-				n.shiftKey ? (X(), setTimeout(() => {
-					t({ element: c.value?.$el });
+				e.shiftKey ? (X(), setTimeout(() => {
+					n({ element: c.value?.$el });
 				})) : (X(), setTimeout(() => {
-					e({ element: c.value?.$el });
-				})), n.stopPropagation(), n.preventDefault();
+					t({ element: c.value?.$el });
+				})), e.stopPropagation(), e.preventDefault();
 			}
 		}
 	}, V = () => {
@@ -67,7 +67,7 @@ function a(a, { emit: o }, { closePopup: s = () => {}, dropdownButtonRef: c = r(
 		let e = I();
 		x.value && e && (E.value = e.clientWidth);
 	}, K = ({ trigger: e = "click", selectorToFocus: t, focus: n = "first" } = {}) => {
-		e === "hover" && A.value === "hover" && clearTimeout(k.value), !(g.value || O.value) && (A.value = e, G(), U(), O.value = !0, w.value && j.value && h(), j.value = !0, setTimeout(() => {
+		e === "hover" && A.value === "hover" && clearTimeout(k.value), g.value || O.value || (A.value = e, G(), U(), O.value = !0, w.value && j.value && h(), j.value = !0, setTimeout(() => {
 			V(), t ? setTimeout(() => {
 				document.getElementById(t).focus();
 			}) : e === "click" && setTimeout(() => {
@@ -77,7 +77,7 @@ function a(a, { emit: o }, { closePopup: s = () => {}, dropdownButtonRef: c = r(
 	}, q = ({ $event: e }) => {
 		A.value === "hover" ? O.value && (A.value = "click", e.stopPropagation()) : O.value ? X({ trigger: "click" }) : K();
 	}, J = (e) => {
-		e.key === "Enter" || e.key === " " ? (q({ $event: e }), e.stopPropagation(), e.preventDefault()) : (e.key === "ArrowUp" || e.key === "ArrowDown") && !O.value && (K({ focus: e.key === "ArrowUp" ? "last" : "first" }), e.stopPropagation(), e.preventDefault());
+		e.key === "Enter" || e.key === " " ? (q({ $event: e }), e.stopPropagation(), e.preventDefault()) : e.key !== "ArrowUp" && e.key !== "ArrowDown" || O.value || (K({ focus: e.key === "ArrowUp" ? "last" : "first" }), e.stopPropagation(), e.preventDefault());
 	};
 	function Y({ isFocusButton: e = !0, trigger: t }) {
 		H(), W(), u(), O.value = !1, M(), t && t !== "hover" && A.value !== "hover" && e && L(), A.value = void 0, s({ id: v.value }), o("close");
@@ -116,5 +116,4 @@ function a(a, { emit: o }, { closePopup: s = () => {}, dropdownButtonRef: c = r(
 		wasOpened: j
 	};
 }
-//#endregion
 export { a as default };

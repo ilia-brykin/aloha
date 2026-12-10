@@ -1,6 +1,6 @@
 import { focusableSelector as e } from "../../const/AFocusableElements.js";
 import { ref as t, toRef as n } from "vue";
-//#region src/APopover/compositionAPI/FocusAPI.js
+// src/APopover/compositionAPI/FocusAPI.js
 function r(r, { getButtonElement: i = () => void 0, popoverRef: a = t(void 0) }) {
 	let o = /* @__PURE__ */ new Set(), s = n(r, "focusOnOpen"), c = () => a.value ? Array.from(a.value.querySelectorAll(e)).filter((e) => !e.disabled && e.getAttribute("tabindex") !== "-1") : [], l = () => {
 		if (!a.value || s.value === "none") return;
@@ -28,7 +28,7 @@ function r(r, { getButtonElement: i = () => void 0, popoverRef: a = t(void 0) })
 		isFocusInside: d,
 		onKeydownTab: (e, { close: t = () => {} } = {}) => {
 			let n = c(), r = n[0], i = n[n.length - 1], o = document.activeElement;
-			if (e.shiftKey) (!r || o === r || o === a.value) && (e.preventDefault(), u());
+			if (e.shiftKey) r && o !== r && o !== a.value || (e.preventDefault(), u());
 			else if (!i || o === i) {
 				e.preventDefault();
 				let n = f();
@@ -39,5 +39,4 @@ function r(r, { getButtonElement: i = () => void 0, popoverRef: a = t(void 0) })
 		setFocusToButton: u
 	};
 }
-//#endregion
 export { r as default };

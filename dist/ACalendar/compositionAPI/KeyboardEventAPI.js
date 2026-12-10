@@ -1,8 +1,8 @@
-import { getTranslatedText as e } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import { addToDate as t, diffDates as n } from "../../utils/utilsDate.js";
-import { getOccurrenceInfo as r, toDayKey as i } from "../utils/utils.js";
+import { getOccurrenceInfo as e, toDayKey as t } from "../utils/utils.js";
+import { getTranslatedText as n } from "../../ATranslation/compositionAPI/UtilsAPI.js";
+import { addToDate as r, diffDates as i } from "../../utils/utilsDate.js";
 import { computed as a, nextTick as o, onUpdated as s, ref as c, toRef as l, watch as u } from "vue";
-//#region src/ACalendar/compositionAPI/KeyboardEventAPI.js
+// src/ACalendar/compositionAPI/KeyboardEventAPI.js
 var d = [
 	"ArrowLeft",
 	"ArrowRight",
@@ -10,57 +10,57 @@ var d = [
 	"ArrowDown"
 ], f = (e) => String(e).replace(/["\\]/g, "\\$&");
 function p(p, { emit: m, getPopoverTimeText: h = () => "", goToDate: g = () => {}, isDayDisabled: _ = () => !1, isEventDraggable: v = () => !1, isEventResizable: y = () => !1, range: b = a(() => ({})), timeStepLocal: x = a(() => 30) }) {
-	let S = l(p, "events"), C = l(p, "id"), w = c(""), T = null, E = ({ event: e, isTimed: n, key: r }) => {
-		let i = r === "ArrowLeft" || r === "ArrowUp" ? -1 : 1, [a, o] = r === "ArrowLeft" || r === "ArrowRight" ? [1, "days"] : n ? [x.value, "minutes"] : [7, "days"];
+	let S = l(p, "events"), C = l(p, "id"), w = c(""), T = null, E = ({ event: e, isTimed: t, key: n }) => {
+		let i = n === "ArrowLeft" || n === "ArrowUp" ? -1 : 1, [a, o] = n === "ArrowLeft" || n === "ArrowRight" ? [1, "days"] : t ? [x.value, "minutes"] : [7, "days"];
 		return {
-			start: t(e.start, i * a, o),
-			end: t(e.end, i * a, o)
+			start: r(e.start, i * a, o),
+			end: r(e.end, i * a, o)
 		};
-	}, D = ({ event: e, isTimed: r, key: a }) => {
+	}, D = ({ event: e, isTimed: n, key: a }) => {
 		let o = a === "ArrowLeft" || a === "ArrowUp" ? -1 : 1;
-		if (r === (a === "ArrowLeft" || a === "ArrowRight")) return;
-		let s = r ? t(e.end, o * x.value, "minutes") : t(e.end, o, "days");
-		if (!(r ? n(s, e.start, "minutes") < x.value : i(s) < e.startDay)) return {
+		if (n === (a === "ArrowLeft" || a === "ArrowRight")) return;
+		let s = n ? r(e.end, o * x.value, "minutes") : r(e.end, o, "days");
+		if (!(n ? i(s, e.start, "minutes") < x.value : t(s) < e.startDay)) return {
 			start: e.start,
 			end: s
 		};
-	}, O = ({ event: t, isTimed: n = !1, $event: a }) => {
+	}, O = ({ event: r, isTimed: i = !1, $event: a }) => {
 		if (!a.altKey || d.indexOf(a.key) === -1) return;
 		let o = a.shiftKey;
-		if (o ? !y(t) : !v(t)) return;
+		if (o ? !y(r) : !v(r)) return;
 		a.preventDefault();
 		let s = o ? D({
-			event: t,
-			isTimed: n,
+			event: r,
+			isTimed: i,
 			key: a.key
 		}) : E({
-			event: t,
-			isTimed: n,
+			event: r,
+			isTimed: i,
 			key: a.key
 		});
-		if (!s || _(i(s.start)) || _(i(s.end))) return;
+		if (!s || _(t(s.start)) || _(t(s.end))) return;
 		m(o ? "event-resize" : "event-drop", {
-			event: t.item,
+			event: r.item,
 			start: s.start,
 			end: s.end,
-			occurrence: r(t),
+			occurrence: e(r),
 			$event: a
 		});
-		let c = i(s.start);
-		w.value = e({
+		let c = t(s.start);
+		w.value = n({
 			placeholder: o ? "_A_CALENDAR_KEYBOARD_RESIZED_{{label}}_{{time}}_" : "_A_CALENDAR_KEYBOARD_MOVED_{{label}}_{{time}}_",
 			extra: {
-				label: t.label,
+				label: r.label,
 				time: h({
-					...t,
+					...r,
 					...s,
 					startDay: c,
-					endDay: i(s.end)
+					endDay: t(s.end)
 				})
 			}
 		}), T = {
-			key: t.isRecurring ? `${t.baseKey}__${c}` : t.key,
-			baseKey: t.baseKey
+			key: r.isRecurring ? `${r.baseKey}__${c}` : r.key,
+			baseKey: r.baseKey
 		}, (c < b.value.start || c > b.value.end) && g(c);
 	}, k = !1;
 	return u(S, () => {
@@ -77,5 +77,4 @@ function p(p, { emit: m, getPopoverTimeText: h = () => "", goToDate: g = () => {
 		onKeydownEvent: O
 	};
 }
-//#endregion
 export { p as default };

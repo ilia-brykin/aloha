@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isNil as n } from "lodash-es";
-//#region src/ui/ALabel/compositionAPI/LabelAPI.js
+// src/ui/ALabel/compositionAPI/LabelAPI.js
 function r(r) {
 	let i = t(r, "isLabelFloat"), a = t(r, "label"), o = t(r, "readonly"), s = t(r, "required"), c = e(() => !n(a.value)), l = e(() => c.value ? a.value : void 0);
 	return {
@@ -12,5 +12,4 @@ function r(r) {
 		})
 	};
 }
-//#endregion
 export { r as default };

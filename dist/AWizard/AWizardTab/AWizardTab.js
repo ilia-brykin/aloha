@@ -3,7 +3,7 @@ import t from "./compositionAPI/ContentIdAPI.js";
 import n from "./compositionAPI/HeadingAPI.js";
 import r from "./compositionAPI/VisibilityAPI.js";
 import { h as i } from "vue";
-//#region src/AWizard/AWizardTab/AWizardTab.js
+// src/AWizard/AWizardTab/AWizardTab.js
 var a = {
 	name: "AWizardTab",
 	props: {
@@ -84,5 +84,4 @@ var a = {
 		})]) : null;
 	}
 };
-//#endregion
 export { a as default };

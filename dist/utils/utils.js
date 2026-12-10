@@ -1,7 +1,7 @@
 import { isBrowser as e } from "./isBrowser.js";
 import { every as t, forEach as n, get as r, isArray as i, isNull as a, isNumber as o, isPlainObject as s, isString as c, iteratee as l, orderBy as u, sortBy as d, toString as f } from "lodash-es";
 import p from "dompurify";
-//#region src/utils/utils.js
+// src/utils/utils.js
 var m = p, h = p.sanitize;
 function g(t) {
 	return e() ? p.sanitize(_(t), { ADD_ATTR: ["target"] }) : t;
@@ -76,5 +76,4 @@ function k(e, t) {
 function A(e, { caseSensitive: t }) {
 	return t ? e : typeof e == "string" ? e.toLocaleLowerCase() : e;
 }
-//#endregion
 export { T as aOrderBy, w as aSortBy, b as createListFromObject, m as dompurify, C as extractTextFromHtml, x as getTotalNestedCount, y as isArrayOfArrays, v as isArrayOfStrings, h as sanitize, g as sanitizeLocal };

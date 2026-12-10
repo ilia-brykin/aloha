@@ -1,7 +1,7 @@
 import e from "../../ui/AForm/AForm.js";
 import t from "./compositionAPI/DataAPI.js";
 import { computed as n, h as r } from "vue";
-//#region src/ATableForm/ATableFormCellList/ATableFormCellList.js
+// src/ATableForm/ATableFormCellList/ATableFormCellList.js
 function i(e, t) {
 	return e?.some((e) => e?.id === t || i(e?.children, t)) || !1;
 }
@@ -98,5 +98,4 @@ var a = {
 		}, this.$slots)]);
 	}
 };
-//#endregion
 export { a as default };

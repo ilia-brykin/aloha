@@ -1,4 +1,4 @@
-//#region src/filters/i18n/nl.json
+// src/filters/i18n/nl.json
 var e = "Bytes", t = "mln.", n = "mld.", r = "bln.", i = {
 	_A_FILE_SIZE_B_: e,
 	_A_FILE_SIZE_KB_: "KB",
@@ -18,5 +18,4 @@ var e = "Bytes", t = "mln.", n = "mld.", r = "bln.", i = {
 	_A_NUMBER_COMPACT_BILLION_: n,
 	_A_NUMBER_COMPACT_TRILLION_: r
 };
-//#endregion
 export { e as _A_FILE_SIZE_B_, n as _A_NUMBER_COMPACT_BILLION_, t as _A_NUMBER_COMPACT_MILLION_, r as _A_NUMBER_COMPACT_TRILLION_, i as default };

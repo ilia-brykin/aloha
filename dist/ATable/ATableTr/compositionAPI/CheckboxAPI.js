@@ -1,6 +1,6 @@
 import { computed as e, inject as t, toRef as n } from "vue";
 import { get as r, isFunction as i } from "lodash-es";
-//#region src/ATable/ATableTr/compositionAPI/CheckboxAPI.js
+// src/ATable/ATableTr/compositionAPI/CheckboxAPI.js
 function a(a, { emit: o }) {
 	let s = n(a, "areAllRowsSelected"), c = n(a, "isFooter"), l = n(a, "level"), u = n(a, "row"), d = n(a, "rowIndex"), f = n(a, "selectedRowsIndexes"), p = t("currentMultipleActions"), m = t("isMultipleActionsActive"), h = e(() => l.value === 1), g = e(() => h.value && !c.value), _ = e(() => h.value ? !!f.value[d.value] || s.value : !1), v = e(() => {
 		if (m.value) {
@@ -22,5 +22,4 @@ function a(a, { emit: o }) {
 		}
 	};
 }
-//#endregion
 export { a as default };

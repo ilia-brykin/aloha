@@ -1,7 +1,7 @@
 import { getTranslatedText as e, isPlaceholderTranslate as t } from "../../../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as n, toRef as r } from "vue";
 import { get as i } from "lodash-es";
-//#region src/ui/ASelect/ASelectValueCloseable/compositionAPI/GroupAPI.js
+// src/ui/ASelect/ASelectValueCloseable/compositionAPI/GroupAPI.js
 function a(a) {
 	let o = r(a, "alwaysTranslate"), s = r(a, "data"), c = r(a, "keyGroup"), l = r(a, "keyGroupLabelCallback"), u = r(a, "mode"), d = r(a, "translateGroup");
 	return { groupLabel: n(() => {
@@ -19,5 +19,4 @@ function a(a) {
 		}) : r;
 	}) };
 }
-//#endregion
 export { a as default };

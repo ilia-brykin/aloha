@@ -1,4 +1,4 @@
-//#region src/ui/AColorPicker/i18n/de.json
+// src/ui/AColorPicker/i18n/de.json
 var e = "Deckkraft", t = "Leeren", n = "Farbe w채hlen", r = "Keine Farbe ausgew채hlt", i = "Farbton", a = "Ung체ltiger Farbwert. Erlaubt: #rrggbb, rgb(), hsl(), hsv().", o = "Vordefinierte Farben", s = "S채ttigung und Helligkeit", c = {
 	_A_COLOR_PICKER_ALPHA_: e,
 	_A_COLOR_PICKER_CLEAR_: t,
@@ -13,5 +13,4 @@ var e = "Deckkraft", t = "Leeren", n = "Farbe w채hlen", r = "Keine Farbe ausgew�
 	_A_COLOR_PICKER_SATURATION_: s,
 	"_A_COLOR_PICKER_SATURATION_VALUE_{{saturation}}_{{brightness}}_": "S채ttigung {{saturation}} %, Helligkeit {{brightness}} %"
 };
-//#endregion
 export { e as _A_COLOR_PICKER_ALPHA_, t as _A_COLOR_PICKER_CLEAR_, n as _A_COLOR_PICKER_DIALOG_, r as _A_COLOR_PICKER_EMPTY_, i as _A_COLOR_PICKER_HUE_, a as _A_COLOR_PICKER_INVALID_, o as _A_COLOR_PICKER_PREDEFINE_, s as _A_COLOR_PICKER_SATURATION_, c as default };

@@ -1,11 +1,11 @@
-import e from "../../ATranslation/ATranslation.js";
-import t from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import n from "../AFormHelpText/AFormHelpText.js";
-import r from "../ALabel/ALabel.js";
-import i from "./compositionAPI/AttributesAPI.js";
-import a from "./compositionAPI/ModelAPI.js";
+import e from "../AFormHelpText/AFormHelpText.js";
+import t from "../ALabel/ALabel.js";
+import n from "../../ATranslation/ATranslation.js";
+import r from "./compositionAPI/AttributesAPI.js";
+import i from "./compositionAPI/ModelAPI.js";
+import a from "../compositionApi/UIExcludeRenderAttributesAPI.js";
 import { h as o, provide as s, toRef as c } from "vue";
-//#region src/ui/AFormReadonly/AFormReadonly.js
+// src/ui/AFormReadonly/AFormReadonly.js
 var l = {
 	name: "AFormReadonly",
 	props: {
@@ -119,11 +119,11 @@ var l = {
 		}
 	},
 	setup(e) {
-		let n = c(e, "isRange"), { attributesToExcludeFromRender: r } = t(e), { ariaDescribedby: o, ariaLabelledby: l, helpTextId: u, labelId: d, role: f, valueId: p } = i(e), { modelValueReadonly: m } = a(e);
-		return s("isRangeProvide", n), {
+		let t = c(e, "isRange"), { attributesToExcludeFromRender: n } = a(e), { ariaDescribedby: o, ariaLabelledby: l, helpTextId: u, labelId: d, role: f, valueId: p } = r(e), { modelValueReadonly: m } = i(e);
+		return s("isRangeProvide", t), {
 			ariaDescribedby: o,
 			ariaLabelledby: l,
-			attributesToExcludeFromRender: r,
+			attributesToExcludeFromRender: n,
 			helpTextId: u,
 			labelId: d,
 			modelValueReadonly: m,
@@ -139,7 +139,7 @@ var l = {
 			role: this.role,
 			...this.attributesToExcludeFromRender
 		}, [
-			this.label || this.labelScreenReader ? o(r, {
+			this.label || this.labelScreenReader ? o(t, {
 				id: this.id,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -155,13 +155,13 @@ var l = {
 			o("div", {
 				id: this.valueId,
 				class: ["a_form_element_readonly_value", this.valueParentClass]
-			}, [this.$slots.default ? this.$slots.default() : o(e, {
+			}, [this.$slots.default ? this.$slots.default() : o(n, {
 				class: this.valueClass,
 				extra: this.extra,
 				html: this.modelValueReadonly,
 				tag: this.valueTag
 			})]),
-			o(n, {
+			o(e, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -171,5 +171,4 @@ var l = {
 		]);
 	}
 };
-//#endregion
 export { l as default };

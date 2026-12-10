@@ -3,7 +3,7 @@ import t from "../ATableTd/compositionAPI/LinkAPI.js";
 import n from "../ATableTd/compositionAPI/SlotAPI.js";
 import r from "../ATableTd/compositionAPI/TextAPI.js";
 import { h as i, resolveComponent as a } from "vue";
-//#region src/ATable/ATableListItem/ATableListItem.js
+// src/ATable/ATableListItem/ATableListItem.js
 var o = {
 	name: "ATableListItem",
 	inject: ["rowsLocalAll"],
@@ -60,5 +60,4 @@ var o = {
 		}, () => [this.textOrHtmlRender])] : [this.textOrHtmlRender])];
 	}
 };
-//#endregion
 export { o as default };

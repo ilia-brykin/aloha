@@ -1,18 +1,18 @@
-import e from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import { typesContainer as t } from "../const/AUiTypes.js";
-import { AFormPluginOptions as n } from "../../plugins/AFormPlugin.js";
-import { getHtmlId as r } from "../compositionApi/UiAPI.js";
-import i from "../AErrors/AErrors.js";
-import a from "../compositionApi/UiModelDependenciesProvideAPI.js";
-import o from "../ARequired/ARequired.js";
-import s from "./compositionAPI/HideAPI.js";
-import c from "./compositionAPI/ModelAPI.js";
-import l from "./compositionAPI/RequiredAPI.js";
-import u from "../AUiContainerComponents.js";
-import d from "../AUiComponents.js";
+import e from "../AErrors/AErrors.js";
+import t from "../ARequired/ARequired.js";
+import n from "./compositionAPI/HideAPI.js";
+import r from "./compositionAPI/ModelAPI.js";
+import i from "./compositionAPI/RequiredAPI.js";
+import a from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import o from "../compositionApi/UiModelDependenciesProvideAPI.js";
+import { getHtmlId as s } from "../compositionApi/UiAPI.js";
+import c from "../AUiComponents.js";
+import l from "../AUiContainerComponents.js";
+import { AFormPluginOptions as u } from "../../plugins/AFormPlugin.js";
+import { typesContainer as d } from "../const/AUiTypes.js";
 import { h as f } from "vue";
 import { get as p, isNil as m, isUndefined as h } from "lodash-es";
-//#region src/ui/AForm/AForm.js
+// src/ui/AForm/AForm.js
 var g = {
 	name: "AForm",
 	props: {
@@ -131,23 +131,23 @@ var g = {
 		"change",
 		"submit"
 	],
-	setup(t, r) {
-		let { attributesToExcludeFromRender: i } = e(t), { modelValueLocal: o, onUpdateModelLocal: f } = c(t, r);
-		a(o);
-		let { styleFormHide: p } = s(t), { isRequiredLocal: m } = l(t);
+	setup(e, t) {
+		let { attributesToExcludeFromRender: s } = a(e), { modelValueLocal: d, onUpdateModelLocal: f } = r(e, t);
+		o(d);
+		let { styleFormHide: p } = n(e), { isRequiredLocal: m } = i(e);
 		return {
 			onSubmit: (e) => {
-				e.preventDefault(), r.emit("submit", e);
+				e.preventDefault(), t.emit("submit", e);
 			},
-			attributesToExcludeFromRender: i,
+			attributesToExcludeFromRender: s,
 			componentTypesMapping: () => ({
-				...d,
-				...u,
-				...n.components,
-				...n.containerComponents
+				...c,
+				...l,
+				...u.components,
+				...u.containerComponents
 			}),
 			isRequiredLocal: m,
-			modelValueLocal: o,
+			modelValueLocal: d,
 			onUpdateModelLocal: f,
 			styleFormHide: p
 		};
@@ -159,9 +159,9 @@ var g = {
 			onSubmit: this.tag === "form" ? this.onSubmit : void 0
 		}, [
 			this.$slots.formPrepend ? this.$slots.formPrepend() : "",
-			this.showRequiredText && this.isRequiredLocal ? f(o, { text: this.textRequired }) : "",
+			this.showRequiredText && this.isRequiredLocal ? f(t, { text: this.textRequired }) : "",
 			this.$slots.formPrependAfterRequired ? this.$slots.formPrependAfterRequired() : "",
-			this.showErrors ? f(i, {
+			this.showErrors ? f(e, {
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
 				closable: !1,
@@ -172,25 +172,25 @@ var g = {
 			}) : "",
 			f("div", { class: this.classColumns }, [
 				this.$slots.formDataPrepend ? this.$slots.formDataPrepend() : "",
-				...this.data.map((e, n) => {
-					let i = t.value[e.type], a;
-					m(e.classColumn) ? a = this.classColumnDefault : e.classColumn && (a = e.classColumn);
-					let o = this.componentTypesMapping()[e.type], s = i && !this.useFlatModel || !i ? p(this.modelValueLocal, e.id) : this.modelValueLocal, c = n;
-					return this.useHtmlIdAsKey && (c = r({
+				...this.data.map((e, t) => {
+					let n = d.value[e.type], r;
+					m(e.classColumn) ? r = this.classColumnDefault : e.classColumn && (r = e.classColumn);
+					let i = this.componentTypesMapping()[e.type], a = n && !this.useFlatModel || !n ? p(this.modelValueLocal, e.id) : this.modelValueLocal, o = t;
+					return this.useHtmlIdAsKey && (o = s({
 						id: e.id,
 						idPrefix: e.idPrefix || this.idPrefix,
 						htmlId: e.htmlId
-					})), f(o, {
-						key: c,
+					})), f(i, {
+						key: o,
 						alwaysTranslate: this.alwaysTranslate,
-						modelValue: s,
-						modelAll: i ? this.modelValueLocal : void 0,
+						modelValue: a,
+						modelAll: n ? this.modelValueLocal : void 0,
 						modelDependencies: this.modelValueLocal,
-						class: a,
+						class: r,
 						errors: this.errors[e.id],
-						errorsAll: i ? this.errors : void 0,
-						useFlatErrors: i ? this.useFlatErrors : void 0,
-						useFlatModel: i ? this.useFlatModel : void 0,
+						errorsAll: n ? this.errors : void 0,
+						useFlatErrors: n ? this.useFlatErrors : void 0,
+						useFlatModel: n ? this.useFlatModel : void 0,
 						idPrefix: this.idPrefix,
 						excludeRenderAttributes: this.excludeRenderAttributes,
 						readonlyValueParentClass: this.readonlyValueParentClass,
@@ -216,5 +216,4 @@ var g = {
 		]) : null;
 	}
 };
-//#endregion
 export { g as default };

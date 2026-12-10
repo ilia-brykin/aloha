@@ -17,5 +17,4 @@ var e = "tis.", t = "mil.", n = "mlrd.", r = "bil.", i = {
 	_A_NUMBER_COMPACT_BILLION_: n,
 	_A_NUMBER_COMPACT_TRILLION_: r
 };
-//#endregion
 export { n as _A_NUMBER_COMPACT_BILLION_, t as _A_NUMBER_COMPACT_MILLION_, e as _A_NUMBER_COMPACT_THOUSAND_, r as _A_NUMBER_COMPACT_TRILLION_, i as default };

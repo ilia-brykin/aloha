@@ -1,4 +1,4 @@
-//#region src/ACarousel/i18n/uk.json
+// src/ACarousel/i18n/uk.json
 var e = "Наступний слайд", t = "Попередній слайд", n = "Слайди", r = "Запустити автоматичний показ слайдів", i = "Зупинити автоматичний показ слайдів", a = {
 	_A_CAROUSEL_NEXT_SLIDE_: e,
 	_A_CAROUSEL_PREVIOUS_SLIDE_: t,
@@ -8,5 +8,4 @@ var e = "Наступний слайд", t = "Попередній слайд", 
 	_A_CAROUSEL_CONTROLS_STOP_: i,
 	"_A_CAROUSEL_ITEM_ARIA_LABEL_{{number}}_{{count}}_": "{{ number }} з {{ count }}"
 };
-//#endregion
 export { n as _A_CAROUSEL_CONTROLS_SLIDES_, r as _A_CAROUSEL_CONTROLS_START_, i as _A_CAROUSEL_CONTROLS_STOP_, e as _A_CAROUSEL_NEXT_SLIDE_, t as _A_CAROUSEL_PREVIOUS_SLIDE_, a as default };

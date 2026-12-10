@@ -1,5 +1,5 @@
 import { h as e } from "vue";
-//#region src/svg/ACircle/ACircle.js
+// src/svg/ACircle/ACircle.js
 var t = {
 	name: "ACircle",
 	props: {
@@ -43,5 +43,4 @@ var t = {
 		});
 	}
 };
-//#endregion
 export { t as default };

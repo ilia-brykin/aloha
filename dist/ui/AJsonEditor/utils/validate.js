@@ -1,7 +1,7 @@
-import { matchesPattern as e, parsePointer as t, toPointer as n, walk as r } from "./jsonPointer.js";
-import { getJsonType as i } from "./types.js";
+import { getJsonType as e } from "./types.js";
+import { matchesPattern as t, parsePointer as n, toPointer as r, walk as i } from "./jsonPointer.js";
 import { isArray as a, isEqual as o, isPlainObject as s, uniqWith as c } from "lodash-es";
-//#region src/ui/AJsonEditor/utils/validate.js
+// src/ui/AJsonEditor/utils/validate.js
 function l(e, t, n, r = "error") {
 	return {
 		pointer: e,
@@ -10,32 +10,32 @@ function l(e, t, n, r = "error") {
 		extra: n
 	};
 }
-function u(e, t) {
-	return t === "integer" ? Number.isInteger(e) : i(e) === t;
+function u(t, n) {
+	return n === "integer" ? Number.isInteger(t) : e(t) === n;
 }
-function d(e, r, i) {
-	let d = [], f = r.level || "error", p = (e, t) => d.push(l(i, r.message || e, t, f));
+function d(e, t, i) {
+	let d = [], f = t.level || "error", p = (e, n) => d.push(l(i, t.message || e, n, f));
 	if (e === void 0) return d;
-	let m = r.type ? [].concat(r.type) : [];
+	let m = t.type ? [].concat(t.type) : [];
 	if (m.length && !m.some((t) => u(e, t))) return p("_A_JSON_EDITOR_ERROR_TYPE_", { type: m.join(" / ") }), d;
-	if (r.integer && !Number.isInteger(e) && p("_A_JSON_EDITOR_ERROR_INTEGER_"), r.enum && !r.enum.some((t) => o(t, e)) && p("_A_JSON_EDITOR_ERROR_ENUM_", { values: r.enum.map((e) => JSON.stringify(e)).join(", ") }), typeof e == "number") {
-		let t = r.min ?? r.minimum, n = r.max ?? r.maximum;
-		t !== void 0 && e < t && p("_A_JSON_EDITOR_ERROR_MIN_", { min: t }), n !== void 0 && e > n && p("_A_JSON_EDITOR_ERROR_MAX_", { max: n });
+	if (t.integer && !Number.isInteger(e) && p("_A_JSON_EDITOR_ERROR_INTEGER_"), t.enum && !t.enum.some((t) => o(t, e)) && p("_A_JSON_EDITOR_ERROR_ENUM_", { values: t.enum.map((e) => JSON.stringify(e)).join(", ") }), typeof e == "number") {
+		let n = t.min ?? t.minimum, r = t.max ?? t.maximum;
+		n !== void 0 && e < n && p("_A_JSON_EDITOR_ERROR_MIN_", { min: n }), r !== void 0 && e > r && p("_A_JSON_EDITOR_ERROR_MAX_", { max: r });
 	}
-	return typeof e == "string" && (r.minLength !== void 0 && e.length < r.minLength && p("_A_JSON_EDITOR_ERROR_MIN_LENGTH_", { min: r.minLength }), r.maxLength !== void 0 && e.length > r.maxLength && p("_A_JSON_EDITOR_ERROR_MAX_LENGTH_", { max: r.maxLength }), r.pattern && !new RegExp(r.pattern).test(e) && p("_A_JSON_EDITOR_ERROR_PATTERN_")), a(e) && (r.minItems !== void 0 && e.length < r.minItems && p("_A_JSON_EDITOR_ERROR_MIN_ITEMS_", { min: r.minItems }), r.maxItems !== void 0 && e.length > r.maxItems && p("_A_JSON_EDITOR_ERROR_MAX_ITEMS_", { max: r.maxItems }), r.uniqueItems && c(e, o).length !== e.length && p("_A_JSON_EDITOR_ERROR_UNIQUE_")), s(e) && ((a(r.required) ? r.required : []).filter((t) => !(t in e)).forEach((e) => {
+	return typeof e == "string" && (t.minLength !== void 0 && e.length < t.minLength && p("_A_JSON_EDITOR_ERROR_MIN_LENGTH_", { min: t.minLength }), t.maxLength !== void 0 && e.length > t.maxLength && p("_A_JSON_EDITOR_ERROR_MAX_LENGTH_", { max: t.maxLength }), t.pattern && !new RegExp(t.pattern).test(e) && p("_A_JSON_EDITOR_ERROR_PATTERN_")), a(e) && (t.minItems !== void 0 && e.length < t.minItems && p("_A_JSON_EDITOR_ERROR_MIN_ITEMS_", { min: t.minItems }), t.maxItems !== void 0 && e.length > t.maxItems && p("_A_JSON_EDITOR_ERROR_MAX_ITEMS_", { max: t.maxItems }), t.uniqueItems && c(e, o).length !== e.length && p("_A_JSON_EDITOR_ERROR_UNIQUE_")), s(e) && ((a(t.required) ? t.required : []).filter((t) => !(t in e)).forEach((e) => {
 		d.push(l(i, "_A_JSON_EDITOR_ERROR_REQUIRED_KEY_", { key: e }, f));
-	}), r.additionalKeys === !1 && a(r.keys) && Object.keys(e).filter((e) => !r.keys.includes(e)).forEach((e) => {
-		d.push(l(n([...t(i), e]), "_A_JSON_EDITOR_ERROR_KEY_NOT_ALLOWED_", { key: e }, f));
+	}), t.additionalKeys === !1 && a(t.keys) && Object.keys(e).filter((e) => !t.keys.includes(e)).forEach((e) => {
+		d.push(l(r([...n(i), e]), "_A_JSON_EDITOR_ERROR_KEY_NOT_ALLOWED_", { key: e }, f));
 	})), d;
 }
-function f(i, a = {}, { skip: o = () => !1 } = {}) {
+function f(e, a = {}, { skip: o = () => !1 } = {}) {
 	let s = [];
 	return Object.entries(a).forEach(([a, c]) => {
-		let u = t(a), f = !1;
-		if (r(i, (t, r) => {
-			e(r, u) && (f = !0, o(t) || s.push(...d(t, c, n(r))));
+		let u = n(a), f = !1;
+		if (i(e, (e, n) => {
+			t(n, u) && (f = !0, o(e) || s.push(...d(e, c, r(n))));
 		}), c.required === !0 && !f && !u.includes("*")) {
-			let e = n(u.slice(0, -1));
+			let e = r(u.slice(0, -1));
 			s.push(l(e, c.message || "_A_JSON_EDITOR_ERROR_REQUIRED_KEY_", { key: u[u.length - 1] }, c.level || "error"));
 		}
 	}), s;
@@ -62,19 +62,18 @@ function m(e, t) {
 	}
 	return n;
 }
-function h({ rules: n = {}, schema: r, tokens: i }) {
-	let a = Object.entries(n || {}).find(([n, r]) => Array.isArray(r.enum) && e(i, t(n)));
+function h({ rules: e = {}, schema: r, tokens: i }) {
+	let a = Object.entries(e || {}).find(([e, r]) => Array.isArray(r.enum) && t(i, n(e)));
 	if (a) return a[1].enum;
 	let o = m(r, i)?.enum;
 	return Array.isArray(o) ? o : null;
 }
-function g({ rules: n = {}, schema: r, tokens: i }) {
+function g({ rules: e = {}, schema: r, tokens: i }) {
 	let a = [];
-	Object.entries(n).forEach(([n, r]) => {
-		r.type && e(i, t(n)) && a.push(...[].concat(r.type));
+	Object.entries(e).forEach(([e, r]) => {
+		r.type && t(i, n(e)) && a.push(...[].concat(r.type));
 	});
 	let o = m(r, i)?.type;
 	return o && a.push(...[].concat(o)), a.map((e) => e === "integer" ? "number" : e);
 }
-//#endregion
 export { h as getEnumValues, g as getExpectedTypes, m as getSchemaAt, f as validateRules, p as validateSchema };

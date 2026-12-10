@@ -1,7 +1,7 @@
 import { detectColorFormat as e, formatColor as t, getContrastTextColor as n, hsvToRgb as r, parseColor as i, rgbToHsv as a, toCssColor as o } from "../utils/colorUtils.js";
 import { computed as s, ref as c, toRef as l } from "vue";
 import { isEqual as u } from "lodash-es";
-//#region src/ui/AColorPicker/compositionAPI/ColorStateAPI.js
+// src/ui/AColorPicker/compositionAPI/ColorStateAPI.js
 var d = {
 	r: 255,
 	g: 0,
@@ -76,5 +76,4 @@ function f(f, { currentFormat: p = c("hex") } = {}) {
 		valueLocal: C
 	};
 }
-//#endregion
 export { f as default };

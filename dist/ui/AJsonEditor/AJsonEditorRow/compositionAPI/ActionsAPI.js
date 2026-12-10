@@ -1,7 +1,7 @@
 import { writeClipboardText as e } from "../../compositionAPI/OperationsAPI.js";
 import { computed as t } from "vue";
 import { isFunction as n } from "lodash-es";
-//#region src/ui/AJsonEditor/AJsonEditorRow/compositionAPI/ActionsAPI.js
+// src/ui/AJsonEditor/AJsonEditorRow/compositionAPI/ActionsAPI.js
 function r(r, { API: i, type: a = t(() => ({})) }) {
 	return { actions: t(() => {
 		let t = r.row;
@@ -108,5 +108,4 @@ function r(r, { API: i, type: a = t(() => ({})) }) {
 		});
 	}) };
 }
-//#endregion
 export { r as default };

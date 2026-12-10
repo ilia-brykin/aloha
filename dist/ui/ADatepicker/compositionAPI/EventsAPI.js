@@ -1,7 +1,7 @@
 import { formatDate as e, parseDateByFormat as t } from "../../../utils/utilsDate.js";
 import { formatDate as n, isDateObject as r, isPlainObject as i, isValidDate as a, isValidRangeDate as o, parseDate as s } from "../utils/index.js";
 import { computed as c, nextTick as l, ref as u, toRef as d } from "vue";
-//#region src/ui/ADatepicker/compositionAPI/EventsAPI.js
+// src/ui/ADatepicker/compositionAPI/EventsAPI.js
 function f(f, { emit: p }, { calendarPanelRef: m = u(void 0), changeModel: h = () => {}, closePopover: g = () => {}, formatLocal: _ = c(() => ""), formatSaveLocal: v = c(() => ""), initCalendar: y = () => {}, setCloseFocus: b = () => {} }) {
 	let x = d(f, "range"), S = d(f, "rangeSeparator"), C = d(f, "confirm"), w = d(f, "disabled"), T = d(f, "modelValue"), E = d(f, "editable"), D = d(f, "maxDate"), ee = d(f, "minDate"), O = d(f, "type"), k = d(f, "locale"), A = u(null), j = u(null), M = () => {
 		A.value = x.value ? [null, null] : null;
@@ -123,5 +123,4 @@ function f(f, { emit: p }, { calendarPanelRef: m = u(void 0), changeModel: h = (
 		userInput: j
 	};
 }
-//#endregion
 export { f as default };

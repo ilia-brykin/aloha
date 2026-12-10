@@ -1,4 +1,4 @@
-//#region src/ui/AColorPicker/i18n/uk.json
+// src/ui/AColorPicker/i18n/uk.json
 var e = "Непрозорість", t = "Очистити", n = "Вибір кольору", r = "Колір не вибрано", i = "Відтінок", a = "Неприпустиме значення кольору. Дозволено: #rrggbb, rgb(), hsl(), hsv().", o = "Попередньо визначені кольори", s = "Насиченість і яскравість", c = {
 	_A_COLOR_PICKER_ALPHA_: e,
 	_A_COLOR_PICKER_CLEAR_: t,
@@ -13,5 +13,4 @@ var e = "Непрозорість", t = "Очистити", n = "Вибір ко
 	_A_COLOR_PICKER_SATURATION_: s,
 	"_A_COLOR_PICKER_SATURATION_VALUE_{{saturation}}_{{brightness}}_": "Насиченість {{saturation}} %, яскравість {{brightness}} %"
 };
-//#endregion
 export { e as _A_COLOR_PICKER_ALPHA_, t as _A_COLOR_PICKER_CLEAR_, n as _A_COLOR_PICKER_DIALOG_, r as _A_COLOR_PICKER_EMPTY_, i as _A_COLOR_PICKER_HUE_, a as _A_COLOR_PICKER_INVALID_, o as _A_COLOR_PICKER_PREDEFINE_, s as _A_COLOR_PICKER_SATURATION_, c as default };

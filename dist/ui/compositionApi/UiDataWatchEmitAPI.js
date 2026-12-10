@@ -1,5 +1,5 @@
 import { computed as e, watch as t } from "vue";
-//#region src/ui/compositionApi/UiDataWatchEmitAPI.js
+// src/ui/compositionApi/UiDataWatchEmitAPI.js
 function n({ emit: n }, { dataKeyByKeyIdLocal: r = e(() => ({})), dataLocal: i = e(() => ({})) }) {
 	t(i, () => {
 		n("updateData", { dataKeyByKeyId: r.value });
@@ -8,5 +8,4 @@ function n({ emit: n }, { dataKeyByKeyIdLocal: r = e(() => ({})), dataLocal: i =
 		deep: !0
 	});
 }
-//#endregion
 export { n as default };

@@ -1,8 +1,8 @@
-import { AFormPluginOptions as e } from "../../plugins/AFormPlugin.js";
+import e from "../AUiComponents.js";
 import t from "../AUiContainerComponents.js";
-import n from "../AUiComponents.js";
+import { AFormPluginOptions as n } from "../../plugins/AFormPlugin.js";
 import { h as r, toRef as i } from "vue";
-//#region src/ui/AFormElement/AFormElement.js
+// src/ui/AFormElement/AFormElement.js
 var a = {
 	name: "AFormElement",
 	props: {
@@ -155,10 +155,10 @@ var a = {
 	emits: ["update:modelValue"],
 	setup(a, { emit: o, slots: s }) {
 		let c = i(a, "options"), l = i(a, "type"), u = () => ({
-			...n,
+			...e,
 			...t,
-			...e.components,
-			...e.containerComponents
+			...n.components,
+			...n.containerComponents
 		});
 		return () => {
 			let e = u()[l.value];
@@ -170,5 +170,4 @@ var a = {
 		};
 	}
 };
-//#endregion
 export { a as default };

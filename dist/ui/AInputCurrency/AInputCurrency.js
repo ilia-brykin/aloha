@@ -1,27 +1,27 @@
-import e from "../../directives/ASafeHtml.js";
-import t from "../../AIcon/AIcon.js";
-import n from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
-import { getPropDefault as r } from "../../plugins/AComponentsPlugin.js";
-import i from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import a from "../../AElement/AElement.js";
-import o from "../AErrorsText/AErrorsText.js";
-import s from "../AFormHelpText/AFormHelpText.js";
-import c from "../AFormLabelDescription/AFormLabelDescription.js";
-import l from "../ALabel/ALabel.js";
-import u from "../AFormReadonly/AFormReadonly.js";
-import d from "../AFormElementBtnClear/AFormElementBtnClear.js";
-import f from "../compositionApi/UiAPI.js";
-import p from "../compositionApi/UiClearButtonAPI.js";
-import m from "../compositionApi/UiStyleHideAPI.js";
-import h from "./compositionAPI/IncreaseDecreaseAPI.js";
-import g from "./compositionAPI/InputEventsAPI.js";
-import _ from "./compositionAPI/ModelAPI.js";
-import v from "./compositionAPI/UtilsAPI.js";
-import y from "./compositionAPI/VerifyAPI.js";
-import b from "./compositionAPI/WidthAPI.js";
+import e from "../../AElement/AElement.js";
+import t from "../AErrorsText/AErrorsText.js";
+import n from "../AFormElementBtnClear/AFormElementBtnClear.js";
+import r from "../AFormHelpText/AFormHelpText.js";
+import i from "../AFormLabelDescription/AFormLabelDescription.js";
+import a from "../AFormReadonly/AFormReadonly.js";
+import o from "../../AIcon/AIcon.js";
+import s from "../ALabel/ALabel.js";
+import c from "./compositionAPI/IncreaseDecreaseAPI.js";
+import l from "./compositionAPI/InputEventsAPI.js";
+import u from "./compositionAPI/ModelAPI.js";
+import d from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
+import f from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import p from "../compositionApi/UiAPI.js";
+import m from "../compositionApi/UiClearButtonAPI.js";
+import h from "../compositionApi/UiStyleHideAPI.js";
+import g from "./compositionAPI/UtilsAPI.js";
+import _ from "./compositionAPI/VerifyAPI.js";
+import v from "./compositionAPI/WidthAPI.js";
+import y from "../../directives/ASafeHtml.js";
+import { getPropDefault as b } from "../../plugins/AComponentsPlugin.js";
 import { computed as x, h as S, toRef as C, watch as w, withDirectives as T } from "vue";
 import { uniqueId as E } from "lodash-es";
-//#region src/ui/AInputCurrency/AInputCurrency.js
+// src/ui/AInputCurrency/AInputCurrency.js
 var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-dash\" viewBox=\"0 0 16 16\">\n  <path d=\"M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8\"/>\n</svg>", O = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-plus\" viewBox=\"0 0 16 16\">\n  <path d=\"M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4\"/>\n</svg>", k = {
 	name: "AInputCurrency",
 	inheritAttrs: !1,
@@ -48,7 +48,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		controlsType: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "controlsType",
 				defaultValue: "none"
@@ -62,7 +62,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		currencySymbol: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "currencySymbol",
 				defaultValue: "€"
@@ -71,7 +71,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		currencySymbolPosition: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "currencySymbolPosition",
 				defaultValue: "right"
@@ -81,7 +81,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		decimalDivider: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "decimalDivider",
 				defaultValue: ","
@@ -94,7 +94,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		decimalPartLength: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "decimalPartLength",
 				defaultValue: 2
@@ -153,7 +153,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		iconPrepend: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "iconPrepend"
 			})
@@ -181,7 +181,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		inputWidth: {
 			type: [String, Number],
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "inputWidth",
 				defaultValue: 200
@@ -190,7 +190,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		integerPartMaxLength: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "integerPartMaxLength",
 				defaultValue: 15
@@ -254,7 +254,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		max: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "max",
 				defaultValue: 999999999999999
@@ -264,7 +264,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		min: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "min"
 			})
@@ -282,7 +282,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		},
 		modelUndefined: {
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "modelUndefined"
 			})
@@ -302,7 +302,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				Object
 			],
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "placeholder"
 			})
@@ -333,7 +333,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		step: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "step",
 				defaultValue: 1
@@ -343,7 +343,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		thousandDivider: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => b({
 				componentName: "AInputCurrency",
 				propName: "thousandDivider",
 				defaultValue: "."
@@ -374,30 +374,30 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		"blur"
 	],
 	setup(e, t) {
-		let r = C(e, "modelValue"), a = C(e, "errorIcon"), { attributesToExcludeFromRender: o } = i(e), { componentStyleHide: s } = m(e), { adjustFloatPartAndDivider: c, getCleanIntValue: l, normalizeValueFromModel: u } = v(e), { ariaDescribedbyLocal: d, changeModel: S, errorsId: T, helpTextId: E, htmlIdLocal: D, isErrors: O, isModel: k, labelDescriptionId: A, onBlur: j, onFocus: M, isLabelFloatLocal: N, isLabelInset: P } = f(e, t), { isClearButtonLocal: F } = p(e, { isModel: k }), { placeholderAttributes: I } = n(e), { inputWidthStyleValue: L } = b(e), { ensurePrecision: R } = y(e), { clearModel: z, displayValue: B, displayValueReadonly: V, initLocalVars: H, isInternalChange: U, localModel: W, modelNumber: G, modelUndefinedLocal: K, setCurrentValue: q } = _(e, {
-			adjustFloatPartAndDivider: c,
+		let n = C(e, "modelValue"), r = C(e, "errorIcon"), { attributesToExcludeFromRender: i } = f(e), { componentStyleHide: a } = h(e), { adjustFloatPartAndDivider: o, getCleanIntValue: s, normalizeValueFromModel: y } = g(e), { ariaDescribedbyLocal: b, changeModel: S, errorsId: T, helpTextId: E, htmlIdLocal: D, isErrors: O, isModel: k, labelDescriptionId: A, onBlur: j, onFocus: M, isLabelFloatLocal: N, isLabelInset: P } = p(e, t), { isClearButtonLocal: F } = m(e, { isModel: k }), { placeholderAttributes: I } = d(e), { inputWidthStyleValue: L } = v(e), { ensurePrecision: R } = _(e), { clearModel: z, displayValue: B, displayValueReadonly: V, initLocalVars: H, isInternalChange: U, localModel: W, modelNumber: G, modelUndefinedLocal: K, setCurrentValue: q } = u(e, {
+			adjustFloatPartAndDivider: o,
 			changeModel: S
-		}), { increase: J, decrease: Y } = h(e, {
-			adjustFloatPartAndDivider: c,
+		}), { increase: J, decrease: Y } = c(e, {
+			adjustFloatPartAndDivider: o,
 			ensurePrecision: R,
 			setCurrentValue: q,
 			modelNumber: G
-		}), { handleInput: X, handleKeydown: Z, handlePaste: Q, initFirstCheck: $, inputRef: ee, onBlurNumber: te, onFocusNumber: ne } = g(e, {
-			adjustFloatPartAndDivider: c,
+		}), { handleInput: X, handleKeydown: Z, handlePaste: Q, initFirstCheck: $, inputRef: ee, onBlurNumber: te, onFocusNumber: ne } = l(e, {
+			adjustFloatPartAndDivider: o,
 			decrease: Y,
 			displayValue: B,
-			getCleanIntValue: l,
+			getCleanIntValue: s,
 			increase: J,
 			modelNumber: G,
 			modelUndefinedLocal: K,
-			normalizeValueFromModel: u,
+			normalizeValueFromModel: y,
 			onBlur: j,
 			onFocus: M,
 			setCurrentValue: q
 		});
-		return H(), $(), w(r, (e) => {
+		return H(), $(), w(n, (e) => {
 			let t = e === W.value;
-			(!U.value || !t) && (W.value = e, X(null, {
+			U.value && t || (W.value = e, X(null, {
 				value: e,
 				updateOutside: !0,
 				triggerDetails: "modelChange"
@@ -405,15 +405,15 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		}), {
 			isLabelFloatLocal: N,
 			isLabelInset: P,
-			ariaDescribedbyLocal: d,
-			attributesToExcludeFromRender: o,
+			ariaDescribedbyLocal: b,
+			attributesToExcludeFromRender: i,
 			clearModel: z,
-			componentStyleHide: s,
+			componentStyleHide: a,
 			decrease: Y,
 			displayValue: B,
 			displayValueReadonly: V,
 			errorsId: T,
-			hasErrorIcon: x(() => !!(O.value && a.value)),
+			hasErrorIcon: x(() => !!(O.value && r.value)),
 			handleInput: X,
 			handleKeydown: Z,
 			handlePaste: Q,
@@ -432,7 +432,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		};
 	},
 	render() {
-		return this.isRender ? this.readonly ? S(u, {
+		return this.isRender ? this.readonly ? S(a, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -463,7 +463,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			a_form_element__parent_float_has_two_icons_prepend: this.iconPrepend && this.hasErrorIcon,
 			a_form_element__parent_invalid: this.isErrors
 		}] }, [
-			(this.label || this.labelScreenReader) && !this.isLabelFloatLocal ? S(l, {
+			(this.label || this.labelScreenReader) && !this.isLabelFloatLocal ? S(s, {
 				id: this.htmlIdLocal,
 				extra: this.extra,
 				isLabelFloat: this.isLabelFloatLocal,
@@ -474,7 +474,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				required: this.required,
 				type: "text"
 			}) : "",
-			S(c, {
+			S(i, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -488,7 +488,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					class: "a_form_element",
 					style: { ...this.inputWidthStyleValue }
 				}, [
-					(this.label || this.labelScreenReader) && this.isLabelFloatLocal ? S(l, {
+					(this.label || this.labelScreenReader) && this.isLabelFloatLocal ? S(s, {
 						id: this.htmlIdLocal,
 						extra: this.extra,
 						isLabelFloat: this.isLabelFloatLocal,
@@ -499,11 +499,11 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						required: this.required,
 						type: "text"
 					}) : "",
-					this.iconPrepend && S(t, {
+					this.iconPrepend && S(o, {
 						icon: this.iconPrepend,
 						class: "a_input__icon_prepend"
 					}),
-					this.hasErrorIcon && S(t, {
+					this.hasErrorIcon && S(o, {
 						icon: this.errorIcon,
 						class: "a_input__icon_error"
 					}),
@@ -533,14 +533,14 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						onBlur: this.onBlurNumber,
 						onPaste: this.handlePaste
 					}),
-					this.isClearButtonLocal ? S("div", { class: "a_form_control__actions" }, [S(d, {
+					this.isClearButtonLocal ? S("div", { class: "a_form_control__actions" }, [S(n, {
 						alwaysTranslate: this.alwaysTranslate,
 						disabled: !1,
 						class: this.clearButtonClass,
 						onClear: this.clearModel
 					})]) : ""
 				]),
-				this.controlsType === "plus-minus" && S("div", { class: "a_btn_group" }, [S(a, {
+				this.controlsType === "plus-minus" && S("div", { class: "a_btn_group" }, [S(e, {
 					class: "a_btn a_btn_outline_secondary",
 					iconLeft: D,
 					tabindex: -1,
@@ -549,7 +549,7 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					textScreenReader: "_A_INPUT_CURRENCY_BTN_DECREASE_",
 					type: "button",
 					onClick: this.decrease
-				}), S(a, {
+				}), S(e, {
 					class: "a_btn a_btn_outline_secondary",
 					iconLeft: O,
 					tabindex: -1,
@@ -559,15 +559,15 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					type: "button",
 					onClick: this.increase
 				})]),
-				this.currencySymbol && this.currencySymbolPosition === "right" && T(S("div", { class: "a_form_element_number__currency_symbol" }), [[e, this.currencySymbol]])
+				this.currencySymbol && this.currencySymbolPosition === "right" && T(S("div", { class: "a_form_element_number__currency_symbol" }), [[y, this.currencySymbol]])
 			]),
-			S(s, {
+			S(r, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && S(o, {
+			this.isErrors && S(t, {
 				id: this.errorsId,
 				errors: this.errors,
 				errorsClass: this.errorsClass
@@ -575,5 +575,4 @@ var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		])])]) : null;
 	}
 };
-//#endregion
 export { k as default };

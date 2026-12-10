@@ -1,5 +1,5 @@
 import { ref as e, toRef as t } from "vue";
-//#region src/AModalWizard/compositionAPI/ScrollAPI.js
+// src/AModalWizard/compositionAPI/ScrollAPI.js
 function n(n) {
 	let r = t(n, "scrollToTopOnStepChange"), i = e(void 0);
 	return {
@@ -12,5 +12,4 @@ function n(n) {
 		}
 	};
 }
-//#endregion
 export { n as default };

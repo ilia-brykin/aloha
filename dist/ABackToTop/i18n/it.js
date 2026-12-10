@@ -1,4 +1,3 @@
-//#region src/ABackToTop/i18n/it.json
+// src/ABackToTop/i18n/it.json
 var e = "Torna su", t = { _A_BACK_TO_TOP_TITLE_: e };
-//#endregion
 export { e as _A_BACK_TO_TOP_TITLE_, t as default };

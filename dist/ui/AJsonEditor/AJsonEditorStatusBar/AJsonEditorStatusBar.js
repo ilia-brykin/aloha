@@ -1,6 +1,6 @@
 import { walk as e } from "../utils/jsonPointer.js";
 import { computed as t, h as n, inject as r } from "vue";
-//#region src/ui/AJsonEditor/AJsonEditorStatusBar/AJsonEditorStatusBar.js
+// src/ui/AJsonEditor/AJsonEditorStatusBar/AJsonEditorStatusBar.js
 var i = {
 	name: "AJsonEditorStatusBar",
 	setup() {
@@ -81,5 +81,4 @@ var i = {
 		]);
 	}
 };
-//#endregion
 export { i as default };

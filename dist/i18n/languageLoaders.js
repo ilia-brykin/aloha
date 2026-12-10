@@ -1,4 +1,4 @@
-//#region src/i18n/languageLoaders.js
+// src/i18n/languageLoaders.js
 var e = {
 	ar: () => import("./languages/ar.js"),
 	de: () => import("./languages/de.js"),
@@ -12,5 +12,4 @@ var e = {
 	ru: () => import("./languages/ru.js"),
 	uk: () => import("./languages/uk.js")
 };
-//#endregion
 export { e as default };

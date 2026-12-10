@@ -1,7 +1,7 @@
 import { addToDate as e, formatDate as t } from "../../utils/utilsDate.js";
 import { getDayAtPoint as n, preventNextClick as r } from "../utils/dom.js";
 import { computed as i, onBeforeUnmount as a, ref as o, toRef as s } from "vue";
-//#region src/ACalendar/compositionAPI/SelectAPI.js
+// src/ACalendar/compositionAPI/SelectAPI.js
 var c = 4;
 function l(l, { emit: u, isDayDisabled: d = () => !1, minuteEnd: f = i(() => 1440), minuteStart: p = i(() => 0), minutesCount: m = i(() => 1440), timeStepLocal: h = i(() => 30) }) {
 	let g = s(l, "isRangeSelectable"), _ = null, v = o(void 0), y = o(void 0), b = ({ rect: e, clientY: t }) => {
@@ -87,5 +87,4 @@ function l(l, { emit: u, isDayDisabled: d = () => !1, minuteEnd: f = i(() => 144
 		timeSelection: v
 	};
 }
-//#endregion
 export { l as default };

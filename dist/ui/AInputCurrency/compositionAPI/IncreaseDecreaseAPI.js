@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/AInputCurrency/compositionAPI/IncreaseDecreaseAPI.js
+// src/ui/AInputCurrency/compositionAPI/IncreaseDecreaseAPI.js
 function n(n, { adjustFloatPartAndDivider: r = () => {}, ensurePrecision: i = () => {}, setCurrentValue: a = () => {}, modelNumber: o = e(() => void 0) }) {
 	let s = t(n, "decimalDivider"), c = t(n, "disabled"), l = t(n, "modelValue"), u = t(n, "max"), d = t(n, "min"), f = t(n, "step"), p = e(() => o.value <= d.value), m = e(() => o.value >= u.value), h = () => {
 		a({ value: r(u.value) });
@@ -26,5 +26,4 @@ function n(n, { adjustFloatPartAndDivider: r = () => {}, ensurePrecision: i = ()
 		}
 	};
 }
-//#endregion
 export { n as default };

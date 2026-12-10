@@ -1,4 +1,4 @@
-//#region src/ACalendar/i18n/ar.json
+// src/ACalendar/i18n/ar.json
 var e = "الشهر السابق", t = "الشهر التالي", n = "اليوم", r = "الأسبوع السابق", i = "الأسبوع التالي", a = "العرض", o = "شهر", s = "أسبوع", c = "طوال اليوم", l = "اليوم السابق", u = "اليوم التالي", d = "يوم", f = "متكرر", p = "أسبوع العمل", m = "قائمة", h = "لا توجد مواعيد", g = "أسبوع", _ = "غير متاح", v = "مبدئي", y = "ملغى", b = "جارٍ تحميل المواعيد…", x = "إغلاق", S = "الوقت", C = "المكان", w = "الوصف", T = "Alt مع مفاتيح الأسهم: نقل الموعد، Alt وShift مع مفاتيح الأسهم: تغيير نهايته.", E = {
 	_A_CALENDAR_PREVIOUS_MONTH_: e,
 	_A_CALENDAR_NEXT_MONTH_: t,
@@ -32,5 +32,4 @@ var e = "الشهر السابق", t = "الشهر التالي", n = "اليو�
 	"_A_CALENDAR_KEYBOARD_MOVED_{{label}}_{{time}}_": "نُقل \"{{label}}\": {{time}}",
 	"_A_CALENDAR_KEYBOARD_RESIZED_{{label}}_{{time}}_": "تغيّرت مدة \"{{label}}\": {{time}}"
 };
-//#endregion
 export { h as _A_CALENDAR_AGENDA_EMPTY_, c as _A_CALENDAR_ALL_DAY_, _ as _A_CALENDAR_DAY_DISABLED_, T as _A_CALENDAR_KEYBOARD_HINT_, b as _A_CALENDAR_LOADING_, u as _A_CALENDAR_NEXT_DAY_, t as _A_CALENDAR_NEXT_MONTH_, i as _A_CALENDAR_NEXT_WEEK_, x as _A_CALENDAR_POPOVER_CLOSE_, w as _A_CALENDAR_POPOVER_DESCRIPTION_, C as _A_CALENDAR_POPOVER_LOCATION_, S as _A_CALENDAR_POPOVER_TIME_, l as _A_CALENDAR_PREVIOUS_DAY_, e as _A_CALENDAR_PREVIOUS_MONTH_, r as _A_CALENDAR_PREVIOUS_WEEK_, f as _A_CALENDAR_RECURRING_, y as _A_CALENDAR_STATUS_CANCELLED_, v as _A_CALENDAR_STATUS_TENTATIVE_, n as _A_CALENDAR_TODAY_, a as _A_CALENDAR_VIEW_, m as _A_CALENDAR_VIEW_AGENDA_, d as _A_CALENDAR_VIEW_DAY_, o as _A_CALENDAR_VIEW_MONTH_, s as _A_CALENDAR_VIEW_WEEK_, p as _A_CALENDAR_VIEW_WORKWEEK_, g as _A_CALENDAR_WEEK_NUMBER_SHORT_, E as default };

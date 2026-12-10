@@ -1,6 +1,6 @@
 import e from "../../compositionAPI/AFloatingAPI.js";
 import { computed as t, ref as n } from "vue";
-//#region src/APopover/compositionAPI/FloatingAPI.js
+// src/APopover/compositionAPI/FloatingAPI.js
 function r(r, { arrowRef: i = n(void 0), getButtonElement: a = () => void 0, isSheet: o = t(() => !1), onReferenceHidden: s = () => {}, popoverRef: c = n(void 0) }) {
 	let { placementCurrent: l, startFloating: u, stopFloating: d } = e(r, {}, {
 		arrowRef: i,
@@ -19,5 +19,4 @@ function r(r, { arrowRef: i = n(void 0), getButtonElement: a = () => void 0, isS
 		stopFloating: d
 	};
 }
-//#endregion
 export { r as default };

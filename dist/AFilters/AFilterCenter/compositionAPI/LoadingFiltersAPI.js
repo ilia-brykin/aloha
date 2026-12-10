@@ -1,6 +1,6 @@
 import { computed as e, ref as t } from "vue";
 import { forEach as n } from "lodash-es";
-//#region src/AFilters/AFilterCenter/compositionAPI/LoadingFiltersAPI.js
+// src/AFilters/AFilterCenter/compositionAPI/LoadingFiltersAPI.js
 function r() {
 	let r = t({});
 	return {
@@ -15,5 +15,4 @@ function r() {
 		}
 	};
 }
-//#endregion
 export { r as default };

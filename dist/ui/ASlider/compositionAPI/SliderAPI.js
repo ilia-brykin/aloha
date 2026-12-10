@@ -1,7 +1,7 @@
 import e from "../../../const/AKeyId.js";
 import { computed as t, nextTick as n, ref as r, toRef as i, watch as a } from "vue";
 import { findIndex as o, isArray as s, isNil as c } from "lodash-es";
-//#region src/ui/ASlider/compositionAPI/SliderAPI.js
+// src/ui/ASlider/compositionAPI/SliderAPI.js
 function l(l, { changeModel: u = () => {}, dataLocal: d = t(() => []), maxValueDataLocal: f = t(() => 0), minValueDataLocal: p = t(() => 0) }) {
 	let m = i(l, "disabled"), h = i(l, "height"), g = i(l, "modelValue"), _ = i(l, "range"), v = i(l, "rangeAllowCross"), y = i(l, "vertical"), b = r(!1), x = r(null), S = r(null), C = r(null), w = r(1), T = t(() => d.value.length - 1), E = t(() => T.value / 100), D = ({ value: t }) => {
 		if (!d.value.length) return 0;
@@ -118,5 +118,4 @@ function l(l, { changeModel: u = () => {}, dataLocal: d = t(() => []), maxValueD
 		sliderSize: w
 	};
 }
-//#endregion
 export { l as default };

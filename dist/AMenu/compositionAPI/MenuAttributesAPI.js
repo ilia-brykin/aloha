@@ -1,6 +1,6 @@
 import e from "../../compositionAPI/AMobileAPI.js";
 import { computed as t, ref as n, toRef as r } from "vue";
-//#region src/AMenu/compositionAPI/MenuAttributesAPI.js
+// src/AMenu/compositionAPI/MenuAttributesAPI.js
 function i(i, { isMenuOpen: a = n(!1), toggleMenu: o = () => {} }) {
 	let s = r(i, "isBlockerClickable"), c = r(i, "menuId"), l = r(i, "onlyMobile"), { isMobileWidth: u } = e(), d = t(() => u.value || l.value ? {
 		role: "dialog",
@@ -15,5 +15,4 @@ function i(i, { isMenuOpen: a = n(!1), toggleMenu: o = () => {} }) {
 		headerId: f
 	};
 }
-//#endregion
 export { i as default };

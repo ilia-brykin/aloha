@@ -1,48 +1,57 @@
-import { isBrowser as e } from "../../../utils/isBrowser.js";
-import t, { getTranslatedText as n } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
-import r from "../../../ATooltip/compositionAPI/PopperContainerAPI.js";
-import i from "./ListboxAPI.js";
-import a from "./PopupAPI.js";
-import o from "./SuggestionsAPI.js";
-import { computed as s, onMounted as c, ref as l } from "vue";
-import { get as u, isNil as d } from "lodash-es";
-//#region src/ui/ACombobox/compositionAPI/ComboboxAPI.js
-var f = {
+import e from "./ListboxAPI.js";
+import t from "../../../ATooltip/compositionAPI/PopperContainerAPI.js";
+import n from "./PopupAPI.js";
+import r from "./SuggestionsAPI.js";
+import i, { getTranslatedText as a } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import o from "./VirtualAPI.js";
+import { isBrowser as s } from "../../../utils/isBrowser.js";
+import { computed as c, onMounted as l, ref as u } from "vue";
+import { get as d, isNil as f } from "lodash-es";
+// src/ui/ACombobox/compositionAPI/ComboboxAPI.js
+var p = {
 	loading: "_A_COMBOBOX_LOADING_",
 	noResults: "_A_COMBOBOX_NO_RESULTS_",
 	results: "_A_COMBOBOX_RESULTS_{{count}}_"
 };
-function p(p, m, { changeModel: h = () => {}, htmlIdLocal: g = s(() => ""), inputRef: _ = l(void 0), isExcluded: v = void 0, onSelectOption: y = void 0, referenceRef: b = void 0, setText: x = void 0, text: S = void 0, textsLocal: C = s(() => f), zIndexToken: w = "--a_combobox_z_index" }) {
-	let { dataLocal: T, getOriginalItem: E, loading: D, search: O, searchText: k, stopSearch: A, suggestions: j } = o(p, { isExcluded: v }), M = i(p, m, {
-		changeModel: h,
-		getInputElement: () => _.value,
-		getOriginalItem: E,
-		htmlIdLocal: g,
-		loading: D,
-		onSelectOption: y,
-		search: O,
-		setText: x,
-		stopSearch: A,
-		suggestions: j,
-		text: S
-	}), { replaceText: N } = t(), P = s(() => {
-		if (!M.isOpen.value) return "";
+function m(m, h, { changeModel: g = () => {}, htmlIdLocal: _ = c(() => ""), inputRef: v = u(void 0), isExcluded: y = void 0, onSelectOption: b = void 0, referenceRef: x = void 0, setText: S = void 0, text: C = void 0, textsLocal: w = c(() => p), zIndexToken: T = "--a_combobox_z_index" }) {
+	let { dataLocal: E, getOriginalItem: D, loading: O, search: k, searchText: A, stopSearch: j, suggestions: M } = r(m, { isExcluded: y }), N = u(void 0), P = () => !1, F = e(m, h, {
+		changeModel: g,
+		getInputElement: () => v.value,
+		getOriginalItem: D,
+		htmlIdLocal: _,
+		loading: O,
+		onSelectOption: b,
+		scrollToOption: (e) => P(e),
+		search: k,
+		setText: S,
+		stopSearch: j,
+		suggestions: M,
+		text: C
+	}), I = o(m, {
+		activeIndex: F.activeIndex,
+		isListVisible: F.isListVisible,
+		popupRef: N,
+		suggestions: M
+	});
+	P = I.scrollToOptionVirtual;
+	let { replaceText: L } = i(), R = c(() => {
+		if (!F.isOpen.value) return "";
 		let e = "results";
-		D.value ? e = "loading" : j.value.length || (e = "noResults");
-		let t = { count: j.value.length }, r = n({
-			placeholder: C.value[e] || f[e],
+		O.value ? e = "loading" : M.value.length || (e = "noResults");
+		let t = { count: M.value.length }, n = a({
+			placeholder: w.value[e] || p[e],
 			extra: t,
-			alwaysTranslate: p.alwaysTranslate
+			alwaysTranslate: m.alwaysTranslate
 		});
-		return N({
-			text: r,
+		return L({
+			text: n,
 			object: t
 		});
-	}), F = s(() => {
+	}), z = c(() => {
 		let e = [];
-		return j.value.forEach((t, n) => {
-			let r = p.keyGroup ? u(t, p.keyGroup) : void 0, i = e[e.length - 1];
-			(!i || i.group !== r) && (i = {
+		return M.value.forEach((t, n) => {
+			let r = m.keyGroup ? d(t, m.keyGroup) : void 0, i = e[e.length - 1];
+			i && i.group === r || (i = {
 				group: r,
 				options: []
 			}, e.push(i)), i.options.push({
@@ -50,38 +59,38 @@ function p(p, m, { changeModel: h = () => {}, htmlIdLocal: g = s(() => ""), inpu
 				index: n
 			});
 		}), e;
-	}), I = l(void 0), L = l(!1), R = s(() => M.isOpen.value && !D.value && !j.value.length), z = s(() => M.isListVisible.value || R.value), { addPopperContainerInBody: B, popperContainerIdSelector: V } = r(p), { isSheet: H, isTeleported: U, sheetBottom: W } = a(p, {
-		inputRef: b || _,
-		isMounted: L,
-		isPopupVisible: z,
-		onReferenceHidden: () => M.close(),
-		popupRef: I
+	}), B = u(!1), V = c(() => F.isOpen.value && !O.value && !M.value.length), H = c(() => F.isListVisible.value || V.value), { addPopperContainerInBody: U, popperContainerIdSelector: W } = t(m), { isSheet: G, isTeleported: K, sheetBottom: q } = n(m, {
+		inputRef: x || v,
+		isMounted: B,
+		isPopupVisible: H,
+		onReferenceHidden: () => F.close(),
+		popupRef: N
 	});
-	e() && B({ className: "a_popup_container" }), c(() => {
-		L.value = !0;
+	s() && U({ className: "a_popup_container" }), l(() => {
+		B.value = !0;
 	});
-	let G = s(() => ({
-		bottom: H.value ? `${W.value}px` : void 0,
-		[w]: d(p.zIndex) ? void 0 : p.zIndex
+	let J = c(() => ({
+		bottom: G.value ? `${q.value}px` : void 0,
+		[T]: f(m.zIndex) ? void 0 : m.zIndex
 	}));
 	return {
-		...M,
-		dataLocal: T,
-		getOriginalItem: E,
-		isEmptyVisible: R,
-		isPopupVisible: z,
-		isSheet: H,
-		isTeleported: U,
-		loading: D,
-		optionGroups: F,
-		popperContainerIdSelector: V,
-		popupRef: I,
-		popupStyle: G,
-		searchText: k,
-		sheetBottom: W,
-		statusText: P,
-		suggestions: j
+		...F,
+		...I,
+		dataLocal: E,
+		getOriginalItem: D,
+		isEmptyVisible: V,
+		isPopupVisible: H,
+		isSheet: G,
+		isTeleported: K,
+		loading: O,
+		optionGroups: z,
+		popperContainerIdSelector: W,
+		popupRef: N,
+		popupStyle: J,
+		searchText: A,
+		sheetBottom: q,
+		statusText: R,
+		suggestions: M
 	};
 }
-//#endregion
-export { f as TEXTS_SUGGESTIONS_DEFAULT, p as default };
+export { p as TEXTS_SUGGESTIONS_DEFAULT, m as default };

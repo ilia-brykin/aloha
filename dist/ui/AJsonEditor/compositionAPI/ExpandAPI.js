@@ -1,6 +1,6 @@
 import { getAncestorPointers as e, getContainerPointers as t } from "../utils/flatten.js";
 import { ref as n, toRef as r, watch as i } from "vue";
-//#region src/ui/AJsonEditor/compositionAPI/ExpandAPI.js
+// src/ui/AJsonEditor/compositionAPI/ExpandAPI.js
 function a(a, { document: o = n(void 0) }) {
 	let s = r(a, "expandLevel"), c = r(a, "expandedPaths"), l = r(a, "arrayPageSize"), u = n(/* @__PURE__ */ new Set()), d = n({}), f = !1, p = (e) => {
 		u.value = new Set(e);
@@ -42,5 +42,4 @@ function a(a, { document: o = n(void 0) }) {
 		toggle: (e) => h(e) ? _(e) : g(e)
 	};
 }
-//#endregion
 export { a as default };

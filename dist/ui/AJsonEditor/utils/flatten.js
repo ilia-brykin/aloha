@@ -1,12 +1,12 @@
-import { isContainer as e, toPointer as t } from "./jsonPointer.js";
-import { getJsonType as n } from "./types.js";
+import { getJsonType as e } from "./types.js";
+import { isContainer as t, toPointer as n } from "./jsonPointer.js";
 import { isArray as r } from "lodash-es";
-//#region src/ui/AJsonEditor/utils/flatten.js
+// src/ui/AJsonEditor/utils/flatten.js
 function i(i, { expanded: a = /* @__PURE__ */ new Set(), filter: o = null, hiddenPaths: s = [], pageSize: c = Infinity, pageLimits: l = {}, rootName: u = "root" } = {}) {
 	let d = [], f = new Set(s), p = ({ value: i, tokens: s, key: u, level: m, posinset: h, setsize: g, parentPointer: _ }) => {
-		let v = t(s);
+		let v = n(s);
 		if (f.has(v) || o && !o.has(v)) return;
-		let y = e(i), b = y ? r(i) ? i.map((e, t) => t) : Object.keys(i) : [], x = y && a.has(v);
+		let y = t(i), b = y ? r(i) ? i.map((e, t) => t) : Object.keys(i) : [], x = y && a.has(v);
 		if (d.push({
 			childCount: b.length,
 			isContainer: y,
@@ -19,7 +19,7 @@ function i(i, { expanded: a = /* @__PURE__ */ new Set(), filter: o = null, hidde
 			posinset: h,
 			setsize: g,
 			tokens: s,
-			type: n(i),
+			type: e(i),
 			value: i
 		}), !x) return;
 		let S = l[v] || c;
@@ -52,14 +52,13 @@ function i(i, { expanded: a = /* @__PURE__ */ new Set(), filter: o = null, hidde
 		parentPointer: null
 	}), d;
 }
-function a(n, i = Infinity) {
-	let a = [], o = (n, s) => {
-		!e(n) || s.length >= i || (a.push(t(s)), (r(n) ? n.map((e, t) => t) : Object.keys(n)).forEach((e) => o(n[e], [...s, e])));
+function a(e, i = Infinity) {
+	let a = [], o = (e, s) => {
+		!t(e) || s.length >= i || (a.push(n(s)), (r(e) ? e.map((e, t) => t) : Object.keys(e)).forEach((t) => o(e[t], [...s, t])));
 	};
-	return o(n, []), a;
+	return o(e, []), a;
 }
 function o(e) {
-	return e.map((n, r) => t(e.slice(0, r)));
+	return e.map((t, r) => n(e.slice(0, r)));
 }
-//#endregion
 export { i as flattenRows, o as getAncestorPointers, a as getContainerPointers };

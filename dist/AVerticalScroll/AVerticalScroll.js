@@ -3,7 +3,7 @@ import t from "./compositionAPI/ListenerAPI.js";
 import n from "./compositionAPI/ObserverAPI.js";
 import r from "./compositionAPI/ScrollAPI.js";
 import { h as i, onBeforeUnmount as a, onMounted as o, toRef as s, watch as c } from "vue";
-//#region src/AVerticalScroll/AVerticalScroll.js
+// src/AVerticalScroll/AVerticalScroll.js
 var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-down\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708\"/>\n</svg>", u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-up\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z\"/>\n</svg>", d = {
 	name: "AVerticalScroll",
 	props: {
@@ -102,5 +102,4 @@ var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		]);
 	}
 };
-//#endregion
 export { d as default };

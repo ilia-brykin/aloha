@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { forEach as n, isArray as r, isEmpty as i, isPlainObject as a } from "lodash-es";
-//#region src/ui/AErrors/compositionAPI/ErrorsAPI.js
+// src/ui/AErrors/compositionAPI/ErrorsAPI.js
 function o(e) {
 	if (a(e)) {
 		let t = 0;
@@ -26,5 +26,4 @@ function s(n) {
 		hasErrors: a
 	};
 }
-//#endregion
 export { o as countErrors, s as default };

@@ -1,7 +1,7 @@
 import { AKeyId as e } from "../../../const/AKeys.js";
 import { computed as t, toRef as n } from "vue";
 import { cloneDeep as r, filter as i, forEach as a } from "lodash-es";
-//#region src/ui/AMultiselectOrdered/compositionAPI/AllAPI.js
+// src/ui/AMultiselectOrdered/compositionAPI/AllAPI.js
 function o(o, { changeModel: s = () => {}, dataExtraLocalFiltered: c = t(() => []), dataSortFiltered: l = t(() => []), modelValueFiltered: u = t(() => []) }) {
 	let d = n(o, "disabled"), f = n(o, "modelValue"), p = t(() => d.value || u.value.length === 0), m = t(() => d.value || c.value.length === 0 && l.value.length === 0), h = () => {
 		if (m.value) return;
@@ -26,5 +26,4 @@ function o(o, { changeModel: s = () => {}, dataExtraLocalFiltered: c = t(() => [
 		selectAll: h
 	};
 }
-//#endregion
 export { o as default };

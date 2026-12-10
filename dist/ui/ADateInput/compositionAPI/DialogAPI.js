@@ -1,5 +1,5 @@
 import { computed as e, onBeforeUnmount as t, ref as n, watch as r } from "vue";
-//#region src/ui/ADateInput/compositionAPI/DialogAPI.js
+// src/ui/ADateInput/compositionAPI/DialogAPI.js
 function i({ emit: i }, { commit: a = () => {}, formatDate: o = () => "", htmlIdLocal: s = e(() => ""), texts: c = n({}) }) {
 	let l = n(null), u = {}, d = {}, f = ({ focusButton: e = !0, preventScroll: t = !1 } = {}) => {
 		let n = l.value;
@@ -28,5 +28,4 @@ function i({ emit: i }, { commit: a = () => {}, formatDate: o = () => "", htmlId
 		toggleDialog: m
 	};
 }
-//#endregion
 export { i as default };

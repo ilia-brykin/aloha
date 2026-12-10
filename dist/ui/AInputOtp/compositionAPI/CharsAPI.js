@@ -1,6 +1,6 @@
 import { computed as e, nextTick as t, ref as n, toRef as r, watch as i } from "vue";
 import { isFunction as a, isNil as o } from "lodash-es";
-//#region src/ui/AInputOtp/compositionAPI/CharsAPI.js
+// src/ui/AInputOtp/compositionAPI/CharsAPI.js
 var s = {
 	numeric: /^\d$/,
 	alphanumeric: /^[\p{L}\p{N}]$/u
@@ -52,5 +52,4 @@ function c(c, { emit: l }, { changeModel: u = () => {} }) {
 		}
 	};
 }
-//#endregion
 export { c as default };

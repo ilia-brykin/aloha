@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AMenu/AMenuPanelGroup/compositionAPI/LabelIdAPI.js
+// src/AMenu/AMenuPanelGroup/compositionAPI/LabelIdAPI.js
 function n(n) {
 	let r = t(n, "groupIndex"), i = t(n, "groupLabel"), a = t(n, "menuId"), o = t(n, "paneIndex"), s = e(() => `${a.value}_${o.value}_${r.value}_label`);
 	return {
@@ -7,5 +7,4 @@ function n(n) {
 		labelId: s
 	};
 }
-//#endregion
 export { n as default };

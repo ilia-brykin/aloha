@@ -1,6 +1,6 @@
 import e from "./compositionAPI/ObserverAPI.js";
 import { h as t, onBeforeUnmount as n, onMounted as r } from "vue";
-//#region src/AInfiniteScroll/AInfiniteScroll.js
+// src/AInfiniteScroll/AInfiniteScroll.js
 var i = {
 	name: "AInfiniteScroll",
 	props: {
@@ -49,5 +49,4 @@ var i = {
 		})]);
 	}
 };
-//#endregion
 export { i as default };

@@ -1,4 +1,4 @@
-//#region src/APagination/compositionAPI/EmitsAPI.js
+// src/APagination/compositionAPI/EmitsAPI.js
 function e(e, { emit: t }) {
 	return {
 		updateLimit: (e, n) => {
@@ -9,5 +9,4 @@ function e(e, { emit: t }) {
 		}
 	};
 }
-//#endregion
 export { e as default };

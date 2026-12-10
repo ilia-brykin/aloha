@@ -1,5 +1,5 @@
 import { ref as e } from "vue";
-//#region src/ATable/compositionAPI/PreviewRightRewAPI.js
+// src/ATable/compositionAPI/PreviewRightRewAPI.js
 var t = e(void 0);
 function n() {
 	return {
@@ -9,5 +9,4 @@ function n() {
 		}
 	};
 }
-//#endregion
 export { n as default };

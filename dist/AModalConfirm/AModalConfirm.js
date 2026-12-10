@@ -2,7 +2,7 @@ import e from "../AModal/AModal.js";
 import t from "../compositionAPI/AConfirmAPI.js";
 import n from "./compositionAPI/CloseFromOutsideAPI.js";
 import { computed as r, h as i, onBeforeUnmount as a } from "vue";
-//#region src/AModalConfirm/AModalConfirm.js
+// src/AModalConfirm/AModalConfirm.js
 var o = {
 	name: "AModalConfirm",
 	setup() {
@@ -21,5 +21,4 @@ var o = {
 		return i(e, this.modalProps, this.$slots);
 	}
 };
-//#endregion
 export { o as default };

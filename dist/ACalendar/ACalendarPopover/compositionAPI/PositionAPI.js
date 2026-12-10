@@ -1,6 +1,6 @@
 import { startFloatingPosition as e } from "../../../compositionAPI/AFloatingAPI.js";
 import { onBeforeUnmount as t, onMounted as n, ref as r, toRef as i } from "vue";
-//#region src/ACalendar/ACalendarPopover/compositionAPI/PositionAPI.js
+// src/ACalendar/ACalendarPopover/compositionAPI/PositionAPI.js
 function a(a, { onReferenceHidden: o = () => {} } = {}) {
 	let s = i(a, "anchor"), c = r(void 0), l = r({
 		left: "0px",
@@ -35,5 +35,4 @@ function a(a, { onReferenceHidden: o = () => {} } = {}) {
 		position: l
 	};
 }
-//#endregion
 export { a as default };

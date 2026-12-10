@@ -1,4 +1,4 @@
-//#region src/ui/ASelectStyle/utils/cssClasses.js
+// src/ui/ASelectStyle/utils/cssClasses.js
 var e = [
 	{
 		label: "_A_SELECT_STYLES_VALUE_D_INLINE_",
@@ -2337,5 +2337,4 @@ var e = [
 		groupName: "_A_SELECT_STYLES_GROUP_BORDER_"
 	}
 ];
-//#endregion
 export { e as SELECT_STYLE_CSS_CLASSES };

@@ -1,16 +1,16 @@
-import { getTranslatedText as e } from "../../../../ATranslation/compositionAPI/UtilsAPI.js";
-import { AKeyLabel as t } from "../../../../const/AKeys.js";
-import n from "../../../../compositionAPI/AFiltersAPI.js";
-import { typesModelArray as r } from "../../../../ui/const/AUiTypes.js";
-import i from "../../../../ui/AInputNumberRange/utils/Types.js";
+import e from "../../../../compositionAPI/AFiltersAPI.js";
+import { getTranslatedText as t } from "../../../../ATranslation/compositionAPI/UtilsAPI.js";
+import n from "../../../../ui/AInputNumberRange/utils/Types.js";
+import { AKeyLabel as r } from "../../../../const/AKeys.js";
+import { typesModelArray as i } from "../../../../ui/const/AUiTypes.js";
 import { computed as a, toRef as o } from "vue";
 import { filter as s, get as c, isFunction as l, isNil as u } from "lodash-es";
-//#region src/AFilters/AFilterCenter/AFilterCenterItem/compositionAPI/ModelValuesAPI.js
+// src/AFilters/AFilterCenter/AFilterCenterItem/compositionAPI/ModelValuesAPI.js
 function d(d, { filterLabel: f = a(() => ""), filterLabelForTitle: p = a(() => ""), hasCurrentFilter: m = a(() => !1) }) {
-	let h = o(d, "dataKeyByKeyIdPerFilter"), g = o(d, "filter"), _ = o(d, "model"), { filterBoolean: v, filterDate: y } = n(), b = a(() => {
+	let h = o(d, "dataKeyByKeyIdPerFilter"), g = o(d, "filter"), _ = o(d, "model"), { filterBoolean: v, filterDate: y } = e(), b = a(() => {
 		if (g.value) return h.value[g.value.id];
-	}), x = a(() => _.value?.length ? s(_.value, (e) => b.value && b.value[e]) : []), S = ({ label: t, suffixTranslated: n }) => {
-		let r = e({ placeholder: t });
+	}), x = a(() => _.value?.length ? s(_.value, (e) => b.value && b.value[e]) : []), S = ({ label: e, suffixTranslated: n }) => {
+		let r = t({ placeholder: e });
 		return n ? `${r} ${n}` : r;
 	};
 	return { modelValuesForCurrentFilter: a(() => {
@@ -26,29 +26,29 @@ function d(d, { filterLabel: f = a(() => ""), filterLabelForTitle: p = a(() => "
 			label: y(_.value)
 		}];
 		if (g.value.type === "select" || g.value.type === "radio") {
-			let e = c(b.value, `${_.value}.${t}`);
+			let e = c(b.value, `${_.value}.${r}`);
 			return e ? [{
 				filterLabelTranslated: S({ label: f.value }),
 				filterLabelForTitleTranslated: S({ label: p.value }),
 				label: e
 			}] : [];
 		}
-		if (r.value[g.value.type] || g.value.type === "radio" && g.value.isModelArray) {
+		if (i.value[g.value.type] || g.value.type === "radio" && g.value.isModelArray) {
 			if (x.value.length) {
 				if (x.value.length === 1) {
-					let e = b.value?.[x.value[0]], n = e?.[t];
+					let e = b.value?.[x.value[0]], t = e?.[r];
 					if (g.value.mode === "one_per_group" && g.value.keyGroup) {
-						let t = c(e, g.value.keyGroup);
-						n = l(g.value.keyGroupCallback) ? `${g.value.keyGroupCallback({
+						let n = c(e, g.value.keyGroup);
+						t = l(g.value.keyGroupCallback) ? `${g.value.keyGroupCallback({
 							item: e,
 							inDropdown: !1,
-							group: t
-						})} "${n}"` : `${t} "${n}"`;
+							group: n
+						})} "${t}"` : `${n} "${t}"`;
 					}
 					return [{
 						filterLabelTranslated: S({ label: f.value }),
 						filterLabelForTitleTranslated: S({ label: p.value }),
-						label: n,
+						label: t,
 						item: e,
 						modelArray: x.value
 					}];
@@ -56,7 +56,7 @@ function d(d, { filterLabel: f = a(() => ""), filterLabelForTitle: p = a(() => "
 				return [{
 					filterLabelTranslated: S({ label: f.value }),
 					filterLabelForTitleTranslated: S({ label: p.value }),
-					label: e({
+					label: t({
 						placeholder: "_A_FILTERS_SELECTED_{{count}}_",
 						extra: {
 							count: x.value.length,
@@ -73,9 +73,9 @@ function d(d, { filterLabel: f = a(() => ""), filterLabelForTitle: p = a(() => "
 			return [];
 		}
 		if (g.value.type === "dateRange") {
-			let t = g.value.keyFrom || "from", n = g.value.keyUntil || "until", r = [];
-			if (!u(_.value?.[t]) && _.value?.[t] !== "") {
-				let n = e({ placeholder: g.value.labelFrom || "_A_DATEPICKER_RANGE_FROM_" });
+			let e = g.value.keyFrom || "from", n = g.value.keyUntil || "until", r = [];
+			if (!u(_.value?.[e]) && _.value?.[e] !== "") {
+				let n = t({ placeholder: g.value.labelFrom || "_A_DATEPICKER_RANGE_FROM_" });
 				r.push({
 					filterLabelTranslated: S({
 						label: f.value,
@@ -85,21 +85,21 @@ function d(d, { filterLabel: f = a(() => ""), filterLabelForTitle: p = a(() => "
 						label: p.value,
 						suffixTranslated: n
 					}),
-					label: y(_.value[t]),
+					label: y(_.value[e]),
 					idSuffix: "_from",
-					keyId: t
+					keyId: e
 				});
 			}
 			if (!u(_.value?.[n]) && _.value?.[n] !== "") {
-				let t = e({ placeholder: g.value.labelUntil || "_A_DATEPICKER_RANGE_UNTIL_" });
+				let e = t({ placeholder: g.value.labelUntil || "_A_DATEPICKER_RANGE_UNTIL_" });
 				r.push({
 					filterLabelTranslated: S({
 						label: f.value,
-						suffixTranslated: t
+						suffixTranslated: e
 					}),
 					filterLabelForTitleTranslated: S({
 						label: p.value,
-						suffixTranslated: t
+						suffixTranslated: e
 					}),
 					label: y(_.value[n]),
 					idSuffix: "_until",
@@ -108,26 +108,26 @@ function d(d, { filterLabel: f = a(() => ""), filterLabelForTitle: p = a(() => "
 			}
 			return r;
 		}
-		if (i.indexOf(g.value.type) !== -1) {
-			let t = g.value.keyMax || "max", n = g.value.keyMin || "min", r = [];
+		if (n.indexOf(g.value.type) !== -1) {
+			let e = g.value.keyMax || "max", n = g.value.keyMin || "min", r = [];
 			if (!u(_.value?.[n]) && _.value?.[n] !== "") {
-				let t = e({ placeholder: g.value.labelMin || "_A_INPUT_NUMBER_RANGE_LABEL_MIN_" });
+				let e = t({ placeholder: g.value.labelMin || "_A_INPUT_NUMBER_RANGE_LABEL_MIN_" });
 				r.push({
 					filterLabelTranslated: S({
 						label: f.value,
-						suffixTranslated: t
+						suffixTranslated: e
 					}),
 					filterLabelForTitleTranslated: S({
 						label: p.value,
-						suffixTranslated: t
+						suffixTranslated: e
 					}),
 					label: _.value[n],
 					idSuffix: "_min",
 					keyId: n
 				});
 			}
-			if (!u(_.value?.[t]) && _.value?.[t] !== "") {
-				let n = e({ placeholder: g.value.labelMax || "_A_INPUT_NUMBER_RANGE_LABEL_MAX_" });
+			if (!u(_.value?.[e]) && _.value?.[e] !== "") {
+				let n = t({ placeholder: g.value.labelMax || "_A_INPUT_NUMBER_RANGE_LABEL_MAX_" });
 				r.push({
 					filterLabelTranslated: S({
 						label: f.value,
@@ -137,9 +137,9 @@ function d(d, { filterLabel: f = a(() => ""), filterLabelForTitle: p = a(() => "
 						label: p.value,
 						suffixTranslated: n
 					}),
-					label: _.value[t],
+					label: _.value[e],
 					idSuffix: "_max",
-					keyId: t
+					keyId: e
 				});
 			}
 			return r;
@@ -151,5 +151,4 @@ function d(d, { filterLabel: f = a(() => ""), filterLabelForTitle: p = a(() => "
 		}];
 	}) };
 }
-//#endregion
 export { d as default };

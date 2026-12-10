@@ -1,4 +1,4 @@
-//#region src/AFilters/i18n/nl.json
+// src/AFilters/i18n/nl.json
 var e = "Nieuw filtercriterium", t = "Verwijderen", n = "Geselecteerd filter verwijderen", r = "Het geselecteerde filter kan niet worden verwijderd. (Geen opgeslagen filter geselecteerd)", i = "Filter verwijderen", a = "Resetten", o = "Mijn filters", s = "Sluiten", c = "Filter:", l = "Nieuw", u = "Filter opslaan", d = "Naam", f = "Voer een naam in voor het op te slaan filter. Als u een bestaande naam invoert, wordt het reeds opgeslagen filter bijgewerkt. Als u een nieuwe naam invoert, wordt een nieuw filter opgeslagen.", p = "Filter opslaan", m = "Het filter kon niet worden opgeslagen.", h = "Opgeslagen filters", g = "Zoeken", _ = "Filtercriterium verwijderen", v = {
 	_A_FILTERS_ADD_FILTER_: e,
 	"_A_FILTERS_DELETE_FILTER_BODY_{{name}}_": "Weet u zeker dat u dit opgeslagen filter <strong>{{ name }}</strong> wilt verwijderen?",
@@ -29,5 +29,4 @@ var e = "Nieuw filtercriterium", t = "Verwijderen", n = "Geselecteerd filter ver
 	_A_FILTERS_START_SEARCH_: g,
 	_A_FILTERS_TOP_CLOSE_: _
 };
-//#endregion
 export { e as _A_FILTERS_ADD_FILTER_, t as _A_FILTERS_DELETE_FILTER_BTN_DELETE_, n as _A_FILTERS_DELETE_FILTER_SAVED_BTN_, r as _A_FILTERS_DELETE_FILTER_SAVED_BTN_DISABLED_, i as _A_FILTERS_DELETE_FILTER_SAVED_BTN_TEXT_, a as _A_FILTERS_DESELECT_ALL_, o as _A_FILTERS_FILTER_SAVED_GROUP_MY_, s as _A_FILTERS_HOR_CLOSE_DROPDOWN_, c as _A_FILTERS_HOR_FILTER_HEADER_, l as _A_FILTERS_HOR_FILTER_NEW_, u as _A_FILTERS_SAVE_FILTER_SAVED_BTN_TEXT_, d as _A_FILTERS_SAVE_LABEL_NAME_, f as _A_FILTERS_SAVE_MODAL_BODY_PREPEND_, p as _A_FILTERS_SAVE_MODAL_HEADER_, m as _A_FILTERS_SAVE_MSG_ERROR_, h as _A_FILTERS_SAVE_SELECT_, g as _A_FILTERS_START_SEARCH_, _ as _A_FILTERS_TOP_CLOSE_, v as default };

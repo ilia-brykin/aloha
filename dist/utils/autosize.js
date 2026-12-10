@@ -1,5 +1,5 @@
 import { isBrowser as e } from "./isBrowser.js";
-//#region src/utils/autosize.js
+// src/utils/autosize.js
 var t = typeof Map == "function" ? /* @__PURE__ */ new Map() : function() {
 	let e = [], t = [];
 	return {
@@ -103,5 +103,4 @@ e() ? (o = function(e, t) {
 	return e;
 });
 var s = o;
-//#endregion
 export { s as default };

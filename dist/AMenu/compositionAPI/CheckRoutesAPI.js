@@ -1,7 +1,7 @@
 import { AKeyId as e, AKeyParent as t } from "../../const/AKeys.js";
 import { computed as n, getCurrentInstance as r, ref as i, toRef as a } from "vue";
 import { forEach as o, isFunction as s } from "lodash-es";
-//#region src/AMenu/compositionAPI/CheckRoutesAPI.js
+// src/AMenu/compositionAPI/CheckRoutesAPI.js
 function c(c, { dataKeyById: l = n(() => ({})), dataProParent: u = n(() => ({
 	main: [],
 	children: {}
@@ -42,7 +42,7 @@ function c(c, { dataKeyById: l = n(() => ({})), dataProParent: u = n(() => ({
 			t = b({
 				routes: u.value.main,
 				routerFullPath: e
-			}), !t && (o(u.value.children, (n) => {
+			}), t || (o(u.value.children, (n) => {
 				if (t = b({
 					routes: n,
 					routerFullPath: e
@@ -52,5 +52,4 @@ function c(c, { dataKeyById: l = n(() => ({})), dataProParent: u = n(() => ({
 		currentRoute: _
 	};
 }
-//#endregion
 export { c as default };

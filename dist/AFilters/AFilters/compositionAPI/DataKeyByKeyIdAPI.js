@@ -1,6 +1,6 @@
 import { ref as e } from "vue";
 import { cloneDeep as t } from "lodash-es";
-//#region src/AFilters/AFilters/compositionAPI/DataKeyByKeyIdAPI.js
+// src/AFilters/AFilters/compositionAPI/DataKeyByKeyIdAPI.js
 function n() {
 	let n = e({});
 	return {
@@ -10,5 +10,4 @@ function n() {
 		}
 	};
 }
-//#endregion
 export { n as default };

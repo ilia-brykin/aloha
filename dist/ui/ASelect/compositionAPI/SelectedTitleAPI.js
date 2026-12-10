@@ -2,7 +2,7 @@ import { getTranslatedText as e, isPlaceholderTranslate as t } from "../../../AT
 import { AKeyLabel as n } from "../../../const/AKeys.js";
 import { computed as r, toRef as i } from "vue";
 import { forEach as a, get as o, isFunction as s } from "lodash-es";
-//#region src/ui/ASelect/compositionAPI/SelectedTitleAPI.js
+// src/ui/ASelect/compositionAPI/SelectedTitleAPI.js
 function c(c, { dataKeyByKeyIdLocal: l = r(() => ({})), isModelLengthLimitExceeded: u, isModelValue: d = r(() => !1), isModeOnePerGroup: f = r(() => !1), isMultiselect: p, modelValueLength: m, modelValueMultiselectFiltered: h = r(() => []) }) {
 	let g = i(c, "alwaysTranslate"), _ = i(c, "isSelectionCloseable"), v = i(c, "keyGroup"), y = i(c, "keyGroupLabelCallback"), b = i(c, "keyTitle"), x = i(c, "keyTitleCallback"), S = i(c, "modelValue"), C = i(c, "translateGroup"), w = ({ item: r, _isModeOnePerGroup: i }) => {
 		if (s(x.value)) return x.value({
@@ -46,5 +46,4 @@ function c(c, { dataKeyByKeyIdLocal: l = r(() => ({})), isModelLengthLimitExceed
 		selectedTitle: T
 	};
 }
-//#endregion
 export { c as default };

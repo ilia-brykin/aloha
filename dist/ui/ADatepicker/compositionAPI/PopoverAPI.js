@@ -1,6 +1,6 @@
 import e from "../../../compositionAPI/AFloatingAPI.js";
 import { onUnmounted as t, ref as n, toRef as r } from "vue";
-//#region src/ui/ADatepicker/compositionAPI/PopoverAPI.js
+// src/ui/ADatepicker/compositionAPI/PopoverAPI.js
 function i(i, { calendarRef: a = n(void 0), focusByCloseRef: o = n(void 0), inputRef: s = n(void 0) }) {
 	let c = r(i, "disabled"), l = n(void 0), { isFloatingStarted: u, startFloating: d, stopFloating: f } = e(i, {}, {
 		floatingRef: a,
@@ -41,5 +41,4 @@ function i(i, { calendarRef: a = n(void 0), focusByCloseRef: o = n(void 0), inpu
 		setCloseFocus: g
 	};
 }
-//#endregion
 export { i as default };

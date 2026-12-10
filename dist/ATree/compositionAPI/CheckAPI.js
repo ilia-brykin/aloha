@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isArray as n } from "lodash-es";
-//#region src/ATree/compositionAPI/CheckAPI.js
+// src/ATree/compositionAPI/CheckAPI.js
 function r(r, { emit: i, getAncestors: a, getDescendants: o, getNode: s, nodesByKey: c }) {
 	let l = t(r, "isCheckStrictly"), u = t(r, "modelValue"), d = e(() => new Set(n(u.value) ? u.value : [])), f = (e) => (e.children || []).some((e) => d.value.has(e.key) || f(e)), p = (e) => d.value.has(e.key) ? "true" : !l.value && f(e) ? "mixed" : "false", m = (e) => {
 		i("update:modelValue", [...e]);
@@ -38,5 +38,4 @@ function r(r, { emit: i, getAncestors: a, getDescendants: o, getNode: s, nodesBy
 		setCheckedKeys: m
 	};
 }
-//#endregion
 export { r as default };

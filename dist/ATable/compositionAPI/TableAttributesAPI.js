@@ -1,6 +1,6 @@
 import { getTableLabelId as e } from "../utils/utils.js";
 import { computed as t, ref as n, toRef as r } from "vue";
-//#region src/ATable/compositionAPI/TableAttributesAPI.js
+// src/ATable/compositionAPI/TableAttributesAPI.js
 function i(i, { countNotHiddenColumns: a = t(() => -1), isMobile: o = n(!1) }) {
 	let s = r(i, "id"), c = r(i, "isLabelVisible"), l = t(() => {
 		let e = {};
@@ -14,5 +14,4 @@ function i(i, { countNotHiddenColumns: a = t(() => -1), isMobile: o = n(!1) }) {
 		tableRoleAttributes: l
 	};
 }
-//#endregion
 export { i as default };

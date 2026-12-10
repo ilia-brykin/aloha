@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { get as n, isFunction as r } from "lodash-es";
-//#region src/ATableForm/ATableFormCellAction/compositionAPI/TitleAPI.js
+// src/ATableForm/ATableFormCellAction/compositionAPI/TitleAPI.js
 function i(i) {
 	let a = t(i, "row"), o = t(i, "rowIndex"), s = t(i, "texts"), c = t(i, "actionsTitleCallback");
 	return {
@@ -20,5 +20,4 @@ function i(i) {
 		})
 	};
 }
-//#endregion
 export { i as default };

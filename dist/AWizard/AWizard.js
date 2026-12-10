@@ -1,23 +1,23 @@
 import e from "../ATranslation/ATranslation.js";
-import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
-import { isSkeleton as n, renderSkeleton as r } from "../ASkeleton/utils/renderSkeleton.js";
-import { ExclamationCircleFill as i, XCircleFill as a } from "./utils/icons.js";
-import o from "./AWizardStep/AWizardStep.js";
-import s from "./AWizardTab/AWizardTab.js";
-import c from "./AWizardToolbar/AWizardToolbar.js";
-import l from "./compositionAPI/AttributesAPI.js";
-import u from "./compositionAPI/ChangeStepAPI.js";
-import d from "./compositionAPI/ClassAPI.js";
-import f from "./compositionAPI/EventsAPI.js";
-import p from "./compositionAPI/FocusAPI.js";
-import m from "./compositionAPI/LocalAPI.js";
-import h from "./compositionAPI/MobileAPI.js";
-import g from "./compositionAPI/StepsAPI.js";
-import _ from "./compositionAPI/TeleportAPI.js";
-import v from "./compositionAPI/TypeAPI.js";
+import t from "./AWizardStep/AWizardStep.js";
+import n from "./AWizardTab/AWizardTab.js";
+import r from "./AWizardToolbar/AWizardToolbar.js";
+import i from "./compositionAPI/AttributesAPI.js";
+import a from "./compositionAPI/ChangeStepAPI.js";
+import o from "./compositionAPI/ClassAPI.js";
+import s from "./compositionAPI/EventsAPI.js";
+import c from "./compositionAPI/FocusAPI.js";
+import l from "./compositionAPI/LocalAPI.js";
+import u from "./compositionAPI/MobileAPI.js";
+import d from "./compositionAPI/StepsAPI.js";
+import f from "./compositionAPI/TeleportAPI.js";
+import p from "./compositionAPI/TypeAPI.js";
+import { ExclamationCircleFill as m, XCircleFill as h } from "./utils/icons.js";
+import { getPropDefault as g } from "../plugins/AComponentsPlugin.js";
+import { isSkeleton as _, renderSkeleton as v } from "../ASkeleton/utils/renderSkeleton.js";
 import { Teleport as y, h as b } from "vue";
 import { isNil as x, uniqueId as S } from "lodash-es";
-//#region src/AWizard/AWizard.js
+// src/AWizard/AWizard.js
 var C = {
 	name: "AWizard",
 	props: {
@@ -234,7 +234,7 @@ var C = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => t({
+			default: () => g({
 				componentName: "AWizard",
 				propName: "skeleton",
 				defaultValue: !1
@@ -253,7 +253,7 @@ var C = {
 		stepIconError: {
 			type: String,
 			required: !1,
-			default: a
+			default: h
 		},
 		stepIconErrorText: {
 			type: String,
@@ -263,7 +263,7 @@ var C = {
 		stepIconWarning: {
 			type: String,
 			required: !1,
-			default: i
+			default: m
 		},
 		stepIconWarningText: {
 			type: String,
@@ -336,16 +336,16 @@ var C = {
 		"goStepForward"
 	],
 	setup(e, t) {
-		let { subTypeLocal: n } = v(e), { classWizard: r } = d(e, { subTypeLocal: n }), { setFocusToActiveStep: i, setFocusToInvalid: a } = p(e), { changeStep: o } = u(e, t), { initStepActive: s, stepActiveComputed: c, stepActiveLocal: y, stepsVisitedComputed: b, stepsVisitedLocal: x } = m(e, {
-			changeStep: o,
-			setFocusToActiveStep: i
-		}), { ariaLabelAttributes: S, ariaLabelStepsAttributes: C, idProgressbar: w } = l(e), { finish: T, goOneStepBack: E, goOneStepForward: D, isStepChangeChecking: O, onStepClick: k } = f(e, t, {
-			setFocusToInvalid: a,
-			stepActiveComputed: c,
+		let { subTypeLocal: n } = p(e), { classWizard: r } = o(e, { subTypeLocal: n }), { setFocusToActiveStep: m, setFocusToInvalid: h } = c(e), { changeStep: g } = a(e, t), { initStepActive: _, stepActiveComputed: v, stepActiveLocal: y, stepsVisitedComputed: b, stepsVisitedLocal: x } = l(e, {
+			changeStep: g,
+			setFocusToActiveStep: m
+		}), { ariaLabelAttributes: S, ariaLabelStepsAttributes: C, idProgressbar: w } = i(e), { finish: T, goOneStepBack: E, goOneStepForward: D, isStepChangeChecking: O, onStepClick: k } = s(e, t, {
+			setFocusToInvalid: h,
+			stepActiveComputed: v,
 			stepActiveLocal: y,
 			stepsVisitedLocal: x
-		}), { stepActiveNumber: A, stepsCount: j } = g(e, { stepActiveComputed: c }), { toolbarBottomTeleportSelector: M, useTeleportToolbarBottom: N } = _(e), { isMobileLocal: P } = h(e);
-		return s(), {
+		}), { stepActiveNumber: A, stepsCount: j } = d(e, { stepActiveComputed: v }), { toolbarBottomTeleportSelector: M, useTeleportToolbarBottom: N } = f(e), { isMobileLocal: P } = u(e);
+		return _(), {
 			ariaLabelAttributes: S,
 			ariaLabelStepsAttributes: C,
 			classWizard: r,
@@ -356,7 +356,7 @@ var C = {
 			isMobileLocal: P,
 			isStepChangeChecking: O,
 			onStepClick: k,
-			stepActiveComputed: c,
+			stepActiveComputed: v,
 			stepActiveNumber: A,
 			stepsCount: j,
 			stepsVisitedComputed: b,
@@ -365,7 +365,7 @@ var C = {
 		};
 	},
 	render() {
-		let t = b(c, {
+		let i = b(r, {
 			backButtonAttributes: this.backButtonAttributes,
 			backButtonClass: this.backButtonClass,
 			backButtonIconLeft: this.backButtonIconLeft,
@@ -421,8 +421,8 @@ var C = {
 			b("ul", {
 				class: "a_wizard__steps",
 				...this.ariaLabelStepsAttributes
-			}, [this.steps.map((e, t) => b(o, {
-				key: this.keyId ? e[this.keyId] : t,
+			}, [this.steps.map((e, n) => b(t, {
+				key: this.keyId ? e[this.keyId] : n,
 				id: this.id,
 				extra: this.extra,
 				isBackButtonDisabled: this.isBackButtonDisabled,
@@ -438,16 +438,16 @@ var C = {
 				stepIconErrorText: this.stepIconErrorText,
 				stepIconWarning: this.stepIconWarning,
 				stepIconWarningText: this.stepIconWarningText,
-				stepIndex: t,
+				stepIndex: n,
 				stepsCount: this.stepsCount,
 				stepsVisitedComputed: this.stepsVisitedComputed,
 				onOnStepClick: this.onStepClick
 			}, this.$slots))]),
-			this.isToolbarTop && t,
-			b("div", { class: "a_wizard__tab_content" }, this.loading && n(this.skeleton) ? [r(this.skeleton, {
+			this.isToolbarTop && i,
+			b("div", { class: "a_wizard__tab_content" }, this.loading && _(this.skeleton) ? [v(this.skeleton, {
 				title: !1,
 				rows: 4
-			})] : [this.steps.map((e, t) => b(s, {
+			})] : [this.steps.map((e, t) => b(n, {
 				key: this.keyId ? e[this.keyId] : t,
 				id: this.id,
 				extra: this.extra,
@@ -464,9 +464,8 @@ var C = {
 			this.isToolbarBottom && b(y, {
 				to: this.toolbarBottomTeleportSelector,
 				disabled: !this.useTeleportToolbarBottom
-			}, [t])
+			}, [i])
 		]);
 	}
 };
-//#endregion
 export { C as default };

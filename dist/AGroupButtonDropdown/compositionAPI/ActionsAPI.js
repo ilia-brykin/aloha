@@ -3,7 +3,7 @@ import { aLast as t } from "../../utils/utilsArray.js";
 import { concatTwoStringsWithSpace as n, filterActionsHiddenAndDivider as r } from "../../utils/actions.js";
 import { computed as i, toRef as a } from "vue";
 import { cloneDeep as o, forEach as s } from "lodash-es";
-//#region src/AGroupButtonDropdown/compositionAPI/ActionsAPI.js
+// src/AGroupButtonDropdown/compositionAPI/ActionsAPI.js
 function c(c) {
 	let l = a(c, "actions"), u = a(c, "indexFirstDropdownAction"), d = a(c, "indexFirstDropdownActionMobile"), f = a(c, "minDropdownActions"), { isMobileWidth: p } = e(), m = i(() => r({ actions: l.value })), h = i(() => {
 		let e = o(m.value);
@@ -54,5 +54,4 @@ function c(c) {
 		hasDropdownActions: y
 	};
 }
-//#endregion
 export { c as default };

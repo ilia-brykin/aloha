@@ -1,6 +1,6 @@
 import { ref as e } from "vue";
 import { forEach as t, isArray as n, isFunction as r, isNil as i, isPlainObject as a, isString as o, keyBy as s } from "lodash-es";
-//#region src/compositionAPI/AHttpAPI.js
+// src/compositionAPI/AHttpAPI.js
 var c = e("/api/"), l = e(null), u = {}, d, f = e({}), p = e({}), m = e({}), h = {}, g = {}, _ = e({ setUrlForArray: L });
 function v({ axiosCreateOptions: e = {} } = {}) {
 	u = e, l.value = null;
@@ -317,5 +317,4 @@ function W({ url: e, allCommasToArray: r = !1, keysCommaToArray: i = [] } = {}) 
 		}
 	}), c;
 }
-//#endregion
 export { _ as API_CONFIG, C as abortHttp, P as callHttpRequestAndCheckSavedApi, w as clearAllApiSaved, T as clearApiSaved, v as create, E as default, N as deleteHttp, D as getHttp, O as getListHttp, k as getOptionsHttp, W as getUrlParams, M as patchHttp, A as postHttp, j as putHttp, b as setBaseUrl, x as setErrorCallbacks, S as setHeaderParams, L as setUrlForArray, I as setUrlWithParams };

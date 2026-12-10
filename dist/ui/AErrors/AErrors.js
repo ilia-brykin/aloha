@@ -1,12 +1,12 @@
-import e from "../../ATranslation/ATranslation.js";
-import t from "../../AAlert/AAlert.js";
-import n from "./AErrorsElement/AErrorsElement.js";
+import e from "../../AAlert/AAlert.js";
+import t from "./AErrorsElement/AErrorsElement.js";
+import n from "../../ATranslation/ATranslation.js";
 import r from "./compositionAPI/CloseAPI.js";
 import i from "./compositionAPI/ErrorsAPI.js";
 import a from "./compositionAPI/FocusAPI.js";
 import o from "./compositionAPI/LabelsAPI.js";
 import { h as s, onMounted as c, watch as l } from "vue";
-//#region src/ui/AErrors/AErrors.js
+// src/ui/AErrors/AErrors.js
 var u = {
 	name: "AErrors",
 	props: {
@@ -76,7 +76,7 @@ var u = {
 		};
 	},
 	render() {
-		return s(t, {
+		return s(e, {
 			ref: "elRef",
 			alwaysTranslate: this.alwaysTranslate,
 			tabindex: -1,
@@ -84,12 +84,12 @@ var u = {
 			isVisible: this.hasErrors,
 			closable: this.closable,
 			onClose: this.close
-		}, () => [this.hasErrors && s("div", { class: "a_errors" }, [s("div", { class: "a_errors__header" }, [s(e, {
+		}, () => [this.hasErrors && s("div", { class: "a_errors" }, [s("div", { class: "a_errors__header" }, [s(n, {
 			alwaysTranslate: this.alwaysTranslate,
 			extra: { count: this.errorsCount },
 			html: this.textErrorHeader,
 			tag: "strong"
-		})]), s("ul", { class: "a_errors__list" }, [...Object.keys(this.errors).map((e) => s(n, {
+		})]), s("ul", { class: "a_errors__list" }, [...Object.keys(this.errors).map((e) => s(t, {
 			key: e,
 			alwaysTranslate: this.alwaysTranslate,
 			error: this.errors[e],
@@ -100,5 +100,4 @@ var u = {
 		}))])])]);
 	}
 };
-//#endregion
 export { u as default };

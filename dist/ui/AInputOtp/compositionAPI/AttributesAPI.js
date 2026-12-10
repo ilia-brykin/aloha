@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/AInputOtp/compositionAPI/AttributesAPI.js
+// src/ui/AInputOtp/compositionAPI/AttributesAPI.js
 var n = { numeric: "numeric" };
 function r(r) {
 	let i = t(r, "autocomplete"), a = t(r, "charType"), o = t(r, "inputmode"), s = t(r, "mask"), c = t(r, "size"), l = t(r, "variant"), u = e(() => o.value || n[a.value] || "text"), d = e(() => s.value ? "password" : "text");
@@ -14,5 +14,4 @@ function r(r) {
 		typeLocal: d
 	};
 }
-//#endregion
 export { r as default };

@@ -1,5 +1,5 @@
 import { computed as e, inject as t, toRef as n } from "vue";
-//#region src/ATable/ATableHeaderTh/compositionAPI/AttributesAPI.js
+// src/ATable/ATableHeaderTh/compositionAPI/AttributesAPI.js
 function r(r, { ariaSort: i = e(() => ({})), attributesForRoot: a = e(() => ({})), columnsStyles: o = e(() => ""), isLocked: s = e(() => !1), isSorting: c = e(() => !1), titlesSort: l = e(() => []) }) {
 	let u = n(r, "column"), d = t("isColumnsDnd"), f = t("isLoadingOptions"), p = e(() => [
 		"a_table__th a_table__cell",
@@ -24,5 +24,4 @@ function r(r, { ariaSort: i = e(() => ({})), attributesForRoot: a = e(() => ({})
 		titlesLocal: m
 	};
 }
-//#endregion
 export { r as default };

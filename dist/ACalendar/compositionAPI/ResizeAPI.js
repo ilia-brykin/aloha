@@ -1,12 +1,12 @@
-import { addToDate as e, diffDates as t } from "../../utils/utilsDate.js";
-import { getOccurrenceInfo as n } from "../utils/utils.js";
+import { getOccurrenceInfo as e } from "../utils/utils.js";
+import { addToDate as t, diffDates as n } from "../../utils/utilsDate.js";
 import { preventNextClick as r } from "../utils/dom.js";
 import { computed as i, onBeforeUnmount as a, ref as o, toRef as s } from "vue";
 import { isFunction as c } from "lodash-es";
-//#region src/ACalendar/compositionAPI/ResizeAPI.js
+// src/ACalendar/compositionAPI/ResizeAPI.js
 function l(l, { emit: u, isDayDisabled: d = () => !1, minuteEnd: f = i(() => 1440), minuteStart: p = i(() => 0), minutesCount: m = i(() => 1440), timeStepLocal: h = i(() => 30) }) {
-	let g = s(l, "isResizable"), _ = null, v = o(void 0), y = (e) => c(g.value) ? !!g.value(e.item) : !!g.value, b = () => !!_, x = (e) => t(e, _.event.startDay, "minutes"), S = (t) => {
-		let n = _.column.getBoundingClientRect(), r = n.height ? (t.clientY - n.top) / n.height : 0, i = h.value, a = _.event, o = Math.round((p.value + r * m.value) / i) * i, s = (t) => e(a.startDay, t, "minutes");
+	let g = s(l, "isResizable"), _ = null, v = o(void 0), y = (e) => c(g.value) ? !!g.value(e.item) : !!g.value, b = () => !!_, x = (e) => n(e, _.event.startDay, "minutes"), S = (e) => {
+		let n = _.column.getBoundingClientRect(), r = n.height ? (e.clientY - n.top) / n.height : 0, i = h.value, a = _.event, o = Math.round((p.value + r * m.value) / i) * i, s = (e) => t(a.startDay, e, "minutes");
 		return _.edge === "start" ? {
 			start: s(Math.max(Math.min(o, x(a.end) - i), p.value)),
 			end: a.end
@@ -14,23 +14,23 @@ function l(l, { emit: u, isDayDisabled: d = () => !1, minuteEnd: f = i(() => 144
 			start: a.start,
 			end: s(Math.min(Math.max(o, x(a.start) + i), f.value))
 		};
-	}, C = (n) => {
-		let r = document.elementFromPoint(n.clientX, n.clientY)?.closest("[data-calendar-day]");
+	}, C = (e) => {
+		let r = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-calendar-day]");
 		if (!r) return;
 		let i = _.event, a = r.dataset.calendarDay;
 		if (d(a)) return;
 		if (_.edge === "start") {
-			let n = a > i.endDay ? i.endDay : a;
+			let e = a > i.endDay ? i.endDay : a;
 			return {
-				start: e(i.start, t(n, i.startDay, "days"), "days"),
+				start: t(i.start, n(e, i.startDay, "days"), "days"),
 				end: i.end,
-				dayKey: n
+				dayKey: e
 			};
 		}
 		let o = a < i.startDay ? i.startDay : a;
 		return {
 			start: i.start,
-			end: e(i.end, t(o, i.endDay, "days"), "days"),
+			end: t(i.end, n(o, i.endDay, "days"), "days"),
 			dayKey: o
 		};
 	}, w = (e) => {
@@ -44,14 +44,14 @@ function l(l, { emit: u, isDayDisabled: d = () => !1, minuteEnd: f = i(() => 144
 	}, E = () => {
 		T(), _ = null, v.value = void 0;
 	};
-	function D(e) {
-		let t = _.event, i = v.value;
-		i && (i.start.getTime() !== t.start.getTime() || i.end.getTime() !== t.end.getTime()) && u("event-resize", {
-			event: t.item,
+	function D(t) {
+		let n = _.event, i = v.value;
+		i && (i.start.getTime() !== n.start.getTime() || i.end.getTime() !== n.end.getTime()) && u("event-resize", {
+			event: n.item,
 			start: i.start,
 			end: i.end,
-			occurrence: n(t),
-			$event: e
+			occurrence: e(n),
+			$event: t
 		}), r(), E();
 	}
 	function O() {
@@ -60,14 +60,14 @@ function l(l, { emit: u, isDayDisabled: d = () => !1, minuteEnd: f = i(() => 144
 	return a(T), {
 		getTimedItemWithPreview: (e) => {
 			if (v.value?.key !== e.event.key) return e;
-			let { start: n, end: r } = v.value, i = e.event.startDay, a = Math.max(t(n, i, "minutes"), p.value);
+			let { start: t, end: r } = v.value, i = e.event.startDay, a = Math.max(n(t, i, "minutes"), p.value);
 			return {
 				...e,
 				start: a,
-				end: Math.max(a, Math.min(t(r, i, "minutes"), f.value)),
+				end: Math.max(a, Math.min(n(r, i, "minutes"), f.value)),
 				event: {
 					...e.event,
-					start: n,
+					start: t,
 					end: r
 				}
 			};
@@ -89,5 +89,4 @@ function l(l, { emit: u, isDayDisabled: d = () => !1, minuteEnd: f = i(() => 144
 		}
 	};
 }
-//#endregion
 export { l as default };

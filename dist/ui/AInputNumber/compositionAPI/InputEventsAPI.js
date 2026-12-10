@@ -1,7 +1,7 @@
 import e from "../../../const/AKeysCode.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { isNumber as i } from "lodash-es";
-//#region src/ui/AInputNumber/compositionAPI/InputEventsAPI.js
+// src/ui/AInputNumber/compositionAPI/InputEventsAPI.js
 function a(a, { decrease: o = () => {}, increase: s = () => {}, inputRef: c = n({}), onBlur: l = () => {}, setCurrentValue: u = () => {}, userInput: d = n(null), currentValue: f = n(void 0), displayValue: p = t(() => ""), isTypeNumber: m = t(() => !0) }) {
 	let h = r(a, "type"), g = r(a, "eAllowed"), _ = r(a, "min"), v = r(a, "modelValue");
 	return {
@@ -50,5 +50,4 @@ function a(a, { decrease: o = () => {}, increase: s = () => {}, inputRef: c = n(
 		}
 	};
 }
-//#endregion
 export { a as default };

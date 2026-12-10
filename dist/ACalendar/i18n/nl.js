@@ -1,4 +1,4 @@
-//#region src/ACalendar/i18n/nl.json
+// src/ACalendar/i18n/nl.json
 var e = "Vorige maand", t = "Volgende maand", n = "Vandaag", r = "Vorige week", i = "Volgende week", a = "Weergave", o = "Maand", s = "Week", c = "Hele dag", l = "Vorige dag", u = "Volgende dag", d = "terugkerend", f = "Werkweek", p = "Lijst", m = "Geen afspraken", h = "niet beschikbaar", g = "voorlopig", _ = "geannuleerd", v = "Afspraken worden geladen…", y = "Sluiten", b = "Tijd", x = "Locatie", S = "Beschrijving", C = "Alt en pijltoetsen: afspraak verplaatsen, Alt, Shift en pijltoetsen: einde wijzigen.", w = {
 	_A_CALENDAR_PREVIOUS_MONTH_: e,
 	_A_CALENDAR_NEXT_MONTH_: t,
@@ -32,5 +32,4 @@ var e = "Vorige maand", t = "Volgende maand", n = "Vandaag", r = "Vorige week", 
 	"_A_CALENDAR_KEYBOARD_MOVED_{{label}}_{{time}}_": "\"{{label}}\" verplaatst: {{time}}",
 	"_A_CALENDAR_KEYBOARD_RESIZED_{{label}}_{{time}}_": "Duur van \"{{label}}\" gewijzigd: {{time}}"
 };
-//#endregion
 export { m as _A_CALENDAR_AGENDA_EMPTY_, c as _A_CALENDAR_ALL_DAY_, h as _A_CALENDAR_DAY_DISABLED_, C as _A_CALENDAR_KEYBOARD_HINT_, v as _A_CALENDAR_LOADING_, u as _A_CALENDAR_NEXT_DAY_, t as _A_CALENDAR_NEXT_MONTH_, i as _A_CALENDAR_NEXT_WEEK_, y as _A_CALENDAR_POPOVER_CLOSE_, S as _A_CALENDAR_POPOVER_DESCRIPTION_, x as _A_CALENDAR_POPOVER_LOCATION_, b as _A_CALENDAR_POPOVER_TIME_, l as _A_CALENDAR_PREVIOUS_DAY_, e as _A_CALENDAR_PREVIOUS_MONTH_, r as _A_CALENDAR_PREVIOUS_WEEK_, d as _A_CALENDAR_RECURRING_, _ as _A_CALENDAR_STATUS_CANCELLED_, g as _A_CALENDAR_STATUS_TENTATIVE_, n as _A_CALENDAR_TODAY_, a as _A_CALENDAR_VIEW_, p as _A_CALENDAR_VIEW_AGENDA_, o as _A_CALENDAR_VIEW_MONTH_, s as _A_CALENDAR_VIEW_WEEK_, f as _A_CALENDAR_VIEW_WORKWEEK_, w as default };

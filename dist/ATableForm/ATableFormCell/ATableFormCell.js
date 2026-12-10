@@ -6,7 +6,7 @@ import i from "../compositionAPI/StylesAPI.js";
 import a from "../utils/getFormElement.js";
 import { computed as o, h as s } from "vue";
 import { get as c } from "lodash-es";
-//#region src/ATableForm/ATableFormCell/ATableFormCell.js
+// src/ATableForm/ATableFormCell/ATableFormCell.js
 var l = {
 	name: "ATableFormCell",
 	props: {
@@ -154,5 +154,4 @@ var l = {
 		}), this.hasSlotAfter && this.$slots[this.slotNameAfter] ? this.$slots[this.slotNameAfter](r) : null]);
 	}
 };
-//#endregion
 export { l as default };

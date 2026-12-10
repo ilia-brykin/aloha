@@ -1,7 +1,7 @@
 import e from "../../compositionAPI/ANotificationAPI.js";
 import { ref as t, toRef as n } from "vue";
 import { forEach as r } from "lodash-es";
-//#region src/ALinkCopy/compositionAPI/CopyAPI.js
+// src/ALinkCopy/compositionAPI/CopyAPI.js
 function i(i) {
 	let a = n(i, "textCopy"), o = t(void 0), { addNotification: s } = e();
 	return {
@@ -18,5 +18,4 @@ function i(i) {
 		linkRef: o
 	};
 }
-//#endregion
 export { i as default };

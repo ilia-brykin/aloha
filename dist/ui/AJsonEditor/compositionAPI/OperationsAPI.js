@@ -1,38 +1,38 @@
-import { formatJson as e } from "../utils/format.js";
-import { getAt as t, getUniqueKey as n, insertAt as r, isAncestor as i, isContainer as a, matchesPattern as o, moveSibling as s, parsePointer as c, removeAt as l, renameAt as u, setAt as d, toDotPath as f, toPointer as p } from "../utils/jsonPointer.js";
-import { convertType as m, getDefaultValue as h } from "../utils/types.js";
-import { getSchemaAt as g } from "../utils/validate.js";
-import { closeConfirm as ee, openConfirm as te } from "../../../compositionAPI/AConfirmAPI.js";
-import { computed as _, ref as ne, shallowRef as v, toRef as y } from "vue";
-import { cloneDeep as b, isArray as x, isPlainObject as S } from "lodash-es";
-//#region src/ui/AJsonEditor/compositionAPI/OperationsAPI.js
-function C(b, { announce: C = () => {}, commit: E = () => {}, document: D = v(void 0), getHooks: O = () => [], translate: k = (e) => e }) {
-	let re = y(b, "allowedTypes"), ie = y(b, "lockedKeys"), A = y(b, "maxDepth"), ae = y(b, "readonlyPaths"), oe = y(b, "rootName"), j = ne(null), M = v(null), N = _(() => b.readonly || b.disabled), se = (e, t = []) => t.some((t) => {
-		let n = c(t);
-		return e.length >= n.length && o(e.slice(0, n.length), n);
-	}), P = (e) => N.value || se(e, ae.value), F = (e) => !e.length || P(e) || (ie.value || []).some((t) => o(e, c(t))), I = (e) => !P(e) && b.allowAdd && a(t(D.value, e)) && (!A.value || e.length < A.value), L = (e) => e.length > 0 && I(e.slice(0, -1)), R = (e) => b.allowRemove && !F(e) && !P(e.slice(0, -1)), z = (e) => b.allowRename && !F(e) && S(t(D.value, e.slice(0, -1))), B = (e) => b.allowTypeChange && !P(e), V = (e) => b.allowMove && !F(e) && !P(e.slice(0, -1)), H = (e) => !P(e), U = _(() => re.value || [
+import { closeConfirm as e, openConfirm as t } from "../../../compositionAPI/AConfirmAPI.js";
+import { convertType as n, getDefaultValue as r } from "../utils/types.js";
+import { formatJson as i } from "../utils/format.js";
+import { getAt as a, getUniqueKey as o, insertAt as s, isAncestor as c, isContainer as l, matchesPattern as u, moveSibling as d, parsePointer as f, removeAt as p, renameAt as m, setAt as h, toDotPath as ee, toPointer as g } from "../utils/jsonPointer.js";
+import { getSchemaAt as _ } from "../utils/validate.js";
+import { computed as v, ref as te, shallowRef as y, toRef as b } from "vue";
+import { cloneDeep as x, isArray as S, isPlainObject as C } from "lodash-es";
+// src/ui/AJsonEditor/compositionAPI/OperationsAPI.js
+function w(x, { announce: w = () => {}, commit: E = () => {}, document: D = y(void 0), getHooks: O = () => [], translate: k = (e) => e }) {
+	let re = b(x, "allowedTypes"), ie = b(x, "lockedKeys"), A = b(x, "maxDepth"), ae = b(x, "readonlyPaths"), oe = b(x, "rootName"), j = te(null), M = y(null), N = v(() => x.readonly || x.disabled), se = (e, t = []) => t.some((t) => {
+		let n = f(t);
+		return e.length >= n.length && u(e.slice(0, n.length), n);
+	}), P = (e) => N.value || se(e, ae.value), F = (e) => !e.length || P(e) || (ie.value || []).some((t) => u(e, f(t))), I = (e) => !P(e) && x.allowAdd && l(a(D.value, e)) && (!A.value || e.length < A.value), L = (e) => e.length > 0 && I(e.slice(0, -1)), R = (e) => x.allowRemove && !F(e) && !P(e.slice(0, -1)), z = (e) => x.allowRename && !F(e) && C(a(D.value, e.slice(0, -1))), B = (e) => x.allowTypeChange && !P(e), V = (e) => x.allowMove && !F(e) && !P(e.slice(0, -1)), H = (e) => !P(e), U = v(() => re.value || [
 		"string",
 		"number",
 		"boolean",
 		"null",
 		"object",
 		"array"
-	]), W = (e) => f(e, k(oe.value)), G = (e, t) => [...O("beforeChange"), ...e ? O(e) : []].reduce(async (e, t) => {
+	]), W = (e) => ee(e, k(oe.value)), G = (e, t) => [...O("beforeChange"), ...e ? O(e) : []].reduce(async (e, t) => {
 		let n = await e;
 		if (!n) return null;
 		let r = await t(n);
 		return r === !1 ? null : (r !== void 0 && r !== !0 && (n.operation === "rename" ? n.newKey = r : n.value = r), n);
 	}, Promise.resolve(t)), K = (e) => {
 		O("afterChange").forEach((t) => t(e));
-	}, q = (e, n, r = {}) => ({
+	}, q = (e, t, n = {}) => ({
 		document: D.value,
-		key: n[n.length - 1],
-		oldValue: t(D.value, n),
+		key: t[t.length - 1],
+		oldValue: a(D.value, t),
 		operation: e,
-		parent: t(D.value, n.slice(0, -1)),
-		path: p(n),
-		tokens: n,
-		...r
+		parent: a(D.value, t.slice(0, -1)),
+		path: g(t),
+		tokens: t,
+		...n
 	}), J = (e, t, { label: n, announcement: r, mergeKey: i, focusTokens: a }) => {
 		let o = {
 			path: W(a || e.tokens),
@@ -42,33 +42,33 @@ function C(b, { announce: C = () => {}, commit: E = () => {}, document: D = v(vo
 			label: n,
 			extra: o,
 			mergeKey: i
-		}), C(k(r || n, o)), K({
+		}), w(k(r || n, o)), K({
 			...e,
 			document: t
 		}), a || e.tokens;
 	}, ce = async (e, t, { mergeKey: n } = {}) => {
 		if (!H(e)) return null;
 		let r = await G("beforeSet", q("set", e, { value: t }));
-		return r ? J(r, d(D.value, e, r.value), {
+		return r ? J(r, h(D.value, e, r.value), {
 			label: "_A_JSON_EDITOR_HISTORY_SET_",
-			mergeKey: n ? `set:${p(e)}` : void 0
+			mergeKey: n ? `set:${g(e)}` : void 0
 		}) : null;
 	}, le = (e) => {
-		let t = [].concat(g(b.schema, e)?.type || [])[0];
-		return h(t === "integer" ? "number" : t || "string");
-	}, ue = (e, t) => Object.keys(g(b.schema, e)?.properties || {}).find((e) => !(e in t)) || n(t, k("_A_JSON_EDITOR_NEW_KEY_")), de = async (e, { position: i = "end", value: a, key: o } = {}) => {
-		let s = i === "end" || i === "start", c = s ? e : e.slice(0, -1);
-		if (!(s ? I(e) : L(e))) return null;
-		let l = t(D.value, c), u = x(l) ? void 0 : o === void 0 ? ue(c, l) : n(l, o), d;
-		x(l) && (d = i === "start" ? 0 : i === "before" ? e[e.length - 1] : i === "after" ? e[e.length - 1] + 1 : l.length);
-		let f = [...c, x(l) ? d : u], p = await G("beforeAdd", q("add", f, {
+		let t = [].concat(_(x.schema, e)?.type || [])[0];
+		return r(t === "integer" ? "number" : t || "string");
+	}, ue = (e, t) => Object.keys(_(x.schema, e)?.properties || {}).find((e) => !(e in t)) || o(t, k("_A_JSON_EDITOR_NEW_KEY_")), de = async (e, { position: t = "end", value: n, key: r } = {}) => {
+		let i = t === "end" || t === "start", c = i ? e : e.slice(0, -1);
+		if (!(i ? I(e) : L(e))) return null;
+		let l = a(D.value, c), u = S(l) ? void 0 : r === void 0 ? ue(c, l) : o(l, r), d;
+		S(l) && (d = t === "start" ? 0 : t === "before" ? e[e.length - 1] : t === "after" ? e[e.length - 1] + 1 : l.length);
+		let f = [...c, S(l) ? d : u], p = await G("beforeAdd", q("add", f, {
 			oldValue: void 0,
-			value: a === void 0 ? le(f) : a
+			value: n === void 0 ? le(f) : n
 		}));
 		if (!p) return null;
 		let m = {};
-		x(l) || (i === "before" ? m.beforeKey = e[e.length - 1] : i === "after" ? m.afterKey = e[e.length - 1] : i === "start" && (m.beforeKey = Object.keys(l)[0]));
-		let h = r(D.value, c, {
+		S(l) || (t === "before" ? m.beforeKey = e[e.length - 1] : t === "after" ? m.afterKey = e[e.length - 1] : t === "start" && (m.beforeKey = Object.keys(l)[0]));
+		let h = s(D.value, c, {
 			key: u,
 			value: p.value,
 			index: d,
@@ -78,203 +78,203 @@ function C(b, { announce: C = () => {}, commit: E = () => {}, document: D = v(vo
 			label: "_A_JSON_EDITOR_HISTORY_ADD_",
 			focusTokens: f
 		});
-	}, Y = (e) => (globalThis.document.fullscreenElement && globalThis.document.exitFullscreen?.(), new Promise((t) => {
-		te({
+	}, Y = (n) => (globalThis.document.fullscreenElement && globalThis.document.exitFullscreen?.(), new Promise((r) => {
+		t({
 			headerText: "_A_JSON_EDITOR_CONFIRM_REMOVE_HEADER_",
-			bodyHtml: e,
+			bodyHtml: n,
 			save: () => {
-				ee(), t(!0);
+				e(), r(!0);
 			},
-			close: () => t(!1)
+			close: () => r(!1)
 		});
 	})), fe = (e) => {
-		let n = t(D.value, e);
-		return b.confirmRemove === !0 || b.confirmRemove === "containers" && a(n) ? Y(k("_A_JSON_EDITOR_CONFIRM_REMOVE_BODY_", { path: W(e) })) : !0;
+		let t = a(D.value, e);
+		return x.confirmRemove === !0 || x.confirmRemove === "containers" && l(t) ? Y(k("_A_JSON_EDITOR_CONFIRM_REMOVE_BODY_", { path: W(e) })) : !0;
 	}, X = async (e) => {
 		if (!R(e) || !await fe(e)) return null;
-		let n = await G("beforeRemove", q("remove", e));
-		if (!n) return null;
-		let r = e.slice(0, -1), i = t(D.value, r), a = x(i) ? i.map((e, t) => t) : Object.keys(i), o = a.indexOf(e[e.length - 1]), s = r;
-		a.length > 1 && (s = x(i) ? [...r, Math.min(o, a.length - 2)] : [...r, a[o + 1] ?? a[o - 1]]), j.value = { path: W(e) };
+		let t = await G("beforeRemove", q("remove", e));
+		if (!t) return null;
+		let n = e.slice(0, -1), r = a(D.value, n), i = S(r) ? r.map((e, t) => t) : Object.keys(r), o = i.indexOf(e[e.length - 1]), s = n;
+		i.length > 1 && (s = S(r) ? [...n, Math.min(o, i.length - 2)] : [...n, i[o + 1] ?? i[o - 1]]), j.value = { path: W(e) };
 		let c = { path: W(e) };
-		return E(l(D.value, e), {
+		return E(p(D.value, e), {
 			label: "_A_JSON_EDITOR_HISTORY_REMOVE_",
 			extra: c
-		}), C(k("_A_JSON_EDITOR_ANNOUNCE_REMOVED_", c)), K({
-			...n,
+		}), w(k("_A_JSON_EDITOR_ANNOUNCE_REMOVED_", c)), K({
+			...t,
 			document: D.value
 		}), s;
-	}, pe = async (e, n) => {
-		let r = `${n}`, i = e[e.length - 1];
-		if (!z(e) || r === i) return { tokens: null };
-		let a = t(D.value, e.slice(0, -1));
-		if (!r) return { error: "_A_JSON_EDITOR_ERROR_KEY_EMPTY_" };
-		if (r in a) return {
+	}, pe = async (e, t) => {
+		let n = `${t}`, r = e[e.length - 1];
+		if (!z(e) || n === r) return { tokens: null };
+		let i = a(D.value, e.slice(0, -1));
+		if (!n) return { error: "_A_JSON_EDITOR_ERROR_KEY_EMPTY_" };
+		if (n in i) return {
 			error: "_A_JSON_EDITOR_ERROR_KEY_EXISTS_",
-			extra: { key: r }
+			extra: { key: n }
 		};
-		let o = await G("beforeRename", q("rename", e, { newKey: r }));
+		let o = await G("beforeRename", q("rename", e, { newKey: n }));
 		if (!o) return { tokens: null };
 		let s = [...e.slice(0, -1), `${o.newKey}`];
 		return o.labelExtra = {
-			from: i,
+			from: r,
 			to: o.newKey
-		}, { tokens: J(o, u(D.value, e, `${o.newKey}`), {
+		}, { tokens: J(o, m(D.value, e, `${o.newKey}`), {
 			label: "_A_JSON_EDITOR_HISTORY_RENAME_",
 			focusTokens: s
 		}) };
-	}, me = async (e, n) => {
-		if (!B(e) || !U.value.includes(n)) return null;
-		let r = t(D.value, e), i = await G("beforeTypeChange", q("type", e, {
-			value: m(r, n),
-			type: n
+	}, me = async (e, t) => {
+		if (!B(e) || !U.value.includes(t)) return null;
+		let r = a(D.value, e), i = await G("beforeTypeChange", q("type", e, {
+			value: n(r, t),
+			type: t
 		}));
-		return i ? (i.labelExtra = { type: k(`_A_JSON_EDITOR_TYPE_${n.toUpperCase()}_`) }, J(i, d(D.value, e, i.value), { label: "_A_JSON_EDITOR_HISTORY_TYPE_" })) : null;
+		return i ? (i.labelExtra = { type: k(`_A_JSON_EDITOR_TYPE_${t.toUpperCase()}_`) }, J(i, h(D.value, e, i.value), { label: "_A_JSON_EDITOR_HISTORY_TYPE_" })) : null;
 	}, he = (e) => {
 		if (!L(e)) return null;
-		let n = t(D.value, e);
+		let t = a(D.value, e);
 		return de(e, {
 			position: "after",
-			value: w(n),
+			value: T(t),
 			key: e[e.length - 1]
 		});
 	}, Z = async (e, t) => {
 		if (!V(e)) return null;
-		let n = s(D.value, e, t);
+		let n = d(D.value, e, t);
 		if (n.document === D.value) return null;
 		let r = await G("beforeMove", q("move", e, { direction: t }));
 		return r ? J(r, n.document, {
 			label: "_A_JSON_EDITOR_HISTORY_MOVE_",
 			focusTokens: n.tokens
 		}) : null;
-	}, ge = async (e, o) => {
-		if (!V(e) || !o.length || i(e, o) || p(e) === p(o) || !L(o)) return null;
-		let s = t(D.value, e), c = await G("beforeMove", q("move", e, { target: p(o) }));
-		if (!c) return null;
-		let u = o, d = e.slice(0, -1), f = o.slice(0, -1);
-		p(d) === p(f) && x(t(D.value, d)) && e[e.length - 1] < o[o.length - 1] && (u = [...f, o[o.length - 1] - 1]);
-		let m = l(D.value, e), h = t(m, f);
-		if (!a(h)) return null;
-		let g = x(h) ? void 0 : n(h, `${e[e.length - 1]}`);
-		m = r(m, f, x(h) ? {
-			value: s,
-			index: u[u.length - 1]
+	}, ge = async (e, t) => {
+		if (!V(e) || !t.length || c(e, t) || g(e) === g(t) || !L(t)) return null;
+		let n = a(D.value, e), r = await G("beforeMove", q("move", e, { target: g(t) }));
+		if (!r) return null;
+		let i = t, u = e.slice(0, -1), d = t.slice(0, -1);
+		g(u) === g(d) && S(a(D.value, u)) && e[e.length - 1] < t[t.length - 1] && (i = [...d, t[t.length - 1] - 1]);
+		let f = p(D.value, e), m = a(f, d);
+		if (!l(m)) return null;
+		let h = S(m) ? void 0 : o(m, `${e[e.length - 1]}`);
+		f = s(f, d, S(m) ? {
+			value: n,
+			index: i[i.length - 1]
 		} : {
-			key: g,
-			value: s,
-			beforeKey: u[u.length - 1]
+			key: h,
+			value: n,
+			beforeKey: i[i.length - 1]
 		});
-		let ee = [...f, x(h) ? u[u.length - 1] : g];
-		return J(c, m, {
+		let ee = [...d, S(m) ? i[i.length - 1] : h];
+		return J(r, f, {
 			label: "_A_JSON_EDITOR_HISTORY_MOVE_",
 			focusTokens: ee
 		});
-	}, _e = async (e, n = "asc") => {
-		let r = t(D.value, e);
-		if (!S(r) || P(e)) return null;
-		let i = Object.keys(r).sort((e, t) => e.localeCompare(t));
-		n === "desc" && i.reverse();
-		let a = await G("beforeSet", q("sort", e, { value: Object.fromEntries(i.map((e) => [e, r[e]])) }));
-		return a ? J(a, d(D.value, e, a.value), { label: "_A_JSON_EDITOR_HISTORY_SORT_" }) : null;
-	}, Q = (e, n) => {
-		let r = Math.min(e.length, n.length);
-		for (let i = 0; i < r; i++) if (`${e[i]}` != `${n[i]}`) {
-			let r = t(D.value, e.slice(0, i));
-			if (x(r)) return e[i] - n[i];
-			let a = Object.keys(r || {});
-			return a.indexOf(e[i]) - a.indexOf(n[i]);
+	}, _e = async (e, t = "asc") => {
+		let n = a(D.value, e);
+		if (!C(n) || P(e)) return null;
+		let r = Object.keys(n).sort((e, t) => e.localeCompare(t));
+		t === "desc" && r.reverse();
+		let i = await G("beforeSet", q("sort", e, { value: Object.fromEntries(r.map((e) => [e, n[e]])) }));
+		return i ? J(i, h(D.value, e, i.value), { label: "_A_JSON_EDITOR_HISTORY_SORT_" }) : null;
+	}, Q = (e, t) => {
+		let n = Math.min(e.length, t.length);
+		for (let r = 0; r < n; r++) if (`${e[r]}` != `${t[r]}`) {
+			let n = a(D.value, e.slice(0, r));
+			if (S(n)) return e[r] - t[r];
+			let i = Object.keys(n || {});
+			return i.indexOf(e[r]) - i.indexOf(t[r]);
 		}
-		return e.length - n.length;
-	}, ve = (e) => t(D.value, e.slice(0, -1)) !== void 0 && e[e.length - 1] in (t(D.value, e.slice(0, -1)) || {}), $ = (e) => {
+		return e.length - t.length;
+	}, ve = (e) => a(D.value, e.slice(0, -1)) !== void 0 && e[e.length - 1] in (a(D.value, e.slice(0, -1)) || {}), $ = (e) => {
 		let t = e.filter((e) => e.length && ve(e));
-		return t.filter((e) => !t.some((t) => i(t, e))).sort(Q);
+		return t.filter((e) => !t.some((t) => c(t, e))).sort(Q);
 	}, ye = async (e) => {
-		let n = $(e).filter(R);
-		if (!n.length) return null;
-		if (n.length === 1) return X(n[0]);
-		if ((b.confirmRemove === !0 || b.confirmRemove === "containers" && n.some((e) => a(t(D.value, e)))) && !await Y(k("_A_JSON_EDITOR_CONFIRM_REMOVE_MANY_BODY_", { count: n.length }))) return null;
-		let r = await n.reduce(async (e, t) => {
+		let t = $(e).filter(R);
+		if (!t.length) return null;
+		if (t.length === 1) return X(t[0]);
+		if ((x.confirmRemove === !0 || x.confirmRemove === "containers" && t.some((e) => l(a(D.value, e)))) && !await Y(k("_A_JSON_EDITOR_CONFIRM_REMOVE_MANY_BODY_", { count: t.length }))) return null;
+		let n = await t.reduce(async (e, t) => {
 			let n = await e;
 			return await G("beforeRemove", q("remove", t)) ? [...n, t] : n;
 		}, Promise.resolve([]));
-		if (!r.length) return null;
-		let i = r.slice().reverse().reduce((e, t) => l(e, t), D.value), o = { count: r.length };
-		return j.value = { path: r.slice(0, 3).map(W).join(", ") + (r.length > 3 ? ", …" : "") }, E(i, {
+		if (!n.length) return null;
+		let r = n.slice().reverse().reduce((e, t) => p(e, t), D.value), i = { count: n.length };
+		return j.value = { path: n.slice(0, 3).map(W).join(", ") + (n.length > 3 ? ", …" : "") }, E(r, {
 			label: "_A_JSON_EDITOR_HISTORY_REMOVE_MANY_",
-			extra: o
-		}), C(k("_A_JSON_EDITOR_ANNOUNCE_REMOVED_MANY_", o)), r.forEach((e) => K({
+			extra: i
+		}), w(k("_A_JSON_EDITOR_ANNOUNCE_REMOVED_MANY_", i)), n.forEach((e) => K({
 			...q("remove", e),
-			document: i
-		})), r[0].slice(0, -1);
+			document: r
+		})), n[0].slice(0, -1);
 	}, be = async (e) => {
-		let n = e.slice().sort((e, t) => Q(t.tokens, e.tokens)), r = 0, i = await n.reduce(async (e, n) => {
-			let i = await e, a = { tokens: n.tokens };
-			if ("value" in n) {
-				let e = H(n.tokens) && await G("beforeSet", q("set", n.tokens, { value: n.value }));
-				e ? a.value = e.value : r++;
+		let t = e.slice().sort((e, t) => Q(t.tokens, e.tokens)), n = 0, r = await t.reduce(async (e, t) => {
+			let r = await e, i = { tokens: t.tokens };
+			if ("value" in t) {
+				let e = H(t.tokens) && await G("beforeSet", q("set", t.tokens, { value: t.value }));
+				e ? i.value = e.value : n++;
 			}
-			if ("newKey" in n) {
-				let e = t(D.value, n.tokens.slice(0, -1)), i = S(e) && !Object.prototype.hasOwnProperty.call(e, n.newKey) && z(n.tokens) && await G("beforeRename", q("rename", n.tokens, { newKey: n.newKey }));
-				i && i.newKey !== n.tokens[n.tokens.length - 1] ? a.newKey = `${i.newKey}` : r++;
+			if ("newKey" in t) {
+				let e = a(D.value, t.tokens.slice(0, -1)), r = C(e) && !Object.prototype.hasOwnProperty.call(e, t.newKey) && z(t.tokens) && await G("beforeRename", q("rename", t.tokens, { newKey: t.newKey }));
+				r && r.newKey !== t.tokens[t.tokens.length - 1] ? i.newKey = `${r.newKey}` : n++;
 			}
-			return "value" in a || "newKey" in a ? [...i, a] : i;
+			return "value" in i || "newKey" in i ? [...r, i] : r;
 		}, Promise.resolve([]));
-		if (!i.length) return C(k("_A_JSON_EDITOR_ANNOUNCE_REPLACED_", {
+		if (!r.length) return w(k("_A_JSON_EDITOR_ANNOUNCE_REPLACED_", {
 			count: 0,
-			skipped: r
+			skipped: n
 		})), {
 			count: 0,
-			skipped: r
+			skipped: n
 		};
-		let a = D.value, o = 0, s = i.reduce((e, n) => {
-			let i = e;
-			return "value" in n && (i = d(i, n.tokens, n.value), o++), "newKey" in n && (Object.prototype.hasOwnProperty.call(t(i, n.tokens.slice(0, -1)), n.newKey) ? r++ : (i = u(i, n.tokens, n.newKey), o += "value" in n ? 0 : 1)), i;
-		}, a), c = {
+		let i = D.value, o = 0, s = r.reduce((e, t) => {
+			let r = e;
+			return "value" in t && (r = h(r, t.tokens, t.value), o++), "newKey" in t && (Object.prototype.hasOwnProperty.call(a(r, t.tokens.slice(0, -1)), t.newKey) ? n++ : (r = m(r, t.tokens, t.newKey), o += "value" in t ? 0 : 1)), r;
+		}, i), c = {
 			count: o,
-			skipped: r
+			skipped: n
 		};
 		return E(s, {
 			label: "_A_JSON_EDITOR_HISTORY_REPLACE_",
 			extra: c
-		}), C(k(r ? "_A_JSON_EDITOR_ANNOUNCE_REPLACED_SKIPPED_" : "_A_JSON_EDITOR_ANNOUNCE_REPLACED_", c)), K({
+		}), w(k(n ? "_A_JSON_EDITOR_ANNOUNCE_REPLACED_SKIPPED_" : "_A_JSON_EDITOR_ANNOUNCE_REPLACED_", c)), K({
 			operation: "replace",
 			document: s,
-			oldDocument: a,
-			changes: i
+			oldDocument: i,
+			changes: r
 		}), c;
 	}, xe = async (e, t) => {
 		let n = $(e);
 		if (n.length < 2) return n.length ? Z(n[0], t) : null;
-		let r = p(n[0].slice(0, -1));
-		if (n.some((e) => p(e.slice(0, -1)) !== r || !V(e))) return null;
+		let r = g(n[0].slice(0, -1));
+		if (n.some((e) => g(e.slice(0, -1)) !== r || !V(e))) return null;
 		let i = t < 0 ? n : n.slice().reverse(), a = D.value, o = [];
 		for (let e of i) {
-			let n = s(a, e, t);
+			let n = d(a, e, t);
 			if (n.document === a) return null;
 			a = n.document, o.push(n.tokens);
 		}
-		let c = await G("beforeMove", q("move", n[0], {
+		let s = await G("beforeMove", q("move", n[0], {
 			direction: t,
-			paths: n.map(p)
+			paths: n.map(g)
 		}));
-		if (!c) return null;
-		let l = { count: n.length };
+		if (!s) return null;
+		let c = { count: n.length };
 		return E(a, {
 			label: "_A_JSON_EDITOR_HISTORY_MOVE_MANY_",
-			extra: l
-		}), C(k("_A_JSON_EDITOR_HISTORY_MOVE_MANY_", l)), K({
-			...c,
+			extra: c
+		}), w(k("_A_JSON_EDITOR_HISTORY_MOVE_MANY_", c)), K({
+			...s,
 			document: a
 		}), t < 0 ? o : o.slice().reverse();
-	}, Se = (n, { cut: r = !1 } = {}) => {
-		let i = $(n);
-		if (!i.length) return null;
-		M.value = { items: i.map((e) => ({
+	}, Se = (e, { cut: t = !1 } = {}) => {
+		let n = $(e);
+		if (!n.length) return null;
+		M.value = { items: n.map((e) => ({
 			key: e[e.length - 1],
-			value: t(D.value, e)
+			value: a(D.value, e)
 		})) };
-		let a = M.value.items.map((e) => e.value);
-		return T(e(a.length === 1 ? a[0] : a)), C(i.length === 1 ? k("_A_JSON_EDITOR_ANNOUNCE_COPIED_", { path: W(i[0]) }) : k("_A_JSON_EDITOR_ANNOUNCE_COPIED_MANY_", { count: i.length })), r ? i.length === 1 ? X(i[0]) : ye(i) : null;
+		let r = M.value.items.map((e) => e.value);
+		return ne(i(r.length === 1 ? r[0] : r)), w(n.length === 1 ? k("_A_JSON_EDITOR_ANNOUNCE_COPIED_", { path: W(n[0]) }) : k("_A_JSON_EDITOR_ANNOUNCE_COPIED_MANY_", { count: n.length })), t ? n.length === 1 ? X(n[0]) : ye(n) : null;
 	};
 	return {
 		add: de,
@@ -294,15 +294,15 @@ function C(b, { announce: C = () => {}, commit: E = () => {}, document: D = v(vo
 		isReadonlyAll: N,
 		lastRemoved: j,
 		loadChildren: async (e) => {
-			let n = O("loadChildren");
-			if (!n.length) return;
-			let r = await n[0]({
-				path: p(e),
+			let t = O("loadChildren");
+			if (!t.length) return;
+			let n = await t[0]({
+				path: g(e),
 				tokens: e,
-				value: t(D.value, e),
+				value: a(D.value, e),
 				document: D.value
 			});
-			r !== void 0 && E(d(D.value, e, r), {
+			n !== void 0 && E(h(D.value, e, n), {
 				label: "_A_JSON_EDITOR_HISTORY_LOAD_",
 				extra: { path: W(e) }
 			});
@@ -310,51 +310,51 @@ function C(b, { announce: C = () => {}, commit: E = () => {}, document: D = v(vo
 		move: Z,
 		moveBefore: ge,
 		moveMany: xe,
-		paste: async (e, { isExpanded: i = !1 } = {}) => {
-			let o = M.value?.items || [];
-			if (!o.length) return null;
-			let s = t(D.value, e), c = a(s) && (i || !e.length);
-			if (!(c ? I(e) : L(e))) return null;
-			let l = c ? e : e.slice(0, -1), u = {
+		paste: async (e, { isExpanded: t = !1 } = {}) => {
+			let n = M.value?.items || [];
+			if (!n.length) return null;
+			let r = a(D.value, e), i = l(r) && (t || !e.length);
+			if (!(i ? I(e) : L(e))) return null;
+			let c = i ? e : e.slice(0, -1), u = {
 				document: D.value,
 				lastTokens: null,
-				afterKey: c ? void 0 : e[e.length - 1],
+				afterKey: i ? void 0 : e[e.length - 1],
 				count: 0
-			}, d = await o.reduce(async (e, i) => {
-				let a = await e, o = t(a.document, l), s = x(o) ? void 0 : n(o, Number.isInteger(i.key) ? k("_A_JSON_EDITOR_NEW_KEY_") : `${i.key}`), c;
-				x(o) && (c = a.afterKey === void 0 ? o.length : a.afterKey + 1);
-				let u = [...l, x(o) ? c : s], d = await G("beforeAdd", {
+			}, d = await n.reduce(async (e, t) => {
+				let n = await e, r = a(n.document, c), i = S(r) ? void 0 : o(r, Number.isInteger(t.key) ? k("_A_JSON_EDITOR_NEW_KEY_") : `${t.key}`), l;
+				S(r) && (l = n.afterKey === void 0 ? r.length : n.afterKey + 1);
+				let u = [...c, S(r) ? l : i], d = await G("beforeAdd", {
 					...q("add", u),
-					document: a.document,
+					document: n.document,
 					oldValue: void 0,
-					value: w(i.value)
+					value: T(t.value)
 				});
 				return d ? {
-					document: r(a.document, l, x(o) ? {
+					document: s(n.document, c, S(r) ? {
 						value: d.value,
-						index: c
+						index: l
 					} : {
-						key: s,
+						key: i,
 						value: d.value,
-						afterKey: a.afterKey
+						afterKey: n.afterKey
 					}),
 					lastTokens: u,
-					afterKey: x(o) ? c : s,
-					count: a.count + 1
-				} : a;
+					afterKey: S(r) ? l : i,
+					count: n.count + 1
+				} : n;
 			}, Promise.resolve(u));
 			if (!d.count) return null;
 			let f = {
 				count: d.count,
-				path: W(l)
+				path: W(c)
 			};
 			return E(d.document, {
 				label: "_A_JSON_EDITOR_HISTORY_PASTE_",
 				extra: f
-			}), C(k("_A_JSON_EDITOR_HISTORY_PASTE_", f)), K({
+			}), w(k("_A_JSON_EDITOR_HISTORY_PASTE_", f)), K({
 				operation: "paste",
-				path: p(l),
-				tokens: l,
+				path: g(c),
+				tokens: c,
 				document: D.value
 			}), d.lastTokens;
 		},
@@ -370,32 +370,31 @@ function C(b, { announce: C = () => {}, commit: E = () => {}, document: D = v(vo
 				extra: r
 			});
 		},
-		runAction: async (e, n) => {
-			let r = await e.run({
-				value: t(D.value, n),
-				path: p(n),
-				tokens: n,
+		runAction: async (e, t) => {
+			let n = await e.run({
+				value: a(D.value, t),
+				path: g(t),
+				tokens: t,
 				document: D.value
 			});
-			if (r === void 0) return null;
-			let i = await G("beforeSet", q("action", n, {
-				value: r,
+			if (n === void 0) return null;
+			let r = await G("beforeSet", q("action", t, {
+				value: n,
 				action: e.id
 			}));
-			return i ? (i.labelExtra = { action: k(e.label) }, J(i, d(D.value, n, i.value), { label: "_A_JSON_EDITOR_HISTORY_ACTION_" })) : null;
+			return r ? (r.labelExtra = { action: k(e.label) }, J(r, h(D.value, t, r.value), { label: "_A_JSON_EDITOR_HISTORY_ACTION_" })) : null;
 		},
 		setValue: ce,
 		sortKeys: _e,
 		typesAllowed: U
 	};
 }
-function w(e) {
-	return b(e);
-}
 function T(e) {
+	return x(e);
+}
+function ne(e) {
 	try {
 		navigator.clipboard?.writeText?.(e)?.catch?.(() => {});
 	} catch {}
 }
-//#endregion
-export { C as default, T as writeClipboardText };
+export { w as default, ne as writeClipboardText };

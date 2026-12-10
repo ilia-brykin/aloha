@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { isPlainObject as r } from "lodash-es";
-//#region src/ATable/compositionAPI/LimitOffsetAPI.js
+// src/ATable/compositionAPI/LimitOffsetAPI.js
 function i(i, { emit: a }, { closePreviewAll: o = () => {}, scrollToTable: s = () => {}, setFocusToTable: c = () => {}, viewCurrent: l = e(() => ({})) }) {
 	let u = n(i, "isTree"), d = n(i, "offsetStart"), f = n(i, "pagination"), p = t(void 0), m = t(void 0), h = () => {
 		p.value = f.value.limitStart || 10, m.value = d.value;
@@ -31,5 +31,4 @@ function i(i, { emit: a }, { closePreviewAll: o = () => {}, scrollToTable: s = (
 		usePaginationTop: _
 	};
 }
-//#endregion
 export { i as default };

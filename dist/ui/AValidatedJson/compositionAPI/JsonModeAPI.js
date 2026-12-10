@@ -3,7 +3,7 @@ import { AKeyId as t } from "../../../const/AKeys.js";
 import { setFocusToElement as n } from "../../../utils/utilsDOM.js";
 import { computed as r, nextTick as i, ref as a, toRef as o } from "vue";
 import { cloneDeep as s, forEach as c, isEmpty as l, isPlainObject as u } from "lodash-es";
-//#region src/ui/AValidatedJson/compositionAPI/JsonModeAPI.js
+// src/ui/AValidatedJson/compositionAPI/JsonModeAPI.js
 function d(d, { emit: f }, { htmlIdLocal: p = r(() => void 0) }) {
 	let m = o(d, "change"), h = o(d, "id"), g = o(d, "keyId"), _ = o(d, "modelValue"), v = o(d, "sortId"), y = a(!1), b = r(() => u(_.value) ? _.value : {}), x = r(() => {
 		let n = [];
@@ -50,5 +50,4 @@ function d(d, { emit: f }, { htmlIdLocal: p = r(() => void 0) }) {
 		}
 	};
 }
-//#endregion
 export { d as default };

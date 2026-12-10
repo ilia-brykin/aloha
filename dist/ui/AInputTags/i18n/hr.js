@@ -1,4 +1,4 @@
-//#region src/ui/AInputTags/i18n/hr.json
+// src/ui/AInputTags/i18n/hr.json
 var e = "Ukloni {{ tag }}", t = "Dodano: {{ tag }}", n = "Uklonjeno: {{ tag }}", r = "{{ tag }} je već na popisu", i = "Najviše {{ max }} vrijednosti", a = "Enter ili zarez dodaje vrijednost, Backspace u praznom polju uklanja zadnju. Strelica lijevo na početku ide na vrijednosti, Delete uklanja vrijednost, F2 ili dvostruki klik je uređuje.", o = "Ukloni sve", s = "Sve vrijednosti uklonjene ({{ count }})", c = "Prikaži još {{ count }}", l = "Prikaži manje", u = "{{ count }} od {{ max }} vrijednosti", d = "{{ tag }} nije na popisu", f = "Dodaj sve ({{ count }})", p = "Ctrl+Enter dodaje sve prijedloge.", m = "Uređivanje {{ tag }}: Enter sprema, Escape odustaje", h = "{{ tag }} nije valjano", g = "{{ tag }} je dulje od {{ max }} znakova", _ = "{{ tag }}: položaj {{ position }} od {{ count }}", v = "Alt+strelica lijevo i Alt+strelica desno na vrijednosti premještaju je.", y = {
 	_A_INPUT_TAGS_REMOVE_: e,
 	_A_INPUT_TAGS_ADDED_: t,
@@ -20,5 +20,4 @@ var e = "Ukloni {{ tag }}", t = "Dodano: {{ tag }}", n = "Uklonjeno: {{ tag }}",
 	_A_INPUT_TAGS_MOVED_: _,
 	_A_INPUT_TAGS_HINT_SORTABLE_: v
 };
-//#endregion
 export { t as _A_INPUT_TAGS_ADDED_, f as _A_INPUT_TAGS_ADD_ALL_, u as _A_INPUT_TAGS_COUNTER_, r as _A_INPUT_TAGS_DUPLICATE_, m as _A_INPUT_TAGS_EDITING_, a as _A_INPUT_TAGS_HINT_, p as _A_INPUT_TAGS_HINT_ADD_ALL_, v as _A_INPUT_TAGS_HINT_SORTABLE_, h as _A_INPUT_TAGS_INVALID_, g as _A_INPUT_TAGS_MAXLENGTH_, i as _A_INPUT_TAGS_MAX_, _ as _A_INPUT_TAGS_MOVED_, d as _A_INPUT_TAGS_ONLY_FROM_LIST_, n as _A_INPUT_TAGS_REMOVED_, s as _A_INPUT_TAGS_REMOVED_ALL_, e as _A_INPUT_TAGS_REMOVE_, o as _A_INPUT_TAGS_REMOVE_ALL_, l as _A_INPUT_TAGS_SHOW_LESS_, c as _A_INPUT_TAGS_SHOW_MORE_, y as default };

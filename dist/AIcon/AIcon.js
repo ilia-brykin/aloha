@@ -3,7 +3,7 @@ import t from "./compositionAPI/ClassAPI.js";
 import n from "./compositionAPI/IconAPI.js";
 import r from "../directives/ASafeHtml.js";
 import { h as i, withDirectives as a } from "vue";
-//#region src/AIcon/AIcon.js
+// src/AIcon/AIcon.js
 var o = {
 	name: "AIcon",
 	props: {
@@ -48,5 +48,4 @@ var o = {
 		}), [[r, this.iconSvg]]);
 	}
 };
-//#endregion
 export { o as default };

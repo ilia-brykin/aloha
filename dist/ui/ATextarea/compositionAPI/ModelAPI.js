@@ -1,5 +1,5 @@
 import { toRef as e } from "vue";
-//#region src/ui/ATextarea/compositionAPI/ModelAPI.js
+// src/ui/ATextarea/compositionAPI/ModelAPI.js
 function t(t, { changeModel: n = () => {}, updateAutosize: r = () => {} }) {
 	let i = e(t, "disabled"), a = e(t, "modelUndefined");
 	return {
@@ -13,5 +13,4 @@ function t(t, { changeModel: n = () => {}, updateAutosize: r = () => {} }) {
 		}
 	};
 }
-//#endregion
 export { t as default };

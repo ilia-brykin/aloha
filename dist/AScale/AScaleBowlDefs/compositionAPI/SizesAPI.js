@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AScale/AScaleBowlDefs/compositionAPI/SizesAPI.js
+// src/AScale/AScaleBowlDefs/compositionAPI/SizesAPI.js
 function n(n) {
 	let r = t(n, "bowlThreadHeight"), i = t(n, "bowlThreadWidth"), a = t(n, "bowlThreadPaddingX"), o = t(n, "bowlWidth"), s = t(n, "bowlRadius"), c = e(() => {
 		let e = a.value, t = a.value + i.value / 2, n = a.value + i.value;
@@ -10,5 +10,4 @@ function n(n) {
 		bowlThreadPoints: c
 	};
 }
-//#endregion
 export { n as default };

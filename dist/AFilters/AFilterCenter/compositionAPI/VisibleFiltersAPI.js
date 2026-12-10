@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { forEach as r } from "lodash-es";
-//#region src/AFilters/AFilterCenter/compositionAPI/VisibleFiltersAPI.js
+// src/AFilters/AFilterCenter/compositionAPI/VisibleFiltersAPI.js
 function i(i) {
 	let a = n(i, "filtersGroup"), o = t({}), s = ({ id: e, isVisible: t }) => {
 		o.value[e] = t;
@@ -16,5 +16,4 @@ function i(i) {
 		updateVisibleChildFilters: s
 	};
 }
-//#endregion
 export { i as default };

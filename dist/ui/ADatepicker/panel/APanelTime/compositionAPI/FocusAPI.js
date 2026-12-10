@@ -1,6 +1,6 @@
 import e from "../../../../../const/AKeysCode.js";
 import { computed as t, ref as n } from "vue";
-//#region src/ui/ADatepicker/panel/APanelTime/compositionAPI/FocusAPI.js
+// src/ui/ADatepicker/panel/APanelTime/compositionAPI/FocusAPI.js
 function r(r, { getCurrentId: i = () => {}, timesFiltered: a = t(() => []) }) {
 	let o = n(void 0), s = n(void 0), c = t(() => `${s.value}_${o.value}`), l = t(() => i({
 		columnIndex: s.value,
@@ -33,5 +33,4 @@ function r(r, { getCurrentId: i = () => {}, timesFiltered: a = t(() => []) }) {
 		}
 	};
 }
-//#endregion
 export { r as default };

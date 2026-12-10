@@ -1,4 +1,4 @@
-//#region src/ui/AInputFile/i18n/ru.json
+// src/ui/AInputFile/i18n/ru.json
 var e = "Выбрать файл", t = "Выбрать файлы", n = "Перетащите файлы сюда или", r = "Перетащите файл сюда или", i = "Этот тип файла не разрешён", a = "Эти файлы не добавлены", o = "Закрыть сообщение", s = "Загружено", c = "Ошибка загрузки", l = {
 	_A_INPUT_FILE_SELECT_FILE_: e,
 	_A_INPUT_FILE_SELECT_FILES_: t,
@@ -20,5 +20,4 @@ var e = "Выбрать файл", t = "Выбрать файлы", n = "Пер�
 	_A_INPUT_FILE_UPLOADED_: s,
 	_A_INPUT_FILE_UPLOAD_ERROR_: c
 };
-//#endregion
 export { n as _A_INPUT_FILE_DROP_TEXT_, r as _A_INPUT_FILE_DROP_TEXT_FILE_, i as _A_INPUT_FILE_ERROR_TYPE_, o as _A_INPUT_FILE_REJECTED_CLOSE_, a as _A_INPUT_FILE_REJECTED_HEADER_, t as _A_INPUT_FILE_SELECT_FILES_, e as _A_INPUT_FILE_SELECT_FILE_, s as _A_INPUT_FILE_UPLOADED_, c as _A_INPUT_FILE_UPLOAD_ERROR_, l as default };

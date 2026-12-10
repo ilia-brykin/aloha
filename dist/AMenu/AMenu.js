@@ -1,28 +1,28 @@
-import e from "../ATranslation/ATranslation.js";
-import t from "../AButton/AButton.js";
-import n from "../ui/AInput/AInput.js";
-import r from "./AMenuButtonToggle/compositionAPI/ToggleAPI.js";
-import i from "./AMenuButtonToggle/AMenuButtonToggle.js";
-import a from "./AMenuPanel/AMenuPanel.js";
-import o from "./AMenuSearchPanel/AMenuSearchPanel.js";
-import s from "../AVerticalScroll/AVerticalScroll.js";
+import e from "../AButton/AButton.js";
+import t from "../ui/AInput/AInput.js";
+import n from "./AMenuButtonToggle/AMenuButtonToggle.js";
+import r from "./AMenuPanel/AMenuPanel.js";
+import i from "./AMenuSearchPanel/AMenuSearchPanel.js";
+import a from "../ATranslation/ATranslation.js";
+import o from "../AVerticalScroll/AVerticalScroll.js";
 import ee from "./compositionAPI/AMenuBlockerClickAPI.js";
-import te from "./compositionAPI/BackdropAPI.js";
+import s from "./compositionAPI/BackdropAPI.js";
 import c from "./compositionAPI/CheckRoutesAPI.js";
 import l from "./compositionAPI/DataAPI.js";
 import u from "./compositionAPI/KeydownAPI.js";
 import d from "./compositionAPI/LinkClickAPI.js";
-import f from "./compositionAPI/MenuAttributesAPI.js";
-import p from "./compositionAPI/PanelMainAPI.js";
-import m from "./compositionAPI/PanelsAPI.js";
-import ne from "./compositionAPI/PopoverAPI.js";
-import re from "./compositionAPI/ResizeAPI.js";
+import te from "./compositionAPI/MenuAttributesAPI.js";
+import f from "./compositionAPI/PanelMainAPI.js";
+import ne from "./compositionAPI/PanelsAPI.js";
+import p from "./compositionAPI/PopoverAPI.js";
+import m from "./compositionAPI/ResizeAPI.js";
 import h from "./compositionAPI/SearchAPI.js";
 import g from "./compositionAPI/SearchBtnAPI.js";
-import { Teleport as _, computed as v, h as y, onBeforeUnmount as b, onMounted as x, provide as S, ref as ie, toRef as C, watch as w } from "vue";
-import { uniqueId as T } from "lodash-es";
-//#region src/AMenu/AMenu.js
-var E = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-search\" viewBox=\"0 0 16 16\">\n  <path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>\n</svg>", D = {
+import re from "./AMenuButtonToggle/compositionAPI/ToggleAPI.js";
+import { Teleport as _, computed as v, h as y, onBeforeUnmount as b, onMounted as x, provide as S, ref as C, toRef as w, watch as T } from "vue";
+import { uniqueId as E } from "lodash-es";
+// src/AMenu/AMenu.js
+var D = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-search\" viewBox=\"0 0 16 16\">\n  <path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>\n</svg>", O = {
 	name: "AMenu",
 	provide() {
 		return { keySlot: v(() => this.keySlot) };
@@ -159,7 +159,7 @@ var E = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		menuId: {
 			type: String,
 			required: !1,
-			default: () => T("a_menu_")
+			default: () => E("a_menu_")
 		},
 		onlyMobile: {
 			type: Boolean,
@@ -198,93 +198,93 @@ var E = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		}
 	},
 	setup(e) {
-		let t = C(e, "isLinkTruncated"), n = C(e, "showCountChildren"), i = C(e, "breadcrumbsTruncatedOffset"), a = ie(!1), { dataKeyById: o, dataProParent: s } = l(e), { isSearchActive: _, itemsWithSearch: y, modelSearch: T, resetSearch: E, searchInputId: D, styleSearchPanelMain: O, updateModelSearch: k } = h(e, { dataKeyById: o }), { closeAllPanels: A, isSubMenuOpen: j, panelParentsOpen: M, setDefaultMenu: N, togglePanel: P } = m(e, {
-			dataKeyById: o,
-			resetSearch: E
-		}), { closeMenu: F, isMenuOpen: I, removeBodyClasses: L, toggleMenu: R } = r(e), { isDesktopSubMenuVisibleWhenMenuClosed: z, menuRef: B, removeListenerForKeydownDesktop: V, removeListenerForKeydownMobile: H, setListenerForKeydownDesktop: U, setListenerForKeydownMobile: W } = u(e, {
-			closeMenu: F,
-			isMenuOpen: I,
-			isSubMenuOpen: j,
-			panelParentsOpen: M,
-			togglePanel: P
-		}), { clickOnSearchBtn: G, keydownOnSearchBtn: ae } = g({
-			searchInputId: D,
-			toggleMenu: R
-		}), { attributesMenuClick: K, attributesMobile: q, headerId: J } = f(e, {
-			isMenuOpen: I,
-			toggleMenu: R
-		}), { destroyEventBusUpdateViewOnResize: oe, initEventBusUpdateViewOnResize: se, initMenuOpenOrClose: ce, isMenuInitialized: le, isMobileWidth: Y } = re(e, {
-			removeListenerForKeydownMobile: H,
-			toggleMenu: R
-		}), { clickMenuLink: ue, isMenuLinkClicked: X } = d(e, {
-			closeAllPanels: A,
-			isMenuOpen: I,
-			isMobileWidth: Y,
-			resetSearch: E,
-			toggleMenu: R
-		}), { attributesBlockerClick: de } = ee(e, { closeAllPanels: A }), { activeRoutesIds: Z, checkAllRoutes: Q, currentRoute: fe } = c(e, {
-			dataKeyById: o,
-			dataProParent: s,
-			isMenuLinkClicked: X,
-			isMenuOpen: I,
-			panelParentsOpen: M
-		}), { destroyPopover: $, startPopper: pe } = ne(e, {
-			menuRef: B,
-			isMenuOpen: I,
-			panelParentsOpen: M
-		}), { isLeastOnePanelOpenAndMenuClosed: me } = p({
-			isMenuOpen: I,
-			panelParentsOpen: M
-		}), { clickAttributesBackdrop: he, isBackdropVisible: ge } = te(e, {
-			isMenuOpen: I,
-			isMobileWidth: Y,
-			toggleMenu: R
+		let t = w(e, "isLinkTruncated"), n = w(e, "showCountChildren"), r = w(e, "breadcrumbsTruncatedOffset"), i = C(!1), { dataKeyById: a, dataProParent: o } = l(e), { isSearchActive: _, itemsWithSearch: y, modelSearch: E, resetSearch: D, searchInputId: O, styleSearchPanelMain: k, updateModelSearch: A } = h(e, { dataKeyById: a }), { closeAllPanels: j, isSubMenuOpen: M, panelParentsOpen: N, setDefaultMenu: P, togglePanel: F } = ne(e, {
+			dataKeyById: a,
+			resetSearch: D
+		}), { closeMenu: I, isMenuOpen: L, removeBodyClasses: R, toggleMenu: z } = re(e), { isDesktopSubMenuVisibleWhenMenuClosed: B, menuRef: V, removeListenerForKeydownDesktop: H, removeListenerForKeydownMobile: U, setListenerForKeydownDesktop: W, setListenerForKeydownMobile: G } = u(e, {
+			closeMenu: I,
+			isMenuOpen: L,
+			isSubMenuOpen: M,
+			panelParentsOpen: N,
+			togglePanel: F
+		}), { clickOnSearchBtn: K, keydownOnSearchBtn: ie } = g({
+			searchInputId: O,
+			toggleMenu: z
+		}), { attributesMenuClick: q, attributesMobile: J, headerId: Y } = te(e, {
+			isMenuOpen: L,
+			toggleMenu: z
+		}), { destroyEventBusUpdateViewOnResize: ae, initEventBusUpdateViewOnResize: oe, initMenuOpenOrClose: se, isMenuInitialized: ce, isMobileWidth: X } = m(e, {
+			removeListenerForKeydownMobile: U,
+			toggleMenu: z
+		}), { clickMenuLink: le, isMenuLinkClicked: ue } = d(e, {
+			closeAllPanels: j,
+			isMenuOpen: L,
+			isMobileWidth: X,
+			resetSearch: D,
+			toggleMenu: z
+		}), { attributesBlockerClick: de } = ee(e, { closeAllPanels: j }), { activeRoutesIds: Z, checkAllRoutes: Q, currentRoute: fe } = c(e, {
+			dataKeyById: a,
+			dataProParent: o,
+			isMenuLinkClicked: ue,
+			isMenuOpen: L,
+			panelParentsOpen: N
+		}), { destroyPopover: $, startPopper: pe } = p(e, {
+			menuRef: V,
+			isMenuOpen: L,
+			panelParentsOpen: N
+		}), { isLeastOnePanelOpenAndMenuClosed: me } = f({
+			isMenuOpen: L,
+			panelParentsOpen: N
+		}), { clickAttributesBackdrop: he, isBackdropVisible: ge } = s(e, {
+			isMenuOpen: L,
+			isMobileWidth: X,
+			toggleMenu: z
 		});
-		return w(fe, () => {
+		return T(fe, () => {
 			Q();
 		}, {
 			immediate: !0,
 			deep: !0
-		}), w(I, (e) => {
-			le.value && (E(), A(), e ? ($(), W()) : H());
-		}), w(M, () => {
+		}), T(L, (e) => {
+			ce.value && (D(), j(), e ? ($(), G()) : U());
+		}), T(N, () => {
 			pe();
-		}, { deep: !0 }), w(z, (e) => {
-			e ? U() : V();
-		}), S("activeRoutesIds", v(() => Z.value)), S("clickMenuLink", ue), S("isLinkTruncated", v(() => t.value)), S("isMenuOpen", v(() => I.value)), S("panelParentsOpen", M), S("showCountChildren", v(() => n.value)), S("togglePanel", P), S("breadcrumbsTruncatedOffset", v(() => i.value)), x(() => {
-			a.value = !0, ce(), se();
+		}, { deep: !0 }), T(B, (e) => {
+			e ? W() : H();
+		}), S("activeRoutesIds", v(() => Z.value)), S("clickMenuLink", le), S("isLinkTruncated", v(() => t.value)), S("isMenuOpen", v(() => L.value)), S("panelParentsOpen", N), S("showCountChildren", v(() => n.value)), S("togglePanel", F), S("breadcrumbsTruncatedOffset", v(() => r.value)), x(() => {
+			i.value = !0, se(), oe();
 		}), b(() => {
-			L(), oe(), $(), V(), H();
+			R(), ae(), $(), H(), U();
 		}), {
 			activeRoutesIds: Z,
 			attributesBlockerClick: de,
-			attributesMenuClick: K,
-			attributesMobile: q,
+			attributesMenuClick: q,
+			attributesMobile: J,
 			checkAllRoutes: Q,
 			clickAttributesBackdrop: he,
-			clickOnSearchBtn: G,
-			dataKeyById: o,
-			dataProParent: s,
-			headerId: J,
+			clickOnSearchBtn: K,
+			dataKeyById: a,
+			dataProParent: o,
+			headerId: Y,
 			isBackdropVisible: ge,
 			isLeastOnePanelOpenAndMenuClosed: me,
-			isMenuOpen: I,
-			isMobileWidth: Y,
-			isMounted: a,
+			isMenuOpen: L,
+			isMobileWidth: X,
+			isMounted: i,
 			isSearchActive: _,
-			isSubMenuOpen: j,
+			isSubMenuOpen: M,
 			itemsWithSearch: y,
-			keydownOnSearchBtn: ae,
-			menuRef: B,
-			modelSearch: T,
-			panelParentsOpen: M,
-			removeBodyClasses: L,
-			searchInputId: D,
-			setDefaultMenu: N,
-			styleSearchPanelMain: O,
-			toggleMenu: R,
-			togglePanel: P,
-			updateModelSearch: k
+			keydownOnSearchBtn: ie,
+			menuRef: V,
+			modelSearch: E,
+			panelParentsOpen: N,
+			removeBodyClasses: R,
+			searchInputId: O,
+			setDefaultMenu: P,
+			styleSearchPanelMain: k,
+			toggleMenu: z,
+			togglePanel: F,
+			updateModelSearch: A
 		};
 	},
 	render() {
@@ -304,7 +304,7 @@ var E = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			...this.attributesMenuClick
 		}, [
 			y("div", { class: "a_menu__navbar_top" }, [
-				y(i, {
+				y(n, {
 					buttonToggleProps: this.buttonToggleProps,
 					canChangeBodyClass: this.canChangeBodyClass,
 					class: this.buttonToggleClass,
@@ -314,7 +314,7 @@ var E = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					selectorCloseIds: this.selectorCloseIds
 				}),
 				this.$slots.menuSearch && this.$slots.menuSearch(),
-				this.hasSearch && y(n, {
+				this.hasSearch && y(t, {
 					id: this.searchInputId,
 					class: "a_menu__navbar_top__search",
 					modelValue: this.modelSearch,
@@ -326,27 +326,27 @@ var E = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				class: "a_menu__panels__main",
 				style: this.styleSearchPanelMain
 			}, [
-				y("div", { class: "a_menu__navbar_top_sub" }, [y(e, {
+				y("div", { class: "a_menu__navbar_top_sub" }, [y(a, {
 					id: this.headerId,
 					class: "a_menu__navbar_top_sub__text",
 					tag: "strong",
 					text: "_A_MENU_2_MAIN_MENU_"
-				}), this.hasSearch && y(t, {
+				}), this.hasSearch && y(e, {
 					role: "button",
 					tabindex: 0,
 					tag: "a",
 					class: "a_menu__navbar_top_sub__search a_menu__link a_menu__link_btn",
-					iconLeft: E,
+					iconLeft: D,
 					iconClass: "a_menu__link__icon",
 					title: "_A_MENU_2_OPEN_SEARCH_",
 					textScreenReader: "_A_MENU_2_OPEN_SEARCH_",
 					onClick: this.clickOnSearchBtn,
 					onKeydown: this.keydownOnSearchBtn
 				})]),
-				y(s, {
+				y(o, {
 					class: { a_menu__vertical_scroll_hidden: this.isLeastOnePanelOpenAndMenuClosed },
 					disabled: this.isMenuOpen || this.isLeastOnePanelOpenAndMenuClosed
-				}, () => [y(a, {
+				}, () => [y(r, {
 					attributesBlockerClick: this.attributesBlockerClick,
 					dataKeyById: this.dataKeyById,
 					dataProParentChildren: this.dataProParent.children,
@@ -360,7 +360,7 @@ var E = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					panelItems: this.dataProParent.main,
 					panelParentsOpen: this.panelParentsOpen
 				}, this.$slots)]),
-				y("div", { class: "a_menu__panels" }, [Object.keys(this.dataProParent.children).map((e, t) => y(a, {
+				y("div", { class: "a_menu__panels" }, [Object.keys(this.dataProParent.children).map((e, t) => y(r, {
 					key: e,
 					attributesBlockerClick: {},
 					breadcrumbsLinkClass: this.breadcrumbsLinkClass,
@@ -378,7 +378,7 @@ var E = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					parentId: e
 				}, this.$slots))])
 			]),
-			y(o, {
+			y(i, {
 				breadcrumbsLinkClass: this.breadcrumbsLinkClass,
 				breadcrumbsTruncatedDropdownProps: this.breadcrumbsTruncatedDropdownProps,
 				dataProParentChildren: this.dataProParent.children,
@@ -396,5 +396,4 @@ var E = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		]) : null;
 	}
 };
-//#endregion
-export { D as default };
+export { O as default };

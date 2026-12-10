@@ -1,6 +1,6 @@
 import e from "../../AElement/AElement.js";
-import t from "../../ui/AOneCheckbox/AOneCheckbox.js";
-import n from "../../AGet/AGet.js";
+import t from "../../AGet/AGet.js";
+import n from "../../ui/AOneCheckbox/AOneCheckbox.js";
 import r from "../ATablePreviewDown/ATablePreviewDown.js";
 import i from "../ATableTd/ATableTd.js";
 import a from "../ATableTdAction/ATableTdAction.js";
@@ -12,7 +12,7 @@ import u from "./compositionAPI/MobileAPI.js";
 import d from "./compositionAPI/PreviewAPI.js";
 import { h as f, resolveComponent as p } from "vue";
 import { forEach as m } from "lodash-es";
-//#region src/ATable/ATableTr/ATableTr.js
+// src/ATable/ATableTr/ATableTr.js
 var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-caret-right-fill\" viewBox=\"0 0 16 16\">\n  <path d=\"m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z\"/>\n</svg>", g = {
 	name: "ATableTr",
 	props: {
@@ -36,6 +36,11 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		countVisibleMobileColumns: {
 			type: Number,
 			required: !0
+		},
+		virtualAriaRowindex: {
+			type: Number,
+			required: !1,
+			default: void 0
 		},
 		disabledPreview: {
 			type: Boolean,
@@ -119,6 +124,25 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			required: !1,
 			default: void 0
 		},
+		isVirtualRow: {
+			type: Boolean,
+			required: !1
+		},
+		virtualItemSize: {
+			type: Number,
+			required: !1,
+			default: void 0
+		},
+		virtualStyle: {
+			type: Object,
+			required: !1,
+			default: void 0
+		},
+		virtualTreeOpen: {
+			type: Boolean,
+			required: !1,
+			default: void 0
+		},
 		rowsLength: {
 			type: Number,
 			required: !0
@@ -128,9 +152,9 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			required: !0
 		}
 	},
-	emits: ["setSelectedRowsIndexes"],
+	emits: ["setSelectedRowsIndexes", "toggleVirtualTree"],
 	setup(e, t) {
-		let { ariaTreeAttributes: n, children: r, hasChildren: i, levelForChildren: a, rowClassLevelChildren: f } = c(e), { ariaExpanded: p, initIsChildrenOpen: m, isOneOfParentsCloseForChildren: h, rowClassChildren: g, toggleChildren: _ } = l(e, { hasChildren: i }), { hasPreviewLocal: v, previewAttributes: y, rowClassPreview: b } = d(e, { hasChildren: i }), { disabledPreviewRow: x, eventsLocal: S, roleLocal: C, rowClassComputed: w, rowHtmlId: T } = o(e, {
+		let { ariaTreeAttributes: n, children: r, hasChildren: i, levelForChildren: a, rowClassLevelChildren: f } = c(e), { ariaExpanded: p, initIsChildrenOpen: m, isOneOfParentsCloseForChildren: h, rowClassChildren: g, toggleChildren: _ } = l(e, t, { hasChildren: i }), { hasPreviewLocal: v, previewAttributes: y, rowClassPreview: b } = d(e, { hasChildren: i }), { disabledPreviewRow: x, eventsLocal: S, roleLocal: C, rowClassComputed: w, rowHtmlId: T } = o(e, {
 			hasChildren: i,
 			hasPreviewLocal: v,
 			rowClassChildren: g,
@@ -234,6 +258,14 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					a_table__row_preview_open: this.isPreviewDownOpen
 				}],
 				"aria-expanded": this.ariaExpanded,
+				"aria-rowindex": this.virtualAriaRowindex,
+				"data-virtual-row": this.isVirtualRow ? "" : void 0,
+				style: this.virtualItemSize ? {
+					height: `${this.virtualItemSize}px`,
+					boxSizing: "border-box",
+					overflow: "hidden",
+					...this.virtualStyle
+				} : this.virtualStyle,
 				...this.previewAttributes,
 				...this.ariaTreeAttributes,
 				...this.eventsLocal
@@ -241,7 +273,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				this.isMultipleActionsActive && f("div", {
 					class: "a_table__td a_table__cell a_table__cell_checkbox",
 					style: "width: 50px; min-width: 50px; max-width: 50px;"
-				}, [this.isCheckboxVisible && f(t, {
+				}, [this.isCheckboxVisible && f(n, {
 					isWidthAuto: !0,
 					modelValue: this.isRowSelected,
 					disabled: this.isCheckboxDisabled,
@@ -263,8 +295,8 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				row: this.row,
 				rowIndex: this.rowIndex
 			}, { preview: (e) => this.$slots.preview ? this.$slots.preview(e) : void 0 }),
-			this.hasChildren ? this.children.map((e, t) => f(p("ATableTr"), {
-				key: e[this.keyId] || t,
+			this.hasChildren && this.virtualTreeOpen === void 0 ? this.children.map((e, n) => f(p("ATableTr"), {
+				key: e[this.keyId] || n,
 				allVisibleMobileColumns: this.allVisibleMobileColumns,
 				areAllRowsSelected: this.areAllRowsSelected,
 				columnActionsBtnGroupMaxWidthStyle: this.columnActionsBtnGroupMaxWidthStyle,
@@ -285,12 +317,12 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				row: e,
 				rowActionsClass: this.rowActionsClass,
 				rowClass: this.rowClass,
-				rowIndex: t,
-				rowIndexPath: `${o}_${t}`,
+				rowIndex: n,
+				rowIndexPath: `${o}_${n}`,
 				rowsLength: this.children.length,
 				selectedRowsIndexes: this.selectedRowsIndexes
 			}, {
-				get: (e) => [f(n, {
+				get: (e) => [f(t, {
 					data: e.row,
 					keyLabel: e.column.keyLabel,
 					filter: e.column.filter,
@@ -303,5 +335,4 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		];
 	}
 };
-//#endregion
 export { g as default };

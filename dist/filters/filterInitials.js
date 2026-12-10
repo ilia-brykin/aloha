@@ -1,5 +1,5 @@
 import { isNil as e, toString as t, toUpper as n } from "lodash-es";
-//#region src/filters/filterInitials.js
+// src/filters/filterInitials.js
 var r = /[\p{L}\p{N}]/u;
 function i(i, { limit: a = 2, isUppercase: o = !0 } = {}) {
 	if (e(i) || a < 1) return "";
@@ -8,5 +8,4 @@ function i(i, { limit: a = 2, isUppercase: o = !0 } = {}) {
 	let l = c.join("");
 	return o ? n(l) : l;
 }
-//#endregion
 export { i as default };

@@ -1,13 +1,14 @@
-import e from "../../../directives/ASafeHtml.js";
-import t from "../../../AIcon/AIcon.js";
-import n from "../../compositionApi/UiCheckboxRadioItemAPI.js";
-import r from "../../compositionApi/UiDisabledElementAPI.js";
-import i from "../../compositionApi/UiVisibleElementWithSearchAPI.js";
-import a from "./compositionAPI/CheckedAPI.js";
-import o from "./compositionAPI/EventsAPI.js";
-import { h as s, withDirectives as c } from "vue";
-//#region src/ui/ASelect/ASelectElement/ASelectElement.js
-var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-check-lg\" viewBox=\"0 0 16 16\">\n  <path d=\"M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z\"/>\n</svg>", u = {
+import e from "../../../AIcon/AIcon.js";
+import t from "../../../ATranslation/ATranslation.js";
+import n from "./compositionAPI/CheckedAPI.js";
+import r from "./compositionAPI/EventsAPI.js";
+import i from "../../compositionApi/UiCheckboxRadioItemAPI.js";
+import a from "../../compositionApi/UiDisabledElementAPI.js";
+import o from "../../compositionApi/UiVisibleElementWithSearchAPI.js";
+import s from "../../../directives/ASafeHtml.js";
+import { h as c, withDirectives as l } from "vue";
+// src/ui/ASelect/ASelectElement/ASelectElement.js
+var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-check-lg\" viewBox=\"0 0 16 16\">\n  <path d=\"M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z\"/>\n</svg>", d = {
 	name: "ASelectElement",
 	props: {
 		alwaysTranslate: {
@@ -82,15 +83,45 @@ var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		type: {
 			type: String,
 			required: !0
+		},
+		virtualGroupLabels: {
+			type: Array,
+			required: !1,
+			default: void 0
+		},
+		virtualIndex: {
+			type: Number,
+			required: !1,
+			default: void 0
+		},
+		virtualItemSize: {
+			type: Number,
+			required: !1,
+			default: void 0
+		},
+		virtualItemsCount: {
+			type: Number,
+			required: !1,
+			default: void 0
+		},
+		virtualPosinset: {
+			type: Number,
+			required: !1,
+			default: void 0
+		},
+		virtualStyle: {
+			type: Object,
+			required: !1,
+			default: void 0
 		}
 	},
 	emits: ["changeModelValue"],
 	setup(e, t) {
-		let { idLocal: s, labelLocal: c, valueLocal: l } = n(e), { isChecked: u } = a(e, { valueLocal: l }), { disabledElement: d } = r(e), { onClick: f, onKeydown: p } = o(e, t, {
+		let { idLocal: s, labelLocal: c, valueLocal: l } = i(e), { isChecked: u } = n(e, { valueLocal: l }), { disabledElement: d } = a(e), { onClick: f, onKeydown: p } = r(e, t, {
 			disabledElement: d,
 			isChecked: u,
 			valueLocal: l
-		}), { currentLabelFiltered: m, dataHideWithSearch: h, styleWithSearch: g } = i(e, {
+		}), { currentLabelFiltered: m, dataHideWithSearch: h, styleWithSearch: g } = o(e, {
 			labelLocal: c,
 			valueLocal: l
 		});
@@ -107,9 +138,13 @@ var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		};
 	},
 	render() {
-		return s("div", {
+		return c("div", {
 			"aria-selected": this.isChecked,
+			"aria-posinset": this.virtualIndex === void 0 ? void 0 : (this.virtualPosinset ?? this.virtualIndex) + 1,
+			"aria-setsize": this.virtualIndex === void 0 ? void 0 : this.virtualItemsCount,
+			"data-virtual-index": this.virtualIndex,
 			class: ["a_select__menu__link a_select__element_clickable", {
+				a_select__menu__link_virtual: this.virtualIndex !== void 0,
 				a_select__menu__link_invalid: this.dataItem.__invalidEntry__,
 				a_select__menu__link_selected: this.isChecked,
 				a_select__menu__link_disabled: this.disabledElement
@@ -117,19 +152,30 @@ var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			"data-hide": this.dataHideWithSearch,
 			disabled: this.disabledElement,
 			role: "option",
-			style: this.styleWithSearch,
+			style: this.virtualIndex === void 0 ? this.styleWithSearch : {
+				height: `${this.virtualItemSize}px`,
+				...this.virtualStyle
+			},
 			tabindex: "-1",
 			onClick: this.onClick,
 			onKeydown: this.onKeydown
-		}, [s("span", { class: "a_select__menu__link__icon_box" }, [this.isChecked && s(t, { icon: l })]), this.slotName && this.$slots[this.slotName] ? this.$slots[this.slotName]({
-			id: this.id,
-			item: this.dataItem,
-			itemIndex: this.itemIndex,
-			label: this.labelLocal,
-			labelFiltered: this.currentLabelFiltered,
-			inDropdown: !0
-		}) : c(s("span"), [[e, this.currentLabelFiltered]])]);
+		}, [
+			c("span", { class: "a_select__menu__link__icon_box" }, [this.isChecked && c(e, { icon: u })]),
+			this.slotName && this.$slots[this.slotName] ? this.$slots[this.slotName]({
+				id: this.id,
+				item: this.dataItem,
+				itemIndex: this.itemIndex,
+				label: this.labelLocal,
+				labelFiltered: this.currentLabelFiltered,
+				inDropdown: !0
+			}) : l(c("span"), [[s, this.currentLabelFiltered]]),
+			!!this.virtualGroupLabels?.length && c(t, {
+				class: "a_sr_only",
+				tag: "span",
+				html: `, ${this.virtualGroupLabels.join(", ")}`,
+				alwaysTranslate: !1
+			})
+		]);
 	}
 };
-//#endregion
-export { u as default };
+export { d as default };

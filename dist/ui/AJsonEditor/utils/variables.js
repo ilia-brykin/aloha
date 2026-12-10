@@ -1,5 +1,5 @@
 import { escapeRegExp as e, isArray as t, isPlainObject as n, isString as r } from "lodash-es";
-//#region src/ui/AJsonEditor/utils/variables.js
+// src/ui/AJsonEditor/utils/variables.js
 var i = {
 	open: "{{",
 	close: "}}"
@@ -89,5 +89,4 @@ function m(e, t) {
 	}
 	return n[t.length];
 }
-//#endregion
 export { i as DEFAULT_VARIABLE_PATTERN, o as findVariables, l as formatVariable, p as getSimilarName, f as getVariableQuery, s as getWholeVariable, d as resolveVariables, c as splitVariables };

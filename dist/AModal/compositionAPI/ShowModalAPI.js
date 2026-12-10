@@ -1,6 +1,6 @@
 import { addModal as e, removeModal as t } from "./ModalStackAPI.js";
 import { ref as n, toRef as r } from "vue";
-//#region src/AModal/compositionAPI/ShowModalAPI.js
+// src/AModal/compositionAPI/ShowModalAPI.js
 function i(i, { modalKey: a, modalWrapperRef: o = n(void 0), removeListenerForKeydown: s = () => {}, setFocusByDestroy: c = () => {}, setFocusByShowModal: l = () => {}, setListenerForKeydown: u = () => {} }) {
 	let d = r(i, "isModalHidden"), f = r(i, "useInert"), p = !1, m;
 	return {
@@ -24,5 +24,4 @@ function i(i, { modalKey: a, modalWrapperRef: o = n(void 0), removeListenerForKe
 		}
 	};
 }
-//#endregion
 export { i as default };

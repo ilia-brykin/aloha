@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { find as n, keyBy as r } from "lodash-es";
-//#region src/ATable/compositionAPI/ViewsAPI.js
+// src/ATable/compositionAPI/ViewsAPI.js
 function i(i, { emit: a }, { closePreviewAll: o = () => {} }) {
 	let s = t(i, "views"), c = t(i, "modelFilters"), l = t(i, "modelView"), u = e(() => r(s.value, "id")), d = e(() => u.value[l.value]), f = e(() => s.value.length > 1);
 	return {
@@ -27,5 +27,4 @@ function i(i, { emit: a }, { closePreviewAll: o = () => {} }) {
 		viewCurrent: d
 	};
 }
-//#endregion
 export { i as default };

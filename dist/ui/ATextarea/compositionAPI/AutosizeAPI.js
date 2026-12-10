@@ -1,6 +1,6 @@
 import e from "../../../utils/autosize.js";
 import { ref as t, toRef as n } from "vue";
-//#region src/ui/ATextarea/compositionAPI/AutosizeAPI.js
+// src/ui/ATextarea/compositionAPI/AutosizeAPI.js
 function r(r) {
 	let i = n(r, "isScalable"), a = t(!1), o = t(void 0);
 	return {
@@ -18,5 +18,4 @@ function r(r) {
 		}
 	};
 }
-//#endregion
 export { r as default };

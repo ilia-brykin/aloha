@@ -1,4 +1,4 @@
-//#region src/ui/ADateInput/utils/dateUtils.js
+// src/ui/ADateInput/utils/dateUtils.js
 var e = (e, t = 2) => `${e}`.padStart(t, "0");
 function t(e, t) {
 	return new Date(Date.UTC(e, t, 0)).getUTCDate();
@@ -261,5 +261,4 @@ function F(e, t, n) {
 	let r = e.split(n), i = r[r.length - 1];
 	return r.length < t.length && /^\d+$/.test(i) && i.length === t[r.length - 1] ? e + n : e;
 }
-//#endregion
 export { u as addDays, d as addMonths, F as autoFormatText, g as clampDate, C as compareByUnit, l as compareDates, j as daysBetween, t as daysInMonth, m as endOfWeek, v as expandYear, x as fromIsoAny, o as fromIsoTime, h as getMonthGrid, w as isSameUnit, n as isValidDateParts, r as isValidTimeParts, D as isoWeek, y as parseDateText, T as parseMonthText, P as parseQuarterText, b as parseTimeText, A as parseWeekText, E as parseYearText, M as quarterOf, N as quarterToDate, p as startOfWeek, i as toIsoDate, a as toIsoTime, S as toIsoUnit, _ as todayParts, k as weekToDate, f as weekday, O as weeksInYear };

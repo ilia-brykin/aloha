@@ -1,7 +1,7 @@
 import { setFocusToElement as e } from "../../utils/utilsDOM.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { cloneDeep as i, isFunction as a } from "lodash-es";
-//#region src/ATableForm/compositionAPI/EditAPI.js
+// src/ATableForm/compositionAPI/EditAPI.js
 var o = (e) => e?.required ? !0 : e?.children?.some(o) || !1;
 function s(s, { columnsVisible: c = t(() => []), getRowKey: l = () => {}, isAddRowActive: u = n(!1) }) {
 	let d = r(s, "addRow"), f = r(s, "isAddable"), p = r(s, "isEditable"), m = r(s, "prepareEditModel"), h = r(s, "rows"), g = n(void 0), _ = n(void 0), v = n(void 0), y = t(() => !!g.value || u.value), b = t(() => f.value ? a(d.value) : !1), x = t(() => !p.value && !f.value ? !1 : c.value.some((e) => o(e.formElement))), S = (e) => {
@@ -39,5 +39,4 @@ function s(s, { columnsVisible: c = t(() => []), getRowKey: l = () => {}, isAddR
 		}
 	};
 }
-//#endregion
 export { s as default };

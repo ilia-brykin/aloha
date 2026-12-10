@@ -1,5 +1,5 @@
 import { computed as e, inject as t, ref as n, toRef as r } from "vue";
-//#region src/ATable/compositionAPI/DragAndDropChildAPI.js
+// src/ATable/compositionAPI/DragAndDropChildAPI.js
 var i = "a_table__drag_element";
 function a(a, { emit: o }, { classOverString: s = "", inDropdown: c = !1 }) {
 	let l = r(a, "column"), u = r(a, "columnIndex"), d = r(a, "columnIndexDraggable"), f = t("isLoadingOptions"), p = t("isColumnsDnd"), m = n(null), h = e(() => d.value > u.value ? s : `${s}_right`), g = (e) => e.target?.classList ? e.target : m.value, _ = (e) => {
@@ -26,5 +26,4 @@ function a(a, { emit: o }, { classOverString: s = "", inDropdown: c = !1 }) {
 		root: m
 	};
 }
-//#endregion
 export { a as default };

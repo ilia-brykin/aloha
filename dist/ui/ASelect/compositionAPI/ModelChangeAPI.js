@@ -1,7 +1,7 @@
 import { AKeyId as e } from "../../../const/AKeys.js";
 import { computed as t, toRef as n } from "vue";
 import { cloneDeep as r, forEach as i, get as a, isUndefined as o, take as s } from "lodash-es";
-//#region src/ui/ASelect/compositionAPI/ModelChangeAPI.js
+// src/ui/ASelect/compositionAPI/ModelChangeAPI.js
 function c(c, { changeModel: l = () => {}, dataAll: u = t(() => []), dataGrouped: d = t(() => ({})), dataKeyByKeyIdLocal: f = t(() => ({})), disabledLocal: p = t(() => !1), isModeOnePerGroup: m = t(() => !1), isMultiselect: h = t(() => !1), togglePopover: g = () => {} }) {
 	let _ = n(c, "countMultiselect"), v = n(c, "deselectable"), y = n(c, "disabled"), b = n(c, "exclusiveOptionValue"), x = n(c, "isCloseByClick"), S = n(c, "isExclusiveOptionEnabled"), C = n(c, "keyGroup"), w = n(c, "maxCountMultiselect"), T = n(c, "modelValue"), E = t(() => !h.value || !w.value ? !1 : a(T.value, "length") >= w.value), D = t(() => o(x.value) ? !h.value : x.value), O = ({ modelValueLocal: t, currentValue: n, dataItem: r }) => {
 		let o = a(r, C.value), s = d.value?.[o] || [];
@@ -59,5 +59,4 @@ function c(c, { changeModel: l = () => {}, dataAll: u = t(() => []), dataGrouped
 		onSelectAll: j
 	};
 }
-//#endregion
 export { c as default };

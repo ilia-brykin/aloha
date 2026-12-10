@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/AJson/compositionAPI/HeightAPI.js
+// src/ui/AJson/compositionAPI/HeightAPI.js
 function n(n) {
 	let r = t(n, "heightCss");
 	return {
@@ -11,5 +11,4 @@ function n(n) {
 		})
 	};
 }
-//#endregion
 export { n as default };

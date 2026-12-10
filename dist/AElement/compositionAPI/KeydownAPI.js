@@ -1,7 +1,7 @@
 import e from "../../const/AKeysCode.js";
 import { toRef as t } from "vue";
 import { isArray as n } from "lodash-es";
-//#region src/AElement/compositionAPI/KeydownAPI.js
+// src/AElement/compositionAPI/KeydownAPI.js
 function r(r, { attrs: i }) {
 	let a = t(r, "preventKeyboardRepeat");
 	return { onKeydown: (t) => {
@@ -13,5 +13,4 @@ function r(r, { attrs: i }) {
 		n(r) ? r.forEach((e) => e?.(t)) : r?.(t);
 	} };
 }
-//#endregion
 export { r as default };

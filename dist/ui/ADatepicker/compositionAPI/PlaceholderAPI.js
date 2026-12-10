@@ -1,7 +1,7 @@
 import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { isString as i } from "lodash-es";
-//#region src/ui/ADatepicker/compositionAPI/PlaceholderAPI.js
+// src/ui/ADatepicker/compositionAPI/PlaceholderAPI.js
 function a(a, { isInputFocused: o = n(!1), isLabelFloatLocal: s = t(() => !1), text: c = t(() => "") } = {}) {
 	let l = r(a, "extra"), u = r(a, "placeholder"), d = r(a, "placeholdersDefault"), f = r(a, "range"), p = r(a, "timePrecision"), m = r(a, "type"), h = t(() => {
 		let e = String(m.value).toLowerCase();
@@ -20,5 +20,4 @@ function a(a, { isInputFocused: o = n(!1), isLabelFloatLocal: s = t(() => !1), t
 		}) || "";
 	}) };
 }
-//#endregion
 export { a as default };

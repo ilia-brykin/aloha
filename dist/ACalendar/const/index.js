@@ -1,4 +1,4 @@
-//#region src/ACalendar/const/index.js
+// src/ACalendar/const/index.js
 var e = [
 	"primary",
 	"secondary",
@@ -19,5 +19,4 @@ var e = [
 	"week",
 	"day"
 ];
-//#endregion
 export { e as CALENDAR_COLORS, t as CALENDAR_DAY_FORMAT, n as CALENDAR_VIEWS, r as CALENDAR_VIEWS_DEFAULT };

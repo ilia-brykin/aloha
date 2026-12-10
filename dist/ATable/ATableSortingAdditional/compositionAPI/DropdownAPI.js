@@ -1,5 +1,5 @@
 import { computed as e, ref as t } from "vue";
-//#region src/ATable/ATableSortingAdditional/compositionAPI/DropdownAPI.js
+// src/ATable/ATableSortingAdditional/compositionAPI/DropdownAPI.js
 function n(n, { columnsAll: r = e(() => []) }) {
 	let i = t(void 0), a = t(!1);
 	return {
@@ -11,5 +11,4 @@ function n(n, { columnsAll: r = e(() => []) }) {
 		wasOpenDropdown: a
 	};
 }
-//#endregion
 export { n as default };

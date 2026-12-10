@@ -3,7 +3,7 @@ import t from "./compostionAPI/ChangeModelAPI.js";
 import n from "./compostionAPI/ComponentAPI.js";
 import r from "./compostionAPI/DataAPI.js";
 import { h as i, resolveComponent as a } from "vue";
-//#region src/ui/ACheckboxRadioGroups/ACheckboxRadioGroups.js
+// src/ui/ACheckboxRadioGroups/ACheckboxRadioGroups.js
 var o = {
 	name: "ACheckboxRadioGroups",
 	props: {
@@ -277,5 +277,4 @@ var o = {
 		})] : null;
 	}
 };
-//#endregion
 export { o as default };

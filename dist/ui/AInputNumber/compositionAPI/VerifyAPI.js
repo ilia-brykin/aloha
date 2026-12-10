@@ -2,7 +2,7 @@ import { isDev as e } from "../../../utils/isDev.js";
 import { toPrecision as t } from "../../../utils/utilsMath.js";
 import { computed as n, toRef as r } from "vue";
 import { isNil as i, isNumber as a, isUndefined as o } from "lodash-es";
-//#region src/ui/AInputNumber/compositionAPI/VerifyAPI.js
+// src/ui/AInputNumber/compositionAPI/VerifyAPI.js
 function s(s, { changeModel: c = () => {}, minLocal: l = n(() => void 0) }) {
 	let u = r(s, "modelUndefined"), d = r(s, "stepStrictly"), f = r(s, "step"), p = r(s, "precision"), m = r(s, "max"), h = r(s, "modelValue"), g = (e) => {
 		if (i(e)) return 0;
@@ -20,5 +20,4 @@ function s(s, { changeModel: c = () => {}, minLocal: l = n(() => void 0) }) {
 		}
 	};
 }
-//#endregion
 export { s as default };

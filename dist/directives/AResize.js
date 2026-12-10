@@ -1,5 +1,5 @@
 import { isFunction as e } from "lodash-es";
-//#region src/directives/AResize.js
+// src/directives/AResize.js
 var t = /* @__PURE__ */ new WeakMap();
 function n(t) {
 	return {
@@ -51,5 +51,4 @@ var o = {
 		a(e);
 	}
 };
-//#endregion
 export { o as default };

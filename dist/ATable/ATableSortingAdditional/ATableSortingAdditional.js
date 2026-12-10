@@ -1,15 +1,15 @@
-import e from "../../ATranslation/ATranslation.js";
+import e from "../../ADropdown/ADropdown.js";
 import t from "../../AElement/AElement.js";
-import n from "../../AIcon/Icons/Close.js";
-import r from "../../ADropdown/ADropdown.js";
-import i from "../../ui/AForm/AForm.js";
-import a from "./compositionAPI/AttributesAPI.js";
-import o from "./compositionAPI/ColumnsAPI.js";
-import s from "./compositionAPI/DropdownAPI.js";
-import c from "./compositionAPI/FormAPI.js";
-import l from "./compositionAPI/ModelAPI.js";
+import n from "../../ui/AForm/AForm.js";
+import r from "../../ATranslation/ATranslation.js";
+import i from "./compositionAPI/AttributesAPI.js";
+import a from "./compositionAPI/ColumnsAPI.js";
+import o from "./compositionAPI/DropdownAPI.js";
+import s from "./compositionAPI/FormAPI.js";
+import c from "./compositionAPI/ModelAPI.js";
+import l from "../../AIcon/Icons/Close.js";
 import { h as u, onBeforeUnmount as d, ref as f } from "vue";
-//#region src/ATable/ATableSortingAdditional/ATableSortingAdditional.js
+// src/ATable/ATableSortingAdditional/ATableSortingAdditional.js
 var p = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-arrow-down-up\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M11.5 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L11 2.707V14.5a.5.5 0 0 0 .5.5m-7-14a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L4 13.293V1.5a.5.5 0 0 1 .5-.5\"/>\n</svg>", m = {
 	name: "ATableSortingAdditional",
 	props: {
@@ -33,17 +33,17 @@ var p = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		}
 	},
 	setup(e) {
-		let t = f([]), { columnsAll: n, columnsAllKeyBySortId: r, countColumnsAll: i } = o(e), { dataForForm: u, initDataForForm: p } = c(e, {
+		let t = f([]), { columnsAll: n, columnsAllKeyBySortId: r, countColumnsAll: l } = a(e), { dataForForm: u, initDataForForm: p } = s(e, {
 			columnsAll: n,
 			columnsAllKeyBySortId: r,
 			unappliedModelSort: t
-		}), { closeDropdown: m, dropdownRef: h, isDropdownVisible: g, wasOpenDropdown: _ } = s(e, { columnsAll: n }), { changeModelSortInTable: v, countModelSort: y, destroyEventBus: b, initEventBus: x, initUnappliedModelSort: S, removeUnappliedModelSort: C, textCountModelSort: w, updateUnappliedModelSort: T } = l(e, {
+		}), { closeDropdown: m, dropdownRef: h, isDropdownVisible: g, wasOpenDropdown: _ } = o(e, { columnsAll: n }), { changeModelSortInTable: v, countModelSort: y, destroyEventBus: b, initEventBus: x, initUnappliedModelSort: S, removeUnappliedModelSort: C, textCountModelSort: w, updateUnappliedModelSort: T } = c(e, {
 			closeDropdown: m,
-			countColumnsAll: i,
+			countColumnsAll: l,
 			initDataForForm: p,
 			unappliedModelSort: t,
 			wasOpenDropdown: _
-		}), { excludeRenderAttributes: E, idPrefix: D } = a();
+		}), { excludeRenderAttributes: E, idPrefix: D } = i();
 		return x(), d(() => {
 			b();
 		}), {
@@ -64,7 +64,7 @@ var p = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		};
 	},
 	render() {
-		return this.isDropdownVisible ? u(r, {
+		return this.isDropdownVisible ? u(e, {
 			ref: "dropdownRef",
 			buttonClass: "a_btn a_btn_secondary a_table__action",
 			buttonIconLeft: p,
@@ -84,11 +84,11 @@ var p = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			lockArrowsNavigation: !1,
 			lockTabNavigation: !1,
 			onOpen: this.initUnappliedModelSort
-		}, { dropdown: () => u("div", { class: "a_filter_horizontal" }, [u("div", { class: "a_filter_horizontal__header__wrapper" }, [u("div", { class: "a_filter_horizontal__header" }, [u("div", { class: "a_filter_horizontal__header__texts" }, [u(e, {
+		}, { dropdown: () => u("div", { class: "a_filter_horizontal" }, [u("div", { class: "a_filter_horizontal__header__wrapper" }, [u("div", { class: "a_filter_horizontal__header" }, [u("div", { class: "a_filter_horizontal__header__texts" }, [u(r, {
 			class: "a_filter_horizontal__header__texts__filter",
 			tag: "span",
 			text: "_A_TABLE_SORT_ADDITIONAL_HEADER_"
-		})])])]), u("div", { class: "a_filter_horizontal__body__wrapper" }, [u("div", { class: "a_filter_horizontal__body" }, [u(i, {
+		})])])]), u("div", { class: "a_filter_horizontal__body__wrapper" }, [u("div", { class: "a_filter_horizontal__body" }, [u(n, {
 			idPrefix: this.idPrefix,
 			class: "a_filter_horizontal__body__form",
 			classColumnDefault: "",
@@ -104,7 +104,7 @@ var p = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			title: "_A_TABLE_SORT_ADDITIONAL_BTN_DELETE_",
 			textScreenReader: "_A_TABLE_SORT_ADDITIONAL_BTN_DELETE_",
 			disabled: !this.unappliedModelSort?.[e.additionalProps.index]?.sortId,
-			iconLeft: n,
+			iconLeft: l,
 			onClick: () => this.removeUnappliedModelSort({ item: e })
 		})]) })]), u("div", { class: "a_filter_horizontal__footer" }, [u("div", { class: "a_filter_horizontal__footer__actions" }, [u(t, {
 			type: "button",
@@ -121,5 +121,4 @@ var p = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		})])])])]) }) : null;
 	}
 };
-//#endregion
 export { m as default };

@@ -1,10 +1,9 @@
-import { isBrowser as e } from "../utils/isBrowser.js";
-import { isMobileWidth as t, mobileBreakpoint as n, setIsMobileWidth as r } from "../compositionAPI/AMobileAPI.js";
-//#region src/plugins/AMobilePlugin.js
+import { isMobileWidth as e, mobileBreakpoint as t, setIsMobileWidth as n } from "../compositionAPI/AMobileAPI.js";
+import { isBrowser as r } from "../utils/isBrowser.js";
+// src/plugins/AMobilePlugin.js
 var i = { install: (i, { breakpoint: a } = {}) => {
-	n.value = a, e() && (r(window.innerWidth <= n.value), window.addEventListener("resize", () => {
-		window.innerWidth > n.value ? t.value && r(!1) : t.value || r(!0);
+	t.value = a, r() && (n(window.innerWidth <= t.value), window.addEventListener("resize", () => {
+		window.innerWidth > t.value ? e.value && n(!1) : e.value || n(!0);
 	}));
 } };
-//#endregion
 export { i as default };

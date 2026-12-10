@@ -1,7 +1,7 @@
 import { setFocusToElement as e } from "../../utils/utilsDOM.js";
 import { computed as t, nextTick as n, ref as r, toRef as i } from "vue";
 import { get as a, isFunction as o } from "lodash-es";
-//#region src/ATableForm/compositionAPI/DragAndDropAPI.js
+// src/ATableForm/compositionAPI/DragAndDropAPI.js
 function s(s, { emit: c }, { isDndDisabled: l = t(() => !1) } = {}) {
 	let u = i(s, "actionsDisabledCallback"), d = i(s, "focusAfterMove"), f = i(s, "id"), p = i(s, "isDragAndDrop"), m = i(s, "rows"), h = r(void 0), g = r(void 0), _ = r(void 0), v = r(void 0), y = (e) => {
 		let t = a(u.value, "dnd");
@@ -123,5 +123,4 @@ function s(s, { emit: c }, { isDndDisabled: l = t(() => !1) } = {}) {
 		}
 	};
 }
-//#endregion
 export { s as default };

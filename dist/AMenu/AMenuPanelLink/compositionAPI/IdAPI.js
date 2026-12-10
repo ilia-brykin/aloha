@@ -1,6 +1,6 @@
 import { getElementId as e } from "../../utils/utils.js";
 import { computed as t, toRef as n } from "vue";
-//#region src/AMenu/AMenuPanelLink/compositionAPI/IdAPI.js
+// src/AMenu/AMenuPanelLink/compositionAPI/IdAPI.js
 function r(r, { id: i = t(() => void 0) }) {
 	let a = n(r, "menuId");
 	return {
@@ -16,5 +16,4 @@ function r(r, { id: i = t(() => void 0) }) {
 		}))
 	};
 }
-//#endregion
 export { r as default };

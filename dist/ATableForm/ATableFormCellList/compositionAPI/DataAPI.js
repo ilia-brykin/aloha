@@ -1,7 +1,7 @@
 import e from "../../utils/getFormElement.js";
 import { computed as t, toRef as n } from "vue";
 import { cloneDeep as r, isNil as i } from "lodash-es";
-//#region src/ATableForm/ATableFormCellList/compositionAPI/DataAPI.js
+// src/ATableForm/ATableFormCellList/compositionAPI/DataAPI.js
 function a(e, { isEditMode: t, isRowDisabled: n } = {}) {
 	let i = r(e || {});
 	return i.useRowReadonly && (i.readonly = !t), i.children?.length && (i.children = i.children.map((e) => a(e, { isEditMode: t }))), n && (i.disabled = !0), i;
@@ -28,5 +28,4 @@ function o(r) {
 		});
 	}) };
 }
-//#endregion
 export { o as default };

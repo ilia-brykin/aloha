@@ -1,7 +1,7 @@
 import e from "../ASkeleton.js";
 import { h as t } from "vue";
 import { isPlainObject as n } from "lodash-es";
-//#region src/ASkeleton/utils/renderSkeleton.js
+// src/ASkeleton/utils/renderSkeleton.js
 function r(e) {
 	return !!e;
 }
@@ -20,5 +20,4 @@ function o(n, r = {}) {
 		...i(n)
 	});
 }
-//#endregion
 export { i as getSkeletonProps, r as isSkeleton, a as mergeSkeleton, o as renderSkeleton };

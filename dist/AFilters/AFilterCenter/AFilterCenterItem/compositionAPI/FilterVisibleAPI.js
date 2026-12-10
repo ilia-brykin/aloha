@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AFilters/AFilterCenter/AFilterCenterItem/compositionAPI/FilterVisibleAPI.js
+// src/AFilters/AFilterCenter/AFilterCenterItem/compositionAPI/FilterVisibleAPI.js
 function n(n, { emit: r }, { modelValuesForCurrentFilter: i = e(() => []) }) {
 	let a = t(n, "filter"), o = e(() => i.value.length > 0);
 	return {
@@ -12,5 +12,4 @@ function n(n, { emit: r }, { modelValuesForCurrentFilter: i = e(() => []) }) {
 		}
 	};
 }
-//#endregion
 export { n as default };

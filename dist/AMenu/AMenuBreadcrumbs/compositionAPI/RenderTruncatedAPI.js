@@ -1,6 +1,6 @@
 import { aLast as e } from "../../../utils/utilsArray.js";
 import { computed as t, ref as n } from "vue";
-//#region src/AMenu/AMenuBreadcrumbs/compositionAPI/RenderTruncatedAPI.js
+// src/AMenu/AMenuBreadcrumbs/compositionAPI/RenderTruncatedAPI.js
 function r({ breadcrumbsItems: r = t(() => []), breadcrumbsTruncatedOffset: i = n(0) }) {
 	let a = n([]), o = n([]), s = n(0), c = n(void 0), l = n(!1), u = n(0), d = n([]), f = () => {
 		c.value < 0 ? l.value = !0 : (o.value.unshift(r.value[c.value]), c.value--);
@@ -22,5 +22,4 @@ function r({ breadcrumbsItems: r = t(() => []), breadcrumbsTruncatedOffset: i = 
 		}
 	};
 }
-//#endregion
 export { r as default };

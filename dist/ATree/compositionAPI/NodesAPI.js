@@ -1,7 +1,7 @@
 import { getItemValue as e, getItemsFromJson as t } from "../utils/utils.js";
 import { computed as n, ref as r, toRef as i } from "vue";
 import { isArray as a, isFunction as o, isNil as s, isUndefined as c } from "lodash-es";
-//#region src/ATree/compositionAPI/NodesAPI.js
+// src/ATree/compositionAPI/NodesAPI.js
 function l(l) {
 	let u = i(l, "data"), d = i(l, "json"), f = i(l, "keyChildren"), p = i(l, "keyDisabled"), m = i(l, "keyId"), h = i(l, "keyIsLeaf"), g = i(l, "keyLabel"), _ = i(l, "load"), v = r({}), y = n(() => !c(d.value)), b = n(() => y.value ? t(d.value) : a(u.value) ? u.value : []), x = n(() => o(_.value)), S = n(() => {
 		let t = /* @__PURE__ */ new Map(), n = 0, r = {
@@ -77,5 +77,4 @@ function l(l) {
 		rootNodes: C
 	};
 }
-//#endregion
 export { l as default };

@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { forEach as n } from "lodash-es";
-//#region src/ui/ARadio/compositionAPI/ChangeAPI.js
+// src/ui/ARadio/compositionAPI/ChangeAPI.js
 function r(r, { changeModel: i = () => {}, dataKeyByKeyIdLocal: a = e(() => ({})) }) {
 	let o = t(r, "disabled"), s = t(r, "isModelArray"), c = t(r, "modelValue");
 	return { onChangeModelValue: ({ model: e, $event: t }) => {
@@ -25,5 +25,4 @@ function r(r, { changeModel: i = () => {}, dataKeyByKeyIdLocal: a = e(() => ({})
 		}));
 	} };
 }
-//#endregion
 export { r as default };

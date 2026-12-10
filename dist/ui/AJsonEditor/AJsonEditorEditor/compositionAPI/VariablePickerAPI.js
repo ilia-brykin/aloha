@@ -1,6 +1,6 @@
 import { formatVariable as e, getVariableQuery as t } from "../../utils/variables.js";
 import { computed as n, nextTick as r, ref as i } from "vue";
-//#region src/ui/AJsonEditor/AJsonEditorEditor/compositionAPI/VariablePickerAPI.js
+// src/ui/AJsonEditor/AJsonEditorEditor/compositionAPI/VariablePickerAPI.js
 function a({ API: a, inputRef: o = i(void 0), text: s = i("") }) {
 	let c = i(!1), l = i(0), u = i(null), d = n(() => c.value ? a.findVariables(u.value?.query || "").slice(0, 50) : []), f = () => {
 		c.value = !1, u.value = null;
@@ -59,5 +59,4 @@ function a({ API: a, inputRef: o = i(void 0), text: s = i("") }) {
 		update: p
 	};
 }
-//#endregion
 export { a as default };

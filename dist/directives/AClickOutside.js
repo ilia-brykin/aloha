@@ -1,6 +1,6 @@
 import { unref as e } from "vue";
 import { castArray as t, isFunction as n, isString as r } from "lodash-es";
-//#region src/directives/AClickOutside.js
+// src/directives/AClickOutside.js
 var i = 600, a = /* @__PURE__ */ new WeakMap();
 function o(e) {
 	return {
@@ -52,5 +52,4 @@ var d = {
 		u(e);
 	}
 };
-//#endregion
 export { d as default };

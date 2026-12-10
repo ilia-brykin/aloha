@@ -1,7 +1,7 @@
 import { setFocusToElement as e } from "../../../utils/utilsDOM.js";
 import { computed as t, nextTick as n, toRef as r } from "vue";
 import { cloneDeep as i, filter as a, findIndex as o, isArray as s } from "lodash-es";
-//#region src/ui/AMultiselectOrdered/compositionAPI/ModelAPI.js
+// src/ui/AMultiselectOrdered/compositionAPI/ModelAPI.js
 function c(c, { changeModel: l = () => {}, dataKeyByKeyIdLocal: u = t(() => ({})) }) {
 	let d = r(c, "modelValue"), f = t(() => !s(d.value) || !d.value.length ? [] : a(d.value, (e) => u.value[e]));
 	return {
@@ -26,5 +26,4 @@ function c(c, { changeModel: l = () => {}, dataKeyByKeyIdLocal: u = t(() => ({})
 		}
 	};
 }
-//#endregion
 export { c as default };

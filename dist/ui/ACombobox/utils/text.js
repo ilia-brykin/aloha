@@ -1,5 +1,5 @@
 import { toLower as e, toString as t } from "lodash-es";
-//#region src/ui/ACombobox/utils/text.js
+// src/ui/ACombobox/utils/text.js
 var n = /\p{Diacritic}/gu;
 function r(r, { ignoreDiacritics: i = !0 } = {}) {
 	let a = t(r), o = "", s = [];
@@ -40,5 +40,4 @@ function a(e, n, { filterMode: i = "contains", ignoreDiacritics: a = !0 } = {}) 
 		isMatch: !1
 	}), f;
 }
-//#endregion
 export { r as foldText, a as getHighlightParts, i as isMatch };

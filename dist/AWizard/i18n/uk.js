@@ -1,4 +1,4 @@
-//#region src/AWizard/i18n/uk.json
+// src/AWizard/i18n/uk.json
 var e = "Майстер", t = "Далі", n = "Наступний крок", r = "Назад", i = "Попередній крок", a = "Поточний крок", o = "Крок з помилкою", s = "Наступний крок", c = "Пройдений крок", l = "Крок з попередженням", u = "Кроки майстра", d = "Готово", f = {
 	_A_WIZARD_ARIA_LABEL_: e,
 	_A_WIZARD_NEXT_: t,
@@ -16,5 +16,4 @@ var e = "Майстер", t = "Далі", n = "Наступний крок", r =
 	_A_WIZARD_FINISH_: d,
 	"_A_WIZARD_STEP_HEADING_{{stepNumber}}_{{stepsCount}}_{{label}}_": "Крок {{ stepNumber }} з {{ stepsCount }}: {{ label }}"
 };
-//#endregion
 export { e as _A_WIZARD_ARIA_LABEL_, d as _A_WIZARD_FINISH_, t as _A_WIZARD_NEXT_, n as _A_WIZARD_NEXT_TITLE_, r as _A_WIZARD_PREVIOUS_, i as _A_WIZARD_PREVIOUS_TITLE_, u as _A_WIZARD_STEPS_ARIA_LABEL_, a as _A_WIZARD_STEP_ACTIVE_, o as _A_WIZARD_STEP_ERROR_, s as _A_WIZARD_STEP_UPCOMING_, c as _A_WIZARD_STEP_VISITED_, l as _A_WIZARD_STEP_WARNING_, f as default };

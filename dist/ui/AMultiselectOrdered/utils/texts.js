@@ -1,4 +1,4 @@
-//#region src/ui/AMultiselectOrdered/utils/texts.js
+// src/ui/AMultiselectOrdered/utils/texts.js
 var e = {
 	btnDeleteTitle: "_A_MULTISELECT_ORDERED_BTN_DELETE_",
 	btnDownTitle: "_A_MULTISELECT_ORDERED_BTN_DOWN_",
@@ -9,5 +9,4 @@ var e = {
 	modelEmpty: "_A_MULTISELECT_ORDERED_MODEL_EMPTY_",
 	selectAll: "_A_MULTISELECT_ORDERED_SELECT_ALL_"
 };
-//#endregion
 export { e as AMultiselectOrderedTexts };

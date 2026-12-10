@@ -1,7 +1,7 @@
 import { AKeyId as e, AKeyLabel as t } from "../const/AKeys.js";
 import { ref as n } from "vue";
 import { get as r, map as i } from "lodash-es";
-//#region src/plugins/ADataRetrievePlugin.js
+// src/plugins/ADataRetrievePlugin.js
 var a = ({ getListHttp: n, isDataSimpleArray: a = !1, keyId: o = "value", keyLabel: s = "label", modelArray: c = [], url: l, urlParams: u = {} } = {}) => !l || !c.length ? Promise.resolve([]) : n({
 	url: l,
 	urlParams: {
@@ -18,5 +18,4 @@ var a = ({ getListHttp: n, isDataSimpleArray: a = !1, keyId: o = "value", keyLab
 		...t
 	};
 } };
-//#endregion
 export { o as ADataRetrievePluginOptions, s as default, a as defaultRetrieve };

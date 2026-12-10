@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ATableForm/ATableFormCellDnd/compositionAPI/IdAPI.js
+// src/ATableForm/ATableFormCellDnd/compositionAPI/IdAPI.js
 function n(n) {
 	let r = t(n, "id"), i = e(() => `${r.value}_up`);
 	return {
@@ -7,5 +7,4 @@ function n(n) {
 		idBtnUp: i
 	};
 }
-//#endregion
 export { n as default };

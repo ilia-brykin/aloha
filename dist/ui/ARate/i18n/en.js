@@ -1,4 +1,4 @@
-//#region src/ui/ARate/i18n/en.json
+// src/ui/ARate/i18n/en.json
 var e = "Rating", t = "Not rated", n = "Very bad", r = "Okay", i = "Good", a = "Excellent", o = {
 	_A_RATE_ARIA_LABEL_: e,
 	_A_RATE_NO_VALUE_: t,
@@ -10,5 +10,4 @@ var e = "Rating", t = "Not rated", n = "Very bad", r = "Okay", i = "Good", a = "
 	_A_RATE_TEXT_4_: i,
 	_A_RATE_TEXT_5_: a
 };
-//#endregion
 export { e as _A_RATE_ARIA_LABEL_, t as _A_RATE_NO_VALUE_, n as _A_RATE_TEXT_1_, r as _A_RATE_TEXT_3_, i as _A_RATE_TEXT_4_, a as _A_RATE_TEXT_5_, o as default };

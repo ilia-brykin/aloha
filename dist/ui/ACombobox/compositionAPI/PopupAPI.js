@@ -1,10 +1,10 @@
-import e from "../../../compositionAPI/AMobileAPI.js";
-import t from "../../../compositionAPI/AFloatingAPI.js";
+import e from "../../../compositionAPI/AFloatingAPI.js";
+import t from "../../../compositionAPI/AMobileAPI.js";
 import { computed as n, nextTick as r, onBeforeUnmount as i, ref as a, toRef as o, watch as s } from "vue";
 import { size as c } from "@floating-ui/vue";
-//#region src/ui/ACombobox/compositionAPI/PopupAPI.js
+// src/ui/ACombobox/compositionAPI/PopupAPI.js
 function l(l, { inputRef: u = a(void 0), isMounted: d = a(!1), isPopupVisible: f = n(() => !1), onReferenceHidden: p = () => {}, popupRef: m = a(void 0) }) {
-	let h = o(l, "inBody"), g = o(l, "isBottomSheetOnMobile"), { isMobileWidth: _ } = e(), v = n(() => !!(g.value && _.value)), y = n(() => d.value && (h.value || v.value)), b = a(0), x, { startFloating: S, stopFloating: C } = t(l, {}, {
+	let h = o(l, "inBody"), g = o(l, "isBottomSheetOnMobile"), { isMobileWidth: _ } = t(), v = n(() => !!(g.value && _.value)), y = n(() => d.value && (h.value || v.value)), b = a(0), x, { startFloating: S, stopFloating: C } = e(l, {}, {
 		floatingRef: m,
 		getReference: () => u.value,
 		getMiddlewareAppend: () => [c({ apply({ availableHeight: e, elements: t, rects: n }) {
@@ -44,5 +44,4 @@ function l(l, { inputRef: u = a(void 0), isMounted: d = a(!1), isPopupVisible: f
 		sheetBottom: b
 	};
 }
-//#endregion
 export { l as default };

@@ -1,5 +1,5 @@
 import { computed as e, onBeforeUnmount as t, onUpdated as n, ref as r, toRef as i, watch as a } from "vue";
-//#region src/ATooltip/compositionAPI/DescribedbyAPI.js
+// src/ATooltip/compositionAPI/DescribedbyAPI.js
 var o = "a[href], button, input, select, textarea, [tabindex]:not([tabindex=\"-1\"]), [contenteditable=\"true\"]";
 function s(s, { componentRef: c = r(void 0), descriptionId: l = r(""), focusedElement: u = r(void 0), isTitleVisible: d = r(!1), titleId: f = r("") }) {
 	let p = i(s, "isHide"), m = i(s, "renderDescription"), h = i(s, "withoutAriaDescribedby"), g = e(() => m.value === "always" && !h.value && !p.value), _ = e(() => g.value ? l.value : f.value), v = e(() => h.value || p.value ? !1 : g.value || d.value), y, b, x = () => c.value?.$el || c.value, S = () => {
@@ -24,5 +24,4 @@ function s(s, { componentRef: c = r(void 0), descriptionId: l = r(""), focusedEl
 		y && T(y, b);
 	}), { isDescriptionRendered: g };
 }
-//#endregion
 export { s as default };

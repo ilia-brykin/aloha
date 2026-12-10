@@ -1,7 +1,7 @@
-import e from "../ATranslation/ATranslation.js";
-import t from "./ADropdownAction/ADropdownAction.js";
+import e from "./ADropdownAction/ADropdownAction.js";
+import t from "../ATranslation/ATranslation.js";
 import { h as n, resolveComponent as r } from "vue";
-//#region src/ADropdown/ADropdownGroup.js
+// src/ADropdown/ADropdownGroup.js
 var i = {
 	name: "ADropdownGroup",
 	props: {
@@ -38,13 +38,13 @@ var i = {
 					isMenu: this.isMenu,
 					levelIndex: this.levelIndex + 1
 				}, this.$slots);
-				let t = `${this.dropdownId}_group_${this.levelIndex}_${a}`;
+				let e = `${this.dropdownId}_group_${this.levelIndex}_${a}`;
 				return n("li", {
 					key: `group_${this.levelIndex}_${a}`,
 					class: ["a_dropdown__group", `a_dropdown__group_level_${this.levelIndex}`],
 					role: this.isMenu ? "none" : void 0
-				}, [n(e, {
-					id: t,
+				}, [n(t, {
+					id: e,
 					alwaysTranslate: this.alwaysTranslate,
 					class: [
 						"a_dropdown__group__label",
@@ -58,7 +58,7 @@ var i = {
 				}), n("ul", {
 					class: "a_dropdown__group__list",
 					role: this.isMenu ? "group" : void 0,
-					"aria-labelledby": t
+					"aria-labelledby": e
 				}, [n(r("ADropdownGroup"), {
 					actions: i.children,
 					alwaysTranslate: this.alwaysTranslate,
@@ -67,7 +67,7 @@ var i = {
 					levelIndex: this.levelIndex + 1
 				}, this.$slots)])]);
 			}
-			return n(t, {
+			return n(e, {
 				key: `action_${this.levelIndex}_${a}`,
 				action: i,
 				alwaysTranslate: this.alwaysTranslate,
@@ -76,5 +76,4 @@ var i = {
 		});
 	}
 };
-//#endregion
 export { i as default };

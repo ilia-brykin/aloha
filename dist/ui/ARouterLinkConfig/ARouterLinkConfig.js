@@ -1,20 +1,20 @@
-import { getComponentOption as e, getPropDefault as t } from "../../plugins/AComponentsPlugin.js";
-import n from "../compositionApi/UiAPI.js";
-import r from "../mixins/UiDependenciesMixinProps.js";
-import i from "../ASelect/ASelect.js";
-import a from "./compositionAPI/DataFormAPI.js";
-import o from "./compositionAPI/ModelLocalAPI.js";
-import s from "./compositionAPI/ParamAPI.js";
-import c from "./compositionAPI/RouteAPI.js";
-import { getRoutesFromRouter as l } from "./utils/routes.js";
-import u from "../AFieldset/AFieldset.js";
+import e from "../AFieldset/AFieldset.js";
+import t from "../ASelect/ASelect.js";
+import n from "./compositionAPI/DataFormAPI.js";
+import r from "./compositionAPI/ModelLocalAPI.js";
+import i from "./compositionAPI/ParamAPI.js";
+import a from "./compositionAPI/RouteAPI.js";
+import o from "../compositionApi/UiAPI.js";
+import s from "../mixins/UiDependenciesMixinProps.js";
+import { getComponentOption as c, getPropDefault as l } from "../../plugins/AComponentsPlugin.js";
+import { getRoutesFromRouter as u } from "./utils/routes.js";
 import { h as d } from "vue";
 import { uniqueId as f } from "lodash-es";
-//#region src/ui/ARouterLinkConfig/ARouterLinkConfig.js
+// src/ui/ARouterLinkConfig/ARouterLinkConfig.js
 var p = {
 	name: "ARouterLinkConfig",
 	inheritAttrs: !1,
-	mixins: [r],
+	mixins: [s],
 	props: {
 		alwaysTranslate: {
 			type: Boolean,
@@ -23,7 +23,7 @@ var p = {
 		attributesFieldset: {
 			type: Object,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "attributesFieldset",
 				defaultValue: {}
@@ -42,7 +42,7 @@ var p = {
 		classColumn: {
 			type: [String, Object],
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "classColumn",
 				defaultValue: "a_column a_column_12"
@@ -51,7 +51,7 @@ var p = {
 		classColumns: {
 			type: [String, Object],
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "classColumns",
 				defaultValue: "a_columns a_columns_count_12 a_columns_gap_y_1"
@@ -60,7 +60,7 @@ var p = {
 		classFieldset: {
 			type: [String, Object],
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "classFieldset"
 			})
@@ -77,7 +77,7 @@ var p = {
 		excludeRenderAttributes: {
 			type: Array,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "excludeRenderAttributes",
 				defaultValue: []
@@ -86,7 +86,7 @@ var p = {
 		extra: {
 			type: Object,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "extra"
 			})
@@ -99,7 +99,7 @@ var p = {
 		hasBorder: {
 			type: Boolean,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "hasBorder",
 				defaultValue: !0
@@ -118,7 +118,7 @@ var p = {
 		helpTextParam: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "helpTextParam",
 				defaultValue: "_A_ROUTER_LINK_CONFIG_HELP_TEXT_PARAM_"
@@ -127,7 +127,7 @@ var p = {
 		helpTextQuery: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "helpTextQuery",
 				defaultValue: "_A_ROUTER_LINK_CONFIG_HELP_TEXT_QUERY_"
@@ -136,7 +136,7 @@ var p = {
 		helpTextRoute: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "helpTextRoute",
 				defaultValue: "_A_ROUTER_LINK_CONFIG_HELP_TEXT_ROUTE_"
@@ -145,7 +145,7 @@ var p = {
 		helpTextTarget: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "helpTextTarget",
 				defaultValue: "_A_ROUTER_LINK_CONFIG_HELP_TEXT_TARGET_"
@@ -178,7 +178,7 @@ var p = {
 		keyIdRoute: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "keyIdRoute",
 				defaultValue: "name"
@@ -192,7 +192,7 @@ var p = {
 		keyLabelRoute: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "keyLabelRoute",
 				defaultValue: "path"
@@ -206,7 +206,7 @@ var p = {
 		labelClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "labelClass"
 			})
@@ -224,7 +224,7 @@ var p = {
 		labelParam: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "labelParam",
 				defaultValue: "_A_ROUTER_LINK_CONFIG_LABEL_PARAM_"
@@ -233,7 +233,7 @@ var p = {
 		labelQuery: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "labelQuery",
 				defaultValue: "_A_ROUTER_LINK_CONFIG_LABEL_QUERY_"
@@ -242,7 +242,7 @@ var p = {
 		labelRoute: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "labelRoute",
 				defaultValue: "_A_ROUTER_LINK_CONFIG_LABEL_ROUTE_"
@@ -256,7 +256,7 @@ var p = {
 		labelTarget: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "labelTarget",
 				defaultValue: "_A_ROUTER_LINK_CONFIG_LABEL_TARGET_"
@@ -298,7 +298,7 @@ var p = {
 		readonlyDefault: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "readonlyDefault",
 				defaultValue: ""
@@ -307,7 +307,7 @@ var p = {
 		readonlyDefaultParam: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "readonlyDefaultParam"
 			})
@@ -315,7 +315,7 @@ var p = {
 		readonlyDefaultQuery: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "readonlyDefaultQuery"
 			})
@@ -323,7 +323,7 @@ var p = {
 		readonlyDefaultRoute: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "readonlyDefaultRoute"
 			})
@@ -331,7 +331,7 @@ var p = {
 		readonlyDefaultTarget: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "readonlyDefaultTarget"
 			})
@@ -344,12 +344,12 @@ var p = {
 		routes: {
 			type: Array,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "routes",
-				defaultValue: l({
-					routes: e("ARouterLinkConfig", "routes"),
-					excludedPathRoutes: e("ARouterLinkConfig", "excludedPathRoutes")
+				defaultValue: u({
+					routes: c("ARouterLinkConfig", "routes"),
+					excludedPathRoutes: c("ARouterLinkConfig", "excludedPathRoutes")
 				})
 			})
 		},
@@ -361,7 +361,7 @@ var p = {
 		sortOrderRoute: {
 			type: String,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "sortOrderRoute",
 				defaultValue: "asc"
@@ -371,7 +371,7 @@ var p = {
 		targets: {
 			type: Array,
 			required: !1,
-			default: () => t({
+			default: () => l({
 				componentName: "ARouterLinkConfig",
 				propName: "targets",
 				defaultValue: [
@@ -411,32 +411,32 @@ var p = {
 		"blur"
 	],
 	setup(e, t) {
-		let { htmlIdLocal: r } = n(e, t), { changeModel: i, changeParamModel: l, changeQueryModel: u, changeRouteModel: d, changeRouteModelSelect: f, changeTargetModel: p, modelLocal: m } = o(e, t), { routePathKeyByKeyId: h, routesLocal: g, routeType: _ } = c(e), { childrenForParam: v, hasParam: y } = s(e, {
+		let { htmlIdLocal: s } = o(e, t), { changeModel: c, changeParamModel: l, changeQueryModel: u, changeRouteModel: d, changeRouteModelSelect: f, changeTargetModel: p, modelLocal: m } = r(e, t), { routePathKeyByKeyId: h, routesLocal: g, routeType: _ } = a(e), { childrenForParam: v, hasParam: y } = i(e, {
 			changeParamModel: l,
-			htmlIdLocal: r,
+			htmlIdLocal: s,
 			routePathKeyByKeyId: h
-		}), { dataFormChildren: b } = a(e, {
+		}), { dataFormChildren: b } = n(e, {
 			changeQueryModel: u,
 			changeRouteModel: d,
 			changeTargetModel: p,
 			childrenForParam: v,
 			hasParam: y,
-			htmlIdLocal: r,
+			htmlIdLocal: s,
 			routesLocal: g
 		});
 		return {
-			changeModel: i,
+			changeModel: c,
 			changeRouteModelSelect: f,
 			dataFormChildren: b,
 			hasParam: y,
-			htmlIdLocal: r,
+			htmlIdLocal: s,
 			modelLocal: m,
 			routesLocal: g,
 			routeType: _
 		};
 	},
 	render() {
-		if (this.type === "routerLinkConfig") return d(u, {
+		if (this.type === "routerLinkConfig") return d(e, {
 			...this.$attrs,
 			id: this.id,
 			alwaysTranslate: this.alwaysTranslate,
@@ -472,7 +472,7 @@ var p = {
 			required: this.required,
 			slotName: this.slotName
 		}, this.$slots);
-		if (this.type === "selectRoute" || this.type === "multiselectRoute") return d(i, {
+		if (this.type === "selectRoute" || this.type === "multiselectRoute") return d(t, {
 			...this.$attrs,
 			id: this.id,
 			alwaysTranslate: this.alwaysTranslate,
@@ -511,5 +511,4 @@ var p = {
 		}, this.$slots);
 	}
 };
-//#endregion
 export { p as default };

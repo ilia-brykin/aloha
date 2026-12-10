@@ -2,7 +2,7 @@ import e from "../../AButton/AButton.js";
 import t from "../../ALink/ALink.js";
 import n from "./compositionAPI/AttributesAPI.js";
 import { h as r } from "vue";
-//#region src/ADropdown/ADropdownAction/ADropdownAction.js
+// src/ADropdown/ADropdownAction/ADropdownAction.js
 var i = {
 	name: "ADropdownAction",
 	props: {
@@ -61,5 +61,4 @@ var i = {
 		})]) : this.action.type === "template" && this.action.slotName && this.$slots[this.action.slotName] ? this.$slots[this.action.slotName]({ action: this.action }) : null;
 	}
 };
-//#endregion
 export { i as default };

@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { cloneDeep as r, forEach as i, get as a, isEmpty as o, unset as s } from "lodash-es";
-//#region src/ui/AValidatedJson/AValidatedJsonModalCreateOrUpdate/composiitionAPI/DataFormAPI.js
+// src/ui/AValidatedJson/AValidatedJsonModalCreateOrUpdate/composiitionAPI/DataFormAPI.js
 function c(c, { model: l = t({}), updateModel: u = () => {} }) {
 	let d = n(c, "children"), f = n(c, "typedBaseId"), p = n(c, "typedChildren"), m = e(() => !(o(p.value) || !f.value)), h = e(() => a(l.value, f.value)), g = e(() => h.value && p.value[h.value]?.length ? p.value[h.value] : []);
 	return {
@@ -15,5 +15,4 @@ function c(c, { model: l = t({}), updateModel: u = () => {} }) {
 		dataForm: e(() => m.value ? [...d.value, ...g.value] : d.value)
 	};
 }
-//#endregion
 export { c as default };

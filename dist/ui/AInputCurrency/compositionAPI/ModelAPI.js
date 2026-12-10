@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { isNil as r, times as i } from "lodash-es";
-//#region src/ui/AInputCurrency/compositionAPI/ModelAPI.js
+// src/ui/AInputCurrency/compositionAPI/ModelAPI.js
 function a(a, { adjustFloatPartAndDivider: o = () => {}, changeModel: s = () => {} }) {
 	let c = n(a, "currencySymbol"), l = n(a, "currencySymbolPosition"), u = n(a, "decimalDivider"), d = n(a, "decimalPartLength"), f = n(a, "disabled"), p = n(a, "modelType"), m = n(a, "modelUndefined"), h = n(a, "modelValue"), g = n(a, "required"), _ = n(a, "skipRequiredModelInit"), v = n(a, "thousandDivider"), y = t(void 0), b = t(!1), x = t(void 0), S = e(() => r(y.value) || y.value === "" || !c.value ? y.value : l.value === "left" ? `${c.value} ${y.value}` : `${y.value} ${c.value}`), C = () => {
 		y.value = o(h.value), x.value = h.value;
@@ -34,5 +34,4 @@ function a(a, { adjustFloatPartAndDivider: o = () => {}, changeModel: s = () => 
 		setCurrentValue: E
 	};
 }
-//#endregion
 export { a as default };

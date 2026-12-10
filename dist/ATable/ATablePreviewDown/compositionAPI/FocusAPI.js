@@ -1,6 +1,6 @@
 import e from "../../../const/AKeysCode.js";
 import { inject as t, ref as n, toRef as r } from "vue";
-//#region src/ATable/ATablePreviewDown/compositionAPI/FocusAPI.js
+// src/ATable/ATablePreviewDown/compositionAPI/FocusAPI.js
 function i(i) {
 	let a = r(i, "row"), o = r(i, "rowIndex"), s = t("onTogglePreview"), c = n(void 0), l = () => {
 		c.value?.focus({ preventScroll: !0 });
@@ -20,5 +20,4 @@ function i(i) {
 		setFocusToComponent: l
 	};
 }
-//#endregion
 export { i as default };

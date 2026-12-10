@@ -1,6 +1,6 @@
 import { computed as e, inject as t, toRef as n } from "vue";
 import { get as r } from "lodash-es";
-//#region src/AAccordion/AAccordionItem/compositionAPI/ClassAPI.js
+// src/AAccordion/AAccordionItem/compositionAPI/ClassAPI.js
 function i(i) {
 	let a = n(i, "item"), o = t("keyClassBody"), s = t("keyClassHeader"), c = t("keyClassButton"), l = e(() => {
 		if (o.value) return r(a.value, o.value);
@@ -15,5 +15,4 @@ function i(i) {
 		classHeaderLocal: u
 	};
 }
-//#endregion
 export { i as default };

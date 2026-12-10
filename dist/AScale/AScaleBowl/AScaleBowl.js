@@ -1,6 +1,6 @@
 import e from "./compositionAPI/SizesAPI.js";
 import { h as t } from "vue";
-//#region src/AScale/AScaleBowl/AScaleBowl.js
+// src/AScale/AScaleBowl/AScaleBowl.js
 var n = {
 	name: "AScaleBowl",
 	props: {
@@ -57,5 +57,4 @@ var n = {
 		});
 	}
 };
-//#endregion
 export { n as default };

@@ -1,6 +1,6 @@
 import { ref as e } from "vue";
 import { forEach as t, isFunction as n } from "lodash-es";
-//#region src/compositionAPI/AConfirmAPI.js
+// src/compositionAPI/AConfirmAPI.js
 var r = e(!0), i = e({});
 function a() {
 	return {
@@ -24,5 +24,4 @@ function c(e) {
 		i.value = {};
 	});
 }
-//#endregion
 export { o as changeConfirmOptions, c as closeConfirm, i as confirmOptions, a as default, r as isModalHidden, s as openConfirm };

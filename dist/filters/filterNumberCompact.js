@@ -1,7 +1,7 @@
 import { getTranslatedText as e } from "../ATranslation/compositionAPI/UtilsAPI.js";
 import t from "./filterFloat.js";
 import { isNil as n, round as r, toNumber as i } from "lodash-es";
-//#region src/filters/filterNumberCompact.js
+// src/filters/filterNumberCompact.js
 var a = [
 	{
 		value: 0xe8d4a51000,
@@ -46,5 +46,4 @@ function s(t, { digits: s = 1, minValue: c = 1e3, isTrailingZeros: l = !1 } = {}
 		isTrailingZeros: l
 	});
 }
-//#endregion
 export { s as default };

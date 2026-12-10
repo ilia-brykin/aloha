@@ -1,7 +1,7 @@
 import e from "../../../AIcon/Icons/EyeClose.js";
 import t from "../../../AIcon/Icons/EyeOpen.js";
 import { computed as n, toRef as r } from "vue";
-//#region src/ui/AInput/compositionAPI/PasswordAPI.js
+// src/ui/AInput/compositionAPI/PasswordAPI.js
 function i(i, { setTypeLocal: a = () => {}, typeForInput: o = n(() => "") }) {
 	let s = r(i, "showPassword"), c = r(i, "type"), l = n(() => !!(c.value === "password" && s.value)), u = n(() => o.value === "password");
 	return {
@@ -13,5 +13,4 @@ function i(i, { setTypeLocal: a = () => {}, typeForInput: o = n(() => "") }) {
 		}
 	};
 }
-//#endregion
 export { i as default };

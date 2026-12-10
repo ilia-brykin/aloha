@@ -2,7 +2,7 @@ import e from "../../../utils/EventBus.js";
 import { aLast as t } from "../../../utils/utilsArray.js";
 import { computed as n, inject as r, ref as i, toRef as a } from "vue";
 import { cloneDeep as o, forEach as s, startsWith as c } from "lodash-es";
-//#region src/ATable/ATableSortingAdditional/compositionAPI/ModelAPI.js
+// src/ATable/ATableSortingAdditional/compositionAPI/ModelAPI.js
 function l(l, { closeDropdown: u = () => {}, countColumnsAll: d = n(() => 0), initDataForForm: f = () => {}, unappliedModelSort: p = i([]), wasOpenDropdown: m = i(!1) }) {
 	let h = a(l, "isSortingMultiColumn"), g = a(l, "modelSort"), _ = r("changeModelSort"), v = r("tableId"), y = ({ model: e } = {}) => {
 		m.value = !0;
@@ -54,5 +54,4 @@ function l(l, { closeDropdown: u = () => {}, countColumnsAll: d = n(() => 0), in
 		updateUnappliedModelSort: x
 	};
 }
-//#endregion
 export { l as default };

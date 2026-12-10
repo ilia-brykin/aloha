@@ -1,6 +1,6 @@
 import { getAutoplayHtmlId as e, prefersReducedMotion as t } from "../utils/utils.js";
 import { computed as n, onBeforeUnmount as r, onMounted as i, ref as a, toRef as o, watch as s } from "vue";
-//#region src/ACarousel/compositionAPI/AutoplayAPI.js
+// src/ACarousel/compositionAPI/AutoplayAPI.js
 function c(c, { emit: l }, { activeIndex: u = n(() => -1), count: d = n(() => 0), isDisabledLocal: f = n(() => !1), toNextSlide: p = () => {} }) {
 	let m = o(c, "autoplayInterval"), h = o(c, "autoplayPauseOnHover"), g = o(c, "autoplayShow"), _ = o(c, "autoplayStart"), v = o(c, "id"), y = o(c, "loop"), b = a(!1), x = a(!1), S, C = n(() => (g.value || _.value) && d.value > 1), w = n(() => b.value && !(h.value && x.value)), T = () => {
 		S &&= (clearTimeout(S), void 0);
@@ -45,5 +45,4 @@ function c(c, { emit: l }, { activeIndex: u = n(() => -1), count: d = n(() => 0)
 		toggleAutoplay: O
 	};
 }
-//#endregion
 export { c as default };

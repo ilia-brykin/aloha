@@ -1,17 +1,17 @@
-import e from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import t from "../../AElement/AElement.js";
-import n from "../AErrorsText/AErrorsText.js";
-import r from "../AFormHelpText/AFormHelpText.js";
-import i from "../AFormReadonly/AFormReadonly.js";
-import a from "../compositionApi/UiAPI.js";
-import o from "../compositionApi/UiDisabledAPI.js";
-import s from "../compositionApi/UiStyleHideAPI.js";
-import c from "./compositionAPI/LabelAPI.js";
-import l from "./compositionAPI/ReadonlyAPI.js";
-import u from "./compositionAPI/TrueFalseValueAPI.js";
+import e from "../../AElement/AElement.js";
+import t from "../AErrorsText/AErrorsText.js";
+import n from "../AFormHelpText/AFormHelpText.js";
+import r from "../AFormReadonly/AFormReadonly.js";
+import i from "./compositionAPI/LabelAPI.js";
+import a from "./compositionAPI/ReadonlyAPI.js";
+import o from "./compositionAPI/TrueFalseValueAPI.js";
+import s from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import c from "../compositionApi/UiAPI.js";
+import l from "../compositionApi/UiDisabledAPI.js";
+import u from "../compositionApi/UiStyleHideAPI.js";
 import { h as d } from "vue";
 import { uniqueId as f } from "lodash-es";
-//#region src/ui/AOneCheckbox/AOneCheckbox.js
+// src/ui/AOneCheckbox/AOneCheckbox.js
 var p = {
 	name: "AOneCheckbox",
 	inheritAttrs: !1,
@@ -207,13 +207,13 @@ var p = {
 		"focus",
 		"blur"
 	],
-	setup(t, n) {
-		let { disabledAttribut: r } = o(t), { attributesToExcludeFromRender: i } = e(t), { componentStyleHide: d } = s(t), { ariaDescribedbyLocal: f, changeModel: p, errorsId: m, helpTextId: h, htmlIdLocal: g, isErrors: _, onBlur: v, onFocus: y } = a(t, n), { isChecked: b, onClick: x, onKeydown: S } = u(t, { changeModel: p }), { hasLabel: C } = c(t), { modelValueReadonly: w } = l(t);
+	setup(e, t) {
+		let { disabledAttribut: n } = l(e), { attributesToExcludeFromRender: r } = s(e), { componentStyleHide: d } = u(e), { ariaDescribedbyLocal: f, changeModel: p, errorsId: m, helpTextId: h, htmlIdLocal: g, isErrors: _, onBlur: v, onFocus: y } = c(e, t), { isChecked: b, onClick: x, onKeydown: S } = o(e, { changeModel: p }), { hasLabel: C } = i(e), { modelValueReadonly: w } = a(e);
 		return {
 			ariaDescribedbyLocal: f,
-			attributesToExcludeFromRender: i,
+			attributesToExcludeFromRender: r,
 			componentStyleHide: d,
-			disabledAttribut: r,
+			disabledAttribut: n,
 			errorsId: m,
 			hasLabel: C,
 			helpTextId: h,
@@ -228,7 +228,7 @@ var p = {
 		};
 	},
 	render() {
-		return this.isRender ? this.readonly ? d(i, {
+		return this.isRender ? this.readonly ? d(r, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -267,7 +267,7 @@ var p = {
 				onKeydown: this.onKeydown,
 				onFocus: this.onFocus,
 				onBlur: this.onBlur
-			}), d(t, {
+			}), d(e, {
 				alwaysTranslate: this.alwaysTranslate,
 				class: ["a_custom_control_label", { a_custom_control_label_width_auto: this.isWidthAuto }],
 				extra: this.extra,
@@ -283,7 +283,7 @@ var p = {
 				labelScreenReader: this.labelScreenReader,
 				props: this.$props,
 				required: this.required
-			}) : this.hasLabel && d("span", { class: ["a_custom_control_label__text", this.labelClass] }, [d(t, {
+			}) : this.hasLabel && d("span", { class: ["a_custom_control_label__text", this.labelClass] }, [d(e, {
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
 				html: this.label,
@@ -292,14 +292,14 @@ var p = {
 				title: this.isLabelTitle ? this.label : void 0,
 				type: "text"
 			}), this.required ? d("span", null, "*") : ""])])])]),
-			d(r, {
+			d(n, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && d(n, {
+			this.isErrors && d(t, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -308,5 +308,4 @@ var p = {
 		])]) : null;
 	}
 };
-//#endregion
 export { p as default };

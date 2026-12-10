@@ -1,6 +1,6 @@
 import { getElementId as e } from "../../utils/utils.js";
 import { computed as t, toRef as n } from "vue";
-//#region src/AMenu/AMenuPanel/compositionAPI/IdAPI.js
+// src/AMenu/AMenuPanel/compositionAPI/IdAPI.js
 function r(r) {
 	let i = n(r, "menuId"), a = n(r, "parentId");
 	return { panelId: t(() => e({
@@ -9,5 +9,4 @@ function r(r) {
 		suffix: "panel"
 	})) };
 }
-//#endregion
 export { r as default };

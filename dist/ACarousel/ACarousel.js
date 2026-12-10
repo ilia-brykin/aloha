@@ -1,19 +1,19 @@
-import { AKeyId as e } from "../const/AKeys.js";
-import t from "./ACarouselBtn/ACarouselBtn.js";
-import n from "./ACarouselControls/ACarouselControls.js";
-import r from "./ACarouselItem/ACarouselItem.js";
-import i from "./compositionAPI/ActiveAPI.js";
-import a from "./compositionAPI/AriaLabelAPI.js";
-import o from "./compositionAPI/ArrowsAPI.js";
-import s from "./compositionAPI/AutoplayAPI.js";
-import c from "./compositionAPI/ClassAPI.js";
-import l from "./compositionAPI/DataAPI.js";
-import u from "./compositionAPI/IndicatorsAPI.js";
-import d from "./compositionAPI/KeyboardAPI.js";
-import f, { CAROUSEL_TEXTS_DEFAULT as p } from "./compositionAPI/TextsAPI.js";
-import { computed as m, h, onBeforeUnmount as g, onMounted as _, watch as ee } from "vue";
+import e from "./ACarouselBtn/ACarouselBtn.js";
+import t from "./ACarouselControls/ACarouselControls.js";
+import n from "./ACarouselItem/ACarouselItem.js";
+import r from "./compositionAPI/ActiveAPI.js";
+import i from "./compositionAPI/AriaLabelAPI.js";
+import a from "./compositionAPI/ArrowsAPI.js";
+import o from "./compositionAPI/AutoplayAPI.js";
+import s from "./compositionAPI/ClassAPI.js";
+import c from "./compositionAPI/DataAPI.js";
+import l from "./compositionAPI/IndicatorsAPI.js";
+import u from "./compositionAPI/KeyboardAPI.js";
+import d, { CAROUSEL_TEXTS_DEFAULT as f } from "./compositionAPI/TextsAPI.js";
+import { AKeyId as p } from "../const/AKeys.js";
+import { computed as m, h, onBeforeUnmount as g, onMounted as ee, watch as _ } from "vue";
 import { castArray as v, every as y, isArray as b, uniqueId as x } from "lodash-es";
-//#region src/ACarousel/ACarousel.js
+// src/ACarousel/ACarousel.js
 var S = {
 	name: "ACarousel",
 	props: {
@@ -206,7 +206,7 @@ var S = {
 		texts: {
 			type: Object,
 			required: !1,
-			default: () => ({ ...p })
+			default: () => ({ ...f })
 		},
 		transition: {
 			type: String,
@@ -233,16 +233,16 @@ var S = {
 		"update:modelValue"
 	],
 	setup(e, t) {
-		let n = m(() => e.disabled || e.ariaDisabled), { textsLocal: r } = f(e), { ariaLabelAttributes: p } = a(e), { count: h, dataLocal: v } = l(e), { carouselRef: y, indicatorsData: b, initObserver: x, removeObserver: S, useObserver: C } = u(e, { dataLocal: v }), { arrowNextIconLocal: w, arrowPreviousIconLocal: T, arrowsShowLocal: E } = o(e, { count: h }), { activeId: D, activeIndex: O, canGoNext: k, canGoPrevious: A, changeActiveId: j, clearLeaving: M, initActiveId: N, leavingId: P, setActiveItem: F, slideDirection: I, toFirstSlide: te, toLastSlide: L, toNextSlide: R, toPreviousSlide: z } = i(e, t, {
+		let n = m(() => e.disabled || e.ariaDisabled), { textsLocal: f } = d(e), { ariaLabelAttributes: p } = i(e), { count: h, dataLocal: v } = c(e), { carouselRef: y, indicatorsData: b, initObserver: x, removeObserver: S, useObserver: C } = l(e, { dataLocal: v }), { arrowNextIconLocal: w, arrowPreviousIconLocal: T, arrowsShowLocal: E } = a(e, { count: h }), { activeId: D, activeIndex: O, canGoNext: k, canGoPrevious: A, changeActiveId: j, clearLeaving: M, initActiveId: N, leavingId: P, setActiveItem: F, slideDirection: I, toFirstSlide: te, toLastSlide: L, toNextSlide: R, toPreviousSlide: z } = r(e, t, {
 			count: h,
 			dataLocal: v,
 			isDisabledLocal: n
-		}), { carouselClass: B, itemsStyle: V } = c(e, { slideDirection: I }), { ariaLive: H, isAutoplayAvailable: U, isPlaying: W, onFocusin: G, onMouseenter: K, onMouseleave: q, play: J, stop: Y, toggleAutoplay: X } = s(e, t, {
+		}), { carouselClass: B, itemsStyle: V } = s(e, { slideDirection: I }), { ariaLive: H, isAutoplayAvailable: U, isPlaying: W, onFocusin: G, onMouseenter: K, onMouseleave: q, play: J, stop: Y, toggleAutoplay: X } = o(e, t, {
 			activeIndex: O,
 			count: h,
 			isDisabledLocal: n,
 			toNextSlide: R
-		}), { onKeydownTablist: Z } = d(e, {
+		}), { onKeydownTablist: Z } = u(e, {
 			isDisabledLocal: n,
 			toFirstSlide: te,
 			toLastSlide: L,
@@ -252,9 +252,9 @@ var S = {
 			let n = t - O.value;
 			return e.loop && h.value > 2 && (n > h.value / 2 ? n -= h.value : n < -h.value / 2 && (n += h.value)), n;
 		};
-		return N(), ee(C, (e) => {
+		return N(), _(C, (e) => {
 			e ? x() : S();
-		}), _(() => {
+		}), ee(() => {
 			x();
 		}), g(() => {
 			S(), M();
@@ -298,14 +298,14 @@ var S = {
 			onKeydownTablist: Z,
 			onMouseenter: K,
 			onMouseleave: q,
-			textsLocal: r,
+			textsLocal: f,
 			toggleAutoplay: X,
 			toNextSlide: R,
 			toPreviousSlide: z
 		};
 	},
 	render() {
-		let i = this.type === "card";
+		let r = this.type === "card";
 		return h("section", {
 			id: this.id,
 			"aria-roledescription": "carousel",
@@ -318,7 +318,7 @@ var S = {
 			ref: "carouselRef",
 			class: "a_carousel__inner"
 		}, [
-			h(n, {
+			h(t, {
 				activeId: this.activeId,
 				"aria-disabled": this.ariaDisabled,
 				data: this.indicatorsData,
@@ -335,7 +335,7 @@ var S = {
 				onKeydownTablist: this.onKeydownTablist,
 				onToggleAutoplay: this.toggleAutoplay
 			}),
-			this.arrowsShowLocal ? h(t, {
+			this.arrowsShowLocal ? h(e, {
 				"aria-disabled": this.ariaDisabled || !this.canGoPrevious,
 				btnAttributes: this.arrowPreviousAttributes,
 				disabled: this.disabled,
@@ -349,27 +349,27 @@ var S = {
 				"aria-live": this.ariaLive,
 				class: "a_carousel__items",
 				style: this.itemsStyle
-			}, [...this.dataLocal.map((t, n) => {
-				let a = t[e];
-				return h(r, {
-					key: a,
+			}, [...this.dataLocal.map((e, t) => {
+				let i = e[p];
+				return h(n, {
+					key: i,
 					activeId: this.activeId,
-					cardOffset: i ? this.getCardOffset(n) : void 0,
+					cardOffset: r ? this.getCardOffset(t) : void 0,
 					cardScale: this.cardScale,
 					dataCount: this.count,
 					direction: this.direction,
 					hasTab: this.hasTabs,
-					isLeaving: this.leavingId !== void 0 && a === this.leavingId,
-					isEntering: this.leavingId !== void 0 && a === this.activeId,
-					item: t,
-					itemIndex: n,
+					isLeaving: this.leavingId !== void 0 && i === this.leavingId,
+					isEntering: this.leavingId !== void 0 && i === this.activeId,
+					item: e,
+					itemIndex: t,
 					parentId: this.id,
 					texts: this.textsLocal,
 					onAnimationEnd: this.clearLeaving,
 					onClickCard: this.onClickCard
 				}, this.$slots);
 			})]),
-			this.arrowsShowLocal ? h(t, {
+			this.arrowsShowLocal ? h(e, {
 				"aria-disabled": this.ariaDisabled || !this.canGoNext,
 				btnAttributes: this.arrowNextAttributes,
 				disabled: this.disabled,
@@ -382,5 +382,4 @@ var S = {
 		])]);
 	}
 };
-//#endregion
 export { S as default };

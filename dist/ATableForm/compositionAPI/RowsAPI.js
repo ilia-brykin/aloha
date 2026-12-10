@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { get as n, isNil as r } from "lodash-es";
-//#region src/ATableForm/compositionAPI/RowsAPI.js
+// src/ATableForm/compositionAPI/RowsAPI.js
 function i(i) {
 	let a = t(i, "keyId"), o = t(i, "rows"), s = t(i, "rowsFooter");
 	return {
@@ -16,5 +16,4 @@ function i(i) {
 		hasRowsFooter: e(() => s.value.length > 0)
 	};
 }
-//#endregion
 export { i as default };

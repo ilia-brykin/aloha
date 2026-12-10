@@ -1,4 +1,4 @@
-//#region src/AMenu/i18n/ru.json
+// src/AMenu/i18n/ru.json
 var e = "Breadcrumb", t = "Скрытые ссылки", n = "Закрыть меню", r = "Открыть меню", i = "Главное меню", a = "Закрыть подменю:", o = "Открыть поиск в меню", s = "Открыть подменю:", c = "Поиск в меню", l = "Пункты меню не найдены", u = "В главное меню", d = {
 	_A_MENU_2_BREADCRUMB_: e,
 	_A_MENU_2_BREADCRUMB_SHOW_BTN_: t,
@@ -13,5 +13,4 @@ var e = "Breadcrumb", t = "Скрытые ссылки", n = "Закрыть м�
 	_A_MENU_2_SEARCH_NONE_FOUND_: l,
 	_A_MENU_2_TO_MAIN_MENU_: u
 };
-//#endregion
 export { e as _A_MENU_2_BREADCRUMB_, t as _A_MENU_2_BREADCRUMB_SHOW_BTN_, n as _A_MENU_2_BTN_CLOSE_, r as _A_MENU_2_BTN_OPEN_, a as _A_MENU_2_CLOSE_SUBMENU_, i as _A_MENU_2_MAIN_MENU_, o as _A_MENU_2_OPEN_SEARCH_, s as _A_MENU_2_OPEN_SUBMENU_, c as _A_MENU_2_SEARCH_, l as _A_MENU_2_SEARCH_NONE_FOUND_, u as _A_MENU_2_TO_MAIN_MENU_, d as default };

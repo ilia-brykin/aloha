@@ -1,7 +1,7 @@
-import { AKeyId as e } from "../../const/AKeys.js";
-import t from "./compositionAPI/AttributesAPI.js";
+import e from "./compositionAPI/AttributesAPI.js";
+import { AKeyId as t } from "../../const/AKeys.js";
 import { computed as n, h as r } from "vue";
-//#region src/ACarousel/ACarouselItem/ACarouselItem.js
+// src/ACarousel/ACarouselItem/ACarouselItem.js
 var i = {
 	name: "ACarouselItem",
 	props: {
@@ -60,7 +60,7 @@ var i = {
 	},
 	emits: ["animationEnd", "clickCard"],
 	setup(r, { emit: i }) {
-		let { ariaLabelAttributes: a, idLocal: o, roleAttributes: s } = t(r), c = n(() => r.item[e] === r.activeId), l = n(() => r.cardOffset !== void 0), u = n(() => l.value && Math.abs(r.cardOffset) === 1);
+		let { ariaLabelAttributes: a, idLocal: o, roleAttributes: s } = e(r), c = n(() => r.item[t] === r.activeId), l = n(() => r.cardOffset !== void 0), u = n(() => l.value && Math.abs(r.cardOffset) === 1);
 		return {
 			ariaLabelAttributes: a,
 			cardStyle: n(() => {
@@ -111,5 +111,4 @@ var i = {
 		}) : void 0]);
 	}
 };
-//#endregion
 export { i as default };

@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ACarousel/compositionAPI/TextsAPI.js
+// src/ACarousel/compositionAPI/TextsAPI.js
 var n = {
 	nextSlide: "_A_CAROUSEL_NEXT_SLIDE_",
 	previousSlide: "_A_CAROUSEL_PREVIOUS_SLIDE_",
@@ -16,5 +16,4 @@ function r(r) {
 		...i.value
 	})) };
 }
-//#endregion
 export { n as CAROUSEL_TEXTS_DEFAULT, r as default };

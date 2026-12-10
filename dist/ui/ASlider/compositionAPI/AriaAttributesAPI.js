@@ -1,6 +1,6 @@
 import { getTranslatedAttributes as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as t, toRef as n } from "vue";
-//#region src/ui/ASlider/compositionAPI/AriaAttributesAPI.js
+// src/ui/ASlider/compositionAPI/AriaAttributesAPI.js
 function r(r, { firstValue: i = t(() => 0), formatValueLocal: a = () => {}, htmlIdLocal: o = t(() => ""), maxValueDataLocal: s = t(() => 0), minValueDataLocal: c = t(() => 0), secondValue: l = t(() => 0) }) {
 	let u = n(r, "label"), d = n(r, "labelScreenReader"), f = n(r, "range"), p = n(r, "rangeFirstButtonAriaLabel"), m = n(r, "rangeSecondButtonAriaLabel"), h = n(r, "rangeAriaLabel"), g = n(r, "vertical"), _ = t(() => c.value), v = t(() => f.value ? l.value : s.value), y = t(() => f.value && p.value ? e({
 		attr: "aria-label",
@@ -39,5 +39,4 @@ function r(r, { firstValue: i = t(() => 0), formatValueLocal: a = () => {}, html
 		sliderRole: T
 	};
 }
-//#endregion
 export { r as default };

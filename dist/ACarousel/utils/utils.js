@@ -1,5 +1,5 @@
 import { isBrowser as e } from "../../utils/isBrowser.js";
-//#region src/ACarousel/utils/utils.js
+// src/ACarousel/utils/utils.js
 function t() {
 	return !e() || !window.matchMedia ? !1 : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -12,5 +12,4 @@ function r({ parentId: e, index: t }) {
 function i({ parentId: e }) {
 	return `${e}_autoplay`;
 }
-//#endregion
 export { i as getAutoplayHtmlId, r as getItemHtmlId, n as getTabHtmlId, t as prefersReducedMotion };

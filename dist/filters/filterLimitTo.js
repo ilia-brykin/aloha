@@ -1,5 +1,5 @@
 import { isNil as e, toString as t } from "lodash-es";
-//#region src/filters/filterLimitTo.js
+// src/filters/filterLimitTo.js
 function n(n, { limit: r = 30, maxThreeDots: i = !0 } = {}) {
 	if (e(n)) return "";
 	let a = t(n);
@@ -11,5 +11,4 @@ function n(n, { limit: r = 30, maxThreeDots: i = !0 } = {}) {
 	}
 	return `${a.substring(0, r)}...`;
 }
-//#endregion
 export { n as default };

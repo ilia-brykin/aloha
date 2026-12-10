@@ -1,4 +1,4 @@
-//#region src/filters/i18n/ar.json
+// src/filters/i18n/ar.json
 var e = "Bytes", t = "ألف", n = "مليون", r = "مليار", i = "تريليون", a = {
 	_A_FILE_SIZE_B_: e,
 	_A_FILE_SIZE_KB_: "KB",
@@ -18,5 +18,4 @@ var e = "Bytes", t = "ألف", n = "مليون", r = "مليار", i = "تريل
 	_A_NUMBER_COMPACT_BILLION_: r,
 	_A_NUMBER_COMPACT_TRILLION_: i
 };
-//#endregion
 export { e as _A_FILE_SIZE_B_, r as _A_NUMBER_COMPACT_BILLION_, n as _A_NUMBER_COMPACT_MILLION_, t as _A_NUMBER_COMPACT_THOUSAND_, i as _A_NUMBER_COMPACT_TRILLION_, a as default };

@@ -2,7 +2,7 @@ import e from "../../svg/ACircle/ACircle.js";
 import t from "../../svg/ARect/ARect.js";
 import n from "./compositionAPI/SizesAPI.js";
 import { h as r } from "vue";
-//#region src/AScale/AScaleBalance/AScaleBalance.js
+// src/AScale/AScaleBalance/AScaleBalance.js
 var i = {
 	name: "AScaleBalance",
 	props: {
@@ -88,5 +88,4 @@ var i = {
 		]);
 	}
 };
-//#endregion
 export { i as default };

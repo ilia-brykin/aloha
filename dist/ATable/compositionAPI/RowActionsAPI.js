@@ -1,7 +1,7 @@
 import { isRowActionVisible as e } from "../utils/utils.js";
 import { computed as t, inject as n, toRef as r } from "vue";
 import { cloneDeep as i, endsWith as a, forEach as o, get as s, isFunction as c, isPlainObject as l, isString as u, isUndefined as d } from "lodash-es";
-//#region src/ATable/compositionAPI/RowActionsAPI.js
+// src/ATable/compositionAPI/RowActionsAPI.js
 function f(f) {
 	let p = r(f, "columnActionsView"), m = r(f, "isFooter"), h = r(f, "row"), g = r(f, "rowIndex"), _ = r(f, "rowIndexPath"), v = n("columnActionsOnePlusDropdownOptions"), y = n("rowActions"), b = n("tableId"), x = t(() => {
 		let e = _.value || g.value;
@@ -168,5 +168,4 @@ function f(f) {
 		rowActionsFiltered: I
 	};
 }
-//#endregion
 export { f as default };

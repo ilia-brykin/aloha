@@ -1,7 +1,7 @@
 import { hasMissingTranslation as e } from "../../../ATranslation/compositionAPI/MissingTranslationAPI.js";
 import { computed as t, inject as n, toRef as r } from "vue";
 import { isNil as i } from "lodash-es";
-//#region src/ui/AFormReadonly/compositionAPI/AttributesAPI.js
+// src/ui/AFormReadonly/compositionAPI/AttributesAPI.js
 function a(a) {
 	let o = r(a, "id"), s = r(a, "helpText"), c = r(a, "label"), l = r(a, "labelScreenReader"), u = n("isRangeProvide", !1), d = t(() => `${o.value}_label`), f = t(() => `${o.value}_help_text`), p = t(() => `${o.value}_value`), m = t(() => {
 		if (!u.value && (c.value || l.value)) return d.value;
@@ -20,5 +20,4 @@ function a(a) {
 		valueId: p
 	};
 }
-//#endregion
 export { a as default };

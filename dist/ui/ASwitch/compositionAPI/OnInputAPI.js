@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/ui/ASwitch/compositionAPI/OnInputAPI.js
+// src/ui/ASwitch/compositionAPI/OnInputAPI.js
 function n(n, { changeModel: r = () => {}, isModelFalse: i = e(() => !1), isModelTrue: a = e(() => !1) }) {
 	let o = t(n, "defaultValue"), s = t(n, "disabled"), c = t(n, "falseValue"), l = t(n, "isThreeState"), u = t(n, "trueValue"), d = (e) => {
 		if (s.value) return;
@@ -16,5 +16,4 @@ function n(n, { changeModel: r = () => {}, isModelFalse: i = e(() => !1), isMode
 		}
 	};
 }
-//#endregion
 export { n as default };

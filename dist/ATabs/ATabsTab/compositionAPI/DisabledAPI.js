@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { get as n } from "lodash-es";
-//#region src/ATabs/ATabsTab/compositionAPI/DisabledAPI.js
+// src/ATabs/ATabsTab/compositionAPI/DisabledAPI.js
 function r({ tab: e, disabled: t, keyDisabled: r }) {
 	return t ? !0 : !!(r && n(e, r) === !0);
 }
@@ -12,5 +12,4 @@ function i(n) {
 		keyDisabled: a.value
 	})) };
 }
-//#endregion
 export { i as default, r as isTabDisabled };

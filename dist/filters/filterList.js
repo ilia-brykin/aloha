@@ -1,5 +1,5 @@
 import { forEach as e, get as t, isArray as n, isFunction as r, isUndefined as i } from "lodash-es";
-//#region src/filters/filterList.js
+// src/filters/filterList.js
 var a = o;
 function o(r, { defaultValue: a = "", isChild: l = !1, isHtml: u = !0, isSimpleArray: d = !1, keyChildren: f = "", keyLabel: p = "", keyLabelCallback: m, lastSeparator: h, listClass: g = "", separator: _, separatorHtml: v = "", tag: y = "ul" } = {}) {
 	if (!n(r) || !r.length) return a;
@@ -61,5 +61,4 @@ function s({ keyLabel: e, keyLabelCallback: n, index: a, item: o, isSimpleArray:
 function c({ listClass: e }) {
 	return e ? ` class="${e}"` : "";
 }
-//#endregion
 export { a as default };

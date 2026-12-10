@@ -1,7 +1,7 @@
 import "../../../const/AKeys.js";
 import { computed as e } from "vue";
 import { get as t, isNil as n } from "lodash-es";
-//#region src/ui/ASelect/compositionAPI/SelectedVisibleAPI.js
+// src/ui/ASelect/compositionAPI/SelectedVisibleAPI.js
 function r({ dataSelected: r = e(() => []), keyGroupArray: i = e(() => []), searching: a = e(() => !1), searchingElements: o = e(() => ({})), searchingElementsExclusive: s = e(() => ({})), searchingElementsExtra: c = e(() => ({})), searchingGroupsWithSearchInGroup: l = e(() => ({})) } = {}) {
 	let u = e(() => ({
 		...o.value,
@@ -31,5 +31,4 @@ function r({ dataSelected: r = e(() => []), keyGroupArray: i = e(() => []), sear
 		})
 	};
 }
-//#endregion
 export { r as default };

@@ -1,7 +1,7 @@
 import { addToDate as e, diffDates as t, formatDate as n, startOfDate as r, toDate as i } from "../../utils/utilsDate.js";
 import { countOccurrencesBefore as a, normalizeRecurrence as o, toDayKey as s } from "./utils.js";
 import { isNil as c, omitBy as l } from "lodash-es";
-//#region src/ACalendar/utils/series.js
+// src/ACalendar/utils/series.js
 var u = {
 	keyEnd: "end",
 	keyId: "id",
@@ -85,5 +85,4 @@ function g({ item: n, occurrence: a, start: o = a.start, end: s = a.end, ...c })
 		})
 	};
 }
-//#endregion
 export { p as addCalendarException, m as detachCalendarOccurrence, g as moveCalendarSeries, h as splitCalendarSeries };

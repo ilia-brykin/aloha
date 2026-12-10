@@ -1,35 +1,35 @@
-import e from "../../ATranslation/ATranslation.js";
-import { getPropDefault as t } from "../../plugins/AComponentsPlugin.js";
-import { mergeSkeleton as n } from "../../ASkeleton/utils/renderSkeleton.js";
-import r from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import e from "./ACheckboxItem/ACheckboxItem.js";
+import t from "./ACheckboxLegend/ACheckboxLegend.js";
+import n from "../ACheckboxRadioGroups/ACheckboxRadioGroups.js";
+import r from "../../ACloak/ACloak.js";
 import i from "../../AElement/AElement.js";
-import a from "./ACheckboxItem/ACheckboxItem.js";
-import o from "./ACheckboxLegend/ACheckboxLegend.js";
-import s from "../ACheckboxRadioGroups/ACheckboxRadioGroups.js";
-import c from "../../ACloak/ACloak.js";
-import l from "../AErrorsText/AErrorsText.js";
-import u from "../AFormHelpText/AFormHelpText.js";
-import d from "../AFormLabelDescription/AFormLabelDescription.js";
-import f from "../AFormReadonly/AFormReadonly.js";
-import p from "../compositionApi/UiAPI.js";
-import ee from "../compositionApi/UiStyleHideAPI.js";
-import m from "../AInput/AInput.js";
-import te from "./compositionAPI/AttributesAPI.js";
-import ne from "./compositionAPI/ChangeAPI.js";
-import re from "./compositionAPI/ModelAPI.js";
-import ie from "./compositionAPI/SelectAllAPI.js";
+import a from "../AErrorsText/AErrorsText.js";
+import o from "../AFormHelpText/AFormHelpText.js";
+import s from "../AFormLabelDescription/AFormLabelDescription.js";
+import c from "../AFormReadonly/AFormReadonly.js";
+import l from "../AInput/AInput.js";
+import u from "../../ATranslation/ATranslation.js";
+import d from "./compositionAPI/AttributesAPI.js";
+import f from "./compositionAPI/ChangeAPI.js";
+import p from "./compositionAPI/ModelAPI.js";
+import m from "./compositionAPI/SelectAllAPI.js";
 import h from "../compositionApi/UIDataGroupAPI.js";
-import g from "../compositionApi/UiCollapseAPI.js";
-import _ from "../compositionApi/UiDataFromServerAPI.js";
-import v from "../compositionApi/UiDataSortAPI.js";
-import y from "../compositionApi/UiDataWatchEmitAPI.js";
-import b from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
-import x from "../compositionApi/UiLoadingAPI.js";
-import ae from "../compositionApi/UiSearchAPI.js";
-import oe from "../compositionApi/UiTextAfterLabelAPI.js";
+import ee from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import te from "../compositionApi/UiAPI.js";
+import ne from "../compositionApi/UiCollapseAPI.js";
+import re from "../compositionApi/UiDataFromServerAPI.js";
+import ie from "../compositionApi/UiDataSortAPI.js";
+import ae from "../compositionApi/UiDataWatchEmitAPI.js";
+import oe from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
+import g from "../compositionApi/UiLoadingAPI.js";
+import _ from "../compositionApi/UiSearchAPI.js";
+import v from "../compositionApi/UiStyleHideAPI.js";
+import y from "../compositionApi/UiTextAfterLabelAPI.js";
+import { getPropDefault as b } from "../../plugins/AComponentsPlugin.js";
+import { mergeSkeleton as x } from "../../ASkeleton/utils/renderSkeleton.js";
 import { computed as S, h as C, watch as se } from "vue";
 import { uniqueId as w } from "lodash-es";
-//#region src/ui/ACheckbox/ACheckbox.js
+// src/ui/ACheckbox/ACheckbox.js
 var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-search\" viewBox=\"0 0 16 16\">\n  <path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>\n</svg>", E = {
 	name: "ACheckbox",
 	inheritAttrs: !1,
@@ -352,7 +352,7 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => t({
+			default: () => b({
 				componentName: "ACheckbox",
 				propName: "skeleton",
 				defaultValue: !1
@@ -445,27 +445,27 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		"update:modelValue"
 	],
 	setup(e, t) {
-		let { attributesToExcludeFromRender: n } = r(e), { componentStyleHide: i } = ee(e), { ariaDescribedbyLocal: a, changeModel: o, errorsId: s, helpTextId: c, htmlIdLocal: l, isErrors: u, labelDescriptionId: d, onFocusin: f, onFocusout: m, rootRef: C } = p(e, t), { textAfterLabel: w } = oe(e), { dataAll: T, dataFromRetrieve: E, dataFromServer: ce, dataExtraLocal: D, dataKeyByKeyIdLocal: O, dataLocal: k, hasDataExtra: A } = b(e), { loadDataFromServer: j, loadDataFromServerForRetrieve: M, loadDataFromServerForSearchAPI: N, loadingDataFromServer: P, loadingSearchApi: F, onSearchInApi: I, searchApiLocal: L, updateUrlPropsComputed: R, urlPropsComputed: z } = _(e, {
-			changeModel: o,
+		let { attributesToExcludeFromRender: n } = ee(e), { componentStyleHide: r } = v(e), { ariaDescribedbyLocal: i, changeModel: a, errorsId: o, helpTextId: s, htmlIdLocal: c, isErrors: l, labelDescriptionId: u, onFocusin: b, onFocusout: x, rootRef: C } = te(e, t), { textAfterLabel: w } = y(e), { dataAll: T, dataFromRetrieve: E, dataFromServer: ce, dataExtraLocal: D, dataKeyByKeyIdLocal: O, dataLocal: k, hasDataExtra: A } = oe(e), { loadDataFromServer: j, loadDataFromServerForRetrieve: M, loadDataFromServerForSearchAPI: N, loadingDataFromServer: P, loadingSearchApi: F, onSearchInApi: I, searchApiLocal: L, updateUrlPropsComputed: R, urlPropsComputed: z } = re(e, {
+			changeModel: a,
 			dataExtraLocal: D,
 			dataFromRetrieve: E,
 			dataFromServer: ce
-		}), { loadingLocal: B } = x(e, { loadingDataFromServer: P });
-		y(t, {
+		}), { loadingLocal: B } = g(e, { loadingDataFromServer: P });
+		ae(t, {
 			dataKeyByKeyIdLocal: O,
 			dataLocal: k
 		});
-		let { dataSort: V } = v(e, { data: k }), { dataGrouped: H, groupsForLever: U, hasKeyGroup: W, keyGroupArray: G } = h(e, { data: V }), { dataGrouped: le, groupsForLever: K } = h(e, { data: D }), q = S(() => V.value.filter((e) => !e.__invalidEntry__)), ue = S(() => V.value.filter((e) => e.__invalidEntry__)), { dataGrouped: de, groupsForLever: fe } = h(e, { data: q }), { hasNotElementsExtraWithSearch: pe, hasNotElementsWithSearch: me, idForButtonSearchOutside: he, modelSearch: ge, modelSearchLowerCase: _e, modelSearchOutside: ve, onSearchOutside: ye, searching: J, searchingElements: Y, searchingElementsExtra: X, searchingGroups: be, searchingGroupsWithSearchInGroup: xe, searchOutsideOrApi: Se, searchOutsideRef: Ce, updateModelSearch: we, updateModelSearchOutside: Te } = ae(e, t, {
+		let { dataSort: V } = ie(e, { data: k }), { dataGrouped: H, groupsForLever: U, hasKeyGroup: W, keyGroupArray: G } = h(e, { data: V }), { dataGrouped: le, groupsForLever: K } = h(e, { data: D }), q = S(() => V.value.filter((e) => !e.__invalidEntry__)), ue = S(() => V.value.filter((e) => e.__invalidEntry__)), { dataGrouped: de, groupsForLever: fe } = h(e, { data: q }), { hasNotElementsExtraWithSearch: pe, hasNotElementsWithSearch: me, idForButtonSearchOutside: he, modelSearch: ge, modelSearchLowerCase: _e, modelSearchOutside: ve, onSearchOutside: ye, searching: J, searchingElements: Y, searchingElementsExtra: X, searchingGroups: be, searchingGroupsWithSearchInGroup: xe, searchOutsideOrApi: Se, searchOutsideRef: Ce, updateModelSearch: we, updateModelSearchOutside: Te } = _(e, t, {
 			data: V,
 			dataExtra: D,
 			groupsForLever: U,
 			groupsForLeverExtra: K,
-			htmlIdLocal: l,
+			htmlIdLocal: c,
 			hasKeyGroup: W,
 			keyGroupArray: G,
 			searchApiLocal: L,
 			onSearchInApi: I
-		}), { onChangeModelValue: Z } = ne(e, { changeModel: o }), { isModelValue: Ee, modelValueFiltered: De, modelValueObj: Q } = re(e, { dataKeyByKeyIdLocal: O }), { hasSelectAllButtons: Oe, isDeselectAllDisabled: ke, isDeselectAllVisible: Ae, isSelectAllDisabled: $, isSelectAllVisible: je, onDeselectAll: Me, onSelectAll: Ne } = ie(e, {
+		}), { onChangeModelValue: Z } = f(e, { changeModel: a }), { isModelValue: Ee, modelValueFiltered: De, modelValueObj: Q } = p(e, { dataKeyByKeyIdLocal: O }), { hasSelectAllButtons: Oe, isDeselectAllDisabled: ke, isDeselectAllVisible: Ae, isSelectAllDisabled: $, isSelectAllVisible: je, onDeselectAll: Me, onSelectAll: Ne } = m(e, {
 			dataExtra: D,
 			dataValid: q,
 			modelValueObj: Q,
@@ -473,11 +473,11 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			searching: J,
 			searchingElements: Y,
 			searchingElementsExtra: X
-		}), { iconCollapse: Pe, initIsCollapsedLocal: Fe, isCollapsedLocal: Ie, titleCollapse: Le, toggleCollapse: Re } = g(e, t), { groupId: ze } = te(e, { htmlIdLocal: l });
+		}), { iconCollapse: Pe, initIsCollapsedLocal: Fe, isCollapsedLocal: Ie, titleCollapse: Le, toggleCollapse: Re } = ne(e, t), { groupId: ze } = d(e, { htmlIdLocal: c });
 		return se(z, R, { deep: !0 }), Fe(), j(), N(), (!e.url || e.searchApi) && M(), {
-			ariaDescribedbyLocal: a,
+			ariaDescribedbyLocal: i,
 			attributesToExcludeFromRender: n,
-			componentStyleHide: i,
+			componentStyleHide: r,
 			dataAll: T,
 			dataExtraLocal: D,
 			dataExtraGrouped: le,
@@ -485,7 +485,7 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			dataGroupedValid: de,
 			dataKeyByKeyIdLocal: O,
 			dataSort: V,
-			errorsId: s,
+			errorsId: o,
 			groupId: ze,
 			groupsForLever: U,
 			groupsForLeverExtra: K,
@@ -495,19 +495,19 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			hasNotElementsExtraWithSearch: pe,
 			hasNotElementsWithSearch: me,
 			hasSelectAllButtons: Oe,
-			helpTextId: c,
-			htmlIdLocal: l,
+			helpTextId: s,
+			htmlIdLocal: c,
 			iconCollapse: Pe,
 			idForButtonSearchOutside: he,
 			invalidDataSort: ue,
 			isCollapsedLocal: Ie,
 			isDeselectAllDisabled: ke,
 			isDeselectAllVisible: Ae,
-			isErrors: u,
+			isErrors: l,
 			isModelValue: Ee,
 			isSelectAllDisabled: $,
 			isSelectAllVisible: je,
-			labelDescriptionId: d,
+			labelDescriptionId: u,
 			loadingLocal: B,
 			loadingSearchApi: F,
 			modelSearch: ge,
@@ -517,8 +517,8 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			modelValueObj: Q,
 			onChangeModelValue: Z,
 			onDeselectAll: Me,
-			onFocusin: f,
-			onFocusout: m,
+			onFocusin: b,
+			onFocusout: x,
 			onSearchOutside: ye,
 			onSelectAll: Ne,
 			rootRef: C,
@@ -539,7 +539,7 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	render() {
 		if (!this.isRender) return null;
-		if (this.readonly) return C(f, {
+		if (this.readonly) return C(c, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -556,22 +556,22 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			required: this.required,
 			style: this.componentStyleHide,
 			type: "checkbox"
-		}, this.isModelValue ? () => [C("ul", {}, [this.modelValueFiltered.map((e, t) => C(a, {
-			key: t,
+		}, this.isModelValue ? () => [C("ul", {}, [this.modelValueFiltered.map((t, n) => C(e, {
+			key: n,
 			id: this.htmlIdLocal,
 			alwaysTranslate: this.alwaysTranslate,
-			dataItem: this.dataKeyByKeyIdLocal[e] || {},
+			dataItem: this.dataKeyByKeyIdLocal[t] || {},
 			isButtonGroup: this.isButtonGroup,
-			itemIndex: t,
+			itemIndex: n,
 			readonly: !0,
 			slotName: this.slotName
 		}, this.$slots))])] : "");
-		let t = this.invalidDataSort.length > 0, r = !!(this.validDataSort.length || this.hasDataExtra), p = () => t ? C("div", { class: "a_checkbox__invalid_entries" }, [
-			r ? C("div", {
+		let d = this.invalidDataSort.length > 0, f = !!(this.validDataSort.length || this.hasDataExtra), p = () => d ? C("div", { class: "a_checkbox__invalid_entries" }, [
+			f ? C("div", {
 				class: "a_divider",
 				"aria-hidden": !0
 			}) : "",
-			C(e, {
+			C(u, {
 				alwaysTranslate: this.alwaysTranslate,
 				class: "text-muted",
 				tag: "strong",
@@ -582,17 +582,17 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				{ a_btn_group: this.isButtonGroup },
 				this.classDataParent,
 				"text-muted"
-			] }, [...this.invalidDataSort.map((e, t) => C(a, {
-				key: `${t}_invalid`,
+			] }, [...this.invalidDataSort.map((t, n) => C(e, {
+				key: `${n}_invalid`,
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				classButtonGroupDefault: this.classButtonGroupDefault,
-				dataItem: e,
+				dataItem: t,
 				disabled: this.disabled,
 				isButtonGroup: this.isButtonGroup,
 				isErrors: this.isErrors,
 				isWidthAuto: this.isWidthAuto,
-				itemIndex: this.validDataSort.length + t,
+				itemIndex: this.validDataSort.length + n,
 				keyDisabled: this.keyDisabled,
 				keyTitle: this.keyTitle,
 				keyTitleCallback: this.keyTitleCallback,
@@ -635,7 +635,7 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				"aria-describedby": this.ariaDescribedbyLocal,
 				...this.attributesFieldset
 			}, [
-				this.label || this.labelScreenReader ? C(o, {
+				this.label || this.labelScreenReader ? C(t, {
 					id: this.htmlIdLocal,
 					alwaysTranslate: this.alwaysTranslate,
 					data: this.dataAll,
@@ -667,14 +667,14 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					id: this.groupId,
 					class: "a_fieldset__content"
 				}, [
-					C(d, {
+					C(s, {
 						hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 						id: this.labelDescriptionId,
 						alwaysTranslate: this.alwaysTranslate,
 						html: this.labelDescription,
 						extra: this.extra
 					}),
-					this.searchOutsideOrApi ? C("div", { class: "a_fieldset__search" }, [C("form", { onSubmit: this.onSearchOutside }, [C("div", { class: "input-group" }, [C(m, {
+					this.searchOutsideOrApi ? C("div", { class: "a_fieldset__search" }, [C("form", { onSubmit: this.onSearchOutside }, [C("div", { class: "input-group" }, [C(l, {
 						alwaysTranslate: this.alwaysTranslate,
 						label: this.texts?.search || "_A_CHECKBOX_SEARCH_",
 						inputClass: "a_select__element_clickable",
@@ -689,7 +689,7 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						type: "submit",
 						iconLeft: T
 					})])])]) : "",
-					this.search ? C(m, {
+					this.search ? C(l, {
 						alwaysTranslate: this.alwaysTranslate,
 						label: this.texts?.search || "_A_CHECKBOX_SEARCH_",
 						class: "a_fieldset__search",
@@ -714,11 +714,11 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						type: "button",
 						onClick: this.onDeselectAll
 					}) : ""]) : "",
-					this.loadingLocal ? C(c, { skeleton: n(this.skeleton, {
+					this.loadingLocal ? C(r, { skeleton: x(this.skeleton, {
 						title: !1,
 						rows: 3
 					}) }) : "",
-					this.hasDataExtra ? C("div", { class: "a_checkbox__data_extra" }, [...this.hasKeyGroup ? [C(s, {
+					this.hasDataExtra ? C("div", { class: "a_checkbox__data_extra" }, [...this.hasKeyGroup ? [C(n, {
 						id: `${this.htmlIdLocal}_extra_lev_0`,
 						alwaysTranslate: this.alwaysTranslate,
 						classButtonGroupDefault: this.classButtonGroupDefault,
@@ -745,18 +745,18 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						slotName: this.slotName,
 						type: "checkbox",
 						onChangeModelValue: this.onChangeModelValue
-					}, this.$slots)] : this.dataExtraLocal.map((e, t) => C(a, {
-						key: t,
+					}, this.$slots)] : this.dataExtraLocal.map((t, n) => C(e, {
+						key: n,
 						id: this.htmlIdLocal,
 						alwaysTranslate: this.alwaysTranslate,
 						idSuffix: "extra",
 						classButtonGroupDefault: this.classButtonGroupDefault,
-						dataItem: e,
+						dataItem: t,
 						disabled: this.disabled,
 						isButtonGroup: this.isButtonGroup,
 						isErrors: this.isErrors,
 						isWidthAuto: this.isWidthAuto,
-						itemIndex: t,
+						itemIndex: n,
 						keyDisabled: this.keyDisabled,
 						keyTitle: this.keyTitle,
 						keyTitleCallback: this.keyTitleCallback,
@@ -772,7 +772,7 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						class: "a_divider",
 						"aria-hidden": !0
 					})]) : "",
-					C("div", {}, this.hasKeyGroup ? [C(s, {
+					C("div", {}, this.hasKeyGroup ? [C(n, {
 						id: `${this.htmlIdLocal}_lev_0`,
 						alwaysTranslate: this.alwaysTranslate,
 						classButtonGroupDefault: this.classButtonGroupDefault,
@@ -803,17 +803,17 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						"a_checkbox_data",
 						{ a_btn_group: this.isButtonGroup },
 						this.classDataParent
-					] }, [...this.validDataSort.map((e, t) => C(a, {
-						key: t,
+					] }, [...this.validDataSort.map((t, n) => C(e, {
+						key: n,
 						id: this.htmlIdLocal,
 						alwaysTranslate: this.alwaysTranslate,
 						classButtonGroupDefault: this.classButtonGroupDefault,
-						dataItem: e,
+						dataItem: t,
 						disabled: this.disabled,
 						isButtonGroup: this.isButtonGroup,
 						isErrors: this.isErrors,
 						isWidthAuto: this.isWidthAuto,
-						itemIndex: t,
+						itemIndex: n,
 						keyDisabled: this.keyDisabled,
 						keyTitle: this.keyTitle,
 						keyTitleCallback: this.keyTitleCallback,
@@ -827,21 +827,21 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						onChangeModelValue: this.onChangeModelValue
 					}, this.$slots))])]),
 					p(),
-					!this.dataSort.length || this.hasNotElementsWithSearch ? C(e, {
+					!this.dataSort.length || this.hasNotElementsWithSearch ? C(u, {
 						alwaysTranslate: this.alwaysTranslate,
 						class: "a_form__not_elements",
 						text: this.texts?.notElementsWithSearch || "_A_CHECKBOX_HAS_NOT_ELEMENTS_WITH_SEARCH_"
 					}) : ""
 				])
 			])]),
-			C(u, {
+			C(o, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && C(l, {
+			this.isErrors && C(a, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -850,5 +850,4 @@ var T = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		])]);
 	}
 };
-//#endregion
 export { E as default };

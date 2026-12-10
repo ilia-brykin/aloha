@@ -1,9 +1,9 @@
-import e from "../directives/ASafeHtml.js";
-import { isDev as t } from "../utils/isDev.js";
-import n from "../compositionAPI/AFiltersAPI.js";
+import e from "../compositionAPI/AFiltersAPI.js";
+import t from "../directives/ASafeHtml.js";
+import { isDev as n } from "../utils/isDev.js";
 import { h as r, withDirectives as i } from "vue";
 import { forEach as a, get as o, isArray as s, isFunction as c, isNil as l, isPlainObject as u, isUndefined as d, upperFirst as f } from "lodash-es";
-//#region src/AGet/AGet.js
+// src/AGet/AGet.js
 var p = {
 	name: "AGet",
 	props: {
@@ -83,7 +83,7 @@ var p = {
 		}
 	},
 	setup() {
-		return n();
+		return e();
 	},
 	computed: {
 		valueLocal() {
@@ -105,11 +105,11 @@ var p = {
 	},
 	methods: {
 		applyFilters(e) {
-			let n = e;
+			let t = e;
 			return a(this.filtersLocal, ({ name: e, parameters: r }) => {
 				let i = `filter${f(e)}`;
-				c(this[i]) ? n = this[i](n, r) : t() && console.warn(`filter "${i}" ist not defined`);
-			}), n;
+				c(this[i]) ? t = this[i](t, r) : n() && console.warn(`filter "${i}" ist not defined`);
+			}), t;
 		},
 		isValueEqualsWithValueThenDefaultValue(e) {
 			if (d(this.replacedWithDefault)) return !1;
@@ -120,8 +120,7 @@ var p = {
 		}
 	},
 	render() {
-		return i(r(this.tag), [[e, this.valueLocal]]);
+		return i(r(this.tag), [[t, this.valueLocal]]);
 	}
 };
-//#endregion
 export { p as default };

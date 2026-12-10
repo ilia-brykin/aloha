@@ -1,4 +1,4 @@
-//#region src/ui/AInputFile/i18n/nl.json
+// src/ui/AInputFile/i18n/nl.json
 var e = "Bestand kiezen", t = "Bestanden kiezen", n = "Sleep bestanden hierheen of", r = "Sleep een bestand hierheen of", i = "Dit bestandstype is niet toegestaan", a = "Deze bestanden zijn niet toegevoegd", o = "Melding sluiten", s = "Geüpload", c = "Uploaden mislukt", l = {
 	_A_INPUT_FILE_SELECT_FILE_: e,
 	_A_INPUT_FILE_SELECT_FILES_: t,
@@ -20,5 +20,4 @@ var e = "Bestand kiezen", t = "Bestanden kiezen", n = "Sleep bestanden hierheen 
 	_A_INPUT_FILE_UPLOADED_: s,
 	_A_INPUT_FILE_UPLOAD_ERROR_: c
 };
-//#endregion
 export { n as _A_INPUT_FILE_DROP_TEXT_, r as _A_INPUT_FILE_DROP_TEXT_FILE_, i as _A_INPUT_FILE_ERROR_TYPE_, o as _A_INPUT_FILE_REJECTED_CLOSE_, a as _A_INPUT_FILE_REJECTED_HEADER_, t as _A_INPUT_FILE_SELECT_FILES_, e as _A_INPUT_FILE_SELECT_FILE_, s as _A_INPUT_FILE_UPLOADED_, c as _A_INPUT_FILE_UPLOAD_ERROR_, l as default };

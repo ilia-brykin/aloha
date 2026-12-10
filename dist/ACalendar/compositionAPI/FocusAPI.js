@@ -1,7 +1,7 @@
 import { CALENDAR_DAY_FORMAT as e } from "../const/index.js";
 import { addToDate as t, formatDate as n } from "../../utils/utilsDate.js";
 import { computed as r, nextTick as i, ref as a, toRef as o } from "vue";
-//#region src/ACalendar/compositionAPI/FocusAPI.js
+// src/ACalendar/compositionAPI/FocusAPI.js
 function s(s, { goToDate: c = () => {}, focusableDayKeys: l = r(() => []), isDayVisible: u = () => !0, isTimeGridView: d = r(() => !1), modelValueKey: f = r(() => void 0) }) {
 	let p = o(s, "firstDayOfWeek"), m = a(void 0), h = {}, g = (e, t) => {
 		t ? h[e] = t : delete h[e];
@@ -50,5 +50,4 @@ function s(s, { goToDate: c = () => {}, focusableDayKeys: l = r(() => []), isDay
 		tabbableKey: _
 	};
 }
-//#endregion
 export { s as default };

@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-//#region src/AWizard/AWizardStep/compositionAPI/LinkClassAPI.js
+// src/AWizard/AWizardStep/compositionAPI/LinkClassAPI.js
 function n(n, { isStepActive: r = e(() => !1), isStepBeforeActive: i = e(() => !1), isStepDisabled: a = e(() => !1), isStepVisited: o = e(() => !1) }) {
 	let s = t(n, "step");
 	return { linkClass: e(() => {
@@ -15,5 +15,4 @@ function n(n, { isStepActive: r = e(() => !1), isStepBeforeActive: i = e(() => !
 		}];
 	}) };
 }
-//#endregion
 export { n as default };
