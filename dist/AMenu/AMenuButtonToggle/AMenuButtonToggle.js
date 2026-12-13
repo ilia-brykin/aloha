@@ -1,7 +1,7 @@
 import e from "../../AButton/AButton.js";
 import t from "./compositionAPI/ToggleAPI.js";
 import { h as n } from "vue";
-// src/AMenu/AMenuButtonToggle/AMenuButtonToggle.js
+//#region src/AMenu/AMenuButtonToggle/AMenuButtonToggle.js
 var r = {
 	name: "AMenuButtonToggle",
 	props: {
@@ -91,4 +91,5 @@ var r = {
 		]);
 	}
 };
+//#endregion
 export { r as default };

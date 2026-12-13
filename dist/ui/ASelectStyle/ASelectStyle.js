@@ -1,16 +1,16 @@
-import e from "../ASelect/ASelect.js";
-import t from "./compositionAPI/DataAPI.js";
-import n from "./compositionAPI/EventsAPI.js";
-import r from "./compositionAPI/KeyLabelCallbackAPI.js";
-import i from "./compositionAPI/TypeAPI.js";
-import { getTranslatedText as a } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import { getVirtualProps as o } from "../../compositionAPI/VirtualListAPI.js";
-import s from "../../const/placements.js";
-import c from "../../AIcon/Icons/ChevronDown.js";
-import { getPropDefault as l } from "../../plugins/AComponentsPlugin.js";
+import { getTranslatedText as e } from "../../ATranslation/compositionAPI/UtilsAPI.js";
+import { getPropDefault as t } from "../../plugins/AComponentsPlugin.js";
+import n from "../../const/placements.js";
+import r from "../../AIcon/Icons/ChevronDown.js";
+import { getVirtualProps as i } from "../../compositionAPI/VirtualListAPI.js";
+import a from "../ASelect/ASelect.js";
+import o from "./compositionAPI/DataAPI.js";
+import s from "./compositionAPI/EventsAPI.js";
+import c from "./compositionAPI/KeyLabelCallbackAPI.js";
+import l from "./compositionAPI/TypeAPI.js";
 import { h as u } from "vue";
 import { uniqueId as d } from "lodash-es";
-// src/ui/ASelectStyle/ASelectStyle.js
+//#region src/ui/ASelectStyle/ASelectStyle.js
 var f = {
 	name: "ASelectStyle",
 	inheritAttrs: !1,
@@ -22,7 +22,7 @@ var f = {
 		buttonClass: {
 			type: String,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "buttonClass"
 			})
@@ -35,10 +35,10 @@ var f = {
 		caretIcon: {
 			type: [String, Object],
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "caretIcon",
-				defaultValue: c
+				defaultValue: r
 			})
 		},
 		change: {
@@ -53,7 +53,7 @@ var f = {
 		countMultiselect: {
 			type: Number,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "countMultiselect",
 				defaultValue: 4
@@ -77,7 +77,7 @@ var f = {
 		deselectable: {
 			type: Boolean,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "deselectable",
 				defaultValue: !0
@@ -100,7 +100,7 @@ var f = {
 		exceededItemsDeletable: {
 			type: Boolean,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "exceededItemsDeletable",
 				defaultValue: !0
@@ -153,7 +153,7 @@ var f = {
 		inBody: {
 			type: Boolean,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "inBody",
 				defaultValue: !0
@@ -162,7 +162,7 @@ var f = {
 		isCloseByClick: {
 			type: Boolean,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "isCloseByClick"
 			})
@@ -170,7 +170,7 @@ var f = {
 		isDeselectAll: {
 			type: Boolean,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "isDeselectAll",
 				defaultValue: !1
@@ -203,7 +203,7 @@ var f = {
 		isSelectAll: {
 			type: Boolean,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "isSelectAll",
 				defaultValue: !1
@@ -212,7 +212,7 @@ var f = {
 		isSelectionCloseable: {
 			type: Boolean,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "isSelectionCloseable",
 				defaultValue: !0
@@ -221,7 +221,7 @@ var f = {
 		keyDisabled: {
 			type: String,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "keyDisabled"
 			})
@@ -263,7 +263,7 @@ var f = {
 		keyTitleCallback: {
 			type: Function,
 			required: !1,
-			default: ({ item: e }) => a({ placeholder: e.label })
+			default: ({ item: t }) => e({ placeholder: t.label })
 		},
 		label: {
 			type: [String, Number],
@@ -293,7 +293,7 @@ var f = {
 		maxCountMultiselect: {
 			type: Number,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "maxCountMultiselect"
 			}),
@@ -302,7 +302,7 @@ var f = {
 		menuWidthType: {
 			type: String,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "menuWidthType",
 				defaultValue: "as_button"
@@ -317,7 +317,7 @@ var f = {
 		modelValue: {
 			type: [String, Array],
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "modelValue"
 			})
@@ -335,17 +335,17 @@ var f = {
 		placement: {
 			type: String,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "placement",
 				defaultValue: "bottom-end"
 			}),
-			validator: (e) => s.indexOf(e) !== -1
+			validator: (e) => n.indexOf(e) !== -1
 		},
 		popperContainerId: {
 			type: String,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "popperContainerId",
 				defaultValue: "a_select_container"
@@ -367,7 +367,7 @@ var f = {
 		readonlyDefault: {
 			type: String,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "readonlyDefault",
 				defaultValue: ""
@@ -386,7 +386,7 @@ var f = {
 		searchTimeout: {
 			type: Number,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "searchTimeout",
 				defaultValue: 0
@@ -417,7 +417,7 @@ var f = {
 		textDeselectAll: {
 			type: String,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "textDeselectAll",
 				defaultValue: "_A_SELECT_DESELECT_ALL_"
@@ -426,7 +426,7 @@ var f = {
 		textSelectAll: {
 			type: String,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "textSelectAll",
 				defaultValue: "_A_SELECT_SELECT_ALL_"
@@ -435,7 +435,7 @@ var f = {
 		translateGroup: {
 			type: Boolean,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "translateGroup",
 				defaultValue: !1
@@ -444,7 +444,7 @@ var f = {
 		type: {
 			type: String,
 			required: !1,
-			default: () => l({
+			default: () => t({
 				componentName: "ASelectStyle",
 				propName: "type",
 				defaultValue: "select"
@@ -456,7 +456,7 @@ var f = {
 				"multiselectStyle"
 			].indexOf(e) !== -1
 		},
-		...o({ componentName: "ASelectStyle" })
+		...i({ componentName: "ASelectStyle" })
 	},
 	emits: [
 		"blur",
@@ -464,20 +464,20 @@ var f = {
 		"open",
 		"update:modelValue"
 	],
-	setup(e, a) {
-		let { blur: o, focus: s, open: c, updateModelValue: l } = n(a), { typeLocal: u } = i(e), { dataLocal: d } = t(e), { keyLabelCallback: f } = r();
+	setup(e, t) {
+		let { blur: n, focus: r, open: i, updateModelValue: a } = s(t), { typeLocal: u } = l(e), { dataLocal: d } = o(e), { keyLabelCallback: f } = c();
 		return {
-			blur: o,
+			blur: n,
 			dataLocal: d,
-			focus: s,
+			focus: r,
 			keyLabelCallback: f,
-			open: c,
+			open: i,
 			typeLocal: u,
-			updateModelValue: l
+			updateModelValue: a
 		};
 	},
 	render() {
-		return u(e, {
+		return u(a, {
 			...this.$props,
 			keyLabelCallback: this.keyLabelCallback,
 			translateData: !0,
@@ -494,4 +494,5 @@ var f = {
 		}, this.$slots);
 	}
 };
+//#endregion
 export { f as default };

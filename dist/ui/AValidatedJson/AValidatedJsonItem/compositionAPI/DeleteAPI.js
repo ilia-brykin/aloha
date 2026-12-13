@@ -1,11 +1,11 @@
-import e from "../../../../compositionAPI/AConfirmAPI.js";
-import { AKeyId as t } from "../../../../const/AKeys.js";
-import { setFocusToElement as n } from "../../../../utils/utilsDOM.js";
+import { AKeyId as e } from "../../../../const/AKeys.js";
+import { setFocusToElement as t } from "../../../../utils/utilsDOM.js";
+import n from "../../../../compositionAPI/AConfirmAPI.js";
 import { computed as r, nextTick as i, toRef as a } from "vue";
-// src/ui/AValidatedJson/AValidatedJsonItem/compositionAPI/DeleteAPI.js
+//#region src/ui/AValidatedJson/AValidatedJsonItem/compositionAPI/DeleteAPI.js
 function o(o, { emit: s }) {
-	let c = a(o, "elementLabel"), l = a(o, "mode"), u = a(o, "modelIndex"), d = a(o, "modelItem"), f = a(o, "parentHtmlId"), { closeConfirm: p, openConfirm: m } = e(), h = r(() => `${f.value}_btn_delete_${u.value}`), g = () => {
-		l.value === "list" ? s("delete", { index: u.value }) : s("delete", { key: d.value[t] }), p();
+	let c = a(o, "elementLabel"), l = a(o, "mode"), u = a(o, "modelIndex"), d = a(o, "modelItem"), f = a(o, "parentHtmlId"), { closeConfirm: p, openConfirm: m } = n(), h = r(() => `${f.value}_btn_delete_${u.value}`), g = () => {
+		l.value === "list" ? s("delete", { index: u.value }) : s("delete", { key: d.value[e] }), p();
 	};
 	return {
 		btnDeleteId: h,
@@ -18,11 +18,12 @@ function o(o, { emit: s }) {
 				save: g,
 				close: () => {
 					i().then(() => {
-						n({ selector: `#${h.value}` });
+						t({ selector: `#${h.value}` });
 					});
 				}
 			});
 		}
 	};
 }
+//#endregion
 export { o as default };

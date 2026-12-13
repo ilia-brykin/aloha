@@ -2,7 +2,7 @@ import e from "../../compositionAPI/AMobileAPI.js";
 import { iconPluginOptions as t } from "../../plugins/AIconPlugin.js";
 import { computed as n, toRef as r } from "vue";
 import { isNil as i, isPlainObject as a, isString as o } from "lodash-es";
-// src/AIcon/compositionAPI/IconAPI.js
+//#region src/AIcon/compositionAPI/IconAPI.js
 function s(s) {
 	let c = r(s, "icon"), { isMobileWidth: l } = e(), u = n(() => a(c.value) ? l.value ? c.value.mobile : c.value.desktop : c.value), d = n(() => !i(u.value) && u.value !== ""), f = n(() => {
 		let e = u.value;
@@ -14,4 +14,5 @@ function s(s) {
 		isIconSvg: f
 	};
 }
+//#endregion
 export { s as default };

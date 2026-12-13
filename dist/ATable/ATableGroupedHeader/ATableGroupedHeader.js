@@ -2,7 +2,7 @@ import e from "../../ui/AOneCheckbox/AOneCheckbox.js";
 import t from "../ATableHeaderThAction/ATableHeaderThAction.js";
 import n from "../ATableHeader/compositionAPI/CheckboxAPI.js";
 import { h as r } from "vue";
-// src/ATable/ATableGroupedHeader/ATableGroupedHeader.js
+//#region src/ATable/ATableGroupedHeader/ATableGroupedHeader.js
 var i = {
 	name: "ATableGroupedHeader",
 	props: {
@@ -109,4 +109,5 @@ var i = {
 		])]);
 	}
 };
+//#endregion
 export { i as default };

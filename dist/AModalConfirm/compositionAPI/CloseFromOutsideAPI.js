@@ -1,6 +1,6 @@
 import e from "../../utils/EventBus.js";
 import { ref as t } from "vue";
-// src/AModalConfirm/compositionAPI/CloseFromOutsideAPI.js
+//#region src/AModalConfirm/compositionAPI/CloseFromOutsideAPI.js
 function n({ isModalHidden: n = t(!1) }) {
 	let r = () => {
 		n.value = !0;
@@ -14,4 +14,5 @@ function n({ isModalHidden: n = t(!1) }) {
 		}
 	};
 }
+//#endregion
 export { n as default };

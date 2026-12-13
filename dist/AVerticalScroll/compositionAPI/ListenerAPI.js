@@ -1,5 +1,5 @@
 import { ref as e } from "vue";
-// src/AVerticalScroll/compositionAPI/ListenerAPI.js
+//#region src/AVerticalScroll/compositionAPI/ListenerAPI.js
 function t({ onScroll: t = () => {}, scrollContentRef: n = e(void 0) }) {
 	return {
 		addScrollListener: () => {
@@ -10,4 +10,5 @@ function t({ onScroll: t = () => {}, scrollContentRef: n = e(void 0) }) {
 		}
 	};
 }
+//#endregion
 export { t as default };

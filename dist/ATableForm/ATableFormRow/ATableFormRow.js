@@ -12,8 +12,21 @@ import u from "./compositionAPI/FocusAPI.js";
 import d from "./compositionAPI/IdAPI.js";
 import { h as f, nextTick as p } from "vue";
 import { cloneDeep as m, get as h, isFunction as g } from "lodash-es";
-// src/ATableForm/ATableFormRow/ATableFormRow.js
-var _ = "a,button,[contenteditable],[role='button'],[role='checkbox'],[role='combobox'],[role='link'],[role='menuitem'],[role='option'],[role='radio'],[role='switch'],[role='textbox']", v = (e) => !!e && (e.disabled || e.hasAttribute("readonly") || e.getAttribute("aria-disabled") === "true" || e.getAttribute("aria-readonly") === "true"), y = (e, t) => {
+//#region src/ATableForm/ATableFormRow/ATableFormRow.js
+var _ = [
+	"a",
+	"button",
+	"[contenteditable]",
+	"[role='button']",
+	"[role='checkbox']",
+	"[role='combobox']",
+	"[role='link']",
+	"[role='menuitem']",
+	"[role='option']",
+	"[role='radio']",
+	"[role='switch']",
+	"[role='textbox']"
+].join(","), v = (e) => !!e && (e.disabled || e.hasAttribute("readonly") || e.getAttribute("aria-disabled") === "true" || e.getAttribute("aria-readonly") === "true"), y = (e, t) => {
 	let n = e.target?.closest?.("[data-column-id]");
 	if (n?.dataset.columnId) return n.dataset.columnId;
 	let r = e.target?.closest?.("[id]")?.id;
@@ -458,4 +471,5 @@ var _ = "a,button,[contenteditable],[role='button'],[role='checkbox'],[role='com
 		})])])), s;
 	}
 };
+//#endregion
 export { b as default };

@@ -3891,6 +3891,110 @@
     --a_calendar_small_event_height: .375rem;
     --a_calendar_small_week_min_height: 4rem;
   }
+  .a_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--a_card_color);
+    background-color: var(--a_card_bg);
+    border: var(--a_card_border_width) var(--a_border_style) var(--a_card_border_color);
+    border-radius: var(--a_card_border_radius);
+    box-shadow: var(--a_card_shadow);
+  }
+  .a_card__header,
+  .a_card__footer {
+    padding: var(--a_card_header_padding_y) var(--a_card_padding_x);
+    background-color: var(--a_card_header_bg);
+  }
+  .a_card__header {
+    font-weight: var(--a_card_header_font_weight);
+  }
+  .a_card__title {
+    margin: 0;
+    font-size: var(--a_card_title_font_size);
+  }
+  .a_card__link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .a_card_interactive:focus {
+    outline: 0;
+  }
+  .a_card_interactive:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 var(--a_focus_width_inside) var(--a_focus_color_inside), 0 0 0 calc(var(--a_focus_width_inside) + var(--a_focus_width_outside)) var(--a_focus_color_outside);
+  }
+  .a_card_interactive {
+    cursor: pointer;
+  }
+  .a_card_interactive:hover, .a_card_interactive:focus-visible, .a_card_interactive:has(> .a_card__link:focus-visible) {
+    background-color: var(--a_card_hover_bg);
+    border-color: var(--a_card_hover_border_color);
+    --a_card_header_bg: var(--a_card_hover_header_bg);
+  }
+  .a_card_linked :where(a, button, input, select, textarea, label, summary, [role=button], [role=link], [tabindex], [contenteditable], .a_card__actions, .a_card):not(.a_card__link) {
+    position: relative;
+    z-index: 2;
+  }
+  .a_card[aria-disabled=true] {
+    opacity: var(--a_card_disabled_opacity);
+  }
+  .a_card__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--a_card_loading_min_height);
+  }
+  .a_card > .a_card__header:first-child,
+  .a_card > .a_card__body:first-child,
+  .a_card > .a_card__footer:first-child {
+    border-top-left-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+    border-top-right-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+  }
+  .a_card > .a_card__header:last-child,
+  .a_card > .a_card__body:last-child,
+  .a_card > .a_card__footer:last-child {
+    border-bottom-right-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+    border-bottom-left-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+  }
+  .a_card > .a_card__link + :is(.a_card__header, .a_card__body, .a_card__footer) {
+    border-top-left-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+    border-top-right-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+  }
+  .a_card__body {
+    flex: 1 1 auto;
+    padding: var(--a_card_padding_y) var(--a_card_padding_x);
+  }
+  .a_card > :is(.a_card__header, .a_card__body, .a_card__footer) + :is(.a_card__header, .a_card__body, .a_card__footer) {
+    border-top: var(--a_card_separator_width) solid var(--a_card_border_color);
+  }
+  .a_card_no_dividers {
+    --a_card_separator_width: 0px;
+  }
+  :where(.a_card) {
+    --a_card_padding_x: var(--a_space_md);
+    --a_card_padding_y: var(--a_space_md);
+    --a_card_header_padding_y: var(--a_space_sm);
+    --a_card_color: var(--a_color_text);
+    --a_card_bg: var(--a_color_surface);
+    --a_card_border_width: var(--a_border_width);
+    --a_card_separator_width: var(--a_card_border_width);
+    --a_card_border_color: var(--a_border_color);
+    --a_card_border_radius: var(--a_border_radius_large);
+    --a_card_shadow: none;
+    --a_card_header_bg: var(--a_color_surface_subtle);
+    --a_card_header_font_weight: var(--a_font_weight_semibold);
+    --a_card_title_font_size: 1.25rem;
+    --a_card_disabled_opacity: .65;
+    --a_card_loading_min_height: 4rem;
+    --a_card_hover_bg: var(--a_color_surface_subtle);
+    --a_card_hover_header_bg: var(--a_color_surface_subtle);
+    --a_card_hover_border_color: var(--a_color_primary);
+  }
   .a_element {
     position: relative;
   }

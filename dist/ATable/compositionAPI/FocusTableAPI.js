@@ -1,5 +1,5 @@
 import { ref as e } from "vue";
-// src/ATable/compositionAPI/FocusTableAPI.js
+//#region src/ATable/compositionAPI/FocusTableAPI.js
 function t({ tableRef: t = e(void 0) }) {
 	return {
 		scrollToTable: () => {
@@ -13,4 +13,5 @@ function t({ tableRef: t = e(void 0) }) {
 		}
 	};
 }
+//#endregion
 export { t as default };

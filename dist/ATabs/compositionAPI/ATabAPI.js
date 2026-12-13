@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { get as n, isNil as r } from "lodash-es";
-// src/ATabs/compositionAPI/ATabAPI.js
+//#region src/ATabs/compositionAPI/ATabAPI.js
 function i({ tab: e, index: t, keyId: i }) {
 	if (i) {
 		let a = n(e, i);
@@ -27,4 +27,5 @@ function o(n) {
 		tabIdLocal: u
 	};
 }
+//#endregion
 export { o as default, a as getTabDomId, i as getTabId };

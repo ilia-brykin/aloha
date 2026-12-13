@@ -1,6 +1,7 @@
 import { toUpper as e } from "lodash-es";
-// src/filters/filterUpperCase.js
+//#region src/filters/filterUpperCase.js
 function t(t) {
 	return e(t);
 }
+//#endregion
 export { t as default };

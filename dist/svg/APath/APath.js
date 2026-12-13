@@ -1,5 +1,5 @@
 import { h as e } from "vue";
-// src/svg/APath/APath.js
+//#region src/svg/APath/APath.js
 var t = {
 	name: "APath",
 	props: {
@@ -47,4 +47,5 @@ var t = {
 		});
 	}
 };
+//#endregion
 export { t as default };

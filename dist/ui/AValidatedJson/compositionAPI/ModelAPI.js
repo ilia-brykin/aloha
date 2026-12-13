@@ -1,6 +1,6 @@
 import { toRef as e } from "vue";
 import { cloneDeep as t, isNil as n } from "lodash-es";
-// src/ui/AValidatedJson/compositionAPI/ModelAPI.js
+//#region src/ui/AValidatedJson/compositionAPI/ModelAPI.js
 function r(r, { emit: i }) {
 	let a = e(r, "modelValue"), o = e(r, "change"), s = e(r, "id"), c = ({ value: e }) => n(e) ? void 0 : e;
 	return {
@@ -16,4 +16,5 @@ function r(r, { emit: i }) {
 		checkUndefinedValue: c
 	};
 }
+//#endregion
 export { r as default };

@@ -1,4 +1,4 @@
-// src/AModalForm/compositionAPI/UpdateModalAPI.js
+//#region src/AModalForm/compositionAPI/UpdateModalAPI.js
 function e({ emit: e }) {
 	return {
 		changeLocal: (t) => {
@@ -9,4 +9,5 @@ function e({ emit: e }) {
 		}
 	};
 }
+//#endregion
 export { e as default };

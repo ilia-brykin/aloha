@@ -1,19 +1,19 @@
-import e from "../AElement/AElement.js";
-import t from "../AIcon/AIcon.js";
-import n from "../compositionAPI/APopupAPI.js";
-import r from "./compositionAPI/ActionsAPI.js";
-import i from "./compositionAPI/AttributesAPI.js";
-import a from "./compositionAPI/ClassAPI.js";
-import o from "./compositionAPI/EventsAPI.js";
-import s from "./compositionAPI/FocusAPI.js";
-import c from "./compositionAPI/PopoverAPI.js";
-import l from "../ATooltip/compositionAPI/PopperContainerAPI.js";
-import u from "./compositionAPI/RefsAPI.js";
-import d from "./compositionAPI/ToggleAPI.js";
-import f from "./ADropdownGroup.js";
-import p from "../directives/AOnHooks.js";
-import { getFloatingProps as m } from "../compositionAPI/AFloatingAPI.js";
-import { focusableSelector as h } from "../const/AFocusableElements.js";
+import e from "../AIcon/AIcon.js";
+import { getFloatingProps as t } from "../compositionAPI/AFloatingAPI.js";
+import n from "../ATooltip/compositionAPI/PopperContainerAPI.js";
+import r from "../directives/AOnHooks.js";
+import i from "../AElement/AElement.js";
+import { focusableSelector as a } from "../const/AFocusableElements.js";
+import o from "../compositionAPI/APopupAPI.js";
+import s from "./compositionAPI/ActionsAPI.js";
+import c from "./compositionAPI/AttributesAPI.js";
+import l from "./compositionAPI/ClassAPI.js";
+import u from "./compositionAPI/EventsAPI.js";
+import d from "./compositionAPI/FocusAPI.js";
+import f from "./compositionAPI/PopoverAPI.js";
+import p from "./compositionAPI/RefsAPI.js";
+import m from "./compositionAPI/ToggleAPI.js";
+import h from "./ADropdownGroup.js";
 import { Teleport as g, computed as _, h as v, onBeforeUnmount as y, onMounted as b, ref as x, toRef as S, withDirectives as C } from "vue";
 import { difference as w, uniqueId as T } from "lodash-es";
 var E = {
@@ -184,7 +184,7 @@ var E = {
 		elementsForArrows: {
 			type: String,
 			required: !1,
-			default: h
+			default: a
 		},
 		extra: {
 			type: Object,
@@ -205,7 +205,7 @@ var E = {
 			required: !1,
 			default: void 0
 		},
-		...m({
+		...t({
 			componentName: "ADropdown",
 			floatingFlip: {},
 			floatingShift: {
@@ -307,14 +307,14 @@ var E = {
 	},
 	emits: ["open", "close"],
 	setup(e, t) {
-		let f = S(e, "elementsForArrows"), p = S(e, "id"), m = x(!1), { closePopup: h, openPopup: g } = n(), { dropdownButtonRef: v, dropdownRef: C } = u(), { actionsFiltered: w, hasActions: T, hasTemplateActions: E } = r(e), D = _(() => T.value && !t.slots.dropdown && !E.value), O = _(() => D.value ? "[role=\"menuitem\"]:not([disabled]):not([aria-disabled=\"true\"])" : f.value), { getElementsForArrows: k, setFocusToFirstElement: A, setFocusToLastElement: j } = s(e, {
+		let r = S(e, "elementsForArrows"), i = S(e, "id"), a = x(!1), { closePopup: h, openPopup: g } = o(), { dropdownButtonRef: v, dropdownRef: C } = p(), { actionsFiltered: w, hasActions: T, hasTemplateActions: E } = s(e), D = _(() => T.value && !t.slots.dropdown && !E.value), O = _(() => D.value ? "[role=\"menuitem\"]:not([disabled]):not([aria-disabled=\"true\"])" : r.value), { getElementsForArrows: k, setFocusToFirstElement: A, setFocusToLastElement: j } = d(e, {
 			arrowsSelector: O,
 			dropdownRef: C
-		}), { destroyPopover: M, startPopper: N } = c(e, {
+		}), { destroyPopover: M, startPopper: N } = f(e, {
 			dropdownButtonRef: v,
 			dropdownRef: C,
 			onReferenceHidden: ie
-		}), { buttonWidth: P, destroyEventCloseClick: F, destroyEventPressArrows: I, initWasOpened: ee, onClose: L, onKeydown: R, onOpen: z, onToggle: B, statusExpanded: V, timerCloseHover: H, triggerOpen: U, wasOpened: W } = d(e, t, {
+		}), { buttonWidth: P, destroyEventCloseClick: F, destroyEventPressArrows: I, initWasOpened: ee, onClose: L, onKeydown: R, onOpen: z, onToggle: B, statusExpanded: V, timerCloseHover: H, triggerOpen: U, wasOpened: W } = m(e, t, {
 			closePopup: h,
 			destroyPopover: M,
 			dropdownButtonRef: v,
@@ -324,19 +324,19 @@ var E = {
 			setFocusToFirstElement: A,
 			setFocusToLastElement: j,
 			startPopper: N
-		}), { eventsLocal: G, eventsMenu: K } = o(e, {
+		}), { eventsLocal: G, eventsMenu: K } = u(e, {
 			onToggle: B,
 			onKeydown: R,
 			onOpen: z,
 			onClose: L,
 			timerCloseHover: H,
 			triggerOpen: U
-		}), { idLocal: q, buttonAttributesDisabled: J, buttonAttributesLocal: Y, buttonTagLocal: X, dropdownAttributesLocal: Z, isMenuRendered: Q, menuId: $ } = i(e, {
+		}), { idLocal: q, buttonAttributesDisabled: J, buttonAttributesLocal: Y, buttonTagLocal: X, dropdownAttributesLocal: Z, isMenuRendered: Q, menuId: $ } = c(e, {
 			eventsMenu: K,
 			isMenu: D,
 			statusExpanded: V,
 			wasOpened: W
-		}), { addPopperContainerInBody: te, popperContainerIdSelector: ne } = l(e), { buttonClassLocal: re } = a(e);
+		}), { addPopperContainerInBody: te, popperContainerIdSelector: ne } = n(e), { buttonClassLocal: re } = l(e);
 		function ie() {
 			L({
 				isFocusButton: !1,
@@ -344,9 +344,9 @@ var E = {
 			});
 		}
 		return ee(), b(() => {
-			m.value = !0, te();
+			a.value = !0, te();
 		}), y(() => {
-			F(), I(), M(), h({ id: p.value });
+			F(), I(), M(), h({ id: i.value });
 		}), {
 			actionsFiltered: w,
 			buttonAttributesDisabled: J,
@@ -362,7 +362,7 @@ var E = {
 			idLocal: q,
 			isMenu: D,
 			isMenuRendered: Q,
-			isMounted: m,
+			isMounted: a,
 			menuId: $,
 			onClose: L,
 			onOpen: z,
@@ -372,7 +372,7 @@ var E = {
 		};
 	},
 	render() {
-		return !this.isMounted || this.isHideWithoutActionAndSlot && !this.hasActions && !this.$slots.dropdown ? null : [v(e, {
+		return !this.isMounted || this.isHideWithoutActionAndSlot && !this.hasActions && !this.$slots.dropdown ? null : [v(i, {
 			ref: "dropdownButtonRef",
 			...this.$attrs,
 			id: this.idLocal,
@@ -403,7 +403,7 @@ var E = {
 			...this.eventsLocal
 		}, {
 			default: () => this.$slots.button && this.$slots.button(),
-			buttonAppend: () => this.hasCaret && !this.readonly && v(t, {
+			buttonAppend: () => this.hasCaret && !this.readonly && v(e, {
 				class: "a_dropdown__caret",
 				icon: this.caretIcon
 			})
@@ -418,12 +418,13 @@ var E = {
 			id: this.menuId,
 			role: this.isMenu ? "menu" : void 0,
 			"aria-labelledby": this.isMenu ? this.idLocal : void 0
-		}, [this.$slots.dropdown && this.$slots.dropdown(), this.hasActions && v(f, {
+		}, [this.$slots.dropdown && this.$slots.dropdown(), this.hasActions && v(h, {
 			actions: this.actionsFiltered,
 			alwaysTranslate: this.alwaysTranslate,
 			dropdownId: this.idLocal,
 			isMenu: this.isMenu
-		}, this.$slots)])]), [[p, { mounted: this.startPopper }]])])];
+		}, this.$slots)])]), [[r, { mounted: this.startPopper }]])])];
 	}
 };
+//#endregion
 export { E as default };

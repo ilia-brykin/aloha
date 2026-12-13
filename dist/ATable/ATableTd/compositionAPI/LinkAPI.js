@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { cloneDeep as n, forEach as r, get as i, isPlainObject as a, isString as o, isUndefined as s } from "lodash-es";
-// src/ATable/ATableTd/compositionAPI/LinkAPI.js
+//#region src/ATable/ATableTd/compositionAPI/LinkAPI.js
 function c(c) {
 	let l = t(c, "column"), u = t(c, "row"), d = e(() => !!l.value.to), f = e(() => {
 		if (o(l.value.to)) return l.value.to;
@@ -35,4 +35,5 @@ function c(c) {
 		toLocal: f
 	};
 }
+//#endregion
 export { c as default };

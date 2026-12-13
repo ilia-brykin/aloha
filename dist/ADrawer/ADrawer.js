@@ -1,7 +1,7 @@
 import e from "../AModal/AModal.js";
 import { h as t } from "vue";
 import { isPlainObject as n } from "lodash-es";
-// src/ADrawer/ADrawer.js
+//#region src/ADrawer/ADrawer.js
 var r = {
 	name: "ADrawer",
 	props: {
@@ -21,4 +21,5 @@ var r = {
 		}, this.$slots);
 	}
 };
+//#endregion
 export { r as default };

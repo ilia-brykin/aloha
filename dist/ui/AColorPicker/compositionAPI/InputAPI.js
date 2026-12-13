@@ -1,6 +1,6 @@
 import { parseColor as e } from "../utils/colorUtils.js";
 import { computed as t, ref as n, watch as r } from "vue";
-// src/ui/AColorPicker/compositionAPI/InputAPI.js
+//#region src/ui/AColorPicker/compositionAPI/InputAPI.js
 function i({ setColor: i = () => {}, valueLocal: a = t(() => "") }) {
 	let o = n(void 0), s = n("");
 	r(a, (e) => {
@@ -23,4 +23,5 @@ function i({ setColor: i = () => {}, valueLocal: a = t(() => "") }) {
 		}
 	};
 }
+//#endregion
 export { i as default };

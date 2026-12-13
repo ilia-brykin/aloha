@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isFunction as n } from "lodash-es";
-// src/APagination/APaginationCountPerPage/compositionAPI/TextsAPI.js
+//#region src/APagination/APaginationCountPerPage/compositionAPI/TextsAPI.js
 function r(r, { extraForTranslate: i = e(() => ({})) }) {
 	let a = t(r, "texts"), o = e(() => n(a.value.countFromTo) ? a.value.countFromTo({
 		start: i.value.start,
@@ -17,4 +17,5 @@ function r(r, { extraForTranslate: i = e(() => ({})) }) {
 		textCountPerPageItem: e(() => a.value.countPerPageItem || "_A_COUNT_PER_PAGE_ITEM_{{count}}_")
 	};
 }
+//#endregion
 export { r as default };

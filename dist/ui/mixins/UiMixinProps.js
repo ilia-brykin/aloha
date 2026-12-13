@@ -1,5 +1,5 @@
 import { uniqueId as e } from "lodash-es";
-// src/ui/mixins/UiMixinProps.js
+//#region src/ui/mixins/UiMixinProps.js
 var t = {
 	props: {
 		change: {
@@ -143,4 +143,5 @@ var t = {
 		"blur"
 	]
 };
+//#endregion
 export { t as default };

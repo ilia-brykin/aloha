@@ -1,11 +1,11 @@
-import { getWeekDays as e, getWeeks as t, toDayKey as n } from "../utils/utils.js";
-import r from "../../ATranslation/compositionAPI/ATranslationAPI.js";
-import { CALENDAR_DAY_FORMAT as i } from "../const/index.js";
-import { addToDate as a, formatDate as o, toDate as s } from "../../utils/utilsDate.js";
+import e from "../../ATranslation/compositionAPI/ATranslationAPI.js";
+import { CALENDAR_DAY_FORMAT as t } from "../const/index.js";
+import { addToDate as n, formatDate as r, toDate as i } from "../../utils/utilsDate.js";
+import { getWeekDays as a, getWeeks as o, toDayKey as s } from "../utils/utils.js";
 import { computed as c, ref as l, toRef as u, watch as d } from "vue";
-// src/ACalendar/compositionAPI/PeriodAPI.js
+//#region src/ACalendar/compositionAPI/PeriodAPI.js
 function f(f, { emit: p }) {
-	let m = u(f, "firstDayOfWeek"), h = u(f, "modelValue"), g = u(f, "view"), _ = u(f, "workWeekDays"), { language: v } = r(), y = c(() => f.locale || v.value), b = c(() => n(h.value)), x = l(g.value);
+	let m = u(f, "firstDayOfWeek"), h = u(f, "modelValue"), g = u(f, "view"), _ = u(f, "workWeekDays"), { language: v } = e(), y = c(() => f.locale || v.value), b = c(() => s(h.value)), x = l(g.value);
 	d(g, () => {
 		x.value = g.value;
 	});
@@ -13,24 +13,24 @@ function f(f, { emit: p }) {
 		"week",
 		"workweek",
 		"day"
-	].indexOf(x.value) !== -1), C = c(() => x.value === "agenda"), w = l(b.value || o(/* @__PURE__ */ new Date(), "YYYY-MM-DD")), T = (e) => {
-		let t = n(e);
+	].indexOf(x.value) !== -1), C = c(() => x.value === "agenda"), w = l(b.value || r(/* @__PURE__ */ new Date(), "YYYY-MM-DD")), T = (e) => {
+		let t = s(e);
 		t && (w.value = t);
 	}, E = c(() => x.value === "workweek" ? "week" : x.value === "agenda" ? "month" : x.value), D = () => {
-		w.value = o(a(w.value, -1, E.value), i);
+		w.value = r(n(w.value, -1, E.value), t);
 	}, O = () => {
-		w.value = o(a(w.value, 1, E.value), i);
+		w.value = r(n(w.value, 1, E.value), t);
 	}, k = () => {
 		T(/* @__PURE__ */ new Date());
 	};
 	d(h, T);
-	let A = c(() => t({
+	let A = c(() => o({
 		month: w.value,
 		firstDayOfWeek: m.value
-	})), j = c(() => e({
+	})), j = c(() => a({
 		date: w.value,
 		firstDayOfWeek: m.value
-	})), M = (e) => x.value !== "workweek" || _.value.indexOf(s(e).getDay()) !== -1, N = c(() => {
+	})), M = (e) => x.value !== "workweek" || _.value.indexOf(i(e).getDay()) !== -1, N = c(() => {
 		if (x.value === "day") return j.value.filter((e) => e.key === w.value);
 		if (x.value === "workweek") {
 			let e = j.value.filter((e) => M(e.key));
@@ -41,7 +41,7 @@ function f(f, { emit: p }) {
 		if (e !== x.value) {
 			if (e !== "month" && e !== "agenda") {
 				let e = F.value;
-				w.value = [b.value, o(/* @__PURE__ */ new Date(), "YYYY-MM-DD")].find((t) => e.indexOf(t) !== -1) || e[0];
+				w.value = [b.value, r(/* @__PURE__ */ new Date(), "YYYY-MM-DD")].find((t) => e.indexOf(t) !== -1) || e[0];
 			}
 			x.value = e, p("update:view", e);
 		}
@@ -63,7 +63,7 @@ function f(f, { emit: p }) {
 		return new Intl.DateTimeFormat(y.value || void 0, {
 			month: "long",
 			year: "numeric"
-		}).format(s(w.value));
+		}).format(i(w.value));
 	}), R = c(() => {
 		let e = new Intl.DateTimeFormat(y.value || void 0, { weekday: "short" }), t = new Intl.DateTimeFormat(y.value || void 0, { weekday: "long" });
 		return j.value.map((n) => ({
@@ -108,4 +108,5 @@ function f(f, { emit: p }) {
 		weeks: A
 	};
 }
+//#endregion
 export { f as default };

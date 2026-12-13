@@ -1,34 +1,34 @@
-import e from "../ACheckboxRadioGroups/ACheckboxRadioGroups.js";
-import t from "../../ACloak/ACloak.js";
-import n from "../../AElement/AElement.js";
-import r from "../AErrorsText/AErrorsText.js";
-import i from "../AFormHelpText/AFormHelpText.js";
-import a from "../AFormLabelDescription/AFormLabelDescription.js";
-import o from "../AFormReadonly/AFormReadonly.js";
-import s from "../AInput/AInput.js";
-import c from "./ARadioItem/ARadioItem.js";
-import l from "../../ATranslation/ATranslation.js";
-import u from "../ACheckbox/compositionAPI/AttributesAPI.js";
-import d from "./compositionAPI/ChangeAPI.js";
-import f from "./compositionAPI/ReadonlyAPI.js";
-import p from "../compositionApi/UIDataGroupAPI.js";
-import m from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import h from "../compositionApi/UiAPI.js";
+import e from "../../ATranslation/ATranslation.js";
+import { AKeyId as t } from "../../const/AKeys.js";
+import { getPropDefault as n } from "../../plugins/AComponentsPlugin.js";
+import { mergeSkeleton as r } from "../../ASkeleton/utils/renderSkeleton.js";
+import i from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import a from "../../AElement/AElement.js";
+import o from "./ARadioItem/ARadioItem.js";
+import s from "../ACheckboxRadioGroups/ACheckboxRadioGroups.js";
+import c from "../../ACloak/ACloak.js";
+import l from "../AErrorsText/AErrorsText.js";
+import u from "../AFormHelpText/AFormHelpText.js";
+import d from "../AFormLabelDescription/AFormLabelDescription.js";
+import f from "../AFormReadonly/AFormReadonly.js";
+import p from "../compositionApi/UiAPI.js";
+import ee from "../compositionApi/UiStyleHideAPI.js";
+import m from "../AInput/AInput.js";
+import te from "../ACheckbox/compositionAPI/AttributesAPI.js";
+import h from "../compositionApi/UIDataGroupAPI.js";
 import g from "../compositionApi/UiCollapseAPI.js";
 import _ from "../compositionApi/UiDataFromServerAPI.js";
-import ee from "../compositionApi/UiDataSortAPI.js";
-import te from "../compositionApi/UiDataWatchEmitAPI.js";
-import v from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
-import y from "../compositionApi/UiLoadingAPI.js";
-import b from "../compositionApi/UiSearchAPI.js";
-import x from "../compositionApi/UiStyleHideAPI.js";
-import S from "../compositionApi/UiTextAfterLabelAPI.js";
-import { AKeyId as C } from "../../const/AKeys.js";
-import { getPropDefault as w } from "../../plugins/AComponentsPlugin.js";
-import { mergeSkeleton as T } from "../../ASkeleton/utils/renderSkeleton.js";
-import { computed as E, h as D, watch as ne } from "vue";
+import v from "../compositionApi/UiDataSortAPI.js";
+import y from "../compositionApi/UiDataWatchEmitAPI.js";
+import b from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
+import x from "../compositionApi/UiLoadingAPI.js";
+import S from "../compositionApi/UiSearchAPI.js";
+import C from "../compositionApi/UiTextAfterLabelAPI.js";
+import w from "./compositionAPI/ChangeAPI.js";
+import ne from "./compositionAPI/ReadonlyAPI.js";
+import { computed as T, h as E, watch as D } from "vue";
 import { uniqueId as O } from "lodash-es";
-// src/ui/ARadio/ARadio.js
+//#region src/ui/ARadio/ARadio.js
 var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-search\" viewBox=\"0 0 16 16\">\n  <path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>\n</svg>", A = {
 	name: "ARadio",
 	inheritAttrs: !1,
@@ -358,7 +358,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => w({
+			default: () => n({
 				componentName: "ARadio",
 				propName: "skeleton",
 				defaultValue: !1
@@ -441,32 +441,32 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		"updateData"
 	],
 	setup(e, t) {
-		let { attributesToExcludeFromRender: n } = m(e), { componentStyleHide: r } = x(e), { ariaDescribedbyLocal: i, changeModel: a, errorsId: o, helpTextId: s, htmlIdLocal: c, isErrors: l, labelDescriptionId: C, onFocusin: w, onFocusout: T, rootRef: D } = h(e, t), { textAfterLabel: O } = S(e), { dataFromRetrieve: k, dataFromServer: A, dataExtraLocal: j, dataKeyByKeyIdLocal: M, dataLocal: N, hasDataExtra: P } = v(e), { loadDataFromServer: F, loadDataFromServerForRetrieve: I, loadDataFromServerForSearchAPI: L, loadingDataFromServer: R, loadingSearchApi: z, onSearchInApi: B, searchApiLocal: V, updateUrlPropsComputed: H, urlPropsComputed: U } = _(e, {
-			changeModel: a,
+		let { attributesToExcludeFromRender: n } = i(e), { componentStyleHide: r } = ee(e), { ariaDescribedbyLocal: a, changeModel: o, errorsId: s, helpTextId: c, htmlIdLocal: l, isErrors: u, labelDescriptionId: d, onFocusin: f, onFocusout: m, rootRef: E } = p(e, t), { textAfterLabel: O } = C(e), { dataFromRetrieve: k, dataFromServer: A, dataExtraLocal: j, dataKeyByKeyIdLocal: M, dataLocal: N, hasDataExtra: P } = b(e), { loadDataFromServer: F, loadDataFromServerForRetrieve: I, loadDataFromServerForSearchAPI: L, loadingDataFromServer: R, loadingSearchApi: z, onSearchInApi: B, searchApiLocal: V, updateUrlPropsComputed: H, urlPropsComputed: U } = _(e, {
+			changeModel: o,
 			dataExtraLocal: j,
 			dataFromRetrieve: k,
 			dataFromServer: A
-		}), { loadingLocal: W } = y(e, { loadingDataFromServer: R });
-		te(t, {
+		}), { loadingLocal: W } = x(e, { loadingDataFromServer: R });
+		y(t, {
 			dataKeyByKeyIdLocal: M,
 			dataLocal: N
 		});
-		let { dataSort: G } = ee(e, { data: N }), { dataGrouped: K, groupsForLever: q, hasKeyGroup: J, keyGroupArray: Y } = p(e, { data: G }), { dataGrouped: X, groupsForLever: Z } = p(e, { data: j }), Q = E(() => G.value.filter((e) => !e.__invalidEntry__)), re = E(() => G.value.filter((e) => e.__invalidEntry__)), { dataGrouped: ie, groupsForLever: ae } = p(e, { data: Q }), { hasNotElementsExtraWithSearch: oe, hasNotElementsWithSearch: se, idForButtonSearchOutside: ce, modelSearch: le, modelSearchLowerCase: ue, modelSearchOutside: de, onSearchOutside: fe, searching: pe, searchingElements: me, searchingElementsExtra: he, searchingGroups: ge, searchingGroupsWithSearchInGroup: _e, searchOutsideOrApi: ve, searchOutsideRef: ye, updateModelSearch: be, updateModelSearchOutside: $ } = b(e, t, {
+		let { dataSort: G } = v(e, { data: N }), { dataGrouped: K, groupsForLever: q, hasKeyGroup: J, keyGroupArray: Y } = h(e, { data: G }), { dataGrouped: X, groupsForLever: Z } = h(e, { data: j }), Q = T(() => G.value.filter((e) => !e.__invalidEntry__)), re = T(() => G.value.filter((e) => e.__invalidEntry__)), { dataGrouped: ie, groupsForLever: ae } = h(e, { data: Q }), { hasNotElementsExtraWithSearch: oe, hasNotElementsWithSearch: se, idForButtonSearchOutside: ce, modelSearch: le, modelSearchLowerCase: ue, modelSearchOutside: de, onSearchOutside: fe, searching: pe, searchingElements: me, searchingElementsExtra: he, searchingGroups: ge, searchingGroupsWithSearchInGroup: _e, searchOutsideOrApi: ve, searchOutsideRef: ye, updateModelSearch: be, updateModelSearchOutside: $ } = S(e, t, {
 			data: G,
 			dataExtra: j,
 			groupsForLever: q,
 			groupsForLeverExtra: Z,
-			htmlIdLocal: c,
+			htmlIdLocal: l,
 			hasKeyGroup: J,
 			keyGroupArray: Y,
 			searchApiLocal: V,
 			onSearchInApi: B
-		}), { onChangeModelValue: xe } = d(e, {
-			changeModel: a,
+		}), { onChangeModelValue: xe } = w(e, {
+			changeModel: o,
 			dataKeyByKeyIdLocal: M
-		}), { iconCollapse: Se, initIsCollapsedLocal: Ce, isCollapsedLocal: we, titleCollapse: Te, toggleCollapse: Ee } = g(e, t), { groupId: De } = u(e, { htmlIdLocal: c }), { modelValueItemReadonly: Oe } = f(e, { dataKeyByKeyIdLocal: M });
-		return ne(U, H), Ce(), F(), L(), (!e.url || e.searchApi) && I(), {
-			ariaDescribedbyLocal: i,
+		}), { iconCollapse: Se, initIsCollapsedLocal: Ce, isCollapsedLocal: we, titleCollapse: Te, toggleCollapse: Ee } = g(e, t), { groupId: De } = te(e, { htmlIdLocal: l }), { modelValueItemReadonly: Oe } = ne(e, { dataKeyByKeyIdLocal: M });
+		return D(U, H), Ce(), F(), L(), (!e.url || e.searchApi) && I(), {
+			ariaDescribedbyLocal: a,
 			attributesToExcludeFromRender: n,
 			componentStyleHide: r,
 			dataExtraLocal: j,
@@ -474,7 +474,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			dataGrouped: K,
 			dataGroupedValid: ie,
 			dataSort: G,
-			errorsId: o,
+			errorsId: s,
 			groupId: De,
 			groupsForLever: q,
 			groupsForLeverExtra: Z,
@@ -483,14 +483,14 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			hasKeyGroup: J,
 			hasNotElementsExtraWithSearch: oe,
 			hasNotElementsWithSearch: se,
-			helpTextId: s,
-			htmlIdLocal: c,
+			helpTextId: c,
+			htmlIdLocal: l,
 			iconCollapse: Se,
 			idForButtonSearchOutside: ce,
 			invalidDataSort: re,
 			isCollapsedLocal: we,
-			isErrors: l,
-			labelDescriptionId: C,
+			isErrors: u,
+			labelDescriptionId: d,
 			loadingLocal: W,
 			loadingSearchApi: z,
 			modelSearch: le,
@@ -498,10 +498,10 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			modelSearchOutside: de,
 			modelValueItemReadonly: Oe,
 			onChangeModelValue: xe,
-			onFocusin: w,
-			onFocusout: T,
+			onFocusin: f,
+			onFocusout: m,
 			onSearchOutside: fe,
-			rootRef: D,
+			rootRef: E,
 			searching: pe,
 			searchingElements: me,
 			searchingElementsExtra: he,
@@ -519,7 +519,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	render() {
 		if (!this.isRender) return null;
-		if (this.readonly) return D(o, {
+		if (this.readonly) return E(f, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -536,7 +536,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			required: this.required,
 			style: this.componentStyleHide,
 			type: "radio"
-		}, this.modelValueItemReadonly ? () => [D(c, {
+		}, this.modelValueItemReadonly ? () => [E(o, {
 			id: this.htmlIdLocal,
 			alwaysTranslate: this.alwaysTranslate,
 			dataItem: this.modelValueItemReadonly,
@@ -546,24 +546,24 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			slotAppendName: this.slotAppendName,
 			slotName: this.slotName
 		}, this.$slots)] : void 0);
-		let u = this.invalidDataSort.length > 0, d = !!(this.validDataSort.length || this.hasDataExtra), f = () => u ? D("div", { class: "a_radio__invalid_entries" }, [
-			d ? D("div", {
+		let n = this.invalidDataSort.length > 0, i = !!(this.validDataSort.length || this.hasDataExtra), p = () => n ? E("div", { class: "a_radio__invalid_entries" }, [
+			i ? E("div", {
 				class: "a_divider",
 				"aria-hidden": !0
 			}) : "",
-			D(l, {
+			E(e, {
 				alwaysTranslate: this.alwaysTranslate,
 				class: "text-muted",
 				tag: "strong",
 				text: "_A_RADIO_GROUP_INVALID_ENTRIES_"
 			}),
-			D("div", { class: [
+			E("div", { class: [
 				"a_radio_data",
 				{ a_btn_group: this.isButtonGroup },
 				this.classDataParent,
 				"text-muted"
-			] }, [...this.invalidDataSort.map((e, t) => D(c, {
-				key: e[C],
+			] }, [...this.invalidDataSort.map((e, n) => E(o, {
+				key: e[t],
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				classButtonGroupDefault: this.classButtonGroupDefault,
@@ -572,7 +572,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				isButtonGroup: this.isButtonGroup,
 				isErrors: this.isErrors,
 				isWidthAuto: this.isWidthAuto,
-				itemIndex: this.validDataSort.length + t,
+				itemIndex: this.validDataSort.length + n,
 				keyDisabled: this.keyDisabled,
 				keyTitle: this.keyTitle,
 				keyTitleCallback: this.keyTitleCallback,
@@ -586,7 +586,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				onChangeModelValue: this.onChangeModelValue
 			}, this.$slots))])
 		]) : null;
-		return D("div", {
+		return E("div", {
 			ref: "rootRef",
 			...this.$attrs,
 			style: this.componentStyleHide,
@@ -594,8 +594,8 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			onFocusin: this.onFocusin,
 			onFocusout: this.onFocusout,
 			...this.attributesToExcludeFromRender
-		}, [D("div", { class: ["a_form_element__parent", { a_radio_inline: this.inline }] }, [
-			D("div", { class: "a_form_element" }, [D("fieldset", {
+		}, [E("div", { class: ["a_form_element__parent", { a_radio_inline: this.inline }] }, [
+			E("div", { class: "a_form_element" }, [E("fieldset", {
 				id: this.htmlIdLocal,
 				tabindex: -1,
 				class: [
@@ -612,7 +612,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				"aria-describedby": this.ariaDescribedbyLocal,
 				...this.attributesFieldset
 			}, [
-				this.label || this.labelScreenReader ? D(n, {
+				this.label || this.labelScreenReader ? E(a, {
 					type: "text",
 					alwaysTranslate: this.alwaysTranslate,
 					tag: "legend",
@@ -626,7 +626,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					textScreenReader: this.labelScreenReader,
 					textAfter: this.textAfterLabel
 				}) : "",
-				this.collapsible ? D(n, {
+				this.collapsible ? E(a, {
 					"aria-controls": this.groupId,
 					"aria-expanded": !this.isCollapsedLocal,
 					alwaysTranslate: this.alwaysTranslate,
@@ -637,25 +637,25 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					type: "button",
 					onClick: this.toggleCollapse
 				}) : "",
-				D("div", {
+				E("div", {
 					id: this.groupId,
 					class: "a_fieldset__content"
 				}, [
-					D(a, {
+					E(d, {
 						hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 						id: this.labelDescriptionId,
 						alwaysTranslate: this.alwaysTranslate,
 						html: this.labelDescription,
 						extra: this.extra
 					}),
-					this.searchOutsideOrApi ? D("div", { class: "a_fieldset__search" }, [D("form", { onSubmit: this.onSearchOutside }, [D("div", { class: "input-group" }, [D(s, {
+					this.searchOutsideOrApi ? E("div", { class: "a_fieldset__search" }, [E("form", { onSubmit: this.onSearchOutside }, [E("div", { class: "input-group" }, [E(m, {
 						alwaysTranslate: this.alwaysTranslate,
 						label: this.texts?.search || "_A_RADIO_SEARCH_",
 						inputClass: "a_select__element_clickable",
 						modelValue: this.modelSearchOutside,
 						modelUndefined: "",
 						"onUpdate:modelValue": this.updateModelSearchOutside
-					}), D(n, {
+					}), E(a, {
 						alwaysTranslate: this.alwaysTranslate,
 						"aria-disabled": this.loadingSearchApi,
 						class: "a_btn a_btn_primary",
@@ -663,7 +663,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						iconLeft: k,
 						type: "submit"
 					})])])]) : "",
-					this.search ? D(s, {
+					this.search ? E(m, {
 						alwaysTranslate: this.alwaysTranslate,
 						class: "a_fieldset__search",
 						label: this.texts?.search || "_A_RADIO_SEARCH_",
@@ -671,11 +671,11 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						modelUndefined: "",
 						"onUpdate:modelValue": this.updateModelSearch
 					}) : "",
-					this.loadingLocal ? D(t, { skeleton: T(this.skeleton, {
+					this.loadingLocal ? E(c, { skeleton: r(this.skeleton, {
 						title: !1,
 						rows: 3
 					}) }) : "",
-					this.hasDataExtra ? D("div", { class: "a_radio__data_extra" }, [...this.hasKeyGroup ? [D(e, {
+					this.hasDataExtra ? E("div", { class: "a_radio__data_extra" }, [...this.hasKeyGroup ? [E(s, {
 						id: `${this.htmlIdLocal}_extra_lev_0`,
 						alwaysTranslate: this.alwaysTranslate,
 						classButtonGroupDefault: this.classButtonGroupDefault,
@@ -700,8 +700,8 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						slotName: this.slotName,
 						type: "radio",
 						onChangeModelValue: this.onChangeModelValue
-					}, this.$slots)] : this.dataExtraLocal.map((e, t) => D(c, {
-						key: e[C],
+					}, this.$slots)] : this.dataExtraLocal.map((e, n) => E(o, {
+						key: e[t],
 						id: this.htmlIdLocal,
 						alwaysTranslate: this.alwaysTranslate,
 						idSuffix: "extra",
@@ -711,7 +711,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						isButtonGroup: this.isButtonGroup,
 						isErrors: this.isErrors,
 						isWidthAuto: this.isWidthAuto,
-						itemIndex: t,
+						itemIndex: n,
 						keyDisabled: this.keyDisabled,
 						keyTitle: this.keyTitle,
 						keyTitleCallback: this.keyTitleCallback,
@@ -723,11 +723,11 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						slotName: this.slotName,
 						slotAppendName: this.slotAppendName,
 						onChangeModelValue: this.onChangeModelValue
-					}, this.$slots)), this.hasNotElementsExtraWithSearch ? "" : D("div", {
+					}, this.$slots)), this.hasNotElementsExtraWithSearch ? "" : E("div", {
 						class: "a_divider",
 						"aria-hidden": !0
 					})]) : "",
-					D("div", {}, this.hasKeyGroup ? [D(e, {
+					E("div", {}, this.hasKeyGroup ? [E(s, {
 						id: `${this.htmlIdLocal}_lev_0`,
 						alwaysTranslate: this.alwaysTranslate,
 						classButtonGroupDefault: this.classButtonGroupDefault,
@@ -752,12 +752,12 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						slotName: this.slotName,
 						type: "radio",
 						onChangeModelValue: this.onChangeModelValue
-					}, this.$slots)] : [D("div", { class: [
+					}, this.$slots)] : [E("div", { class: [
 						"a_radio_data",
 						{ a_btn_group: this.isButtonGroup },
 						this.classDataParent
-					] }, [...this.validDataSort.map((e, t) => D(c, {
-						key: e[C],
+					] }, [...this.validDataSort.map((e, n) => E(o, {
+						key: e[t],
 						id: this.htmlIdLocal,
 						alwaysTranslate: this.alwaysTranslate,
 						classButtonGroupDefault: this.classButtonGroupDefault,
@@ -766,7 +766,7 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						isButtonGroup: this.isButtonGroup,
 						isErrors: this.isErrors,
 						isWidthAuto: this.isWidthAuto,
-						itemIndex: t,
+						itemIndex: n,
 						keyDisabled: this.keyDisabled,
 						keyTitle: this.keyTitle,
 						keyTitleCallback: this.keyTitleCallback,
@@ -779,22 +779,22 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						slotAppendName: this.slotAppendName,
 						onChangeModelValue: this.onChangeModelValue
 					}, this.$slots))])]),
-					f(),
-					!this.dataSort.length || this.hasNotElementsWithSearch ? D(l, {
+					p(),
+					!this.dataSort.length || this.hasNotElementsWithSearch ? E(e, {
 						alwaysTranslate: this.alwaysTranslate,
 						class: "a_form__not_elements",
 						text: this.texts?.notElementsWithSearch || "_A_RADIO_HAS_NOT_ELEMENTS_WITH_SEARCH_"
 					}) : ""
 				])
 			])]),
-			D(i, {
+			E(u, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && D(r, {
+			this.isErrors && E(l, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -803,4 +803,5 @@ var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		])]);
 	}
 };
+//#endregion
 export { A as default };

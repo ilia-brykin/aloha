@@ -1,5 +1,5 @@
 import { isNil as e, toLower as t, trim as n } from "lodash-es";
-// src/ui/AInputFile/utils/utils.js
+//#region src/ui/AInputFile/utils/utils.js
 function r({ file: e, accept: r }) {
 	let i = (r || "").split(",").map((e) => t(n(e))).filter(Boolean);
 	if (!i.length) return !0;
@@ -18,4 +18,5 @@ function a(e) {
 		file: e
 	};
 }
+//#endregion
 export { a as getModelFromFile, r as isFileAccepted, i as isImageFile };

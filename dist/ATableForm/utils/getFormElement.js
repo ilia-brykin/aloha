@@ -1,5 +1,5 @@
 import { isFunction as e } from "lodash-es";
-// src/ATableForm/utils/getFormElement.js
+//#region src/ATableForm/utils/getFormElement.js
 function t({ column: t, columnIndex: n, isCreateMode: r, isEditMode: i, row: a, rowData: o, rowIndex: s, rows: c }) {
 	let l = t?.formElement || {};
 	return !i || r || !e(t?.formElementEditPropsCallback) ? l : {
@@ -14,4 +14,5 @@ function t({ column: t, columnIndex: n, isCreateMode: r, isEditMode: i, row: a, 
 		})
 	};
 }
+//#endregion
 export { t as default };

@@ -1,6 +1,6 @@
 import { isImageFile as e } from "../utils/utils.js";
 import { onBeforeUnmount as t, toRef as n } from "vue";
-// src/ui/AInputFile/compositionAPI/PreviewAPI.js
+//#region src/ui/AInputFile/compositionAPI/PreviewAPI.js
 function r(r) {
 	let i = n(r, "isPreview"), a = /* @__PURE__ */ new Map();
 	return t(() => {
@@ -18,4 +18,5 @@ function r(r) {
 		}
 	};
 }
+//#endregion
 export { r as default };

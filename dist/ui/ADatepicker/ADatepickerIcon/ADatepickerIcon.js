@@ -1,5 +1,5 @@
 import { h as e } from "vue";
-// src/ui/ADatepicker/ADatepickerIcon/ADatepickerIcon.js
+//#region src/ui/ADatepicker/ADatepickerIcon/ADatepickerIcon.js
 var t = {
 	name: "ADatepickerIcon",
 	computed: {
@@ -22,4 +22,5 @@ var t = {
 		});
 	}
 };
+//#endregion
 export { t as default };

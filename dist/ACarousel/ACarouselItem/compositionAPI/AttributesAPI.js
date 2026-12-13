@@ -1,14 +1,14 @@
-import { getItemHtmlId as e } from "../../utils/utils.js";
-import { getTranslatedAttributes as t } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import { getTranslatedAttributes as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import { getItemHtmlId as t } from "../../utils/utils.js";
 import { computed as n, toRef as r } from "vue";
-// src/ACarousel/ACarouselItem/compositionAPI/AttributesAPI.js
+//#region src/ACarousel/ACarouselItem/compositionAPI/AttributesAPI.js
 function i(i) {
-	let a = r(i, "dataCount"), o = r(i, "hasTab"), s = r(i, "itemIndex"), c = r(i, "parentId"), l = r(i, "texts"), u = n(() => e({
+	let a = r(i, "dataCount"), o = r(i, "hasTab"), s = r(i, "itemIndex"), c = r(i, "parentId"), l = r(i, "texts"), u = n(() => t({
 		parentId: c.value,
 		index: s.value
 	})), d = n(() => o.value ? { role: "tabpanel" } : { role: "group" });
 	return {
-		ariaLabelAttributes: n(() => t({
+		ariaLabelAttributes: n(() => e({
 			attr: "aria-label",
 			placeholder: l.value.itemAriaLabel,
 			extra: {
@@ -20,4 +20,5 @@ function i(i) {
 		roleAttributes: d
 	};
 }
+//#endregion
 export { i as default };

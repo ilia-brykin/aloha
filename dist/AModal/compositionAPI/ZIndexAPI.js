@@ -1,6 +1,6 @@
 import { getModalPosition as e } from "./ModalStackAPI.js";
 import { computed as t, toRef as n } from "vue";
-// src/AModal/compositionAPI/ZIndexAPI.js
+//#region src/AModal/compositionAPI/ZIndexAPI.js
 function r(r, { modalKey: i }) {
 	let a = n(r, "backdropZIndex"), o = n(r, "zIndex"), s = t(() => e(i)), c = t(() => {
 		let e = {};
@@ -14,4 +14,5 @@ function r(r, { modalKey: i }) {
 		stylesZIndexModal: c
 	};
 }
+//#endregion
 export { r as default };

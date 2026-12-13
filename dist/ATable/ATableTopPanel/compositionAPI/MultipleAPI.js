@@ -1,9 +1,9 @@
-import { getMultiplePanelId as e } from "../../utils/utils.js";
-import t from "../../../compositionAPI/AFiltersAPI.js";
+import e from "../../../compositionAPI/AFiltersAPI.js";
+import { getMultiplePanelId as t } from "../../utils/utils.js";
 import { computed as n, inject as r, toRef as i } from "vue";
-// src/ATable/ATableTopPanel/compositionAPI/MultipleAPI.js
+//#region src/ATable/ATableTopPanel/compositionAPI/MultipleAPI.js
 function a(a, { emit: o }) {
-	let s = i(a, "areAllRowsSelected"), c = i(a, "areSomeRowsSelected"), l = i(a, "countAllRowsSelectable"), u = i(a, "isLoadingMultipleActions"), d = i(a, "selectedRows"), f = r("tableId"), { filterFloat: p } = t(), m = n(() => e({ tableId: f.value })), h = n(() => s.value ? l.value : d.value.length), g = n(() => ({
+	let s = i(a, "areAllRowsSelected"), c = i(a, "areSomeRowsSelected"), l = i(a, "countAllRowsSelectable"), u = i(a, "isLoadingMultipleActions"), d = i(a, "selectedRows"), f = r("tableId"), { filterFloat: p } = e(), m = n(() => t({ tableId: f.value })), h = n(() => s.value ? l.value : d.value.length), g = n(() => ({
 		countSelectedRows: h.value,
 		countSelectedRowsFiltered: p(h.value, { digits: 0 }),
 		countAllRows: l.value,
@@ -20,4 +20,5 @@ function a(a, { emit: o }) {
 		}
 	};
 }
+//#endregion
 export { a as default };

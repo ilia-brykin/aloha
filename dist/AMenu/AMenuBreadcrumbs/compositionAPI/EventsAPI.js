@@ -1,6 +1,6 @@
 import e from "../../../const/AKeysCode.js";
 import { inject as t } from "vue";
-// src/AMenu/AMenuBreadcrumbs/compositionAPI/EventsAPI.js
+//#region src/AMenu/AMenuBreadcrumbs/compositionAPI/EventsAPI.js
 function n() {
 	let n = t("togglePanel"), r = ({ parentId: e }) => {
 		n({ parentId: e });
@@ -12,4 +12,5 @@ function n() {
 		}
 	};
 }
+//#endregion
 export { n as default };

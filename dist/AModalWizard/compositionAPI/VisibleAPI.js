@@ -1,5 +1,5 @@
 import { nextTick as e, ref as t } from "vue";
-// src/AModalWizard/compositionAPI/VisibleAPI.js
+//#region src/AModalWizard/compositionAPI/VisibleAPI.js
 function n() {
 	let n = t(void 0);
 	return {
@@ -11,4 +11,5 @@ function n() {
 		isWizardVisible: n
 	};
 }
+//#endregion
 export { n as default };

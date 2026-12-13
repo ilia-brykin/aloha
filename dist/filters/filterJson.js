@@ -1,5 +1,5 @@
 import { isNil as e } from "lodash-es";
-// src/filters/filterJson.js
+//#region src/filters/filterJson.js
 function t(t, { replacer: n, space: r = 2, isHtml: i = !1, jsonClass: a = "a_code_content", tag: o = "pre" } = {}) {
 	if (e(t)) return "";
 	try {
@@ -9,4 +9,5 @@ function t(t, { replacer: n, space: r = 2, isHtml: i = !1, jsonClass: a = "a_cod
 		return "";
 	}
 }
+//#endregion
 export { t as default };

@@ -1,6 +1,6 @@
 import e from "../../ATranslation/ATranslation.js";
 import { h as t } from "vue";
-// src/ui/AFormHelpText/AFormHelpText.js
+//#region src/ui/AFormHelpText/AFormHelpText.js
 var n = {
 	name: "AFormHelpText",
 	props: {
@@ -38,4 +38,5 @@ var n = {
 		});
 	}
 };
+//#endregion
 export { n as default };

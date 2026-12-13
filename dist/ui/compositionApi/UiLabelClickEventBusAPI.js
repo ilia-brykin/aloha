@@ -1,18 +1,19 @@
-import { getLabelClickEventName as e } from "../utils/utils.js";
-import t from "../../utils/EventBus.js";
+import e from "../../utils/EventBus.js";
+import { getLabelClickEventName as t } from "../utils/utils.js";
 import { computed as n } from "vue";
-// src/ui/compositionApi/UiLabelClickEventBusAPI.js
+//#region src/ui/compositionApi/UiLabelClickEventBusAPI.js
 function r({ htmlIdLocal: r = n(() => ""), clickLabel: i = () => {} }) {
-	let a = n(() => e(r.value)), o = () => {
+	let a = n(() => t(r.value)), o = () => {
 		i();
 	};
 	return {
 		destroyEventBusClickLabel: () => {
-			t.$off(a.value, o);
+			e.$off(a.value, o);
 		},
 		initEventBusClickLabel: () => {
-			t.$on(a.value, o);
+			e.$on(a.value, o);
 		}
 	};
 }
+//#endregion
 export { r as default };

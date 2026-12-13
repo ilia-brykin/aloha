@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/ATableForm/compositionAPI/WidthsAPI.js
+//#region src/ATableForm/compositionAPI/WidthsAPI.js
 function n(n) {
 	let r = t(n, "widths");
 	return { widthsLocal: e(() => ({
@@ -9,4 +9,5 @@ function n(n) {
 		...r.value
 	})) };
 }
+//#endregion
 export { n as default };

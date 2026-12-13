@@ -1,5 +1,5 @@
 import { computed as e, ref as t } from "vue";
-// src/APagination/APaginationPages/compositionAPI/JumperAPI.js
+//#region src/APagination/APaginationPages/compositionAPI/JumperAPI.js
 function n({ goToPage: n = () => {}, maxItems: r = e(() => 1) }) {
 	let i = t(""), a = t(!1);
 	return {
@@ -15,4 +15,5 @@ function n({ goToPage: n = () => {}, maxItems: r = e(() => 1) }) {
 		}
 	};
 }
+//#endregion
 export { n as default };

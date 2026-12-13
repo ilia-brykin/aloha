@@ -1,9 +1,9 @@
-import e from "./compositionAPI/ChildrenAPI.js";
-import t from "./compositionAPI/LabelAPI.js";
-import n from "../AList.js";
-import r from "../../directives/ASafeHtml.js";
+import e from "../../directives/ASafeHtml.js";
+import t from "./compositionAPI/ChildrenAPI.js";
+import n from "./compositionAPI/LabelAPI.js";
+import r from "../AList.js";
 import { h as i, withDirectives as a } from "vue";
-// src/AList/AListItem/AListItem.js
+//#region src/AList/AListItem/AListItem.js
 var o = {
 	name: "AListItem",
 	props: {
@@ -91,8 +91,8 @@ var o = {
 			required: !0
 		}
 	},
-	setup(n) {
-		let { children: r, hasChildren: i } = e(n), { label: a } = t(n);
+	setup(e) {
+		let { children: r, hasChildren: i } = t(e), { label: a } = n(e);
 		return {
 			children: r,
 			hasChildren: i,
@@ -100,13 +100,13 @@ var o = {
 		};
 	},
 	render() {
-		let e = [
+		let t = [
 			this.$slots.listItem ? this.$slots.listItem({
 				item: this.item,
 				itemIndex: this.itemIndex
-			}) : a(i(this.labelTag), [[r, this.label]]),
+			}) : a(i(this.labelTag), [[e, this.label]]),
 			this.separator ? i("span", {}, this.separator) : "",
-			this.hasChildren ? i(n, {
+			this.hasChildren ? i(r, {
 				classItem: this.classItem,
 				classMain: this.classMain,
 				data: this.children,
@@ -121,9 +121,10 @@ var o = {
 				separatorHtml: this.separatorHtml,
 				tag: this.tag
 			}, this.$slots) : "",
-			this.separatorHtml ? a(i("div"), [[r, this.separatorHtml]]) : ""
+			this.separatorHtml ? a(i("div"), [[e, this.separatorHtml]]) : ""
 		];
-		return i(this.listItemTag, { class: this.classItem }, this.isVirtual ? [i("div", { class: "a_list_virtual__content" }, e)] : e);
+		return i(this.listItemTag, { class: this.classItem }, this.isVirtual ? [i("div", { class: "a_list_virtual__content" }, t)] : t);
 	}
 };
+//#endregion
 export { o as default };

@@ -1,55 +1,55 @@
-import e from "../ACheckboxRadioGroups/ACheckboxRadioGroups.js";
-import t from "../../ACloak/ACloak.js";
-import n from "../../AElement/AElement.js";
-import r from "../AErrorsText/AErrorsText.js";
-import i from "../AFormHelpText/AFormHelpText.js";
-import a from "../AFormLabelDescription/AFormLabelDescription.js";
-import o from "../AFormReadonly/AFormReadonly.js";
-import s from "../../AIcon/AIcon.js";
-import c from "../AInput/AInput.js";
-import ee from "../ALabel/ALabel.js";
-import l from "./ASelectElement/ASelectElement.js";
-import u from "./ASelectLabelElement/ASelectLabelElement.js";
-import d from "./ASelectValueCloseable/ASelectValueCloseable.js";
-import f from "../../ATranslation/ATranslation.js";
-import p from "../../compositionAPI/APopupAPI.js";
-import m from "./compositionAPI/AttributesAPI.js";
-import h from "./compositionAPI/DisabledAPI.js";
-import g from "./compositionAPI/DividerAPI.js";
-import _ from "./compositionAPI/ExclusiveOptionsAPI.js";
-import v from "./compositionAPI/ModeAPI.js";
-import y from "./compositionAPI/ModelAPI.js";
-import te from "./compositionAPI/ModelChangeAPI.js";
-import ne from "../../ATooltip/compositionAPI/PopperContainerAPI.js";
-import re from "./compositionAPI/SearchStatusAPI.js";
-import ie from "./compositionAPI/SelectedFirstAPI.js";
-import ae from "./compositionAPI/SelectedTitleAPI.js";
-import b from "./compositionAPI/SelectedVisibleAPI.js";
-import oe from "./compositionAPI/ToggleAPI.js";
-import x from "../compositionApi/UIDataGroupAPI.js";
-import se from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import ce from "../compositionApi/UiAPI.js";
-import le from "../compositionApi/UiDataFromServerAPI.js";
-import ue from "../compositionApi/UiDataSortAPI.js";
-import de from "../compositionApi/UiDataWatchEmitAPI.js";
-import fe from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
-import pe from "../compositionApi/UiLabelClickEventBusAPI.js";
-import me from "../compositionApi/UiLoadingAPI.js";
-import he from "../compositionApi/UiSearchAPI.js";
-import ge from "../compositionApi/UiStyleHideAPI.js";
-import _e from "./compositionAPI/VirtualAPI.js";
-import { getFloatingProps as ve } from "../../compositionAPI/AFloatingAPI.js";
-import { getVirtualProps as ye } from "../../compositionAPI/VirtualListAPI.js";
-import be from "../../AIcon/Icons/ChevronDown.js";
-import "../../AIcon/Icons/Close.js";
-import xe from "../../filters/filterSearchHighlight.js";
-import { AKeyId as S } from "../../const/AKeys.js";
-import { getPropDefault as C } from "../../plugins/AComponentsPlugin.js";
-import { mergeSkeleton as w } from "../../ASkeleton/utils/renderSkeleton.js";
-import { Teleport as T, computed as E, h as D, onBeforeUnmount as Se, onMounted as Ce, ref as we, toRef as Te, watch as Ee } from "vue";
-import { take as O, uniqueId as k } from "lodash-es";
-// src/ui/ASelect/ASelect.js
-var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-check-lg\" viewBox=\"0 0 16 16\">\n  <path d=\"M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z\"/>\n</svg>", j = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-search\" viewBox=\"0 0 16 16\">\n  <path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>\n</svg>", M = {
+import e from "../../AIcon/AIcon.js";
+import t from "../../ATranslation/ATranslation.js";
+import { AKeyId as n } from "../../const/AKeys.js";
+import { getPropDefault as r } from "../../plugins/AComponentsPlugin.js";
+import { mergeSkeleton as i } from "../../ASkeleton/utils/renderSkeleton.js";
+import { getFloatingProps as a } from "../../compositionAPI/AFloatingAPI.js";
+import o from "../../ATooltip/compositionAPI/PopperContainerAPI.js";
+import s from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import c from "../../AElement/AElement.js";
+import l from "../../AIcon/Icons/Close.js";
+import u from "../../filters/filterSearchHighlight.js";
+import d from "./ASelectElement/ASelectElement.js";
+import f from "../ACheckboxRadioGroups/ACheckboxRadioGroups.js";
+import p from "../../ACloak/ACloak.js";
+import m from "../AErrorsText/AErrorsText.js";
+import ee from "../AFormHelpText/AFormHelpText.js";
+import te from "../AFormLabelDescription/AFormLabelDescription.js";
+import ne from "../ALabel/ALabel.js";
+import h from "../AFormReadonly/AFormReadonly.js";
+import g from "../compositionApi/UiAPI.js";
+import _ from "../compositionApi/UiStyleHideAPI.js";
+import v from "../AInput/AInput.js";
+import y from "../compositionApi/UIDataGroupAPI.js";
+import re from "../compositionApi/UiDataFromServerAPI.js";
+import ie from "../compositionApi/UiDataSortAPI.js";
+import ae from "../compositionApi/UiDataWatchEmitAPI.js";
+import oe from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
+import se from "../compositionApi/UiLoadingAPI.js";
+import ce from "../compositionApi/UiSearchAPI.js";
+import le from "../compositionApi/UiLabelClickEventBusAPI.js";
+import ue from "../../AIcon/Icons/ChevronDown.js";
+import de from "../../compositionAPI/APopupAPI.js";
+import { getVirtualProps as b } from "../../compositionAPI/VirtualListAPI.js";
+import x from "./ASelectLabelElement/ASelectLabelElement.js";
+import S from "./ASelectValueCloseable/ASelectValueCloseable.js";
+import fe from "./compositionAPI/AttributesAPI.js";
+import pe from "./compositionAPI/DisabledAPI.js";
+import me from "./compositionAPI/DividerAPI.js";
+import he from "./compositionAPI/ExclusiveOptionsAPI.js";
+import ge from "./compositionAPI/ModeAPI.js";
+import _e from "./compositionAPI/ModelAPI.js";
+import ve from "./compositionAPI/ModelChangeAPI.js";
+import ye from "./compositionAPI/SearchStatusAPI.js";
+import be from "./compositionAPI/SelectedFirstAPI.js";
+import xe from "./compositionAPI/SelectedTitleAPI.js";
+import C from "./compositionAPI/SelectedVisibleAPI.js";
+import Se from "./compositionAPI/ToggleAPI.js";
+import Ce from "./compositionAPI/VirtualAPI.js";
+import { Teleport as w, computed as T, h as E, onBeforeUnmount as we, onMounted as Te, ref as Ee, toRef as De, watch as Oe } from "vue";
+import { take as D, uniqueId as O } from "lodash-es";
+//#region src/ui/ASelect/ASelect.js
+var k = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-check-lg\" viewBox=\"0 0 16 16\">\n  <path d=\"M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z\"/>\n</svg>", A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-search\" viewBox=\"0 0 16 16\">\n  <path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>\n</svg>", j = {
 	name: "ASelect",
 	inheritAttrs: !1,
 	props: {
@@ -70,7 +70,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		buttonClass: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "buttonClass"
 			})
@@ -83,10 +83,10 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		caretIcon: {
 			type: [String, Object],
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "caretIcon",
-				defaultValue: be
+				defaultValue: ue
 			})
 		},
 		change: {
@@ -97,7 +97,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		class: {
 			type: [String, Object],
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "class"
 			})
@@ -105,7 +105,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		classMenuSearch: {
 			type: [String, Object],
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "classMenuSearch",
 				defaultValue: "a_select_menu_with_search"
@@ -114,7 +114,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		countMultiselect: {
 			type: Number,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "countMultiselect",
 				defaultValue: 4
@@ -128,7 +128,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		dataExtra: {
 			type: Array,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "dataExtra",
 				defaultValue: []
@@ -147,7 +147,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		deselectable: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "deselectable",
 				defaultValue: !0
@@ -180,7 +180,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		exceededItemsDeletable: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "exceededItemsDeletable",
 				defaultValue: !0
@@ -232,7 +232,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		id: {
 			type: [String, Number],
 			required: !1,
-			default: () => k("a_ui_")
+			default: () => O("a_ui_")
 		},
 		idPrefix: {
 			type: String,
@@ -242,21 +242,21 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		inBody: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "inBody",
 				defaultValue: !0
 			})
 		},
-		...ve({
+		...a({
 			componentName: "ASelect",
 			placement: "bottom-end"
 		}),
-		...ye({ componentName: "ASelect" }),
+		...b({ componentName: "ASelect" }),
 		isCloseByClick: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "isCloseByClick"
 			})
@@ -264,7 +264,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		isDataSimpleArray: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "isDataSimpleArray",
 				defaultValue: !1
@@ -273,7 +273,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		isDeselectAll: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "isDeselectAll",
 				defaultValue: !1
@@ -312,7 +312,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		isSelectAll: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "isSelectAll",
 				defaultValue: !1
@@ -321,7 +321,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		isSelectionCloseable: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "isSelectionCloseable",
 				defaultValue: !0
@@ -330,7 +330,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		keyDisabled: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "keyDisabled"
 			})
@@ -347,7 +347,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				Array
 			],
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "keyGroup"
 			})
@@ -360,7 +360,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		keyId: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "keyId",
 				defaultValue: "value"
@@ -369,7 +369,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		keyLabel: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "keyLabel",
 				defaultValue: "label"
@@ -383,7 +383,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		keyTitle: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "keyTitle"
 			})
@@ -421,7 +421,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		labelNotFound: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "labelNotFound",
 				defaultValue: "_A_SELECT_LABEL_NOT_FOUND_"
@@ -435,7 +435,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		maxCountMultiselect: {
 			type: Number,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "maxCountMultiselect"
 			}),
@@ -444,7 +444,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		menuWidthType: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "menuWidthType",
 				defaultValue: "as_button"
@@ -473,7 +473,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				Array
 			],
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "modelValue"
 			})
@@ -491,7 +491,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		popperContainerId: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "popperContainerId",
 				defaultValue: "a_select_container"
@@ -513,7 +513,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		readonlyDefault: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "readonlyDefault",
 				defaultValue: ""
@@ -527,7 +527,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		search: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "search",
 				defaultValue: !1
@@ -536,7 +536,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		searchApi: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "searchApi",
 				defaultValue: !1
@@ -545,7 +545,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		searchApiKey: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "searchApiKey"
 			})
@@ -558,7 +558,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		searchOutside: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "searchOutside",
 				defaultValue: !1
@@ -567,7 +567,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		searchTextInHtml: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "searchTextInHtml",
 				defaultValue: !1
@@ -576,7 +576,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		searchTimeout: {
 			type: Number,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "searchTimeout",
 				defaultValue: 0
@@ -590,7 +590,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		showNotFound: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "showNotFound",
 				defaultValue: !0
@@ -599,7 +599,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		showSelectedFirst: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "showSelectedFirst",
 				defaultValue: !1
@@ -608,7 +608,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "skeleton",
 				defaultValue: !1
@@ -617,7 +617,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		slotName: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "slotName"
 			})
@@ -625,7 +625,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		sortOrder: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "sortOrder"
 			}),
@@ -634,7 +634,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		sortOrderGroup: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "sortOrderGroup"
 			}),
@@ -643,7 +643,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		textDeselectAll: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "textDeselectAll",
 				defaultValue: "_A_SELECT_DESELECT_ALL_"
@@ -652,7 +652,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		textSelectAll: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "textSelectAll",
 				defaultValue: "_A_SELECT_SELECT_ALL_"
@@ -661,7 +661,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		translateData: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "translateData",
 				defaultValue: !1
@@ -670,7 +670,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		translateGroup: {
 			type: Boolean,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "translateGroup",
 				defaultValue: !1
@@ -679,7 +679,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		type: {
 			type: String,
 			required: !1,
-			default: () => C({
+			default: () => r({
 				componentName: "ASelect",
 				propName: "type",
 				defaultValue: "select"
@@ -721,32 +721,32 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		"updateData"
 	],
 	setup(e, t) {
-		let n = we(!1), r = Te(e, "errorIcon"), { attributesToExcludeFromRender: i } = se(e), { componentStyleHide: a } = ge(e), { ariaDescribedbyLocal: o, changeModel: s, clearModel: c, errorsId: ee, helpTextId: l, htmlIdLocal: u, isErrors: d, labelDescriptionId: f, onBlur: ve, onFocus: ye, isLabelFloatLocal: be, isLabelInset: xe } = ce(e, t), S = E(() => !!(d.value && r.value)), { isModeOnePerGroup: C } = v(e), { closePopup: w, openPopup: T } = p(), { dataAll: D, dataFromRetrieve: O, dataFromServer: k, dataExtraLocal: A, dataKeyByKeyIdLocal: j, dataLocal: M, hasDataExtra: De } = fe(e), { loadDataFromServer: Oe, loadDataFromServerForRetrieve: ke, loadDataFromServerForSearchAPI: Ae, loadingDataFromServer: je, loadingSearchApi: N, onSearchInApi: Me, searchApiLocal: Ne, updateUrlPropsComputed: Pe, urlPropsComputed: Fe } = le(e, {
-			changeModel: s,
-			dataExtraLocal: A,
-			dataFromRetrieve: O,
-			dataFromServer: k
-		}), { loadingLocal: Ie } = me(e, { loadingDataFromServer: je }), { addPopperContainerInBody: Le, popperContainerIdSelector: Re } = ne(e);
-		de(t, {
-			dataKeyByKeyIdLocal: j,
-			dataLocal: M
+		let n = Ee(!1), r = De(e, "errorIcon"), { attributesToExcludeFromRender: i } = s(e), { componentStyleHide: a } = _(e), { ariaDescribedbyLocal: c, changeModel: l, clearModel: u, errorsId: d, helpTextId: f, htmlIdLocal: p, isErrors: m, labelDescriptionId: ee, onBlur: te, onFocus: ne, isLabelFloatLocal: h, isLabelInset: v } = g(e, t), ue = T(() => !!(m.value && r.value)), { isModeOnePerGroup: b } = ge(e), { closePopup: x, openPopup: S } = de(), { dataAll: w, dataFromRetrieve: E, dataFromServer: D, dataExtraLocal: O, dataKeyByKeyIdLocal: k, dataLocal: A, hasDataExtra: j } = oe(e), { loadDataFromServer: ke, loadDataFromServerForRetrieve: Ae, loadDataFromServerForSearchAPI: je, loadingDataFromServer: Me, loadingSearchApi: M, onSearchInApi: Ne, searchApiLocal: Pe, updateUrlPropsComputed: Fe, urlPropsComputed: Ie } = re(e, {
+			changeModel: l,
+			dataExtraLocal: O,
+			dataFromRetrieve: E,
+			dataFromServer: D
+		}), { loadingLocal: Le } = se(e, { loadingDataFromServer: Me }), { addPopperContainerInBody: Re, popperContainerIdSelector: ze } = o(e);
+		ae(t, {
+			dataKeyByKeyIdLocal: k,
+			dataLocal: A
 		});
-		let { disabledAttribut: ze, disabledLocal: P, disabledLocalAttribut: Be, isExclusiveOptionSelected: Ve } = h(e), { exclusiveOption: F, exclusiveDataKeyByKeyIdLocal: He } = _(e), { isModelLengthLimitExceeded: I, isModelValue: L, isMultiselect: R, limitExceededModelData: Ue, modelValueLength: We, modelValueMultiselectFiltered: Ge } = y(e, { dataKeyByKeyIdLocal: j }), { ariaLabelledby: Ke, containerId: qe, idForList: Je, idForListbox: Ye, tabindex: Xe } = m(e, { htmlIdLocal: u }), { dataSort: z } = ue(e, { data: M }), { dataExtraWithoutSelected: B, dataSelected: V, dataWithoutSelected: H, exclusiveOptionWithoutSelected: Ze } = ie(e, {
+		let { disabledAttribut: Be, disabledLocal: N, disabledLocalAttribut: Ve, isExclusiveOptionSelected: He } = pe(e), { exclusiveOption: P, exclusiveDataKeyByKeyIdLocal: Ue } = he(e), { isModelLengthLimitExceeded: F, isModelValue: I, isMultiselect: L, limitExceededModelData: We, modelValueLength: R, modelValueMultiselectFiltered: Ge } = _e(e, { dataKeyByKeyIdLocal: k }), { ariaLabelledby: Ke, containerId: qe, idForList: Je, idForListbox: Ye, tabindex: Xe } = fe(e, { htmlIdLocal: p }), { dataSort: z } = ie(e, { data: A }), { dataExtraWithoutSelected: B, dataSelected: V, dataWithoutSelected: H, exclusiveOptionWithoutSelected: Ze } = be(e, {
 			data: z,
-			dataExtra: A,
-			exclusiveOption: F
-		}), { dataGrouped: Qe, groupsForLever: $e, hasKeyGroup: U, keyGroupArray: W } = x(e, { data: H }), { dataGrouped: et, groupsForLever: tt } = x(e, { data: B }), { groupsForLever: nt } = x(e, { data: z }), { groupsForLever: rt } = x(e, { data: A }), { dataGrouped: it } = x(e, { data: D }), G = E(() => H.value.filter((e) => !e.__invalidEntry__)), at = E(() => H.value.filter((e) => e.__invalidEntry__)), { dataGrouped: ot, groupsForLever: st } = x(e, { data: G }), { hasNotElementsExclusiveWithSearch: ct, hasNotElementsExtraWithSearch: lt, hasNotElementsWithSearch: ut, idForButtonSearchOutside: dt, modelSearch: ft, modelSearchLowerCase: K, modelSearchOutside: q, onSearchOutside: pt, searching: J, searchingElements: Y, searchingElementsExclusive: X, searchingElementsExtra: Z, searchingGroupsWithSearchInGroup: Q, searchOutsideOrApi: mt, searchOutsideRef: ht, updateModelSearch: gt, updateModelSearchOutside: _t } = he(e, t, {
+			dataExtra: O,
+			exclusiveOption: P
+		}), { dataGrouped: Qe, groupsForLever: $e, hasKeyGroup: U, keyGroupArray: W } = y(e, { data: H }), { dataGrouped: et, groupsForLever: tt } = y(e, { data: B }), { groupsForLever: nt } = y(e, { data: z }), { groupsForLever: rt } = y(e, { data: O }), { dataGrouped: it } = y(e, { data: w }), G = T(() => H.value.filter((e) => !e.__invalidEntry__)), at = T(() => H.value.filter((e) => e.__invalidEntry__)), { dataGrouped: ot, groupsForLever: st } = y(e, { data: G }), { hasNotElementsExclusiveWithSearch: ct, hasNotElementsExtraWithSearch: lt, hasNotElementsWithSearch: ut, idForButtonSearchOutside: dt, modelSearch: ft, modelSearchLowerCase: K, modelSearchOutside: q, onSearchOutside: pt, searching: J, searchingElements: Y, searchingElementsExclusive: X, searchingElementsExtra: Z, searchingGroupsWithSearchInGroup: Q, searchOutsideOrApi: mt, searchOutsideRef: ht, updateModelSearch: gt, updateModelSearchOutside: _t } = ce(e, t, {
 			data: z,
-			dataExtra: A,
-			exclusiveOption: F,
+			dataExtra: O,
+			exclusiveOption: P,
 			groupsForLever: nt,
 			groupsForLeverExtra: rt,
 			hasKeyGroup: U,
-			htmlIdLocal: u,
+			htmlIdLocal: p,
 			keyGroupArray: W,
-			onSearchInApi: Me,
-			searchApiLocal: Ne
-		}), { dataSelectedVisible: vt, searchingElementsSelected: yt, searchingGroupsVisible: bt } = b({
+			onSearchInApi: Ne,
+			searchApiLocal: Pe
+		}), { dataSelectedVisible: vt, searchingElementsSelected: yt, searchingGroupsVisible: bt } = C({
 			dataSelected: V,
 			keyGroupArray: W,
 			searching: J,
@@ -754,11 +754,11 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			searchingElementsExclusive: X,
 			searchingElementsExtra: Z,
 			searchingGroupsWithSearchInGroup: Q
-		}), xt = E(() => [
+		}), xt = T(() => [
 			...B.value,
 			...H.value,
 			Ze.value
-		].filter(Boolean)), { dataSelectedVisible: St } = b({
+		].filter(Boolean)), { dataSelectedVisible: St } = C({
 			dataSelected: xt,
 			keyGroupArray: W,
 			searching: J,
@@ -766,7 +766,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			searchingElementsExclusive: X,
 			searchingElementsExtra: Z,
 			searchingGroupsWithSearchInGroup: Q
-		}), { dataSelectedVisible: Ct } = b({
+		}), { dataSelectedVisible: Ct } = C({
 			dataSelected: H,
 			keyGroupArray: W,
 			searching: J,
@@ -774,7 +774,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			searchingElementsExclusive: X,
 			searchingElementsExtra: Z,
 			searchingGroupsWithSearchInGroup: Q
-		}), { searchingGroupsVisible: wt } = b({
+		}), { searchingGroupsVisible: wt } = C({
 			dataSelected: B,
 			keyGroupArray: W,
 			searching: J,
@@ -782,7 +782,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			searchingElementsExclusive: X,
 			searchingElementsExtra: Z,
 			searchingGroupsWithSearchInGroup: Q
-		}), { searchingGroupsVisible: Tt } = b({
+		}), { searchingGroupsVisible: Tt } = C({
 			dataSelected: G,
 			keyGroupArray: W,
 			searching: J,
@@ -790,61 +790,61 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			searchingElementsExclusive: X,
 			searchingElementsExtra: Z,
 			searchingGroupsWithSearchInGroup: Q
-		}), { dataGrouped: Et, groupsForLever: Dt } = x(e, { data: vt }), { getVirtualCount: Ot, isVirtualActive: kt, menuChildRef: At, moveFocusVirtual: jt, onFocusinVirtual: Mt, onFocusoutVirtual: Nt, onShowVirtual: Pt, virtualBlockTop: Ft, virtualItemSizeLocal: It, virtualItemsCount: Lt, virtualListRef: Rt, virtualPinnedItems: zt, virtualTotalHeight: Bt, virtualWindowItems: Vt } = _e(e, {
+		}), { dataGrouped: Et, groupsForLever: Dt } = y(e, { data: vt }), { getVirtualCount: Ot, isVirtualActive: kt, menuChildRef: At, moveFocusVirtual: jt, onFocusinVirtual: Mt, onFocusoutVirtual: Nt, onShowVirtual: Pt, virtualBlockTop: Ft, virtualItemSizeLocal: It, virtualItemsCount: Lt, virtualListRef: Rt, virtualPinnedItems: zt, virtualTotalHeight: Bt, virtualWindowItems: Vt } = Ce(e, {
 			dataGrouped: ot,
-			disabledLocal: P,
+			disabledLocal: N,
 			groupsForLever: st,
 			hasKeyGroup: U,
-			modelSearch: E(() => K.value || q.value),
+			modelSearch: T(() => K.value || q.value),
 			searching: J,
 			searchingElements: Y,
 			searchingGroups: Tt,
 			searchingGroupsWithSearchInGroup: Q,
 			validDataSort: G
-		}), { buttonRef: Ht, handleKeydown: Ut, isOpen: Wt, menuParentRef: Gt, menuRef: Kt, togglePopover: $, toggleRef: qt } = oe(e, t, {
-			closePopup: w,
-			htmlIdLocal: u,
+		}), { buttonRef: Ht, handleKeydown: Ut, isOpen: Wt, menuParentRef: Gt, menuRef: Kt, togglePopover: $, toggleRef: qt } = Se(e, t, {
+			closePopup: x,
+			htmlIdLocal: p,
 			moveFocusVirtual: jt,
 			onShowVirtual: Pt,
-			openPopup: T
-		}), { deleteExceededItems: Jt, onChangeModelValue: Yt, onDeselectAll: Xt, onKeydownDeselectAll: Zt, onKeydownSelectAll: Qt, onSelectAll: $t } = te(e, {
-			changeModel: s,
-			dataAll: D,
+			openPopup: S
+		}), { deleteExceededItems: Jt, onChangeModelValue: Yt, onDeselectAll: Xt, onKeydownDeselectAll: Zt, onKeydownSelectAll: Qt, onSelectAll: $t } = ve(e, {
+			changeModel: l,
+			dataAll: w,
 			dataGrouped: it,
-			dataKeyByKeyIdLocal: j,
-			disabledLocal: P,
-			isMultiselect: R,
-			isModeOnePerGroup: C,
+			dataKeyByKeyIdLocal: k,
+			disabledLocal: N,
+			isMultiselect: L,
+			isModeOnePerGroup: b,
 			togglePopover: $
-		}), { hasSelectedTitle: en, selectedTitle: tn } = ae(e, {
-			dataKeyByKeyIdLocal: j,
-			isModelLengthLimitExceeded: I,
-			isModelValue: L,
-			isModeOnePerGroup: C,
-			isMultiselect: R,
-			modelValueLength: We,
+		}), { hasSelectedTitle: en, selectedTitle: tn } = xe(e, {
+			dataKeyByKeyIdLocal: k,
+			isModelLengthLimitExceeded: F,
+			isModelValue: I,
+			isModeOnePerGroup: b,
+			isMultiselect: L,
+			modelValueLength: R,
 			modelValueMultiselectFiltered: Ge
-		}), { isDividerSelectDeselectVisible: nn } = g(e, { isMultiselect: R }), { destroyEventBusClickLabel: rn, initEventBusClickLabel: an } = pe({
-			htmlIdLocal: u,
+		}), { isDividerSelectDeselectVisible: nn } = me(e, { isMultiselect: L }), { destroyEventBusClickLabel: rn, initEventBusClickLabel: an } = le({
+			htmlIdLocal: p,
 			clickLabel: $
 		});
-		Ee(Fe, Pe), an(), Oe(), Ae(), (!e.url || e.searchApi) && ke(), Ce(() => {
-			n.value = !0, Le({ className: "a_select_container" });
-		}), Se(() => {
-			rn(), w({ id: u.value });
+		Oe(Ie, Fe), an(), ke(), je(), (!e.url || e.searchApi) && Ae(), Te(() => {
+			n.value = !0, Re({ className: "a_select_container" });
+		}), we(() => {
+			rn(), x({ id: p.value });
 		});
-		let on = E(() => !!(R.value && e.isSelectionCloseable)), sn = (e) => {
+		let on = T(() => !!(L.value && e.isSelectionCloseable)), sn = (e) => {
 			e.target.closest?.(".a_select__ul_closeable__item__btn") || $();
 		}, cn = (e) => {
 			e.key === "Enter" && e.preventDefault();
-		}, { searchStatusText: ln } = re({
+		}, { searchStatusText: ln } = ye({
 			getVirtualCount: Ot,
-			loading: E(() => !!(N.value || e.loading)),
+			loading: T(() => !!(M.value || e.loading)),
 			menuRef: Kt,
-			modelSearch: E(() => K.value || q.value)
+			modelSearch: T(() => K.value || q.value)
 		});
 		return {
-			isLabelFloatLocal: be,
+			isLabelFloatLocal: h,
 			isVirtualActive: kt,
 			menuChildRef: At,
 			onFocusinVirtual: Mt,
@@ -856,15 +856,15 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			virtualPinnedItems: zt,
 			virtualTotalHeight: Bt,
 			virtualWindowItems: Vt,
-			isLabelInset: xe,
-			ariaDescribedbyLocal: o,
+			isLabelInset: v,
+			ariaDescribedbyLocal: c,
 			ariaLabelledby: Ke,
 			attributesToExcludeFromRender: i,
 			buttonRef: Ht,
-			clearModel: c,
+			clearModel: u,
 			componentStyleHide: a,
 			containerId: qe,
-			dataExtraLocal: A,
+			dataExtraLocal: O,
 			dataExtraGrouped: et,
 			dataGrouped: Qe,
 			dataSelected: V,
@@ -874,24 +874,24 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			dataWithoutSelectedVisible: Ct,
 			dataOptionsWithoutSelectedVisible: St,
 			dataGroupedValid: ot,
-			dataKeyByKeyIdLocal: j,
-			dataLocal: M,
+			dataKeyByKeyIdLocal: k,
+			dataLocal: A,
 			dataSort: z,
 			deleteExceededItems: Jt,
-			disabledAttribut: ze,
-			disabledLocal: P,
-			disabledLocalAttribut: Be,
-			errorsId: ee,
-			hasErrorIcon: S,
-			exclusiveDataKeyByKeyIdLocal: He,
-			exclusiveOption: F,
+			disabledAttribut: Be,
+			disabledLocal: N,
+			disabledLocalAttribut: Ve,
+			errorsId: d,
+			hasErrorIcon: ue,
+			exclusiveDataKeyByKeyIdLocal: Ue,
+			exclusiveOption: P,
 			exclusiveOptionWithoutSelected: Ze,
 			groupsForLever: $e,
 			groupsForLeverExtra: tt,
 			groupsForLeverSelected: Dt,
 			groupsForLeverValid: st,
 			handleKeydown: Ut,
-			hasDataExtra: De,
+			hasDataExtra: j,
 			dataExtraWithoutSelected: B,
 			hasKeyGroup: U,
 			invalidDataSort: at,
@@ -899,39 +899,39 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			hasNotElementsExtraWithSearch: lt,
 			hasNotElementsWithSearch: ut,
 			hasSelectedTitle: en,
-			helpTextId: l,
-			htmlIdLocal: u,
+			helpTextId: f,
+			htmlIdLocal: p,
 			idForButtonSearchOutside: dt,
 			idForList: Je,
 			isDividerSelectDeselectVisible: nn,
-			isErrors: d,
-			isExclusiveOptionSelected: Ve,
-			isModelLengthLimitExceeded: I,
-			isModelValue: L,
-			isModeOnePerGroup: C,
+			isErrors: m,
+			isExclusiveOptionSelected: He,
+			isModelLengthLimitExceeded: F,
+			isModelValue: I,
+			isModeOnePerGroup: b,
 			isMounted: n,
-			isMultiselect: R,
+			isMultiselect: L,
 			isOpen: Wt,
-			labelDescriptionId: f,
-			limitExceededModelData: Ue,
-			loadingLocal: Ie,
-			loadingSearchApi: N,
+			labelDescriptionId: ee,
+			limitExceededModelData: We,
+			loadingLocal: Le,
+			loadingSearchApi: M,
 			menuParentRef: Gt,
 			menuRef: Kt,
 			modelSearch: ft,
 			modelSearchLowerCase: K,
 			modelSearchOutside: q,
-			modelValueLength: We,
+			modelValueLength: R,
 			modelValueMultiselectFiltered: Ge,
-			onBlur: ve,
+			onBlur: te,
 			onChangeModelValue: Yt,
 			onDeselectAll: Xt,
-			onFocus: ye,
+			onFocus: ne,
 			onKeydownDeselectAll: Zt,
 			onKeydownSelectAll: Qt,
 			onSearchOutside: pt,
 			onSelectAll: $t,
-			popperContainerIdSelector: Re,
+			popperContainerIdSelector: ze,
 			searching: J,
 			searchingElements: Y,
 			searchingElementsExclusive: X,
@@ -959,7 +959,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	render() {
 		if (!this.isRender || !this.isMounted) return null;
-		if (this.readonly) return D(o, {
+		if (this.readonly) return E(h, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -977,7 +977,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			required: this.required,
 			style: this.componentStyleHide,
 			type: this.type
-		}, this.isModelValue ? () => [this.isMultiselect ? this.modelValueMultiselectFiltered.length ? D("ul", {}, [this.modelValueMultiselectFiltered.map((e) => D(u, {
+		}, this.isModelValue ? () => [this.isMultiselect ? this.modelValueMultiselectFiltered.length ? E("ul", {}, [this.modelValueMultiselectFiltered.map((e) => E(x, {
 			key: e,
 			alwaysTranslate: this.alwaysTranslate,
 			data: this.dataKeyByKeyIdLocal[e] || {},
@@ -985,14 +985,14 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			showNotFound: this.showNotFound,
 			slotName: this.slotName,
 			tag: "li"
-		}, this.$slots))]) : "" : D(u, {
+		}, this.$slots))]) : "" : E(x, {
 			alwaysTranslate: this.alwaysTranslate,
 			data: this.dataKeyByKeyIdLocal[this.modelValue] || {},
 			labelNotFound: this.labelNotFound,
 			showNotFound: this.showNotFound,
 			slotName: this.slotName
 		}, this.$slots)] : "");
-		let p = this.invalidDataSort.length > 0, m = {
+		let r = this.invalidDataSort.length > 0, a = {
 			id: this.htmlIdLocal,
 			autocomplete: this.autocomplete,
 			"aria-labelledby": this.ariaLabelledby,
@@ -1009,24 +1009,24 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			onKeydown: this.handleKeydown,
 			onFocus: this.onFocus,
 			onBlur: this.onBlur
-		}, h = !!(this.validDataSort.length || this.exclusiveOptionWithoutSelected && !this.dataExtraWithoutSelected.length), g = ({ groupKey: e, groupLabel: t, level: r, showSearchHighlight: i }, a) => D(n, {
+		}, o = !!(this.validDataSort.length || this.exclusiveOptionWithoutSelected && !this.dataExtraWithoutSelected.length), s = ({ groupKey: e, groupLabel: t, level: n, showSearchHighlight: r }, i) => E(c, {
 			key: `group_${e}`,
 			"aria-hidden": "true",
-			class: ["a_select__virtual_group", `a_select__virtual_group_level_${r}`],
+			class: ["a_select__virtual_group", `a_select__virtual_group_level_${n}`],
 			classDefault: "",
-			html: i ? xe(t, {
+			html: r ? u(t, {
 				searchModel: this.modelSearchLowerCase,
 				isHtml: this.searchTextInHtml
 			}) : t,
 			style: {
 				height: `${this.virtualItemSizeLocal}px`,
-				paddingInlineStart: r ? `calc(var(--a_select_virtual_group_indent) * ${r})` : void 0,
-				...a
+				paddingInlineStart: n ? `calc(var(--a_select_virtual_group_indent) * ${n})` : void 0,
+				...i
 			},
 			tag: "div",
 			type: "text"
-		}), _ = ({ item: e, index: t, groupLabels: n, posinset: r, isGroup: i, ...a }, o) => i ? g(a, o) : D(l, {
-			key: e[S],
+		}), g = ({ item: e, index: t, groupLabels: r, posinset: i, isGroup: a, ...o }, c) => a ? s(o, c) : E(d, {
+			key: e[n],
 			id: this.htmlIdLocal,
 			alwaysTranslate: this.alwaysTranslate,
 			dataItem: e,
@@ -1041,47 +1041,47 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			searchTextInHtml: this.searchTextInHtml,
 			slotName: this.slotName,
 			type: this.type,
-			virtualGroupLabels: n,
+			virtualGroupLabels: r,
 			virtualIndex: t,
 			virtualItemSize: this.virtualItemSizeLocal,
-			virtualPosinset: r,
+			virtualPosinset: i,
 			virtualItemsCount: this.virtualItemsCount,
-			virtualStyle: o,
+			virtualStyle: c,
 			onChangeModelValue: this.onChangeModelValue
-		}, this.$slots), v = () => {
+		}, this.$slots), _ = () => {
 			let e = this.virtualItemSizeLocal, t = [...this.virtualWindowItems.map((t) => ({
 				...t,
 				top: this.virtualBlockTop + (t.index - this.virtualWindowItems[0].index) * e
 			})), ...this.virtualPinnedItems].sort((e, t) => e.index - t.index);
-			return D("div", {
+			return E("div", {
 				ref: "virtualListRef",
 				class: "a_select__virtual",
 				style: { height: `${this.virtualTotalHeight}px` },
 				onFocusin: this.onFocusinVirtual,
 				onFocusout: this.onFocusoutVirtual
-			}, t.map((e) => _(e, {
+			}, t.map((e) => g(e, {
 				position: "absolute",
 				top: `${e.top}px`,
 				insetInline: 0
 			})));
-		}, y = () => p ? D("div", { class: "a_select__invalid_entries" }, [
-			h && D("div", {
+		}, y = () => r ? E("div", { class: "a_select__invalid_entries" }, [
+			o && E("div", {
 				class: "a_select__divider",
 				"aria-hidden": !0
 			}),
-			D(f, {
+			E(t, {
 				id: `${this.htmlIdLocal}_invalid_label`,
 				alwaysTranslate: this.alwaysTranslate,
 				class: "text-muted",
 				tag: "strong",
 				text: "_A_SELECT_GROUP_INVALID_ENTRIES_"
 			}),
-			D("div", {
+			E("div", {
 				class: "text-muted",
 				role: "group",
 				"aria-labelledby": `${this.htmlIdLocal}_invalid_label`
-			}, [...this.invalidDataSort.map((e, t) => D(l, {
-				key: e[S],
+			}, [...this.invalidDataSort.map((e, t) => E(d, {
+				key: e[n],
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				dataItem: e,
@@ -1099,19 +1099,19 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				onChangeModelValue: this.onChangeModelValue
 			}, this.$slots))])
 		]) : null;
-		return D("div", {
+		return E("div", {
 			...this.$attrs,
 			class: this.class,
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
-		}, [D("div", { class: ["a_form_element__parent", {
+		}, [E("div", { class: ["a_form_element__parent", {
 			a_form_element__parent_float_has_error_icon: this.hasErrorIcon,
 			a_select__parent_has_error_icon: this.hasErrorIcon,
 			a_form_element__parent_float: this.isLabelFloatLocal,
 			a_form_element__parent_inset: this.isLabelInset,
 			a_form_element__parent_not_empty: this.isModelValue || this.isOpen
 		}] }, [
-			this.label && D(ee, {
+			this.label && E(ne, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -1124,7 +1124,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				type: this.type,
 				isError: this.isErrors
 			}),
-			D(a, {
+			E(te, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -1132,12 +1132,12 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				extra: this.extra,
 				isLabelFloat: this.isLabelFloatLocal
 			}),
-			D("div", { class: "a_form_element" }, [D("div", {
+			E("div", { class: "a_form_element" }, [E("div", {
 				id: this.containerId,
 				ref: "ui_select",
 				class: "a_select"
 			}, [
-				this.isCloseableValues ? D("div", {
+				this.isCloseableValues ? E("div", {
 					ref: "toggleRef",
 					class: [
 						this.buttonClassDefault,
@@ -1151,11 +1151,11 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					],
 					onClick: this.onClickToggle
 				}, [
-					this.hasErrorIcon ? D(s, {
+					this.hasErrorIcon ? E(e, {
 						icon: this.errorIcon,
 						class: "a_input__icon_error a_select__error_icon"
 					}) : "",
-					this.isModelValue && D("ul", { class: "a_select__ul_closeable" }, [O(this.modelValueMultiselectFiltered, this.countMultiselect).map((e, t) => D(d, {
+					this.isModelValue && E("ul", { class: "a_select__ul_closeable" }, [D(this.modelValueMultiselectFiltered, this.countMultiselect).map((e, t) => E(S, {
 						key: t,
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.dataKeyByKeyIdLocal[e] || this.exclusiveDataKeyByKeyIdLocal[e] || {},
@@ -1168,7 +1168,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						slotName: this.slotName,
 						translateGroup: this.translateGroup,
 						onChangeModelValue: this.onChangeModelValue
-					}, this.$slots)), this.isModelLengthLimitExceeded && D(d, {
+					}, this.$slots)), this.isModelLengthLimitExceeded && E(S, {
 						key: this.countMultiselect,
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.limitExceededModelData,
@@ -1180,26 +1180,26 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						translateGroup: this.translateGroup,
 						onChangeModelValue: this.deleteExceededItems
 					})]),
-					D("div", {
-						...m,
+					E("div", {
+						...a,
 						ref: "buttonRef",
 						class: "a_select__combobox"
 					}, [this.$slots.fixedPlaceholder ? this.$slots.fixedPlaceholder({
 						dataKeyByKeyId: this.dataKeyByKeyIdLocal,
 						modelValue: this.modelValue
-					}) : this.isModelValue ? D(f, {
+					}) : this.isModelValue ? E(t, {
 						alwaysTranslate: this.alwaysTranslate,
 						class: "a_sr_only",
 						tag: "span",
 						text: "_A_SELECT_SELECTED_{{count}}_",
 						extra: { count: this.modelValueLength }
-					}) : D(f, {
+					}) : E(t, {
 						tag: "span",
 						text: this.placeholder
 					})]),
-					this.hasCaret ? D("span", { class: "a_caret" }, [D(s, { icon: this.caretIcon })]) : ""
-				]) : D("div", {
-					...m,
+					this.hasCaret ? E("span", { class: "a_caret" }, [E(e, { icon: this.caretIcon })]) : ""
+				]) : E("div", {
+					...a,
 					ref: "buttonRef",
 					class: [
 						this.buttonClassDefault,
@@ -1212,14 +1212,14 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					],
 					onClick: this.togglePopover
 				}, [
-					this.hasErrorIcon ? D(s, {
+					this.hasErrorIcon ? E(e, {
 						icon: this.errorIcon,
 						class: "a_input__icon_error a_select__error_icon"
 					}) : "",
 					this.$slots.fixedPlaceholder ? this.$slots.fixedPlaceholder({
 						dataKeyByKeyId: this.dataKeyByKeyIdLocal,
 						modelValue: this.modelValue
-					}) : this.isModelValue ? this.isMultiselect ? this.isSelectionCloseable ? D("ul", { class: "a_select__ul_closeable" }, [O(this.modelValueMultiselectFiltered, this.countMultiselect).map((e, t) => D(d, {
+					}) : this.isModelValue ? this.isMultiselect ? this.isSelectionCloseable ? E("ul", { class: "a_select__ul_closeable" }, [D(this.modelValueMultiselectFiltered, this.countMultiselect).map((e, t) => E(S, {
 						key: t,
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.dataKeyByKeyIdLocal[e] || this.exclusiveDataKeyByKeyIdLocal[e] || {},
@@ -1232,7 +1232,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						slotName: this.slotName,
 						translateGroup: this.translateGroup,
 						onChangeModelValue: this.onChangeModelValue
-					}, this.$slots)), this.isModelLengthLimitExceeded && D(d, {
+					}, this.$slots)), this.isModelLengthLimitExceeded && E(S, {
 						key: this.countMultiselect,
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.limitExceededModelData,
@@ -1243,38 +1243,38 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						hideDeleteButton: !this.exceededItemsDeletable,
 						translateGroup: this.translateGroup,
 						onChangeModelValue: this.deleteExceededItems
-					})]) : D("span", { class: "a_select__value__label" }, [this.isModelLengthLimitExceeded ? D(f, {
+					})]) : E("span", { class: "a_select__value__label" }, [this.isModelLengthLimitExceeded ? E(t, {
 						alwaysTranslate: this.alwaysTranslate,
 						text: "_A_SELECT_SELECTED_{{count}}_",
 						extra: { count: this.modelValueLength }
-					}) : this.modelValueMultiselectFiltered.map((e, t) => D("span", { key: t }, [D("span", null, t === 0 ? "" : ", "), D(u, {
+					}) : this.modelValueMultiselectFiltered.map((e, t) => E("span", { key: t }, [E("span", null, t === 0 ? "" : ", "), E(x, {
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.dataKeyByKeyIdLocal[e] || {},
 						labelNotFound: this.labelNotFound,
 						showNotFound: this.showNotFound,
 						slotName: this.slotName
-					}, this.$slots)]))]) : D(u, {
+					}, this.$slots)]))]) : E(x, {
 						alwaysTranslate: this.alwaysTranslate,
 						data: this.dataKeyByKeyIdLocal[this.modelValue] || {},
 						class: "a_select__value__label",
 						labelNotFound: this.labelNotFound,
 						showNotFound: this.showNotFound,
 						slotName: this.slotName
-					}, this.$slots) : D(f, {
+					}, this.$slots) : E(t, {
 						tag: "span",
 						text: this.placeholder
 					}),
-					this.hasCaret ? D("span", { class: "a_caret" }, [D(s, { icon: this.caretIcon })]) : ""
+					this.hasCaret ? E("span", { class: "a_caret" }, [E(e, { icon: this.caretIcon })]) : ""
 				]),
-				D(T, {
+				E(w, {
 					to: this.popperContainerIdSelector,
 					disabled: !this.inBody
-				}, [D("div", {
+				}, [E("div", {
 					ref: "menuParentRef",
 					id: this.idForList,
 					style: this.isOpen ? "" : "display: none;",
 					"aria-hidden": !this.isOpen
-				}, [D("div", {
+				}, [E("div", {
 					ref: "menuRef",
 					class: [
 						"a_select_menu",
@@ -1284,26 +1284,26 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 					],
 					onClick: (e) => e.stopPropagation()
 				}, [
-					this.searchOutsideOrApi && D("div", { class: "a_select__search" }, [D("form", { onSubmit: this.onSearchOutside }, [D("div", { class: "a_select__search__group" }, [D(c, {
+					this.searchOutsideOrApi && E("div", { class: "a_select__search" }, [E("form", { onSubmit: this.onSearchOutside }, [E("div", { class: "a_select__search__group" }, [E(v, {
 						alwaysTranslate: this.alwaysTranslate,
 						label: "_A_SELECT_SEARCH_",
 						inputClass: "a_select__element_clickable",
 						modelValue: this.modelSearchOutside,
 						modelUndefined: "",
 						"onUpdate:modelValue": this.updateModelSearchOutside
-					}), D(n, {
+					}), E(c, {
 						alwaysTranslate: this.alwaysTranslate,
 						"aria-disabled": this.loadingSearchApi,
 						disabled: this.disabledLocal,
 						class: "a_btn a_btn_primary a_select__element_clickable",
 						type: "submit",
-						iconLeft: j,
+						iconLeft: A,
 						loadingAlign: "left"
 					})])])]),
-					this.search && D("div", {
+					this.search && E("div", {
 						class: "a_select__search",
 						onKeydown: this.onKeydownSearch
-					}, [D(c, {
+					}, [E(v, {
 						alwaysTranslate: this.alwaysTranslate,
 						label: "_A_SELECT_SEARCH_",
 						inputClass: "a_select__element_clickable",
@@ -1311,15 +1311,15 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 						modelUndefined: "",
 						"onUpdate:modelValue": this.updateModelSearch
 					})]),
-					(this.searchOutsideOrApi || this.search) && D("div", {
+					(this.searchOutsideOrApi || this.search) && E("div", {
 						class: "a_select__divider",
 						"aria-hidden": !0
 					}),
-					D("div", {
+					E("div", {
 						ref: "menuChildRef",
 						class: "a_select_menu__child"
 					}, [
-						this.isMultiselect && this.isSelectAll && D("div", {
+						this.isMultiselect && this.isSelectAll && E("div", {
 							class: ["a_select__menu__link a_select__menu__link_selected a_select__element_clickable", { a_select__menu__link_disabled: this.disabledLocal }],
 							disabled: this.disabledLocalAttribut,
 							"aria-disabled": this.disabledLocal ? "true" : void 0,
@@ -1327,11 +1327,11 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 							tabindex: "-1",
 							onClick: this.onSelectAll,
 							onKeydown: this.onKeydownSelectAll
-						}, [D("span", { class: "a_select__menu__link__icon_box" }, [D(s, { icon: A })]), D(f, {
+						}, [E("span", { class: "a_select__menu__link__icon_box" }, [E(e, { icon: k })]), E(t, {
 							html: this.textSelectAll,
 							tag: "span"
 						})]),
-						this.isMultiselect && this.isDeselectAll && D("div", {
+						this.isMultiselect && this.isDeselectAll && E("div", {
 							class: ["a_select__menu__link a_select__menu__link_selected a_select__element_clickable", { a_select__menu__link_disabled: this.disabled }],
 							disabled: this.disabledAttribut,
 							"aria-disabled": this.disabled ? "true" : void 0,
@@ -1339,26 +1339,26 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 							tabindex: "-1",
 							onClick: this.onDeselectAll,
 							onKeydown: this.onKeydownDeselectAll
-						}, [D("span", { class: "a_select__menu__link__icon_box" }, [D(s, { icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" viewBox=\"0 0 16 16\" aria-hidden=\"true\">\n  <path d=\"M3.5 3.5l9 9M12.5 3.5l-9 9\"/>\n</svg>" })]), D(f, {
+						}, [E("span", { class: "a_select__menu__link__icon_box" }, [E(e, { icon: l })]), E(t, {
 							html: this.textDeselectAll,
 							tag: "span"
 						})]),
-						this.isDividerSelectDeselectVisible && D("div", {
+						this.isDividerSelectDeselectVisible && E("div", {
 							class: "a_select__divider",
 							"aria-hidden": !0
 						}),
-						this.loadingLocal || this.loadingSearchApi ? D(t, { skeleton: w(this.skeleton, {
+						this.loadingLocal || this.loadingSearchApi ? E(p, { skeleton: i(this.skeleton, {
 							title: !1,
 							rows: 1
 						}) }) : "",
-						D("div", {
+						E("div", {
 							id: this.idForListbox,
 							class: "a_select__listbox",
 							role: "listbox",
 							"aria-labelledby": this.ariaLabelledby,
 							"aria-multiselectable": this.isMultiselect ? "true" : void 0
 						}, [
-							!!this.dataSelectedVisible.length && D("div", { class: "a_select__selected_first" }, [...this.hasKeyGroup ? [D(e, {
+							!!this.dataSelectedVisible.length && E("div", { class: "a_select__selected_first" }, [...this.hasKeyGroup ? [E(f, {
 								id: `${this.htmlIdLocal}_selected_lev_0`,
 								alwaysTranslate: this.alwaysTranslate,
 								dataGrouped: this.dataSelectedGrouped,
@@ -1378,7 +1378,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								slotName: this.slotName,
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
-							}, this.$slots)] : this.dataSelectedVisible.map((e, t) => D(l, {
+							}, this.$slots)] : this.dataSelectedVisible.map((e, t) => E(d, {
 								key: e._a_id,
 								id: this.htmlIdLocal,
 								alwaysTranslate: this.alwaysTranslate,
@@ -1396,11 +1396,11 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
 							}, this.$slots))]),
-							!!this.dataSelectedVisible.length && !!this.dataOptionsWithoutSelectedVisible.length && D("div", {
+							!!this.dataSelectedVisible.length && !!this.dataOptionsWithoutSelectedVisible.length && E("div", {
 								class: "a_select__divider",
 								"aria-hidden": !0
 							}),
-							this.isMultiselect && this.exclusiveOptionWithoutSelected && D("div", {}, [D(l, {
+							this.isMultiselect && this.exclusiveOptionWithoutSelected && E("div", {}, [E(d, {
 								key: this.exclusiveOptionValue,
 								id: this.htmlIdLocal,
 								alwaysTranslate: !0,
@@ -1415,7 +1415,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
 							}, this.$slots)]),
-							!!this.dataExtraWithoutSelected.length && D("div", {}, [...this.hasKeyGroup ? [D(e, {
+							!!this.dataExtraWithoutSelected.length && E("div", {}, [...this.hasKeyGroup ? [E(f, {
 								id: `${this.htmlIdLocal}_extra_lev_0`,
 								alwaysTranslate: this.alwaysTranslate,
 								dataGrouped: this.dataExtraGrouped,
@@ -1435,7 +1435,7 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								slotName: this.slotName,
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
-							}, this.$slots)] : this.dataExtraWithoutSelected.map((e, t) => D(l, {
+							}, this.$slots)] : this.dataExtraWithoutSelected.map((e, t) => E(d, {
 								key: e._a_id,
 								id: this.htmlIdLocal,
 								alwaysTranslate: this.alwaysTranslate,
@@ -1452,11 +1452,11 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								slotName: this.slotName,
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
-							}, this.$slots)), !!this.dataWithoutSelectedVisible.length && !this.hasNotElementsExtraWithSearch && !this.hasNotElementsExclusiveWithSearch && D("div", {
+							}, this.$slots)), !!this.dataWithoutSelectedVisible.length && !this.hasNotElementsExtraWithSearch && !this.hasNotElementsExclusiveWithSearch && E("div", {
 								class: "a_select__divider",
 								"aria-hidden": !0
 							})]),
-							D("div", {}, this.hasKeyGroup && !this.isVirtualActive ? [D(e, {
+							E("div", {}, this.hasKeyGroup && !this.isVirtualActive ? [E(f, {
 								id: `${this.htmlIdLocal}_lev_0`,
 								alwaysTranslate: this.alwaysTranslate,
 								dataGrouped: this.dataGroupedValid,
@@ -1476,8 +1476,8 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 								slotName: this.slotName,
 								type: this.type,
 								onChangeModelValue: this.onChangeModelValue
-							}, this.$slots)] : [this.isVirtualActive ? v() : D("div", {}, [...this.validDataSort.map((e, t) => D(l, {
-								key: e[S],
+							}, this.$slots)] : [this.isVirtualActive ? _() : E("div", {}, [...this.validDataSort.map((e, t) => E(d, {
+								key: e[n],
 								id: this.htmlIdLocal,
 								alwaysTranslate: this.alwaysTranslate,
 								dataItem: e,
@@ -1496,26 +1496,26 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 							}, this.$slots))])]),
 							y()
 						]),
-						!this.dataWithoutSelected.length && !this.dataExtraWithoutSelected.length && !this.exclusiveOptionWithoutSelected && !this.dataSelected.length || this.hasNotElementsWithSearch ? D(f, {
+						!this.dataWithoutSelected.length && !this.dataExtraWithoutSelected.length && !this.exclusiveOptionWithoutSelected && !this.dataSelected.length || this.hasNotElementsWithSearch ? E(t, {
 							alwaysTranslate: this.alwaysTranslate,
 							class: "a_form__not_elements",
 							text: "_A_SELECT_HAS_NOT_ELEMENTS_WITH_SEARCH_"
 						}) : ""
 					])
 				])])]),
-				D("span", {
+				E("span", {
 					class: "a_sr_only",
 					"aria-live": "polite"
 				}, this.searchStatusText)
 			])]),
-			D(i, {
+			E(ee, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && D(r, {
+			this.isErrors && E(m, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -1524,4 +1524,5 @@ var A = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		])]);
 	}
 };
-export { M as default };
+//#endregion
+export { j as default };

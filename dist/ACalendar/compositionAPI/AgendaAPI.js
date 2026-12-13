@@ -1,5 +1,5 @@
 import { computed as e } from "vue";
-// src/ACalendar/compositionAPI/AgendaAPI.js
+//#region src/ACalendar/compositionAPI/AgendaAPI.js
 function t(t, { agendaDays: n = e(() => []), getEventsForDay: r = () => [] }) {
 	return { agendaGroups: e(() => n.value.map((e) => ({
 		day: e,
@@ -9,4 +9,5 @@ function t(t, { agendaDays: n = e(() => []), getEventsForDay: r = () => [] }) {
 		})
 	})).filter((e) => e.events.length)) };
 }
+//#endregion
 export { t as default };

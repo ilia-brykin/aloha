@@ -1,8 +1,8 @@
-import e from "../../compositionAPI/VirtualListAPI.js";
-import { isBrowser as t } from "../../utils/isBrowser.js";
+import { isBrowser as e } from "../../utils/isBrowser.js";
+import t from "../../compositionAPI/VirtualListAPI.js";
 import { computed as n, nextTick as r, onUpdated as i, ref as a, toRef as o, watch as s } from "vue";
 import { get as c, isArray as l } from "lodash-es";
-// src/ATable/compositionAPI/VirtualAPI.js
+//#region src/ATable/compositionAPI/VirtualAPI.js
 var u = 40, d = 1;
 function f(f, { isMobile: p = a(!1), rowsLocalAll: m = n(() => []), tableRef: h = a(void 0) }) {
 	let g = o(f, "isVirtual"), _ = o(f, "isTree"), v = o(f, "isTreeCollapsible"), y = o(f, "isTreeOpened"), b = o(f, "keyChildren"), x = o(f, "virtualHeight"), S = o(f, "virtualItemSize"), C = o(f, "virtualMinItems"), w = o(f, "virtualOverscan"), T = a(void 0), E = a(0), D = a(void 0), O = a({}), k = (e) => e in O.value ? O.value[e] : !v.value || !!y.value, A = ({ rowIndexPath: e }) => {
@@ -42,8 +42,8 @@ function f(f, { isMobile: p = a(!1), rowsLocalAll: m = n(() => []), tableRef: h 
 			pathParent: void 0
 		}), e;
 	}), P = n(() => j.value ? N.value.length : m.value.length), F = n(() => !!g.value && !p.value && P.value >= C.value), I = n(() => S.value || E.value || void 0), L = n(() => S.value || E.value || u), R = n(() => {
-		if (t() && F.value) return x.value ? h.value : window;
-	}), { blockTop: z, pinnedExtra: B, range: V, refresh: H, scrollToIndex: U, totalHeight: W } = e({
+		if (e() && F.value) return x.value ? h.value : window;
+	}), { blockTop: z, pinnedExtra: B, range: V, refresh: H, scrollToIndex: U, totalHeight: W } = t({
 		count: P,
 		enabled: F,
 		itemSize: L,
@@ -112,4 +112,5 @@ function f(f, { isMobile: p = a(!1), rowsLocalAll: m = n(() => []), tableRef: h 
 		virtualTotalHeight: W
 	};
 }
+//#endregion
 export { f as default };

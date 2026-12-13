@@ -1,18 +1,18 @@
-import e from "../../../AButton/AButton.js";
-import t from "../../../AIcon/AIcon.js";
-import n from "../../../ATranslation/ATranslation.js";
+import e from "../../../AIcon/AIcon.js";
+import t from "../../../ATranslation/ATranslation.js";
+import n from "../../../AButton/AButton.js";
 import r from "./compositionAPI/AttributesComponentAPI.js";
 import i from "./compositionAPI/ButtonVisibleAPI.js";
 import a from "../../compositionAPI/DragAndDropChildAPI.js";
 import o from "./compositionAPI/LabelAPI.js";
 import s from "./compositionAPI/MoveColumnAPI.js";
 import { h as c } from "vue";
-// src/ATable/ATableHeaderThAction/ATableHeaderThActionItem/ATableHeaderThActionItem.js
+//#region src/ATable/ATableHeaderThAction/ATableHeaderThActionItem/ATableHeaderThActionItem.js
 var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-down\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708\"/>\n</svg>", u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-chevron-up\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z\"/>\n</svg>", d = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-grip-vertical\" viewBox=\"0 0 16 16\">\n  <path d=\"M7 2a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0M7 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0M7 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-3 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-3 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0\"/>\n</svg>", f = {
 	name: "ATableHeaderThActionItem",
 	components: {
-		AIcon: t,
-		ATranslation: n
+		AIcon: e,
+		ATranslation: t
 	},
 	props: {
 		column: {
@@ -79,30 +79,30 @@ var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	render() {
 		return this.column.isRender === !1 ? null : c("li", this.attributesComponent, [c("div", { class: "a_dropdown__item_text a_table__th__dropdown_item" }, [c("div", { class: "a_table__th__dropdown_item__child" }, [
-			c(e, this.buttonVisibleProps),
+			c(n, this.buttonVisibleProps),
 			c("span", { class: "a_position_relative" }, [
-				this.column.icon && c(t, {
+				this.column.icon && c(e, {
 					icon: this.column.icon,
 					class: "a_table__th__icon"
 				}),
-				c(n, {
+				c(t, {
 					tag: "span",
 					class: "a_table__th__text",
 					html: this.labelLocal
 				}),
-				this.column.title && c(n, {
+				this.column.title && c(t, {
 					title: this.column.title,
 					"aria-hidden": !0,
 					tag: "span",
 					class: "a_position_absolute_all"
 				}),
-				this.column.title && c(n, {
+				this.column.title && c(t, {
 					text: this.column.title,
 					tag: "span",
 					class: "a_sr_only"
 				})
 			]),
-			!this.isLocked && this.isColumnsDnd ? [this.isButtonArrowUpVisible && c(e, {
+			!this.isLocked && this.isColumnsDnd ? [this.isButtonArrowUpVisible && c(n, {
 				id: this.idButtonArrowUp,
 				class: "a_sr_only_focusable a_btn a_btn_link a_p_0 a_table__th__dropdown_item__btn_arrow",
 				disabled: this.disabledOptions,
@@ -111,7 +111,7 @@ var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				title: "_A_TABLE_OPTIONS_BTN_ARROW_UP_TITLE_",
 				textScreenReader: "_A_TABLE_OPTIONS_BTN_ARROW_UP_TITLE_",
 				onClick: this.moveColumnUp
-			}), this.isButtonArrowDownVisible && c(e, {
+			}), this.isButtonArrowDownVisible && c(n, {
 				id: this.idButtonArrowDown,
 				class: "a_sr_only_focusable a_btn a_btn_link a_p_0 a_table__th__dropdown_item__btn_arrow",
 				disabled: this.disabledOptions,
@@ -121,10 +121,11 @@ var l = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				textScreenReader: "_A_TABLE_OPTIONS_BTN_ARROW_DOWN_TITLE_",
 				onClick: this.moveColumnDown
 			})] : ""
-		]), !this.isLocked && this.isColumnsDnd && c(t, {
+		]), !this.isLocked && this.isColumnsDnd && c(e, {
 			icon: d,
 			class: "a_table__th__dropdown_item__icon_dnd"
 		})])]);
 	}
 };
+//#endregion
 export { f as default };

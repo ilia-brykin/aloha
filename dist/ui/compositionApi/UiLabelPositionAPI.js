@@ -1,7 +1,7 @@
 import { AFormPluginOptions as e } from "../../plugins/AFormPlugin.js";
 import { computed as t, toRef as n } from "vue";
 import { isBoolean as r } from "lodash-es";
-// src/ui/compositionApi/UiLabelPositionAPI.js
+//#region src/ui/compositionApi/UiLabelPositionAPI.js
 var i = [
 	"float",
 	"inset",
@@ -21,4 +21,5 @@ function s(i) {
 		labelPositionLocal: l
 	};
 }
+//#endregion
 export { i as LABEL_POSITIONS, s as default, a as isLabelPosition };

@@ -1,6 +1,6 @@
 import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as t } from "vue";
-// src/ui/ADatepicker/compositionAPI/LanguagesAPI.js
+//#region src/ui/ADatepicker/compositionAPI/LanguagesAPI.js
 function n() {
 	return { currentLanguage: t(() => ({
 		days: [
@@ -91,4 +91,5 @@ function n() {
 		})
 	})) };
 }
+//#endregion
 export { n as default };

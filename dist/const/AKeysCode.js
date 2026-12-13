@@ -1,4 +1,4 @@
-// src/const/AKeysCode.js
+//#region src/const/AKeysCode.js
 var e = {
 	arrowDown: 40,
 	arrowLeft: 37,
@@ -18,4 +18,5 @@ var e = {
 	home: 36,
 	end: 35
 };
+//#endregion
 export { e as default };

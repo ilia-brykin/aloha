@@ -1,6 +1,6 @@
 import e from "../../AElement/AElement.js";
-import t from "../../AGet/AGet.js";
-import n from "../../ui/AOneCheckbox/AOneCheckbox.js";
+import t from "../../ui/AOneCheckbox/AOneCheckbox.js";
+import n from "../../AGet/AGet.js";
 import r from "../ATablePreviewDown/ATablePreviewDown.js";
 import i from "../ATableTd/ATableTd.js";
 import a from "../ATableTdAction/ATableTdAction.js";
@@ -12,7 +12,7 @@ import u from "./compositionAPI/MobileAPI.js";
 import d from "./compositionAPI/PreviewAPI.js";
 import { h as f, resolveComponent as p } from "vue";
 import { forEach as m } from "lodash-es";
-// src/ATable/ATableTr/ATableTr.js
+//#region src/ATable/ATableTr/ATableTr.js
 var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-caret-right-fill\" viewBox=\"0 0 16 16\">\n  <path d=\"m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z\"/>\n</svg>", g = {
 	name: "ATableTr",
 	props: {
@@ -273,7 +273,7 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				this.isMultipleActionsActive && f("div", {
 					class: "a_table__td a_table__cell a_table__cell_checkbox",
 					style: "width: 50px; min-width: 50px; max-width: 50px;"
-				}, [this.isCheckboxVisible && f(n, {
+				}, [this.isCheckboxVisible && f(t, {
 					isWidthAuto: !0,
 					modelValue: this.isRowSelected,
 					disabled: this.isCheckboxDisabled,
@@ -295,8 +295,8 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				row: this.row,
 				rowIndex: this.rowIndex
 			}, { preview: (e) => this.$slots.preview ? this.$slots.preview(e) : void 0 }),
-			this.hasChildren && this.virtualTreeOpen === void 0 ? this.children.map((e, n) => f(p("ATableTr"), {
-				key: e[this.keyId] || n,
+			this.hasChildren && this.virtualTreeOpen === void 0 ? this.children.map((e, t) => f(p("ATableTr"), {
+				key: e[this.keyId] || t,
 				allVisibleMobileColumns: this.allVisibleMobileColumns,
 				areAllRowsSelected: this.areAllRowsSelected,
 				columnActionsBtnGroupMaxWidthStyle: this.columnActionsBtnGroupMaxWidthStyle,
@@ -317,12 +317,12 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				row: e,
 				rowActionsClass: this.rowActionsClass,
 				rowClass: this.rowClass,
-				rowIndex: n,
-				rowIndexPath: `${o}_${n}`,
+				rowIndex: t,
+				rowIndexPath: `${o}_${t}`,
 				rowsLength: this.children.length,
 				selectedRowsIndexes: this.selectedRowsIndexes
 			}, {
-				get: (e) => [f(t, {
+				get: (e) => [f(n, {
 					data: e.row,
 					keyLabel: e.column.keyLabel,
 					filter: e.column.filter,
@@ -335,4 +335,5 @@ var h = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		];
 	}
 };
+//#endregion
 export { g as default };

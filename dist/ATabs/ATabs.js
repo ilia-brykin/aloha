@@ -1,14 +1,14 @@
-import e from "./ATabsContent/ATabsContent.js";
-import t from "./ATabsTab/ATabsTab.js";
-import n from "./compositionAPI/ActiveAPI.js";
-import r from "./compositionAPI/KeyboardAPI.js";
-import { getTranslatedAttributes as i } from "../ATranslation/compositionAPI/UtilsAPI.js";
-import a from "../const/placements.js";
-import { getPropDefault as o } from "../plugins/AComponentsPlugin.js";
-import { isSkeleton as s, renderSkeleton as c } from "../ASkeleton/utils/renderSkeleton.js";
+import { getTranslatedAttributes as e } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
+import { isSkeleton as n, renderSkeleton as r } from "../ASkeleton/utils/renderSkeleton.js";
+import i from "../const/placements.js";
+import a from "./ATabsContent/ATabsContent.js";
+import o from "./ATabsTab/ATabsTab.js";
+import s from "./compositionAPI/ActiveAPI.js";
+import c from "./compositionAPI/KeyboardAPI.js";
 import { h as l, toRef as u, watch as d } from "vue";
 import { uniqueId as f } from "lodash-es";
-// src/ATabs/ATabs.js
+//#region src/ATabs/ATabs.js
 var p = {
 	name: "ATabs",
 	props: {
@@ -114,7 +114,7 @@ var p = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => o({
+			default: () => t({
 				componentName: "ATabs",
 				propName: "skeleton",
 				defaultValue: !1
@@ -124,29 +124,29 @@ var p = {
 			type: String,
 			required: !1,
 			default: "top",
-			validator: (e) => a.indexOf(e) !== -1
+			validator: (e) => i.indexOf(e) !== -1
 		}
 	},
 	emits: ["change", "update:activeTabId"],
 	setup(e, t) {
-		let i = u(e, "activeTabId"), { activeTabIdShown: a, changeTab: o, initActiveTabIdLocal: s, setActiveTabIdLocal: c, tabs: l } = n(e, t), { onKeydownTablist: f } = r(e, {
-			changeTab: o,
+		let n = u(e, "activeTabId"), { activeTabIdShown: r, changeTab: i, initActiveTabIdLocal: a, setActiveTabIdLocal: o, tabs: l } = s(e, t), { onKeydownTablist: f } = c(e, {
+			changeTab: i,
 			tabs: l
 		});
-		return s(), d(i, () => {
-			c();
+		return a(), d(n, () => {
+			o();
 		}), {
-			activeTabIdShown: a,
-			changeTab: o,
+			activeTabIdShown: r,
+			changeTab: i,
 			onKeydownTablist: f,
 			tabs: l
 		};
 	},
 	render() {
-		return this.loading && s(this.skeleton) ? l("div", {
+		return this.loading && n(this.skeleton) ? l("div", {
 			id: this.id,
 			class: "a_tabs"
-		}, [c(this.skeleton, {
+		}, [r(this.skeleton, {
 			title: !1,
 			rows: 4
 		})]) : l("div", {
@@ -160,16 +160,16 @@ var p = {
 			role: "tablist",
 			"aria-orientation": this.isVertical ? "vertical" : void 0,
 			"aria-labelledby": this.ariaLabelledby,
-			...i({
+			...e({
 				attr: "aria-label",
 				placeholder: this.ariaLabel
 			}),
 			onKeydown: this.onKeydownTablist
-		}, [this.data.map((e, n) => l(t, {
-			key: this.tabs[n].tabId,
+		}, [this.data.map((e, t) => l(o, {
+			key: this.tabs[t].tabId,
 			activeTabIdLocal: this.activeTabIdShown,
 			disabled: this.disabled,
-			index: n,
+			index: t,
 			isTitleHtml: this.isTitleHtml,
 			keyDisabled: this.keyDisabled,
 			keyId: this.keyId,
@@ -179,16 +179,17 @@ var p = {
 			tab: e,
 			titlePlacement: this.titlePlacement,
 			onChangeTab: this.changeTab
-		}, this.$slots))])]), l("div", { class: "a_tabs__contents" }, [this.data.map((t, n) => l(e, {
-			key: this.tabs[n].tabId,
+		}, this.$slots))])]), l("div", { class: "a_tabs__contents" }, [this.data.map((e, t) => l(a, {
+			key: this.tabs[t].tabId,
 			activeTabIdLocal: this.activeTabIdShown,
-			index: n,
+			index: t,
 			keyContent: this.keyContent,
 			keyId: this.keyId,
 			parentId: this.id,
 			renderContent: this.renderContent,
-			tab: t
+			tab: e
 		}, this.$slots))])]);
 	}
 };
+//#endregion
 export { p as default };

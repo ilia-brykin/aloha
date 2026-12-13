@@ -1,5 +1,5 @@
 import { isValidDate as e } from "./index.js";
-// src/ui/ADatepicker/utils/transform.js
+//#region src/ui/ADatepicker/utils/transform.js
 var t = {
 	date: {
 		value2date: (t) => e(t) ? new Date(t) : null,
@@ -10,4 +10,5 @@ var t = {
 		date2value: (e) => e && new Date(e).getTime()
 	}
 };
+//#endregion
 export { t as transformDate };

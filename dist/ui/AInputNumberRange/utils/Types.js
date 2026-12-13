@@ -1,5 +1,5 @@
 import { forEach as e } from "lodash-es";
-// src/ui/AInputNumberRange/utils/Types.js
+//#region src/ui/AInputNumberRange/utils/Types.js
 var t = [
 	"numberRange",
 	"integerNonNegativeRange",
@@ -10,4 +10,5 @@ e(t, (e) => {
 	n[e] = !0;
 });
 var r = n;
+//#endregion
 export { t as default, r as typesMapInputNumberRange };

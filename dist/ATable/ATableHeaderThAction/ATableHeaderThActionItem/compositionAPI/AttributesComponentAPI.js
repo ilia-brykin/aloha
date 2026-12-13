@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { escapeRegExp as n } from "lodash-es";
-// src/ATable/ATableHeaderThAction/ATableHeaderThActionItem/compositionAPI/AttributesComponentAPI.js
+//#region src/ATable/ATableHeaderThAction/ATableHeaderThActionItem/compositionAPI/AttributesComponentAPI.js
 function r(r, { attributesForRoot: i = e(() => ({})), isColumnVisible: a = e(() => !1), isLocked: o = e(() => !1), labelTranslated: s = e(() => "") }) {
 	let c = t(r, "searchColumnModel"), l = e(() => {
 		if (!c.value) return !0;
@@ -15,4 +15,5 @@ function r(r, { attributesForRoot: i = e(() => ({})), isColumnVisible: a = e(() 
 		return l.value || (e.style = "display: none;"), !o.value && !a.value && (e.class += " a_table__th__dropdown__li_invisible"), e;
 	}) };
 }
+//#endregion
 export { r as default };

@@ -1,5 +1,5 @@
 import { computed as e, inject as t } from "vue";
-// src/ATable/ATableSortingAdditional/compositionAPI/AttributesAPI.js
+//#region src/ATable/ATableSortingAdditional/compositionAPI/AttributesAPI.js
 function n() {
 	let n = t("tableId");
 	return {
@@ -7,4 +7,5 @@ function n() {
 		idPrefix: e(() => `${n.value}_`)
 	};
 }
+//#endregion
 export { n as default };

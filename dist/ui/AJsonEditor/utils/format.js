@@ -1,5 +1,5 @@
 import { isArray as e, isFunction as t, isPlainObject as n } from "lodash-es";
-// src/ui/AJsonEditor/utils/format.js
+//#region src/ui/AJsonEditor/utils/format.js
 var r = {
 	emptyContainers: "{}",
 	escapeSlashes: !1,
@@ -153,4 +153,5 @@ function f(e, { bigNumbers: t } = {}) {
 		} };
 	}
 }
+//#endregion
 export { r as DEFAULT_FORMAT_OPTIONS, c as findJsonErrorPosition, o as formatJson, u as isUnsafeNumber, s as minifyJson, f as parseJson };

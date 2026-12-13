@@ -3,7 +3,7 @@ import { AKeyId as t, AKeyLabel as n } from "../../../const/AKeys.js";
 import { getHighlightParts as r } from "./text.js";
 import { Teleport as i, h as a } from "vue";
 import { isNil as o, toString as s } from "lodash-es";
-// src/ui/ACombobox/utils/render.js
+//#region src/ui/ACombobox/utils/render.js
 function c(t, n) {
 	let r = s(n);
 	return t.translateData ? e({
@@ -112,4 +112,5 @@ function p(e) {
 		role: "status"
 	}, e.statusText);
 }
+//#endregion
 export { f as renderListboxPopup, p as renderListboxStatus };

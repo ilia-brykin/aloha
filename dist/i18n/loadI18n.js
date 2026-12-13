@@ -1,7 +1,7 @@
 import { updateI18nForLanguage as e, updateTranslation as t } from "../ATranslation/compositionAPI/ATranslationAPI.js";
 import n from "./languageLoaders.js";
 import { isFunction as r, isString as i, uniq as a } from "lodash-es";
-// src/i18n/loadI18n.js
+//#region src/i18n/loadI18n.js
 async function o(e) {
 	let t = r(e) ? await e() : e;
 	return t?.default || t || {};
@@ -19,4 +19,5 @@ async function s(r, { i18n: s = {} } = {}) {
 		});
 	})), t(), c;
 }
+//#endregion
 export { s as default, s as loadI18n };

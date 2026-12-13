@@ -1,6 +1,6 @@
 import e from "../../compositionAPI/AFiltersAPI.js";
 import { computed as t, toRef as n } from "vue";
-// src/AProgress/compositionAPI/ValuePercentAPI.js
+//#region src/AProgress/compositionAPI/ValuePercentAPI.js
 function r(r, { widthPercent: i = t(() => 0) }) {
 	let a = n(r, "valueTextInteger"), { filterCurrency: o } = e();
 	return { valuePercent: t(() => a.value ? o(i.value, {
@@ -11,4 +11,5 @@ function r(r, { widthPercent: i = t(() => 0) }) {
 		digits: 2
 	})) };
 }
+//#endregion
 export { r as default };

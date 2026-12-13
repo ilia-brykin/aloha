@@ -1,4 +1,4 @@
-// src/plugins/AFormPlugin.js
+//#region src/plugins/AFormPlugin.js
 var e = {
 	components: {},
 	containerComponents: {},
@@ -7,4 +7,5 @@ var e = {
 }, t = { install: (t, { components: n = {}, containerComponents: r = {}, goToErrorCallback: i, labelPosition: a = "float" } = {}) => {
 	e.components = n, e.containerComponents = r, e.goToErrorCallback = i, e.labelPosition = a;
 } };
+//#endregion
 export { e as AFormPluginOptions, t as default };

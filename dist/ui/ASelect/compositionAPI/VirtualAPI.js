@@ -1,9 +1,9 @@
-import e from "../../../compositionAPI/VirtualListAPI.js";
-import { getTranslatedText as t } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
-import { AKeyId as n } from "../../../const/AKeys.js";
+import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import { AKeyId as t } from "../../../const/AKeys.js";
+import n from "../../../compositionAPI/VirtualListAPI.js";
 import { computed as r, nextTick as i, onUpdated as a, ref as o, toRef as s, watch as c } from "vue";
 import { get as l, isFunction as u } from "lodash-es";
-// src/ui/ASelect/compositionAPI/VirtualAPI.js
+//#region src/ui/ASelect/compositionAPI/VirtualAPI.js
 var d = 28;
 function f(f, { dataGrouped: p = r(() => void 0), disabledLocal: m = r(() => !1), groupsForLever: h = r(() => void 0), hasKeyGroup: g = r(() => !1), modelSearch: _ = r(() => ""), searching: v = o(!1), searchingElements: y = o({}), searchingGroups: b = o({}), searchingGroupsWithSearchInGroup: x = o({}), validDataSort: S = r(() => []) }) {
 	let C = s(f, "isVirtual"), w = s(f, "virtualItemSize"), T = s(f, "virtualMinItems"), E = s(f, "virtualOverscan"), D = o(void 0), O = o(void 0), k = o(0), A = o(void 0), j = r(() => !!C.value && S.value.length >= T.value), M = () => {
@@ -49,12 +49,12 @@ function f(f, { dataGrouped: p = r(() => void 0), disabledLocal: m = r(() => !1)
 	}, N = r(() => {
 		if (!j.value) return [];
 		let e;
-		e = g.value ? M() : v.value ? S.value.filter((e) => y.value[e[n]]).map((e) => ({ item: e })) : S.value.map((e) => ({ item: e }));
-		let t = 0;
+		e = g.value ? M() : v.value ? S.value.filter((e) => y.value[e[t]]).map((e) => ({ item: e })) : S.value.map((e) => ({ item: e }));
+		let n = 0;
 		return e.forEach((e) => {
-			e.isGroup || (e.posinset = t++);
+			e.isGroup || (e.posinset = n++);
 		}), e;
-	}), P = r(() => N.value), F = r(() => N.value.filter((e) => !e.isGroup).length), I = r(() => N.value.length), L = r(() => w.value || k.value || d), { blockTop: R, itemSizeLocal: z, pageSize: B, pinnedExtra: V, range: H, refresh: U, scrollToIndex: W, totalHeight: G } = e({
+	}), P = r(() => N.value), F = r(() => N.value.filter((e) => !e.isGroup).length), I = r(() => N.value.length), L = r(() => w.value || k.value || d), { blockTop: R, itemSizeLocal: z, pageSize: B, pinnedExtra: V, range: H, refresh: U, scrollToIndex: W, totalHeight: G } = n({
 		count: I,
 		enabled: j,
 		itemSize: L,
@@ -100,7 +100,7 @@ function f(f, { dataGrouped: p = r(() => void 0), disabledLocal: m = r(() => !1)
 		W(e), i().then(() => {
 			D.value?.querySelector(`[data-virtual-index="${e}"]`)?.focus({ preventScroll: !0 });
 		});
-	}, te = (e) => `${t({ placeholder: `${e._a_label ?? ""}` })}`.replace(/<[^>]*>/g, "").trim().toLowerCase();
+	}, te = (t) => `${e({ placeholder: `${t._a_label ?? ""}` })}`.replace(/<[^>]*>/g, "").trim().toLowerCase();
 	return {
 		getVirtualCount: () => j.value ? F.value : 0,
 		isVirtualActive: j,
@@ -148,4 +148,5 @@ function f(f, { dataGrouped: p = r(() => void 0), disabledLocal: m = r(() => !1)
 		virtualWindowItems: K
 	};
 }
+//#endregion
 export { f as default };

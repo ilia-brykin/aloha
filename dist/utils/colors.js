@@ -1,4 +1,4 @@
-// src/utils/colors.js
+//#region src/utils/colors.js
 function e(e, t, n) {
 	function r(e) {
 		return e.toString(16);
@@ -38,4 +38,5 @@ function a(e, t = !1) {
 		b: a
 	};
 }
+//#endregion
 export { r as colorToHex, a as hexToRgb, n as mixBlack, e as mixColor, t as mixWhite, i as rgbToHex };

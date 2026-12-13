@@ -1,7 +1,7 @@
 import { iconPluginOptions as e } from "../../../plugins/AIconPlugin.js";
 import { computed as t, toRef as n } from "vue";
 import { cloneDeep as r, forEach as i } from "lodash-es";
-// src/ui/ASelectIcon/compositionAPI/IconsAPI.js
+//#region src/ui/ASelectIcon/compositionAPI/IconsAPI.js
 function a(a) {
 	let o = n(a, "data"), s = t(() => {
 		let t = r(e.value.icons);
@@ -16,4 +16,5 @@ function a(a) {
 	});
 	return { iconsLocal: t(() => o.value || s.value) };
 }
+//#endregion
 export { a as default };

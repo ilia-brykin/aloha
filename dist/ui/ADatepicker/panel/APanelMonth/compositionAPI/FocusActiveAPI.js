@@ -1,5 +1,5 @@
 import { computed as e } from "vue";
-// src/ui/ADatepicker/panel/APanelMonth/compositionAPI/FocusActiveAPI.js
+//#region src/ui/ADatepicker/panel/APanelMonth/compositionAPI/FocusActiveAPI.js
 function t({ idForFocus: t = e(() => ""), setDefaultMonthForFocus: n = () => {}, setListenerForPressButtons: r = () => {} }) {
 	return { setFocusToActiveMonth: () => {
 		setTimeout(() => {
@@ -7,4 +7,5 @@ function t({ idForFocus: t = e(() => ""), setDefaultMonthForFocus: n = () => {},
 		});
 	} };
 }
+//#endregion
 export { t as default };

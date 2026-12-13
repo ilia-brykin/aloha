@@ -1,6 +1,6 @@
 import { computed as e, ref as t, watch as n } from "vue";
 import { isUndefined as r } from "lodash-es";
-// src/ATranslation/compositionAPI/ATranslationAPI.js
+//#region src/ATranslation/compositionAPI/ATranslationAPI.js
 var i = t("de"), a = {}, o = t(/* @__PURE__ */ new Date()), s = t(/* @__PURE__ */ new Date()), c = {}, l = t(!0), u = e(() => [
 	i.value,
 	o.value,
@@ -49,4 +49,5 @@ function _() {
 function v() {
 	o.value = /* @__PURE__ */ new Date();
 }
+//#endregion
 export { d as default, a as i18n, l as isTranslate, f as setI18n, h as setLanguage, s as timeTranslationLastChanged, g as toggleTranslate, c as translation, p as updateI18n, m as updateI18nForLanguage, v as updateTranslation, u as watchList };

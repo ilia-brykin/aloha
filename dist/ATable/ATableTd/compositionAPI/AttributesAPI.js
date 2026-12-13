@@ -1,6 +1,6 @@
 import e from "../../compositionAPI/ColumnStylesAPI.js";
 import { computed as t, inject as n, toRef as r } from "vue";
-// src/ATable/ATableTd/compositionAPI/AttributesAPI.js
+//#region src/ATable/ATableTd/compositionAPI/AttributesAPI.js
 function i(i) {
 	let a = r(i, "column"), o = r(i, "disabledPreview"), s = r(i, "isFooter"), c = n("hasPreview"), l = n("isMobile"), { columnsStyles: u } = e(i);
 	return { attributesForTd: t(() => {
@@ -15,4 +15,5 @@ function i(i) {
 		return l.value || (e.role = "cell"), e;
 	}) };
 }
+//#endregion
 export { i as default };

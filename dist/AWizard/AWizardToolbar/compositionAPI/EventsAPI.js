@@ -1,4 +1,4 @@
-// src/AWizard/AWizardToolbar/compositionAPI/EventsAPI.js
+//#region src/AWizard/AWizardToolbar/compositionAPI/EventsAPI.js
 function e(e, { emit: t }) {
 	return {
 		goOneStepBack: () => {
@@ -9,4 +9,5 @@ function e(e, { emit: t }) {
 		}
 	};
 }
+//#endregion
 export { e as default };

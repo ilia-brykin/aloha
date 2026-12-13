@@ -2,7 +2,7 @@ import e from "../../ATranslation/ATranslation.js";
 import t from "../compositionAPI/ATabAPI.js";
 import n from "./compositionAPI/ContentAPI.js";
 import { computed as r, h as i, ref as a, toRef as o, watch as s } from "vue";
-// src/ATabs/ATabsContent/ATabsContent.js
+//#region src/ATabs/ATabsContent/ATabsContent.js
 var c = {
 	name: "ATabsContent",
 	props: {
@@ -78,4 +78,5 @@ var c = {
 		}, [t]);
 	}
 };
+//#endregion
 export { c as default };

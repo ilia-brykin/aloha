@@ -1,6 +1,6 @@
 import { Comment as e, toRef as t } from "vue";
 import { isFunction as n } from "lodash-es";
-// src/ui/AInputOtp/compositionAPI/SeparatorAPI.js
+//#region src/ui/AInputOtp/compositionAPI/SeparatorAPI.js
 function r(r, { slots: i }) {
 	let a = t(r, "length"), o = t(r, "separator");
 	return { getSeparator: ({ index: t }) => {
@@ -13,4 +13,5 @@ function r(r, { slots: i }) {
 		}
 	} };
 }
+//#endregion
 export { r as default };

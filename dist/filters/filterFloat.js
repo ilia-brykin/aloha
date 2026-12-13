@@ -1,5 +1,5 @@
 import { forEachRight as e, isNil as t, isUndefined as n, padStart as r, repeat as i, round as a, size as o, toNumber as s, toString as c } from "lodash-es";
-// src/filters/filterFloat.js
+//#region src/filters/filterFloat.js
 function l(l, { suffix: u = "", digits: d = 2, digitGrouping: f = !0 } = {}) {
 	if (t(l)) return "";
 	let p = c(l);
@@ -22,4 +22,5 @@ function l(l, { suffix: u = "", digits: d = 2, digitGrouping: f = !0 } = {}) {
 		y > 0 && y % 3 == 0 && f && (b += "."), y++, b += e;
 	}), `${v ? "-" : ""}${b.split("").reverse().join("")}${o(g) > 0 ? "," : ""}${g}${u ? ` ${u}` : ""}`;
 }
+//#endregion
 export { l as default };

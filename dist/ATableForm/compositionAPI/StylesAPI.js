@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isPlainObject as n } from "lodash-es";
-// src/ATableForm/compositionAPI/StylesAPI.js
+//#region src/ATableForm/compositionAPI/StylesAPI.js
 function r(e) {
 	if (e != null && e !== "") return typeof e == "number" ? `${e}px` : e;
 }
@@ -14,4 +14,5 @@ function i(i) {
 		} : a.value.style ? [e, a.value.style] : e;
 	}) };
 }
+//#endregion
 export { i as default };

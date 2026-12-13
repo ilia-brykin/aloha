@@ -1,5 +1,5 @@
 import { ref as e, toRef as t } from "vue";
-// src/AVerticalScroll/compositionAPI/ScrollAPI.js
+//#region src/AVerticalScroll/compositionAPI/ScrollAPI.js
 function n(n) {
 	let r = t(n, "scrollDistance"), i = e(!1), a = e(!1), o = e(void 0), s = e(!1), c = e(void 0), l = e(void 0), u = () => {
 		let e = c.value;
@@ -24,4 +24,5 @@ function n(n) {
 		}
 	};
 }
+//#endregion
 export { n as default };

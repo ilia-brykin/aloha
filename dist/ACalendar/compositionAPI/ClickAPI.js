@@ -1,5 +1,5 @@
 import { getOccurrenceInfo as e } from "../utils/utils.js";
-// src/ACalendar/compositionAPI/ClickAPI.js
+//#region src/ACalendar/compositionAPI/ClickAPI.js
 function t(t, { emit: n, getEventsForDay: r = () => [], goToDate: i = () => {}, isDayDisabled: a = () => !1, openPopover: o = () => {} }) {
 	let s = ({ day: e }) => {
 		n("update:modelValue", e.key), e.isCurrentMonth || i(e.key);
@@ -33,4 +33,5 @@ function t(t, { emit: n, getEventsForDay: r = () => [], goToDate: i = () => {}, 
 		}
 	};
 }
+//#endregion
 export { t as default };

@@ -1,44 +1,44 @@
-import e from "../AGet/AGet.js";
-import t from "../ALoading/ALoading.js";
-import n from "../APagination/APagination.js";
-import r from "./ATableGroupedHeader/ATableGroupedHeader.js";
-import i from "./ATableHeader/ATableHeader.js";
-import a from "./ATablePreviewRight/ATablePreviewRight.js";
-import o from "./ATableTopPanel/ATableTopPanel.js";
-import s from "./ATableTr/ATableTr.js";
-import c from "../ATranslation/ATranslation.js";
-import { getRowIdOrIndex as l } from "./utils/utils.js";
-import u from "./compositionAPI/ColumnActionAPI.js";
-import d from "./compositionAPI/ColumnsAPI.js";
-import f from "./compositionAPI/ColumnsGroupedAPI.js";
-import ee from "./compositionAPI/ColumnsOrderingAPI.js";
-import te from "./compositionAPI/CountAPI.js";
-import ne from "./compositionAPI/FocusTableAPI.js";
-import re from "./compositionAPI/InitAPI.js";
-import ie from "./compositionAPI/LimitOffsetAPI.js";
-import ae from "./compositionAPI/MobileColumnsAPI.js";
-import oe from "./compositionAPI/MultipleActionAPI.js";
-import se from "./compositionAPI/PreviewAPI.js";
-import p from "./compositionAPI/RowsAPI.js";
-import m from "./compositionAPI/ScrollControlAPI.js";
+import e from "../ATranslation/ATranslation.js";
+import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
+import { mergeSkeleton as n } from "../ASkeleton/utils/renderSkeleton.js";
+import r from "../ALoading/ALoading.js";
+import { getVirtualProps as i } from "../compositionAPI/VirtualListAPI.js";
+import a from "../AGet/AGet.js";
+import o from "../APagination/APagination.js";
+import { getRowIdOrIndex as s } from "./utils/utils.js";
+import c from "./ATableGroupedHeader/ATableGroupedHeader.js";
+import l from "./ATableHeader/ATableHeader.js";
+import u from "./ATablePreviewRight/ATablePreviewRight.js";
+import d from "./ATableTopPanel/ATableTopPanel.js";
+import f from "./ATableTr/ATableTr.js";
+import ee from "./compositionAPI/ColumnActionAPI.js";
+import te from "./compositionAPI/ColumnsAPI.js";
+import ne from "./compositionAPI/ColumnsGroupedAPI.js";
+import re from "./compositionAPI/ColumnsOrderingAPI.js";
+import p from "./compositionAPI/CountAPI.js";
+import m from "./compositionAPI/FocusTableAPI.js";
+import h from "./compositionAPI/InitAPI.js";
+import g from "./compositionAPI/LimitOffsetAPI.js";
+import _ from "./compositionAPI/MobileColumnsAPI.js";
+import ie from "./compositionAPI/MultipleActionAPI.js";
+import ae from "./compositionAPI/PreviewAPI.js";
+import oe from "./compositionAPI/RowsAPI.js";
+import se from "./compositionAPI/ScrollControlAPI.js";
 import ce from "./compositionAPI/SimpleTableAPI.js";
 import le from "./compositionAPI/SortAPI.js";
 import ue from "./compositionAPI/SortChangeAPI.js";
 import de from "./compositionAPI/StickyAPI.js";
 import fe from "./compositionAPI/TableAttributesAPI.js";
-import pe from "./compositionAPI/TableColumnsVisibleFunctionAPI.js";
-import me from "./compositionAPI/TextsAPI.js";
-import he from "./compositionAPI/VariablesAPI.js";
-import ge from "./compositionAPI/ViewsAPI.js";
-import _e from "./compositionAPI/VirtualAPI.js";
-import ve from "./compositionAPI/WidthAPI.js";
-import { PaginationModesAPI as h } from "./compositionAPI/PaginationModesAPI.js";
-import { getVirtualProps as g } from "../compositionAPI/VirtualListAPI.js";
-import { getPropDefault as _ } from "../plugins/AComponentsPlugin.js";
-import { mergeSkeleton as v } from "../ASkeleton/utils/renderSkeleton.js";
+import v from "./compositionAPI/TableColumnsVisibleFunctionAPI.js";
+import pe from "./compositionAPI/TextsAPI.js";
+import me from "./compositionAPI/VariablesAPI.js";
+import he from "./compositionAPI/ViewsAPI.js";
+import ge from "./compositionAPI/VirtualAPI.js";
+import _e from "./compositionAPI/WidthAPI.js";
+import { PaginationModesAPI as ve } from "./compositionAPI/PaginationModesAPI.js";
 import { computed as y, h as b, provide as x, watch as S } from "vue";
 import { isInteger as C, uniqueId as w } from "lodash-es";
-// src/ATable/ATable.js
+//#region src/ATable/ATable.js
 var T = {
 	name: "ATable",
 	props: {
@@ -123,7 +123,7 @@ var T = {
 		borderType: {
 			type: String,
 			required: !1,
-			default: () => _({
+			default: () => t({
 				componentName: "ATable",
 				propName: "borderType",
 				defaultValue: "bordered"
@@ -234,7 +234,7 @@ var T = {
 		isStriped: {
 			type: Boolean,
 			required: !1,
-			default: () => _({
+			default: () => t({
 				componentName: "ATable",
 				propName: "isStriped",
 				defaultValue: !1
@@ -277,11 +277,11 @@ var T = {
 			required: !1,
 			default: void 0
 		},
-		...g({ componentName: "ATable" }),
+		...i({ componentName: "ATable" }),
 		virtualHeight: {
 			type: [Number, String],
 			required: !1,
-			default: () => _({
+			default: () => t({
 				componentName: "ATable",
 				propName: "virtualHeight"
 			})
@@ -437,7 +437,7 @@ var T = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => _({
+			default: () => t({
 				componentName: "ATable",
 				propName: "skeleton",
 				defaultValue: !1
@@ -539,21 +539,21 @@ var T = {
 		};
 	},
 	setup(e, t) {
-		let { columnActionsWidthDefaultsRemLocal: n, columnActionsWidthMinRemLocal: r, columnActionsWidthRemLocal: i, columnWidthDefaultRemLocal: a, previewBoxWidthRemLocal: o } = ve(e), { initModelIsTableWithoutScroll: s, isActionColumnVisibleLocal: c, isActionIconVisibleLocal: l, isColumnsDndLocal: g, isMobile: _, modelIsTableWithoutScroll: v, modelIsTableWithoutScrollComputed: y } = ce(e), { columnsScrollInvisible: b, currentMultipleActions: C, indexFirstScrollInvisibleColumn: w, isMultipleActionsActive: T, modelColumnsVisibleLocal: E, tableGrandparentRef: D, tableRef: O } = he(e), { scrollToTable: k, setFocusToTable: A } = ne({ tableRef: O }), { hasViews: j, initViewCurrent: M, isViewTableVisible: N, updateViewCurrent: P, viewCurrent: F } = ge(e, t, { closePreviewAll: Q }), { dataSorted: ye, initModelSort: be, modelSortLocal: I, useAdditionalSortingLocal: xe } = le(e, { viewCurrent: F }), { columnsOrderedFromSimpleTable: Se, renderedGroupedColumns: Ce } = f(e, {
+		let { columnActionsWidthDefaultsRemLocal: n, columnActionsWidthMinRemLocal: r, columnActionsWidthRemLocal: i, columnWidthDefaultRemLocal: a, previewBoxWidthRemLocal: o } = _e(e), { initModelIsTableWithoutScroll: s, isActionColumnVisibleLocal: c, isActionIconVisibleLocal: l, isColumnsDndLocal: u, isMobile: d, modelIsTableWithoutScroll: f, modelIsTableWithoutScrollComputed: y } = ce(e), { columnsScrollInvisible: b, currentMultipleActions: C, indexFirstScrollInvisibleColumn: w, isMultipleActionsActive: T, modelColumnsVisibleLocal: E, tableGrandparentRef: D, tableRef: O } = me(e), { scrollToTable: k, setFocusToTable: A } = m({ tableRef: O }), { hasViews: j, initViewCurrent: M, isViewTableVisible: N, updateViewCurrent: P, viewCurrent: F } = he(e, t, { closePreviewAll: Q }), { dataSorted: ye, initModelSort: be, modelSortLocal: I, useAdditionalSortingLocal: xe } = le(e, { viewCurrent: F }), { columnsOrderedFromSimpleTable: Se, renderedGroupedColumns: Ce } = ne(e, {
 			modelSort: I,
 			slots: t.slots
-		}), { columnIdsGroupByLocked: we, columnsFilteredForRender: L, columnsFilteredForRenderIndexesMapping: Te, columnsOrdered: R, countNotHiddenColumns: Ee } = d(e, {
+		}), { columnIdsGroupByLocked: we, columnsFilteredForRender: L, columnsFilteredForRenderIndexesMapping: Te, columnsOrdered: R, countNotHiddenColumns: Ee } = te(e, {
 			columnsScrollInvisible: b,
 			indexFirstScrollInvisibleColumn: w,
 			modelColumnsVisibleLocal: E,
 			modelIsTableWithoutScrollComputed: y,
 			columnsOrderedFromSimpleTable: Se
-		}), { changeLimit: De, changeOffset: Oe, initLocalVars: ke, limit: z, offset: B, usePaginationBottom: Ae, usePaginationLocal: V, usePaginationTop: je } = ie(e, t, {
+		}), { changeLimit: De, changeOffset: Oe, initLocalVars: ke, limit: z, offset: B, usePaginationBottom: Ae, usePaginationLocal: V, usePaginationTop: je } = g(e, t, {
 			closePreviewAll: Q,
 			scrollToTable: k,
 			setFocusToTable: A,
 			viewCurrent: F
-		}), { addRow: Me, dataFiltered: Ne, deleteRow: Pe, hasRows: Fe, rowsLocal: H, rowsLocalAll: U, rowsLocalLength: W, stopRenderRows: Ie, updateRow: Le } = p(e, {
+		}), { addRow: Me, dataFiltered: Ne, deleteRow: Pe, hasRows: Fe, rowsLocal: H, rowsLocalAll: U, rowsLocalLength: W, stopRenderRows: Ie, updateRow: Le } = oe(e, {
 			currentMultipleActions: C,
 			dataSorted: ye,
 			isMultipleActionsActive: T,
@@ -562,65 +562,65 @@ var T = {
 			onDataChange: Rt,
 			setEmptySelectedRowsIndexes: $,
 			usePaginationLocal: V
-		}), { getAriaRowindex: Re, isVirtualActive: ze, isVirtualTree: Be, onFocusinVirtual: Ve, onFocusoutVirtual: He, toggleTreeRow: Ue, virtualAriaRowcount: G, virtualBlockTop: We, virtualBodyRef: Ge, virtualRowSizeForced: Ke, virtualRows: qe, virtualStyleTable: Je, virtualTotalHeight: Ye } = _e(e, {
-			isMobile: _,
+		}), { getAriaRowindex: Re, isVirtualActive: ze, isVirtualTree: Be, onFocusinVirtual: Ve, onFocusoutVirtual: He, toggleTreeRow: G, virtualAriaRowcount: Ue, virtualBlockTop: We, virtualBodyRef: Ge, virtualRowSizeForced: Ke, virtualRows: qe, virtualStyleTable: Je, virtualTotalHeight: Ye } = ge(e, {
+			isMobile: d,
 			rowsLocalAll: U,
 			tableRef: O
-		}), { countAllRowsLocal: Xe, countAllRowsSelectable: Ze } = te(e, { data: Ne }), { columnActionsBtnGroupMaxWidthStyle: Qe, columnActionsWidthLocal: K, columnActionsWidthMinLocal: q, isColumnActionWide: $e } = u(e, {
+		}), { countAllRowsLocal: Xe, countAllRowsSelectable: Ze } = p(e, { data: Ne }), { columnActionsBtnGroupMaxWidthStyle: Qe, columnActionsWidthLocal: K, columnActionsWidthMinLocal: q, isColumnActionWide: $e } = ee(e, {
 			columnActionsWidthDefaultsRemLocal: n,
 			columnActionsWidthMinRemLocal: r,
 			columnActionsWidthRemLocal: i,
-			isMobile: _,
+			isMobile: d,
 			rowsLocal: H
-		}), { aTableRef: J, changeModelIsTableWithoutScroll: et, checkVisibleColumns: Y, columnsVisibleAdditionalSpaceForOneGrow: tt, onWatchMobileScrollControl: nt } = m(e, t, {
+		}), { aTableRef: J, changeModelIsTableWithoutScroll: et, checkVisibleColumns: Y, columnsVisibleAdditionalSpaceForOneGrow: tt, onWatchMobileScrollControl: nt } = se(e, t, {
 			columnActionsWidthLocal: K,
 			columnActionsWidthMinLocal: q,
 			columnsOrdered: R,
 			columnsScrollInvisible: b,
 			columnWidthDefaultRemLocal: a,
 			indexFirstScrollInvisibleColumn: w,
-			isMobile: _,
+			isMobile: d,
 			isMultipleActionsActive: T,
 			modelColumnsVisibleLocal: E,
-			modelIsTableWithoutScroll: v,
+			modelIsTableWithoutScroll: f,
 			modelIsTableWithoutScrollComputed: y
-		}), { changeColumnsOrdering: rt, checkColumnsOrdering: it } = ee(e, t, {
+		}), { changeColumnsOrdering: rt, checkColumnsOrdering: it } = re(e, t, {
 			checkVisibleColumns: Y,
 			columnIdsGroupByLocked: we,
 			columnsFilteredForRenderIndexesMapping: Te
 		}), { isRowActionsStickyLocal: at } = de(e, {
-			isMobile: _,
+			isMobile: d,
 			modelIsTableWithoutScrollComputed: y
-		}), { areAllRowsSelected: ot, areAllVisibleRowsSelected: st, areSomeRowsSelected: ct, closeMultipleActionsActive: lt, hasMultipleActions: ut, selectedRows: dt, selectedRowsIndexes: ft, setEmptySelectedRowsIndexes: pt, setSelectedRowsIndexes: mt, toggleBtnAllRows: ht, toggleMultipleActionsActive: gt } = oe(e, t, {
+		}), { areAllRowsSelected: ot, areAllVisibleRowsSelected: st, areSomeRowsSelected: ct, closeMultipleActionsActive: lt, hasMultipleActions: ut, selectedRows: dt, selectedRowsIndexes: ft, setEmptySelectedRowsIndexes: pt, setSelectedRowsIndexes: mt, toggleBtnAllRows: ht, toggleMultipleActionsActive: gt } = ie(e, t, {
 			checkVisibleColumns: Y,
 			currentMultipleActions: C,
 			isMultipleActionsActive: T,
 			rowsLocalAll: U,
 			rowsLocalLength: W
-		}), { changeModelColumnsVisible: _t } = pe(e, t, {
+		}), { changeModelColumnsVisible: _t } = v(e, t, {
 			modelColumnsVisibleLocal: E,
 			checkVisibleColumns: Y
-		}), { closePreview: vt, closePreviewAll: yt, closePreviewOnDataChange: bt, hasPreview: xt, isPreviewDown: St, isPreviewRightOpen: Ct, onTogglePreview: X, mousedownResizePreviewRight: wt, mousemoveResizePreviewRight: Tt, mouseupResizePreviewRight: Et, previewDownRowIds: Dt, previewRightRowIndex: Z, previewRightRowIndexLast: Ot, togglePreviewResize: kt } = se(e, t, {
+		}), { closePreview: vt, closePreviewAll: yt, closePreviewOnDataChange: bt, hasPreview: xt, isPreviewDown: St, isPreviewRightOpen: Ct, onTogglePreview: X, mousedownResizePreviewRight: wt, mousemoveResizePreviewRight: Tt, mouseupResizePreviewRight: Et, previewDownRowIds: Dt, previewRightRowIndex: Z, previewRightRowIndexLast: Ot, togglePreviewResize: kt } = ae(e, t, {
 			aTableRef: J,
-			isMobile: _,
+			isMobile: d,
 			previewBoxWidthRemLocal: o,
 			rowsLocalAll: U,
 			tableGrandparentRef: D
 		}), { tableChildRole: At, tableLabelId: jt, tableRoleAttributes: Mt } = fe(e, {
 			countNotHiddenColumns: Ee,
-			isMobile: _
-		}), { allVisibleMobileColumns: Nt } = ae({
+			isMobile: d
+		}), { allVisibleMobileColumns: Nt } = _({
 			columnsOrdered: R,
-			isMobile: _,
+			isMobile: d,
 			modelColumnsVisibleLocal: E
 		}), { changeModelSort: Pt } = ue(e, t, {
 			modelSortLocal: I,
 			closePreviewAll: Q
-		}), { paginationModes: Ft } = h(e, { isMobile: _ }), { initTable: It } = re(e, t, {
+		}), { paginationModes: Ft } = ve(e, { isMobile: d }), { initTable: It } = h(e, t, {
 			checkColumnsOrdering: it,
 			checkVisibleColumns: Y,
 			modelColumnsVisibleLocal: E
-		}), { emptyText: Lt } = me(e);
+		}), { emptyText: Lt } = pe(e);
 		function Q() {
 			yt();
 		}
@@ -633,11 +633,11 @@ var T = {
 		function $() {
 			pt();
 		}
-		return S(_, (e) => {
+		return S(d, (e) => {
 			nt(e), Q();
 		}), S($e, (e, t) => {
 			e !== t && Y();
-		}), x("changeModelIsTableWithoutScroll", et), x("changeModelSort", Pt), x("columnsOrdered", R), x("columnsFilteredForRender", L), x("columnsScrollInvisible", b), x("columnWidthDefault", a), x("columnsVisibleAdditionalSpaceForOneGrow", tt), x("columnActionsWidthLocal", K), x("columnActionsWidthMinLocal", q), x("currentMultipleActions", C), x("hasPreview", xt), x("isPreviewDown", St), x("indexFirstScrollInvisibleColumn", w), x("isActionColumnVisible", c), x("isActionIconVisible", l), x("isColumnsDnd", g), x("isMobile", _), x("isMultipleActionsActive", T), x("modelIsTableWithoutScroll", y), x("onTogglePreview", X), x("previewRightRowIndex", Z), x("previewRightRowIndexLast", Ot), x("rowsLocalAll", U), x("modelColumnsVisibleLocal", E), x("changeColumnsOrdering", rt), ke(), s(), M(), It(), be(), {
+		}), x("changeModelIsTableWithoutScroll", et), x("changeModelSort", Pt), x("columnsOrdered", R), x("columnsFilteredForRender", L), x("columnsScrollInvisible", b), x("columnWidthDefault", a), x("columnsVisibleAdditionalSpaceForOneGrow", tt), x("columnActionsWidthLocal", K), x("columnActionsWidthMinLocal", q), x("currentMultipleActions", C), x("hasPreview", xt), x("isPreviewDown", St), x("indexFirstScrollInvisibleColumn", w), x("isActionColumnVisible", c), x("isActionIconVisible", l), x("isColumnsDnd", u), x("isMobile", d), x("isMultipleActionsActive", T), x("modelIsTableWithoutScroll", y), x("onTogglePreview", X), x("previewRightRowIndex", Z), x("previewRightRowIndexLast", Ot), x("rowsLocalAll", U), x("modelColumnsVisibleLocal", E), x("changeColumnsOrdering", rt), ke(), s(), M(), It(), be(), {
 			addRow: Me,
 			allVisibleMobileColumns: Nt,
 			areAllRowsSelected: ot,
@@ -661,7 +661,7 @@ var T = {
 			hasMultipleActions: ut,
 			hasRows: Fe,
 			hasViews: j,
-			isMobile: _,
+			isMobile: d,
 			isMultipleActionsActive: T,
 			isPreviewRightOpen: Ct,
 			isRowActionsStickyLocal: at,
@@ -692,8 +692,8 @@ var T = {
 			isVirtualTree: Be,
 			onFocusinVirtual: Ve,
 			onFocusoutVirtual: He,
-			toggleTreeRow: Ue,
-			virtualAriaRowcount: G,
+			toggleTreeRow: G,
+			virtualAriaRowcount: Ue,
 			virtualBlockTop: We,
 			virtualBodyRef: Ge,
 			virtualRowSizeForced: Ke,
@@ -730,14 +730,14 @@ var T = {
 		this.$emit("update:modelQuickSearch", e);
 	} },
 	render() {
-		let u = ({ row: t, rowIndex: n, flatIndex: r, rowIndexPath: i, level: a, rowsLength: o, isOpen: c, pinnedStyle: u }) => {
-			let d = l({
-				row: t,
-				rowIndex: n,
+		let t = ({ row: e, rowIndex: t, flatIndex: n, rowIndexPath: r, level: i, rowsLength: o, isOpen: c, pinnedStyle: l }) => {
+			let u = s({
+				row: e,
+				rowIndex: t,
 				keyId: this.keyId
-			}), f = this.isVirtualActive && this.isVirtualTree;
-			return b(s, {
-				key: f ? `${i}_${d}` : d,
+			}), d = this.isVirtualActive && this.isVirtualTree;
+			return b(f, {
+				key: d ? `${r}_${u}` : u,
 				allVisibleMobileColumns: this.allVisibleMobileColumns,
 				areAllRowsSelected: this.areAllRowsSelected,
 				columnActionsBtnGroupMaxWidthStyle: this.columnActionsBtnGroupMaxWidthStyle,
@@ -747,46 +747,46 @@ var T = {
 				disabledPreviewRowCallback: this.disabledPreviewRowCallback,
 				disabledRowActions: this.disabledRowActions,
 				isFooter: !1,
-				isPreviewDownOpen: (!f || a === 1) && this.previewDownRowIds[d],
+				isPreviewDownOpen: (!d || i === 1) && this.previewDownRowIds[u],
 				isRowActionsStickyLocal: this.isRowActionsStickyLocal,
 				isTree: this.isTree,
 				isTreeCollapsible: this.isTreeCollapsible,
 				isTreeOpened: this.isTreeOpened,
 				keyChildren: this.keyChildren,
 				keyId: this.keyId,
-				level: f ? a : 1,
-				row: t,
+				level: d ? i : 1,
+				row: e,
 				rowActionsClass: this.rowActionsClass,
 				rowClass: this.rowClass,
-				rowIndex: n,
-				rowIndexPath: f ? i : `${n}`,
-				rowsLength: f ? o : this.rowsLocal.length,
-				virtualAriaRowindex: this.isVirtualActive ? this.getAriaRowindex({ flatIndex: r }) : void 0,
-				virtualTreeOpen: f ? c : void 0,
-				virtualStyle: u,
-				onToggleVirtualTree: f ? () => this.toggleTreeRow({ rowIndexPath: i }) : void 0,
+				rowIndex: t,
+				rowIndexPath: d ? r : `${t}`,
+				rowsLength: d ? o : this.rowsLocal.length,
+				virtualAriaRowindex: this.isVirtualActive ? this.getAriaRowindex({ flatIndex: n }) : void 0,
+				virtualTreeOpen: d ? c : void 0,
+				virtualStyle: l,
+				onToggleVirtualTree: d ? () => this.toggleTreeRow({ rowIndexPath: r }) : void 0,
 				isVirtualRow: this.isVirtualActive,
 				virtualItemSize: this.isVirtualActive ? this.virtualRowSizeForced : void 0,
 				selectedRowsIndexes: this.selectedRowsIndexes,
 				onSetSelectedRowsIndexes: this.setSelectedRowsIndexes
 			}, {
-				get: (t) => [b(e, {
-					data: t.row,
-					keyLabel: t.column.keyLabel,
-					filter: t.column.filter,
-					filterParameters: t.column.filterParameters,
-					defaultValue: t.column.defaultValue,
-					tag: t.column.filterTag || "div"
+				get: (e) => [b(a, {
+					data: e.row,
+					keyLabel: e.column.keyLabel,
+					filter: e.column.filter,
+					filterParameters: e.column.filterParameters,
+					defaultValue: e.column.defaultValue,
+					tag: e.column.filterTag || "div"
 				})],
 				...this.$slots
 			});
-		}, d = this.isVirtualActive ? [b("div", {
+		}, i = this.isVirtualActive ? [b("div", {
 			class: "a_table__virtual_window",
 			role: "presentation",
 			style: { top: `${this.virtualBlockTop}px` }
-		}, this.virtualRows.map(u))] : { default: () => this.rowsLocal.map((e, t) => u({
+		}, this.virtualRows.map(t))] : { default: () => this.rowsLocal.map((e, n) => t({
 			row: e,
-			rowIndex: t
+			rowIndex: n
 		})) };
 		return b("div", {
 			ref: "tableGrandparentRef",
@@ -798,7 +798,7 @@ var T = {
 			ref: "aTableRef",
 			class: ["a_table__parent", { a_table__parent_scrollable: this.hasScrollClass && !this.modelIsTableWithoutScrollComputed }]
 		}, [
-			b(o, {
+			b(d, {
 				additionalSortingColumns: this.additionalSortingColumns,
 				areAllRowsSelected: this.areAllRowsSelected,
 				areSomeRowsSelected: this.areSomeRowsSelected,
@@ -837,7 +837,7 @@ var T = {
 				onToggleBtnAllRows: this.toggleBtnAllRows
 			}, this.$slots),
 			this.$slots.topPanelAppend ? this.$slots.topPanelAppend() : "",
-			this.usePaginationLocal && this.usePaginationTop && this.hasRows ? b(n, {
+			this.usePaginationLocal && this.usePaginationTop && this.hasRows ? b(o, {
 				class: "a_table__pagination_top",
 				disabled: this.pagination.disabled,
 				texts: this.usePaginationTop && this.usePaginationBottom ? { pagesNavigation: "_A_TABLE_PAGINATION_TOP_" } : void 0,
@@ -864,7 +864,7 @@ var T = {
 				style: this.virtualStyleTable,
 				"aria-rowcount": this.virtualAriaRowcount,
 				...this.tableRoleAttributes
-			}, [this.isSimpleTable ? b(r, {
+			}, [this.isSimpleTable ? b(c, {
 				areAllRowsSelected: this.areAllRowsSelected,
 				areAllVisibleRowsSelected: this.areAllVisibleRowsSelected,
 				areSomeRowsSelected: this.areSomeRowsSelected,
@@ -879,7 +879,7 @@ var T = {
 				sortingSequenceNumberClass: this.sortingSequenceNumberClass,
 				onSetSelectedRowsIndexes: this.setSelectedRowsIndexes,
 				columnsForRender: this.renderedGroupedColumns
-			}) : b(i, {
+			}) : b(l, {
 				areAllRowsSelected: this.areAllRowsSelected,
 				areAllVisibleRowsSelected: this.areAllVisibleRowsSelected,
 				areSomeRowsSelected: this.areSomeRowsSelected,
@@ -893,9 +893,9 @@ var T = {
 				showFirstSortingSequenceNumber: this.showFirstSortingSequenceNumber,
 				sortingSequenceNumberClass: this.sortingSequenceNumberClass,
 				onSetSelectedRowsIndexes: this.setSelectedRowsIndexes
-			}, this.$slots), b("div", { class: "a_table__loading" }, [b(t, {
+			}, this.$slots), b("div", { class: "a_table__loading" }, [b(r, {
 				isLoading: this.isLoadingTable,
-				skeleton: v(this.skeleton, {
+				skeleton: n(this.skeleton, {
 					title: !1,
 					rows: 1,
 					rowHeight: 160
@@ -908,22 +908,22 @@ var T = {
 					style: this.isVirtualActive ? { height: `${this.virtualTotalHeight}px` } : void 0,
 					onFocusin: this.onFocusinVirtual,
 					onFocusout: this.onFocusoutVirtual
-				}, d),
-				this.isViewTableVisible && !this.hasRows && b(c, {
+				}, i),
+				this.isViewTableVisible && !this.hasRows && b(e, {
 					class: "a_table__empty_text",
 					text: this.emptyText
 				}),
 				this.hasRowsFooter && b("div", {
 					class: "a_table__footer",
 					role: this.tableChildRole
-				}, this.rowsFooter.map((t, n) => {
-					let r = l({
-						row: t,
-						rowIndex: n,
+				}, this.rowsFooter.map((e, t) => {
+					let n = s({
+						row: e,
+						rowIndex: t,
 						keyId: this.keyId
 					});
-					return b(s, {
-						key: r,
+					return b(f, {
+						key: n,
 						allVisibleMobileColumns: this.allVisibleMobileColumns,
 						areAllRowsSelected: this.areAllRowsSelected,
 						columnActionsBtnGroupMaxWidthStyle: this.columnActionsBtnGroupMaxWidthStyle,
@@ -940,21 +940,21 @@ var T = {
 						keyChildren: this.keyChildren,
 						keyId: this.keyId,
 						level: 1,
-						row: t,
+						row: e,
 						rowActionsClass: this.rowActionsClass,
 						rowClass: this.rowClass,
-						rowIndex: n,
-						rowIndexPath: `${n}`,
+						rowIndex: t,
+						rowIndexPath: `${t}`,
 						rowsLength: this.rowsFooter.length,
 						selectedRowsIndexes: this.selectedRowsIndexes,
 						onSetSelectedRowsIndexes: this.setSelectedRowsIndexes
 					}, {
-						get: (t) => [b(e, {
-							data: t.row,
-							keyLabel: t.column.footerPath,
-							filter: t.column.footerFilter,
-							filterParameters: t.column.footerFilterParameters,
-							defaultValue: t.column.footerDefaultValue
+						get: (e) => [b(a, {
+							data: e.row,
+							keyLabel: e.column.footerPath,
+							filter: e.column.footerFilter,
+							filterParameters: e.column.footerFilterParameters,
+							defaultValue: e.column.footerDefaultValue
 						})],
 						...this.$slots
 					});
@@ -964,7 +964,7 @@ var T = {
 				isLoading: this.isLoadingTable,
 				rows: this.rowsLocalAll
 			}),
-			this.usePaginationLocal && this.usePaginationBottom && this.hasRows ? b(n, {
+			this.usePaginationLocal && this.usePaginationBottom && this.hasRows ? b(o, {
 				class: "a_table__pagination_bottom",
 				disabled: this.pagination.disabled,
 				texts: this.usePaginationTop && this.usePaginationBottom ? { pagesNavigation: "_A_TABLE_PAGINATION_BOTTOM_" } : void 0,
@@ -978,7 +978,7 @@ var T = {
 				"onUpdate:limit": this.changeLimit,
 				"onUpdate:offset": this.changeOffset
 			}) : "",
-			this.isPreviewRightOpen ? b(a, {
+			this.isPreviewRightOpen ? b(u, {
 				countAllRows: this.countAllRowsLocal,
 				isMobile: this.isMobile,
 				isLoadingTable: this.isLoadingTable,
@@ -1001,4 +1001,5 @@ var T = {
 		])]);
 	}
 };
+//#endregion
 export { T as default };

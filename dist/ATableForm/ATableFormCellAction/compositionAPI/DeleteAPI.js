@@ -1,11 +1,11 @@
-import e from "../../../compositionAPI/AConfirmAPI.js";
-import { setFocusToElement as t } from "../../../utils/utilsDOM.js";
+import { setFocusToElement as e } from "../../../utils/utilsDOM.js";
+import t from "../../../compositionAPI/AConfirmAPI.js";
 import { computed as n, nextTick as r, toRef as i } from "vue";
-// src/ATableForm/ATableFormCellAction/compositionAPI/DeleteAPI.js
+//#region src/ATableForm/ATableFormCellAction/compositionAPI/DeleteAPI.js
 function a(a, { idBtnDelete: o = n(() => ""), isActionsDisabled: s = n(() => !1) }) {
-	let c = i(a, "id"), l = i(a, "isDeletable"), u = i(a, "isDeletableConfirm"), d = i(a, "onDeleteRow"), f = i(a, "row"), p = i(a, "rowIndex"), m = i(a, "texts"), { closeConfirm: h, openConfirm: g } = e(), _ = () => {
+	let c = i(a, "id"), l = i(a, "isDeletable"), u = i(a, "isDeletableConfirm"), d = i(a, "onDeleteRow"), f = i(a, "row"), p = i(a, "rowIndex"), m = i(a, "texts"), { closeConfirm: h, openConfirm: g } = t(), _ = () => {
 		h(), r().then(() => {
-			t({ selector: `#${o.value}` });
+			e({ selector: `#${o.value}` });
 		});
 	}, v = () => {
 		g({
@@ -33,4 +33,5 @@ function a(a, { idBtnDelete: o = n(() => ""), isActionsDisabled: s = n(() => !1)
 		}));
 	} };
 }
+//#endregion
 export { a as default };

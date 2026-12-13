@@ -1,10 +1,10 @@
 import e from "../../AButton/AButton.js";
-import t from "../../ADropdown/ADropdown.js";
-import n from "../../ALink/ALink.js";
-import r from "./compositionAPI/DropdownAPI.js";
-import { concatTwoStringsWithSpace as i } from "../../utils/actions.js";
+import t from "../../ALink/ALink.js";
+import { concatTwoStringsWithSpace as n } from "../../utils/actions.js";
+import r from "../../ADropdown/ADropdown.js";
+import i from "./compositionAPI/DropdownAPI.js";
 import { h as a } from "vue";
-// src/AGroupButtonDropdown/AGroupButtonDropdownItem/AGroupButtonDropdownItem.js
+//#region src/AGroupButtonDropdown/AGroupButtonDropdownItem/AGroupButtonDropdownItem.js
 var o = {
 	name: "AGroupButtonDropdownItem",
 	props: {
@@ -55,58 +55,58 @@ var o = {
 		}
 	},
 	setup(e) {
-		let { isDropdownActionsAfterGroup: t, isDropdownActionsInGroup: n } = r(e);
+		let { isDropdownActionsAfterGroup: t, isDropdownActionsInGroup: n } = i(e);
 		return {
 			isDropdownActionsAfterGroup: t,
 			isDropdownActionsInGroup: n
 		};
 	},
 	render() {
-		return [!!this.data.children.length && a("div", { class: this.btnGroupClass }, [...this.data.children.map((t) => {
-			let r = t.classButton ? t.classButton : this.actionsClasses[t.actionNotDividerIndex];
-			t.classExtra && (r = i({
-				class1: r,
-				class2: t.classExtra
+		return [!!this.data.children.length && a("div", { class: this.btnGroupClass }, [...this.data.children.map((r) => {
+			let i = r.classButton ? r.classButton : this.actionsClasses[r.actionNotDividerIndex];
+			r.classExtra && (i = n({
+				class1: i,
+				class2: r.classExtra
 			}));
-			let o = t.id ? t.id : this.actionsIds[t.actionNotDividerIndex], s = this.disabled || t.disabled;
-			if (t.type === "button") return a(e, {
-				...t,
+			let o = r.id ? r.id : this.actionsIds[r.actionNotDividerIndex], s = this.disabled || r.disabled;
+			if (r.type === "button") return a(e, {
+				...r,
 				id: o,
-				class: r,
+				class: i,
 				classButton: void 0,
 				classExtra: void 0,
 				disabled: s,
-				onClick: t.callback,
+				onClick: r.callback,
 				callback: void 0,
 				actionNotDividerIndex: void 0,
 				isHidden: void 0,
 				isConfirm: void 0,
 				callbackLocal: void 0
 			});
-			if (t.type === "link") return a(n, {
-				...t,
+			if (r.type === "link") return a(t, {
+				...r,
 				id: o,
 				classButton: void 0,
 				classExtra: void 0,
 				disabled: s,
-				class: r,
+				class: i,
 				actionNotDividerIndex: void 0,
 				isHidden: void 0,
 				type: void 0,
 				isConfirm: void 0,
 				callbackLocal: void 0
 			});
-			if (t.type === "template" && t.slotName && this.$slots[t.slotName]) return this.$slots[t.slotName]({
+			if (r.type === "template" && r.slotName && this.$slots[r.slotName]) return this.$slots[r.slotName]({
 				id: o,
-				class: r,
-				action: t
+				class: i,
+				action: r
 			});
-		}), this.isDropdownActionsInGroup && a(t, {
+		}), this.isDropdownActionsInGroup && a(r, {
 			isHideWithoutActionAndSlot: !0,
 			actions: this.actionsDropdown,
 			disabled: this.disabled,
 			...this.dropdownAttributes
-		}, this.$slots)]), this.isDropdownActionsAfterGroup && a(t, {
+		}, this.$slots)]), this.isDropdownActionsAfterGroup && a(r, {
 			isHideWithoutActionAndSlot: !0,
 			actions: this.actionsDropdown,
 			disabled: this.disabled,
@@ -114,4 +114,5 @@ var o = {
 		}, this.$slots)];
 	}
 };
+//#endregion
 export { o as default };

@@ -1,13 +1,13 @@
-import { getPropDefault as e } from "../plugins/AComponentsPlugin.js";
-import { isBrowser as t } from "../utils/isBrowser.js";
+import { isBrowser as e } from "../utils/isBrowser.js";
+import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
 import { computed as n, nextTick as r, onBeforeUnmount as i, ref as a, unref as o, watch as s } from "vue";
-// src/compositionAPI/VirtualListAPI.js
-function c({ componentName: t, isVirtual: n = !1, virtualMinItems: r = 100, virtualOverscan: i = 5 }) {
+//#region src/compositionAPI/VirtualListAPI.js
+function c({ componentName: e, isVirtual: n = !1, virtualMinItems: r = 100, virtualOverscan: i = 5 }) {
 	let a = (n, r, i) => ({
 		type: n,
 		required: !1,
-		default: () => e({
-			componentName: t,
+		default: () => t({
+			componentName: e,
 			propName: r,
 			defaultValue: i
 		})
@@ -20,8 +20,8 @@ function c({ componentName: t, isVirtual: n = !1, virtualMinItems: r = 100, virt
 	};
 }
 var l = 8e6;
-function u({ count: e = a(0), enabled: c = a(!0), itemSize: u = a(28), listRef: d = a(void 0), overscan: f = a(5), pinnedIndexes: p = a([]), scrollRef: m = a(void 0) }) {
-	let h = a(0), g = a(0), _ = a(0), v, y, b, x = n(() => Math.max(1, o(u) || 1)), S = n(() => Math.max(0, o(e) || 0)), C = n(() => S.value * x.value), w = n(() => Math.min(C.value, l)), T = n(() => g.value || x.value * 10), E = n(() => Math.max(0, w.value - T.value)), D = n(() => Math.max(0, C.value - T.value)), O = n(() => E.value > 0 ? D.value / E.value : 1), k = n(() => Math.min(Math.max(0, h.value - _.value), E.value)), A = n(() => k.value * O.value), j = n(() => {
+function u({ count: t = a(0), enabled: c = a(!0), itemSize: u = a(28), listRef: d = a(void 0), overscan: f = a(5), pinnedIndexes: p = a([]), scrollRef: m = a(void 0) }) {
+	let h = a(0), g = a(0), _ = a(0), v, y, b, x = n(() => Math.max(1, o(u) || 1)), S = n(() => Math.max(0, o(t) || 0)), C = n(() => S.value * x.value), w = n(() => Math.min(C.value, l)), T = n(() => g.value || x.value * 10), E = n(() => Math.max(0, w.value - T.value)), D = n(() => Math.max(0, C.value - T.value)), O = n(() => E.value > 0 ? D.value / E.value : 1), k = n(() => Math.min(Math.max(0, h.value - _.value), E.value)), A = n(() => k.value * O.value), j = n(() => {
 		if (!o(c) || S.value === 0) return {
 			start: 0,
 			end: -1
@@ -47,8 +47,8 @@ function u({ count: e = a(0), enabled: c = a(!0), itemSize: u = a(28), listRef: 
 		v === void 0 && (v = typeof requestAnimationFrame == "function" ? requestAnimationFrame(R) : setTimeout(R, 16));
 	}, V = () => {
 		b?.removeEventListener("scroll", B), P(b) && b.removeEventListener("resize", B), y?.disconnect(), y = void 0, b = void 0, v !== void 0 && (typeof cancelAnimationFrame == "function" ? cancelAnimationFrame(v) : clearTimeout(v), v = void 0);
-	}, H = (e) => {
-		V(), t() && e && (b = e, e.addEventListener("scroll", B, { passive: !0 }), P(e) ? e.addEventListener("resize", B, { passive: !0 }) : typeof ResizeObserver < "u" && (y = new ResizeObserver(B), y.observe(e)), R());
+	}, H = (t) => {
+		V(), e() && t && (b = t, t.addEventListener("scroll", B, { passive: !0 }), P(t) ? t.addEventListener("resize", B, { passive: !0 }) : typeof ResizeObserver < "u" && (y = new ResizeObserver(B), y.observe(t)), R());
 	};
 	return s(() => o(m), (e) => H(e), {
 		flush: "post",
@@ -80,4 +80,5 @@ function u({ count: e = a(0), enabled: c = a(!0), itemSize: u = a(28), listRef: 
 		totalHeight: w
 	};
 }
+//#endregion
 export { u as default, c as getVirtualProps };

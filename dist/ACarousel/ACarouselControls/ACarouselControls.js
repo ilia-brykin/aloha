@@ -1,10 +1,10 @@
-import e from "./ACarouselControlsIndicator/ACarouselControlsIndicator.js";
+import { getTranslatedAttributes as e } from "../../ATranslation/compositionAPI/UtilsAPI.js";
 import t from "../../AElement/AElement.js";
 import { getAutoplayHtmlId as n } from "../utils/utils.js";
-import { getTranslatedAttributes as r } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import { PauseFill as i, PlayFill as a } from "../utils/icons.js";
+import { PauseFill as r, PlayFill as i } from "../utils/icons.js";
+import a from "./ACarouselControlsIndicator/ACarouselControlsIndicator.js";
 import { computed as o, h as s } from "vue";
-// src/ACarousel/ACarouselControls/ACarouselControls.js
+//#region src/ACarousel/ACarouselControls/ACarouselControls.js
 var c = {
 	name: "ACarouselControls",
 	props: {
@@ -68,14 +68,14 @@ var c = {
 		"keydownTablist",
 		"toggleAutoplay"
 	],
-	setup(e) {
+	setup(t) {
 		return {
-			ariaLabelTabsAttributes: o(() => r({
+			ariaLabelTabsAttributes: o(() => e({
 				attr: "aria-label",
-				placeholder: e.texts.controlsSlides,
-				extra: e.extra
+				placeholder: t.texts.controlsSlides,
+				extra: t.extra
 			})),
-			autoplayText: o(() => e.isPlaying ? e.texts.controlsStop : e.texts.controlsStart)
+			autoplayText: o(() => t.isPlaying ? t.texts.controlsStop : t.texts.controlsStart)
 		};
 	},
 	render() {
@@ -85,7 +85,7 @@ var c = {
 			class: ["a_carousel__autoplay", { a_carousel__autoplay_playing: this.isPlaying }],
 			disabled: this.disabled,
 			extra: this.extra,
-			iconLeft: this.isPlaying ? i : a,
+			iconLeft: this.isPlaying ? r : i,
 			textScreenReader: this.autoplayText,
 			title: this.autoplayText,
 			type: "button",
@@ -96,10 +96,10 @@ var c = {
 			"aria-orientation": this.direction === "vertical" ? "vertical" : void 0,
 			...this.ariaLabelTabsAttributes,
 			onKeydown: (e) => this.$emit("keydownTablist", e)
-		}, [...this.data.map((t) => s(e, {
+		}, [...this.data.map((e) => s(a, {
 			activeId: this.activeId,
 			"aria-disabled": this.ariaDisabled,
-			data: t,
+			data: e,
 			disabled: this.disabled,
 			extra: this.extra,
 			indicatorsType: this.indicatorsType,
@@ -109,4 +109,5 @@ var c = {
 		}))]) : void 0]);
 	}
 };
+//#endregion
 export { c as default };

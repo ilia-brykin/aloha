@@ -1,10 +1,10 @@
-import e from "./ACheckbox/ACheckbox.js";
-import t from "./AColorPicker/AColorPicker.js";
-import n from "./ACombobox/ACombobox.js";
-import r from "./ADateInput/ADateInput.js";
-import i from "./ADatepicker/ADatepicker.js";
-import a from "./ADatepickerRange/ADatepickerRange.js";
-import o from "./AInput/AInput.js";
+import e from "./AInput/AInput.js";
+import t from "./ACheckbox/ACheckbox.js";
+import n from "./ADatepicker/ADatepicker.js";
+import r from "./ADatepickerRange/ADatepickerRange.js";
+import i from "./ADateInput/ADateInput.js";
+import a from "./AColorPicker/AColorPicker.js";
+import o from "./ACombobox/ACombobox.js";
 import s from "./AInputCurrency/AInputCurrency.js";
 import c from "./AInputFile/AInputFile.js";
 import l from "./AInputNumber/AInputNumber.js";
@@ -13,12 +13,12 @@ import d from "./AInputOtp/AInputOtp.js";
 import f from "./AInputTags/AInputTags.js";
 import p from "./AJson/AJson.js";
 import m from "./AJsonEditor/AJsonEditor.js";
-import h from "./AMultiselectOrdered/AMultiselectOrdered.js";
-import g from "./AOneCheckbox/AOneCheckbox.js";
-import _ from "./ARadio/ARadio.js";
-import v from "./ARate/ARate.js";
-import y from "./ARouterLinkConfig/ARouterLinkConfig.js";
-import b from "./ASelect/ASelect.js";
+import h from "./ASelect/ASelect.js";
+import g from "./AMultiselectOrdered/AMultiselectOrdered.js";
+import _ from "./AOneCheckbox/AOneCheckbox.js";
+import v from "./ARadio/ARadio.js";
+import y from "./ARate/ARate.js";
+import b from "./ARouterLinkConfig/ARouterLinkConfig.js";
 import x from "./ASelectIcon/ASelectIcon.js";
 import S from "./ASelectStyle/ASelectStyle.js";
 import C from "./ASlider/ASlider.js";
@@ -27,16 +27,16 @@ import T from "./ATemplate/ATemplate.js";
 import E from "./ATextarea/ATextarea.js";
 import D from "./AValidatedJson/AValidatedJson.js";
 var O = Object.defineProperties({}, Object.fromEntries(Object.entries({
-	checkbox: () => e,
-	color: () => o,
-	colorPicker: () => t,
-	combobox: () => n,
+	checkbox: () => t,
+	color: () => e,
+	colorPicker: () => a,
+	combobox: () => o,
 	currency: () => s,
-	date: () => i,
-	dateInput: () => r,
-	dateRange: () => a,
-	datetime: () => i,
-	email: () => o,
+	date: () => n,
+	dateInput: () => i,
+	dateRange: () => r,
+	datetime: () => n,
+	email: () => e,
 	file: () => c,
 	integer: () => l,
 	integerNonNegative: () => l,
@@ -46,33 +46,34 @@ var O = Object.defineProperties({}, Object.fromEntries(Object.entries({
 	integerRange: () => u,
 	json: () => p,
 	jsonEditor: () => m,
-	multiselect: () => b,
+	multiselect: () => h,
 	multiselectIcon: () => x,
 	multiselectStyle: () => S,
-	multiselectOrdered: () => h,
-	multiselectRoute: () => y,
-	natural: () => o,
+	multiselectOrdered: () => g,
+	multiselectRoute: () => b,
+	natural: () => e,
 	number: () => l,
 	numberRange: () => u,
-	oneCheckbox: () => g,
+	oneCheckbox: () => _,
 	otp: () => d,
 	tags: () => f,
-	password: () => o,
-	radio: () => _,
-	rate: () => v,
-	routerLinkConfig: () => y,
-	select: () => b,
+	password: () => e,
+	radio: () => v,
+	rate: () => y,
+	routerLinkConfig: () => b,
+	select: () => h,
 	selectIcon: () => x,
 	selectStyle: () => S,
-	selectRoute: () => y,
+	selectRoute: () => b,
 	slider: () => C,
 	switch: () => w,
 	template: () => T,
-	text: () => o,
+	text: () => e,
 	textarea: () => E,
 	validatedJson: () => D
 }).map(([e, t]) => [e, {
 	get: t,
 	enumerable: !0
 }])));
+//#endregion
 export { O as default };

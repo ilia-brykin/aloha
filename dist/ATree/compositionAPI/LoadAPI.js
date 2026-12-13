@@ -1,5 +1,5 @@
 import { ref as e, toRef as t } from "vue";
-// src/ATree/compositionAPI/LoadAPI.js
+//#region src/ATree/compositionAPI/LoadAPI.js
 function n(n, { emit: r, loadedChildren: i }) {
 	let a = t(n, "load"), o = e(/* @__PURE__ */ new Set()), s = ({ key: e, isLoading: t }) => {
 		let n = new Set(o.value);
@@ -38,4 +38,5 @@ function n(n, { emit: r, loadedChildren: i }) {
 		loadingKeys: o
 	};
 }
+//#endregion
 export { n as default };

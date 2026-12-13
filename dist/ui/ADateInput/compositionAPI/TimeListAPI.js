@@ -1,5 +1,5 @@
 import { computed as e, onBeforeUnmount as t, ref as n, watch as r } from "vue";
-// src/ui/ADateInput/compositionAPI/TimeListAPI.js
+//#region src/ui/ADateInput/compositionAPI/TimeListAPI.js
 function i({ commit: i = () => {}, htmlIdLocal: a = e(() => ""), texts: o = n({}) }) {
 	let s = n(null), c = {}, l = ({ focusButton: e = !0, preventScroll: t = !1 } = {}) => {
 		let n = s.value;
@@ -24,4 +24,5 @@ function i({ commit: i = () => {}, htmlIdLocal: a = e(() => ""), texts: o = n({}
 		toggleTimeList: u
 	};
 }
+//#endregion
 export { i as default };

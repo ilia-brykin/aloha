@@ -2,7 +2,7 @@ import e from "../ATranslation/ATranslation.js";
 import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
 import { h as n } from "vue";
 import { isNil as r } from "lodash-es";
-// src/ABadge/ABadge.js
+//#region src/ABadge/ABadge.js
 var i = [
 	"top-end",
 	"top-start",
@@ -144,4 +144,5 @@ var i = [
 		return t ? n("span", { class: "a_badge_wrapper" }, [t, r]) : r || null;
 	}
 };
+//#endregion
 export { a as default };

@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { forEach as n } from "lodash-es";
-// src/ui/ASlider/compositionAPI/StopsAPI.js
+//#region src/ui/ASlider/compositionAPI/StopsAPI.js
 function r(r, { dataLocal: i = e(() => []) }) {
 	let a = t(r, "showStops"), o = t(r, "vertical"), s = e(() => 1 / (i.value.length - 1) * 100);
 	return {
@@ -20,4 +20,5 @@ function r(r, { dataLocal: i = e(() => []) }) {
 		})
 	};
 }
+//#endregion
 export { r as default };

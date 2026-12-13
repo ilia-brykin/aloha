@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { forEach as n } from "lodash-es";
-// src/ui/compositionApi/UIExcludeRenderAttributesAPI.js
+//#region src/ui/compositionApi/UIExcludeRenderAttributesAPI.js
 function r(r) {
 	let i = t(r, "excludeRenderAttributes");
 	return { attributesToExcludeFromRender: e(() => {
@@ -10,4 +10,5 @@ function r(r) {
 		}), e;
 	}) };
 }
+//#endregion
 export { r as default };

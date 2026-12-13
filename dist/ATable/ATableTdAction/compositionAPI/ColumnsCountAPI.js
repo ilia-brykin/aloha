@@ -1,5 +1,5 @@
 import { computed as e, inject as t } from "vue";
-// src/ATable/ATableTdAction/compositionAPI/ColumnsCountAPI.js
+//#region src/ATable/ATableTdAction/compositionAPI/ColumnsCountAPI.js
 function n() {
 	let n = t("columnsScrollInvisible"), r = t("modelIsTableWithoutScroll"), i = e(() => n.value.length), a = e(() => r.value ? i.value > 0 : !1);
 	return {
@@ -8,4 +8,5 @@ function n() {
 		isColumnsScrollInvisibleDropdownVisible: a
 	};
 }
+//#endregion
 export { n as default };

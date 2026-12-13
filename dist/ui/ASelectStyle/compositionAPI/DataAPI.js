@@ -1,15 +1,15 @@
-import { SELECT_STYLE_CSS_CLASSES as e } from "../utils/cssClasses.js";
-import { getComponentOption as t } from "../../../plugins/AComponentsPlugin.js";
+import { getComponentOption as e } from "../../../plugins/AComponentsPlugin.js";
+import { SELECT_STYLE_CSS_CLASSES as t } from "../utils/cssClasses.js";
 import { computed as n, toRef as r } from "vue";
 import { filter as i, includes as a, isArray as o, isPlainObject as s } from "lodash-es";
-// src/ui/ASelectStyle/compositionAPI/DataAPI.js
+//#region src/ui/ASelectStyle/compositionAPI/DataAPI.js
 function c(c) {
 	let l = r(c, "data"), u = r(c, "dataExtended"), d = r(c, "filterGroups");
 	return { dataLocal: n(() => {
 		if (l.value) return [...l.value, ...u.value];
 		let n = [
-			...e,
-			...t("ASelectStyle", "cssClasses", []),
+			...t,
+			...e("ASelectStyle", "cssClasses", []),
 			...u.value
 		];
 		return d.value ? o(d.value) ? i(n, (e) => a(d.value, e.group)) : s(d.value) ? i(n, (e) => {
@@ -18,4 +18,5 @@ function c(c) {
 		}) : [] : n;
 	}) };
 }
+//#endregion
 export { c as default };

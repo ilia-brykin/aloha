@@ -1,5 +1,5 @@
 import { ref as e } from "vue";
-// src/ATable/compositionAPI/VariablesAPI.js
+//#region src/ATable/compositionAPI/VariablesAPI.js
 function t() {
 	return {
 		columnsScrollInvisible: e([]),
@@ -11,4 +11,5 @@ function t() {
 		tableRef: e(void 0)
 	};
 }
+//#endregion
 export { t as default };

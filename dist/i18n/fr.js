@@ -1,1 +1,1 @@
-export { t as default } from "./fr-BOYCudJq.mjs";
+export { t as default } from "./fr-DN8L_Ato.mjs";

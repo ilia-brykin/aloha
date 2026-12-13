@@ -1,20 +1,20 @@
-import { getElementId as e } from "../utils/utils.js";
-import { startFloatingPosition as t } from "../../compositionAPI/AFloatingAPI.js";
+import { startFloatingPosition as e } from "../../compositionAPI/AFloatingAPI.js";
+import { getElementId as t } from "../utils/utils.js";
 import { computed as n, ref as r, toRef as i } from "vue";
 import { clone as a, forEach as o } from "lodash-es";
-// src/AMenu/compositionAPI/PopoverAPI.js
+//#region src/AMenu/compositionAPI/PopoverAPI.js
 function s(s, { menuRef: c = r(void 0), isMenuOpen: l = n(() => !1), panelParentsOpen: u = r([]) }) {
-	let d = i(s, "menuId"), f = r({}), p = r(!1), m = ({ id: t }) => {
-		let n = e({
+	let d = i(s, "menuId"), f = r({}), p = r(!1), m = ({ id: e }) => {
+		let n = t({
 			menuId: d.value,
-			id: t,
+			id: e,
 			suffix: "link"
 		});
 		return document.getElementById(n);
-	}, h = ({ id: t }) => {
-		let n = e({
+	}, h = ({ id: e }) => {
+		let n = t({
 			menuId: d.value,
-			id: t,
+			id: e,
 			suffix: "panel"
 		});
 		return document.getElementById(n);
@@ -40,14 +40,14 @@ function s(s, { menuRef: c = r(void 0), isMenuOpen: l = n(() => !1), panelParent
 		startPopper: () => {
 			if (l.value) return;
 			_();
-			let e = a(f.value);
+			let t = a(f.value);
 			o(u.value, (n) => {
 				if (f.value[n]) {
-					delete e[n];
+					delete t[n];
 					return;
 				}
 				let r = m({ id: n }), i = h({ id: n });
-				r && i && (f.value[n] = t({
+				r && i && (f.value[n] = e({
 					getFloating: () => i,
 					getOptions: () => ({
 						floatingFlip: { use: !0 },
@@ -59,10 +59,11 @@ function s(s, { menuRef: c = r(void 0), isMenuOpen: l = n(() => !1), panelParent
 					}),
 					getReference: () => r
 				}));
-			}), o(e, (e, t) => {
+			}), o(t, (e, t) => {
 				y(t);
 			});
 		}
 	};
 }
+//#endregion
 export { s as default };

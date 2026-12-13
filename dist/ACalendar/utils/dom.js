@@ -1,4 +1,4 @@
-// src/ACalendar/utils/dom.js
+//#region src/ACalendar/utils/dom.js
 function e() {
 	let e = (e) => {
 		e.stopPropagation(), e.preventDefault();
@@ -22,4 +22,5 @@ function t({ clientX: e, clientY: t }) {
 		element: i
 	};
 }
+//#endregion
 export { t as getDayAtPoint, e as preventNextClick };

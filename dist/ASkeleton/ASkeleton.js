@@ -1,17 +1,17 @@
-import e from "./ASkeletonItem/ASkeletonItem.js";
-import t from "../ATranslation/ATranslation.js";
-import n from "./compositionAPI/ThrottleAPI.js";
-import { getPropDefault as r } from "../plugins/AComponentsPlugin.js";
+import e from "../ATranslation/ATranslation.js";
+import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
+import n from "./ASkeletonItem/ASkeletonItem.js";
+import r from "./compositionAPI/ThrottleAPI.js";
 import { h as i } from "vue";
 import { times as a } from "lodash-es";
-// src/ASkeleton/ASkeleton.js
+//#region src/ASkeleton/ASkeleton.js
 var o = {
 	name: "ASkeleton",
 	props: {
 		animated: {
 			type: Boolean,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ASkeleton",
 				propName: "animated",
 				defaultValue: !0
@@ -39,7 +39,7 @@ var o = {
 		rowHeight: {
 			type: [String, Number],
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ASkeleton",
 				propName: "rowHeight"
 			})
@@ -47,7 +47,7 @@ var o = {
 		rows: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ASkeleton",
 				propName: "rows",
 				defaultValue: 3
@@ -56,7 +56,7 @@ var o = {
 		tag: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ASkeleton",
 				propName: "tag",
 				defaultValue: "div"
@@ -65,7 +65,7 @@ var o = {
 		text: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ASkeleton",
 				propName: "text",
 				defaultValue: "_A_SKELETON_LOADING_"
@@ -74,7 +74,7 @@ var o = {
 		throttle: {
 			type: Number,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ASkeleton",
 				propName: "throttle",
 				defaultValue: 0
@@ -87,27 +87,27 @@ var o = {
 		}
 	},
 	setup(e) {
-		let { isSkeletonVisible: t } = n(e);
+		let { isSkeletonVisible: t } = r(e);
 		return { isSkeletonVisible: t };
 	},
 	render() {
 		if (!this.loading) return this.$slots.default?.();
 		if (!this.isSkeletonVisible) return null;
-		let n = () => i("div", { class: "a_skeleton__default" }, [this.avatar && i(e, {
+		let t = () => i("div", { class: "a_skeleton__default" }, [this.avatar && i(n, {
 			class: "a_skeleton__avatar",
 			variant: "circle"
-		}), i("div", { class: "a_skeleton__paragraph" }, [this.title && i(e, {
+		}), i("div", { class: "a_skeleton__paragraph" }, [this.title && i(n, {
 			class: "a_skeleton__title",
 			variant: "heading"
-		}), ...a(this.rows, (t) => i(e, {
-			key: t,
+		}), ...a(this.rows, (e) => i(n, {
+			key: e,
 			class: "a_skeleton__row",
 			height: this.rowHeight
 		}))])]);
 		return i(this.tag, {
 			class: ["a_skeleton", { a_skeleton_animated: this.animated }],
 			"aria-busy": "true"
-		}, [i(t, {
+		}, [i(e, {
 			tag: "span",
 			class: "a_sr_only",
 			role: "status",
@@ -117,7 +117,8 @@ var o = {
 			key: e,
 			class: "a_skeleton__group",
 			"aria-hidden": "true"
-		}, this.$slots.template ? this.$slots.template({ index: e }) : n()))]);
+		}, this.$slots.template ? this.$slots.template({ index: e }) : t()))]);
 	}
 };
+//#endregion
 export { o as default };

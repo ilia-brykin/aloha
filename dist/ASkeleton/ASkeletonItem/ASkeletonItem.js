@@ -1,6 +1,6 @@
 import { computed as e, h as t, toRef as n } from "vue";
 import { isNumber as r } from "lodash-es";
-// src/ASkeleton/ASkeletonItem/ASkeletonItem.js
+//#region src/ASkeleton/ASkeletonItem/ASkeletonItem.js
 var i = [
 	"text",
 	"heading",
@@ -49,4 +49,5 @@ var i = [
 		});
 	}
 };
+//#endregion
 export { i as SKELETON_ITEM_VARIANTS, o as default };

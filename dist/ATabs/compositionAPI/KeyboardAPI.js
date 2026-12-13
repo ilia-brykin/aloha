@@ -1,6 +1,6 @@
 import { getTabDomId as e } from "./ATabAPI.js";
 import { toRef as t } from "vue";
-// src/ATabs/compositionAPI/KeyboardAPI.js
+//#region src/ATabs/compositionAPI/KeyboardAPI.js
 function n(n, { changeTab: r = () => {}, tabs: i }) {
 	let a = t(n, "activation"), o = t(n, "id"), s = t(n, "isVertical"), c = (e) => s.value ? {
 		next: "ArrowDown",
@@ -35,4 +35,5 @@ function n(n, { changeTab: r = () => {}, tabs: i }) {
 		});
 	} };
 }
+//#endregion
 export { n as default };

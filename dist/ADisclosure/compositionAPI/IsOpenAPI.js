@@ -1,6 +1,6 @@
 import { ref as e, toRef as t, watch as n } from "vue";
 import { isUndefined as r } from "lodash-es";
-// src/ADisclosure/compositionAPI/IsOpenAPI.js
+//#region src/ADisclosure/compositionAPI/IsOpenAPI.js
 function i(i) {
 	let a = t(i, "isOpenDefault"), o = t(i, "modelValue"), s = e(void 0);
 	return n(o, (e) => {
@@ -12,4 +12,5 @@ function i(i) {
 		isOpen: s
 	};
 }
+//#endregion
 export { i as default };

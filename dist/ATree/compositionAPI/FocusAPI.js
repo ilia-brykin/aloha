@@ -1,5 +1,5 @@
 import { computed as e, nextTick as t, ref as n, toRef as r } from "vue";
-// src/ATree/compositionAPI/FocusAPI.js
+//#region src/ATree/compositionAPI/FocusAPI.js
 function i(i, { isNodeExpanded: a, isNodeVisible: o, rootNodes: s, scrollToKey: c = () => !1 }) {
 	let l = r(i, "selected"), u = n(void 0), d = /* @__PURE__ */ new Map(), f = ({ key: e, element: t }) => {
 		t ? d.set(e, t) : d.delete(e);
@@ -31,4 +31,5 @@ function i(i, { isNodeExpanded: a, isNodeVisible: o, rootNodes: s, scrollToKey: 
 		visibleNodes: p
 	};
 }
+//#endregion
 export { i as default };

@@ -1,8 +1,8 @@
-import { WINDOWS_TIME_ZONES as e } from "./windowsTimeZones.js";
-import { addToDate as t, formatDate as n } from "../../utils/utilsDate.js";
-import { normalizeStatus as r } from "./utils.js";
+import { addToDate as e, formatDate as t } from "../../utils/utilsDate.js";
+import { normalizeStatus as n } from "./utils.js";
+import { WINDOWS_TIME_ZONES as r } from "./windowsTimeZones.js";
 import { isFunction as i } from "lodash-es";
-// src/ACalendar/utils/icsParse.js
+//#region src/ACalendar/utils/icsParse.js
 var a = [
 	"SU",
 	"MO",
@@ -63,8 +63,8 @@ function p(e, t) {
 	let n = Date.UTC(e.year, e.month, e.day, e.hours, e.minutes, e.seconds), r = n - f(t, n);
 	return r = n - f(t, r), new Date(r);
 }
-function m({ value: t, params: n }, r) {
-	let i = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/i.exec(t.trim());
+function m({ value: e, params: t }, n) {
+	let i = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/i.exec(e.trim());
 	if (!i) return;
 	let a = {
 		year: +i[1],
@@ -74,7 +74,7 @@ function m({ value: t, params: n }, r) {
 		minutes: +(i[5] || 0),
 		seconds: +(i[6] || 0)
 	};
-	if (n.VALUE === "DATE" || !i[4]) return {
+	if (t.VALUE === "DATE" || !i[4]) return {
 		isDate: !0,
 		date: new Date(a.year, a.month, a.day)
 	};
@@ -82,15 +82,15 @@ function m({ value: t, params: n }, r) {
 		isDate: !1,
 		date: new Date(Date.UTC(a.year, a.month, a.day, a.hours, a.minutes, a.seconds))
 	};
-	if (n.TZID) {
-		let t = e[n.TZID.trim()] || n.TZID.trim();
+	if (t.TZID) {
+		let e = r[t.TZID.trim()] || t.TZID.trim();
 		try {
 			return {
 				isDate: !1,
-				date: p(a, t)
+				date: p(a, e)
 			};
 		} catch {
-			r("timeZoneUnknown", n.TZID);
+			n("timeZoneUnknown", t.TZID);
 		}
 	}
 	return {
@@ -104,13 +104,13 @@ function h(e) {
 	let [, n, r, i, a, o, s] = t, c = ((((+r || 0) * 7 + (+i || 0)) * 24 + (+a || 0)) * 60 + (+o || 0)) * 6e4 + (+s || 0) * 1e3;
 	return n === "-" ? -c : c;
 }
-function g(e, t, r) {
+function g(e, n, r) {
 	let i = Object.fromEntries(e.split(";").filter(Boolean).map((e) => {
 		let [t, ...n] = e.split("=");
 		return [t.toUpperCase(), n.join("=").toUpperCase()];
 	})), c = o[i.FREQ];
 	if (!c) return { unsupported: !0 };
-	let l = t, u = { frequency: c };
+	let l = n, u = { frequency: c };
 	return Object.keys(i).some((e) => {
 		switch (e) {
 			case "FREQ": return !1;
@@ -121,7 +121,7 @@ function g(e, t, r) {
 					value: i.UNTIL,
 					params: {}
 				}, r);
-				return u.until = e ? n(e.date, "YYYY-MM-DD") : void 0, !1;
+				return u.until = e ? t(e.date, "YYYY-MM-DD") : void 0, !1;
 			}
 			case "BYDAY": {
 				let e = i.BYDAY.split(",").map((e) => a.indexOf(e));
@@ -133,12 +133,12 @@ function g(e, t, r) {
 		}
 	}) ? { unsupported: !0 } : { recurrence: u };
 }
-var _ = (e) => n(e, "YYYY-MM-DD"), v = (e) => n(e, "YYYY-MM-DD[T]HH:mm:ss");
-function y(e, n) {
-	let i = (t) => e.find((e) => e.name === t), a = (e) => i(e) ? l(i(e).value) : void 0, o = a("UID"), s = a("SUMMARY") ?? "", c = {
+var _ = (e) => t(e, "YYYY-MM-DD"), v = (e) => t(e, "YYYY-MM-DD[T]HH:mm:ss");
+function y(t, r) {
+	let i = (e) => t.find((t) => t.name === e), a = (e) => i(e) ? l(i(e).value) : void 0, o = a("UID"), s = a("SUMMARY") ?? "", c = {
 		uid: o,
 		label: s
-	}, u = (e, t) => n({
+	}, u = (e, t) => r({
 		...c,
 		code: e,
 		value: t
@@ -157,20 +157,20 @@ function y(e, n) {
 		uid: o,
 		label: s,
 		isAllDay: d.isDate,
-		status: r(a("STATUS"))
+		status: n(a("STATUS"))
 	};
-	d.isDate ? (p.start = _(d.date), p.end = _(f && f > d.date ? t(f, -1, "day") : d.date)) : (p.start = v(d.date), f && f > d.date && (p.end = v(f)));
+	d.isDate ? (p.start = _(d.date), p.end = _(f && f > d.date ? e(f, -1, "day") : d.date)) : (p.start = v(d.date), f && f > d.date && (p.end = v(f)));
 	let y = a("DESCRIPTION"), b = a("LOCATION");
 	if (y && (p.description = y), b && (p.location = b), i("RRULE")) {
-		let t = g(i("RRULE").value, d.date, (e, t) => u(e, t));
-		if (t.unsupported) u("rruleNotSupported", i("RRULE").value);
+		let e = g(i("RRULE").value, d.date, (e, t) => u(e, t));
+		if (e.unsupported) u("rruleNotSupported", i("RRULE").value);
 		else {
-			let n = e.filter((e) => e.name === "EXDATE").flatMap((e) => e.value.split(",").map((t) => m({
+			let n = t.filter((e) => e.name === "EXDATE").flatMap((e) => e.value.split(",").map((t) => m({
 				value: t,
 				params: e.params
 			}, (e, t) => u(e, t)))).filter(Boolean).map((e) => _(e.date));
 			p.recurrence = {
-				...t.recurrence,
+				...e.recurrence,
 				...n.length ? { exceptions: [...new Set(n)].sort() } : {}
 			};
 		}
@@ -227,4 +227,5 @@ function x(e, { keyEnd: t = "end", keyId: n = "id", keyIsAllDay: r = "isAllDay",
 		warnings: f
 	};
 }
+//#endregion
 export { x as parseCalendarIcs };

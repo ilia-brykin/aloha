@@ -4,7 +4,7 @@ import n from "./compositionAPI/EventsAPI.js";
 import r from "./compositionAPI/IdAPI.js";
 import i from "./compositionAPI/LabelSearchAPI.js";
 import { h as a } from "vue";
-// src/ui/ACheckbox/ACheckboxLegend/ACheckboxLegend.js
+//#region src/ui/ACheckbox/ACheckboxLegend/ACheckboxLegend.js
 var o = {
 	name: "ACheckboxLegend",
 	props: {
@@ -147,4 +147,5 @@ var o = {
 		});
 	}
 };
+//#endregion
 export { o as default };

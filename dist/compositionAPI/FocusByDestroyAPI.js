@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { cloneDeep as n, forEach as r, isArray as i, isString as a } from "lodash-es";
-// src/compositionAPI/FocusByDestroyAPI.js
+//#region src/compositionAPI/FocusByDestroyAPI.js
 function o(o) {
 	let s = t(o, "selectorClose"), c = t(o, "selectorCloseIds"), l = e(() => {
 		let e = [];
@@ -22,4 +22,5 @@ function o(o) {
 		}, 300);
 	} };
 }
+//#endregion
 export { o as default };

@@ -1,4 +1,4 @@
-// src/ANavbar/i18n/nl.json
+//#region src/ANavbar/i18n/nl.json
 var e = "Menu", t = "Meer", n = "Hoofdnavigatie", r = "Submenu: {{ label }}", i = "Menu openen", a = {
 	_A_NAVBAR_DRAWER_: e,
 	_A_NAVBAR_MORE_: t,
@@ -6,4 +6,5 @@ var e = "Menu", t = "Meer", n = "Hoofdnavigatie", r = "Submenu: {{ label }}", i 
 	_A_NAVBAR_SUBMENU_: r,
 	_A_NAVBAR_TOGGLE_: i
 };
+//#endregion
 export { e as _A_NAVBAR_DRAWER_, t as _A_NAVBAR_MORE_, n as _A_NAVBAR_NAVIGATION_, r as _A_NAVBAR_SUBMENU_, i as _A_NAVBAR_TOGGLE_, a as default };

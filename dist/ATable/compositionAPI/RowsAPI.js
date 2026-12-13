@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n, watch as r } from "vue";
 import { isEqual as i, isFunction as a, map as o } from "lodash-es";
-// src/ATable/compositionAPI/RowsAPI.js
+//#region src/ATable/compositionAPI/RowsAPI.js
 function s(s, { currentMultipleActions: c = t(void 0), dataSorted: l = e(() => []), isMultipleActionsActive: u = t(void 0), limit: d = t(0), offset: f = t(0), onDataChange: p = () => {}, setEmptySelectedRowsIndexes: m = () => {}, usePaginationLocal: h = e(() => !1) }) {
 	let g = n(s, "clearSelectedRowsOnDataChange"), _ = n(s, "isVirtual"), v = n(s, "pagination"), y = n(s, "rowsCountRenderPerTick"), b = t([]), x = t([]), S = !0, C = 0, w, T = e(() => u.value && a(c.value?.isRowHiddenCallback) ? l.value.filter((e, t) => !c.value.isRowHiddenCallback({
 		row: e,
@@ -58,4 +58,5 @@ function s(s, { currentMultipleActions: c = t(void 0), dataSorted: l = e(() => [
 		}
 	};
 }
+//#endregion
 export { s as default };

@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/AWizard/compositionAPI/StepsAPI.js
+//#region src/AWizard/compositionAPI/StepsAPI.js
 function n(n, { stepActiveComputed: r = e(() => 0) }) {
 	let i = t(n, "steps"), a = e(() => i.value.length);
 	return {
@@ -7,4 +7,5 @@ function n(n, { stepActiveComputed: r = e(() => 0) }) {
 		stepsCount: a
 	};
 }
+//#endregion
 export { n as default };

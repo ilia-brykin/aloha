@@ -1,11 +1,11 @@
-import e from "../APanelYearItem/APanelYearItem.js";
-import t from "./compositionAPI/FocusAPI.js";
-import n from "./compositionAPI/FocusActiveAPI.js";
-import r from "../compositionAPI/PanelAPI.js";
+import e from "../compositionAPI/PanelAPI.js";
+import t from "../APanelYearItem/APanelYearItem.js";
+import n from "./compositionAPI/FocusAPI.js";
+import r from "./compositionAPI/FocusActiveAPI.js";
 import i from "./compositionAPI/SelectAPI.js";
 import { h as a, onBeforeUnmount as o } from "vue";
 import { range as s } from "lodash-es";
-// src/ui/ADatepicker/panel/APanelYear/APanelYear.js
+//#region src/ui/ADatepicker/panel/APanelYear/APanelYear.js
 var c = {
 	name: "APanelYear",
 	props: {
@@ -38,11 +38,11 @@ var c = {
 		}
 	},
 	emits: ["handleIconYear", "select"],
-	setup(e, a) {
-		let { isDisabled: s, selectYear: c } = i(e, a), { idForFocus: l, prefixForId: u, pressButton: d, yearIndexForFocus: f } = t(e, a), { attributesForMainElement: p, destroyEventBus: m, destroyListenerForPressButtons: h, idForHeader: g, setEventBus: _, setListenerForPressButtons: v } = r(e, {
+	setup(t, a) {
+		let { isDisabled: s, selectYear: c } = i(t, a), { idForFocus: l, prefixForId: u, pressButton: d, yearIndexForFocus: f } = n(t, a), { attributesForMainElement: p, destroyEventBus: m, destroyListenerForPressButtons: h, idForHeader: g, setEventBus: _, setListenerForPressButtons: v } = e(t, {
 			idForFocus: l,
 			pressButton: d
-		}), { firstYearLocal: y, setFocusToActiveYear: b, yearFromValue: x } = n(e, {
+		}), { firstYearLocal: y, setFocusToActiveYear: b, yearFromValue: x } = r(t, {
 			idForFocus: l,
 			setListenerForPressButtons: v,
 			yearIndexForFocus: f
@@ -68,16 +68,17 @@ var c = {
 			role: "listbox",
 			"aria-labelledby": this.idForHeader,
 			...this.attributesForMainElement
-		}, [s(10).map((t) => a(e, {
-			key: t,
-			class: { a_datepicker__panel__cell_focus: t === this.yearIndexForFocus },
-			year: this.firstYearLocal + t,
+		}, [s(10).map((e) => a(t, {
+			key: e,
+			class: { a_datepicker__panel__cell_focus: e === this.yearIndexForFocus },
+			year: this.firstYearLocal + e,
 			yearFromValue: this.yearFromValue,
-			yearIndex: t,
+			yearIndex: e,
 			prefixForId: this.prefixForId,
 			isDisabled: this.isDisabled,
 			onSelectYear: this.selectYear
 		}))]);
 	}
 };
+//#endregion
 export { c as default };

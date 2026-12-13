@@ -1,13 +1,13 @@
-import e from "../../../AIcon/AIcon.js";
-import t from "../../../ATranslation/ATranslation.js";
-import n from "./compositionAPI/CheckedAPI.js";
-import r from "./compositionAPI/EventsAPI.js";
-import i from "../../compositionApi/UiCheckboxRadioItemAPI.js";
-import a from "../../compositionApi/UiDisabledElementAPI.js";
-import o from "../../compositionApi/UiVisibleElementWithSearchAPI.js";
-import s from "../../../directives/ASafeHtml.js";
+import e from "../../../directives/ASafeHtml.js";
+import t from "../../../AIcon/AIcon.js";
+import n from "../../../ATranslation/ATranslation.js";
+import r from "../../compositionApi/UiCheckboxRadioItemAPI.js";
+import i from "../../compositionApi/UiDisabledElementAPI.js";
+import a from "../../compositionApi/UiVisibleElementWithSearchAPI.js";
+import o from "./compositionAPI/CheckedAPI.js";
+import s from "./compositionAPI/EventsAPI.js";
 import { h as c, withDirectives as l } from "vue";
-// src/ui/ASelect/ASelectElement/ASelectElement.js
+//#region src/ui/ASelect/ASelectElement/ASelectElement.js
 var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-check-lg\" viewBox=\"0 0 16 16\">\n  <path d=\"M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z\"/>\n</svg>", d = {
 	name: "ASelectElement",
 	props: {
@@ -117,11 +117,11 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 	},
 	emits: ["changeModelValue"],
 	setup(e, t) {
-		let { idLocal: s, labelLocal: c, valueLocal: l } = i(e), { isChecked: u } = n(e, { valueLocal: l }), { disabledElement: d } = a(e), { onClick: f, onKeydown: p } = r(e, t, {
+		let { idLocal: n, labelLocal: c, valueLocal: l } = r(e), { isChecked: u } = o(e, { valueLocal: l }), { disabledElement: d } = i(e), { onClick: f, onKeydown: p } = s(e, t, {
 			disabledElement: d,
 			isChecked: u,
 			valueLocal: l
-		}), { currentLabelFiltered: m, dataHideWithSearch: h, styleWithSearch: g } = o(e, {
+		}), { currentLabelFiltered: m, dataHideWithSearch: h, styleWithSearch: g } = a(e, {
 			labelLocal: c,
 			valueLocal: l
 		});
@@ -129,7 +129,7 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			currentLabelFiltered: m,
 			dataHideWithSearch: h,
 			disabledElement: d,
-			idLocal: s,
+			idLocal: n,
 			isChecked: u,
 			labelLocal: c,
 			onClick: f,
@@ -160,7 +160,7 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 			onClick: this.onClick,
 			onKeydown: this.onKeydown
 		}, [
-			c("span", { class: "a_select__menu__link__icon_box" }, [this.isChecked && c(e, { icon: u })]),
+			c("span", { class: "a_select__menu__link__icon_box" }, [this.isChecked && c(t, { icon: u })]),
 			this.slotName && this.$slots[this.slotName] ? this.$slots[this.slotName]({
 				id: this.id,
 				item: this.dataItem,
@@ -168,8 +168,8 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				label: this.labelLocal,
 				labelFiltered: this.currentLabelFiltered,
 				inDropdown: !0
-			}) : l(c("span"), [[s, this.currentLabelFiltered]]),
-			!!this.virtualGroupLabels?.length && c(t, {
+			}) : l(c("span"), [[e, this.currentLabelFiltered]]),
+			!!this.virtualGroupLabels?.length && c(n, {
 				class: "a_sr_only",
 				tag: "span",
 				html: `, ${this.virtualGroupLabels.join(", ")}`,
@@ -178,4 +178,5 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 		]);
 	}
 };
+//#endregion
 export { d as default };

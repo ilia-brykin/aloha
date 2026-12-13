@@ -1,5 +1,5 @@
 import { ref as e, toRef as t } from "vue";
-// src/ui/AInputFile/compositionAPI/DropAPI.js
+//#region src/ui/AInputFile/compositionAPI/DropAPI.js
 function n(n, { addFiles: r }) {
 	let i = t(n, "disabled"), a = e(!1), o = 0, s = (e) => {
 		let t = e.dataTransfer?.types;
@@ -23,4 +23,5 @@ function n(n, { addFiles: r }) {
 		}
 	};
 }
+//#endregion
 export { n as default };

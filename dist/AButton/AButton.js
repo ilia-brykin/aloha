@@ -1,9 +1,9 @@
-import e from "../AElement/AElement.js";
-import t from "./compositionAPI/EmitsAPI.js";
-import n from "../const/placements.js";
+import e from "../const/placements.js";
+import t from "../AElement/AElement.js";
+import n from "./compositionAPI/EmitsAPI.js";
 import { h as r } from "vue";
 import { isInteger as i, isString as a, uniqueId as o } from "lodash-es";
-// src/AButton/AButton.js
+//#region src/AButton/AButton.js
 var s = {
 	name: "AButton",
 	inheritAttrs: !1,
@@ -285,7 +285,7 @@ var s = {
 			type: String,
 			required: !1,
 			default: "top",
-			validator: (e) => n.indexOf(e) !== -1
+			validator: (t) => e.indexOf(t) !== -1
 		},
 		titleZIndex: {
 			type: [Number, String],
@@ -305,16 +305,17 @@ var s = {
 		}
 	},
 	emits: ["click"],
-	setup(e, n) {
-		let { clickEmit: r } = t(e, n);
+	setup(e, t) {
+		let { clickEmit: r } = n(e, t);
 		return { clickEmit: r };
 	},
 	render() {
-		return r(e, {
+		return r(t, {
 			...this.$attrs,
 			...this.$props,
 			onClick: this.clickEmit
 		}, this.$slots);
 	}
 };
+//#endregion
 export { s as default };

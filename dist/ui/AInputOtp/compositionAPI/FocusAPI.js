@@ -1,5 +1,5 @@
 import { ref as e } from "vue";
-// src/ui/AInputOtp/compositionAPI/FocusAPI.js
+//#region src/ui/AInputOtp/compositionAPI/FocusAPI.js
 function t(t, { emit: n }, { indexFirstEmpty: r = e(0) }) {
 	let i = e([]), a = e(void 0), o = e(!1), s = ({ element: e, index: t }) => {
 		e && (i.value[t] = e);
@@ -35,4 +35,5 @@ function t(t, { emit: n }, { indexFirstEmpty: r = e(0) }) {
 		setInputRef: s
 	};
 }
+//#endregion
 export { t as default };

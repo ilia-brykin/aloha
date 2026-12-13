@@ -1,7 +1,7 @@
 import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import t from "../../../filters/filterStripHtml.js";
 import { computed as n, toRef as r } from "vue";
-// src/AWizard/AWizardTab/compositionAPI/HeadingAPI.js
+//#region src/AWizard/AWizardTab/compositionAPI/HeadingAPI.js
 function i(i) {
 	let a = r(i, "extra"), o = r(i, "id"), s = r(i, "step"), c = r(i, "stepIconErrorText"), l = r(i, "stepIconWarningText"), u = r(i, "stepIndex"), d = r(i, "stepsCount");
 	return {
@@ -22,4 +22,5 @@ function i(i) {
 		})
 	};
 }
+//#endregion
 export { i as default };

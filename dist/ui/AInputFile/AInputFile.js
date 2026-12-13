@@ -1,31 +1,31 @@
-import e from "../../AButton/AButton.js";
-import t from "../AErrorsText/AErrorsText.js";
-import n from "../AFormHelpText/AFormHelpText.js";
-import r from "../AFormLabelDescription/AFormLabelDescription.js";
-import i from "../AFormReadonly/AFormReadonly.js";
-import a from "../../AIcon/AIcon.js";
-import o from "../ALabel/ALabel.js";
-import s from "../../AProgress/AProgress.js";
-import c from "../../ATranslation/ATranslation.js";
-import l from "./compositionAPI/DropAPI.js";
-import u from "./compositionAPI/FilesAPI.js";
-import d from "./compositionAPI/HintAPI.js";
-import f from "./compositionAPI/ModelAPI.js";
-import p from "./compositionAPI/PreviewAPI.js";
-import m from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import h from "../compositionApi/UiAPI.js";
-import g from "../compositionApi/UiStyleHideAPI.js";
-import { getTranslatedText as _ } from "../../ATranslation/compositionAPI/UtilsAPI.js";
-import v from "../mixins/UiMixinProps.js";
-import y from "../../filters/filterFileSize.js";
-import { CheckCircle as b, ExclamationCircle as x, FileEarmark as S, Upload as C } from "./utils/icons.js";
-import { computed as w, h as T, nextTick as E, ref as D, toRef as O } from "vue";
-import { isNil as k } from "lodash-es";
-// src/ui/AInputFile/AInputFile.js
-var A = {
+import e from "../../AIcon/AIcon.js";
+import { getTranslatedText as t } from "../../ATranslation/compositionAPI/UtilsAPI.js";
+import n from "../../ATranslation/ATranslation.js";
+import r from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import i from "../../AButton/AButton.js";
+import a from "../../filters/filterFileSize.js";
+import o from "../AErrorsText/AErrorsText.js";
+import s from "../AFormHelpText/AFormHelpText.js";
+import c from "../AFormLabelDescription/AFormLabelDescription.js";
+import l from "../ALabel/ALabel.js";
+import u from "../AFormReadonly/AFormReadonly.js";
+import d from "../compositionApi/UiAPI.js";
+import f from "../compositionApi/UiStyleHideAPI.js";
+import p from "../mixins/UiMixinProps.js";
+import m from "../../AProgress/AProgress.js";
+import h from "./compositionAPI/DropAPI.js";
+import g from "./compositionAPI/FilesAPI.js";
+import _ from "./compositionAPI/HintAPI.js";
+import v from "./compositionAPI/ModelAPI.js";
+import y from "./compositionAPI/PreviewAPI.js";
+import { CheckCircle as b, Close as x, ExclamationCircle as S, FileEarmark as C, Upload as w } from "./utils/icons.js";
+import { computed as T, h as E, nextTick as D, ref as O, toRef as k } from "vue";
+import { isNil as A } from "lodash-es";
+//#region src/ui/AInputFile/AInputFile.js
+var j = {
 	name: "AInputFile",
 	inheritAttrs: !1,
-	mixins: [v],
+	mixins: [p],
 	props: {
 		accept: {
 			type: String,
@@ -147,40 +147,40 @@ var A = {
 		"update:modelValue"
 	],
 	setup(e, t) {
-		let { attributesToExcludeFromRender: n } = m(e), { componentStyleHide: r } = g(e), i = D(void 0), a = D(void 0), o = () => {
-			i.value?.focus();
-		}, { ariaDescribedbyLocal: s, changeModel: c, clearModel: _, errorsId: v, helpTextId: y, htmlIdLocal: b, isErrors: x, labelDescriptionId: S, onBlur: C, onFocus: T } = h(e, t, { setFocus: o }), { isModel: k, modelValueListLocal: A } = f(e), { hintId: j, hintParts: M, maxSizeText: N } = d(e, { htmlIdLocal: b }), { getPreviewUrl: P, releasePreviewUrl: F } = p(e), { addFiles: I, closeRejected: L, liveMessage: R, onInput: z, rejectedFiles: B, removeFile: V } = u(e, {
-			changeModel: c,
-			clearModel: _,
+		let { attributesToExcludeFromRender: n } = r(e), { componentStyleHide: i } = f(e), a = O(void 0), o = O(void 0), s = () => {
+			a.value?.focus();
+		}, { ariaDescribedbyLocal: c, changeModel: l, clearModel: u, errorsId: p, helpTextId: m, htmlIdLocal: b, isErrors: x, labelDescriptionId: S, onBlur: C, onFocus: w } = d(e, t, { setFocus: s }), { isModel: E, modelValueListLocal: A } = v(e), { hintId: j, hintParts: M, maxSizeText: N } = _(e, { htmlIdLocal: b }), { getPreviewUrl: P, releasePreviewUrl: F } = y(e), { addFiles: I, closeRejected: L, liveMessage: R, onInput: z, rejectedFiles: B, removeFile: V } = g(e, {
+			changeModel: l,
+			clearModel: u,
 			emit: t.emit,
 			maxSizeText: N,
 			modelValueListLocal: A,
 			releasePreviewUrl: F
-		}), { isDragOver: H, onDragenter: U, onDragleave: W, onDragover: G, onDrop: K } = l(e, { addFiles: I }), q = O(e, "isMultiple"), J = O(e, "text"), Y = w(() => J.value ? J.value : q.value ? "_A_INPUT_FILE_SELECT_FILES_" : "_A_INPUT_FILE_SELECT_FILE_"), X = O(e, "label"), Z = w(() => `${b.value}_button_text`), Q = w(() => X.value ? `${b.value}_label ${Z.value}` : Z.value), $ = O(e, "dropText"), ee = w(() => $.value ? $.value : q.value ? "_A_INPUT_FILE_DROP_TEXT_" : "_A_INPUT_FILE_DROP_TEXT_FILE_");
+		}), { isDragOver: H, onDragenter: U, onDragleave: W, onDragover: G, onDrop: K } = h(e, { addFiles: I }), q = k(e, "isMultiple"), J = k(e, "text"), Y = T(() => J.value ? J.value : q.value ? "_A_INPUT_FILE_SELECT_FILES_" : "_A_INPUT_FILE_SELECT_FILE_"), X = k(e, "label"), Z = T(() => `${b.value}_button_text`), Q = T(() => X.value ? `${b.value}_label ${Z.value}` : Z.value), $ = k(e, "dropText"), ee = T(() => $.value ? $.value : q.value ? "_A_INPUT_FILE_DROP_TEXT_" : "_A_INPUT_FILE_DROP_TEXT_FILE_");
 		return {
 			addFiles: I,
-			ariaDescribedbyInput: w(() => {
+			ariaDescribedbyInput: T(() => {
 				let e = [];
-				return M.value.length && e.push(j.value), s.value && e.push(s.value), e.join(" ") || void 0;
+				return M.value.length && e.push(j.value), c.value && e.push(c.value), e.join(" ") || void 0;
 			}),
 			ariaLabelledbyInput: Q,
 			buttonTextId: Z,
 			attributesToExcludeFromRender: n,
 			closeRejected: L,
-			componentStyleHide: r,
+			componentStyleHide: i,
 			dropTextLocal: ee,
-			errorsId: v,
+			errorsId: p,
 			getPreviewUrl: P,
-			helpTextId: y,
+			helpTextId: m,
 			hintId: j,
 			hintParts: M,
 			htmlIdLocal: b,
-			inputRef: i,
+			inputRef: a,
 			isDragOver: H,
 			isErrors: x,
-			isModel: k,
+			isModel: E,
 			labelDescriptionId: S,
-			listRef: a,
+			listRef: o,
 			liveMessage: R,
 			modelValueListLocal: A,
 			onBlur: C,
@@ -188,12 +188,12 @@ var A = {
 			onDragleave: W,
 			onDragover: G,
 			onDrop: K,
-			onFocus: T,
+			onFocus: w,
 			onInput: z,
 			onRemove: async ({ index: e }) => {
-				V({ index: e }), await E();
-				let t = a.value?.querySelectorAll(".a_input_file__remove") || [], n = t[Math.min(e, t.length - 1)];
-				n ? n.focus() : o();
+				V({ index: e }), await D();
+				let t = o.value?.querySelectorAll(".a_input_file__remove") || [], n = t[Math.min(e, t.length - 1)];
+				n ? n.focus() : s();
 			},
 			rejectedFiles: B,
 			textLocal: Y
@@ -201,69 +201,69 @@ var A = {
 	},
 	methods: {
 		renderFileName({ model: e, tag: t = "span" }) {
-			return e.url ? T("a", {
+			return e.url ? E("a", {
 				class: "a_input_file__name",
 				href: e.url,
 				target: "_blank",
 				rel: "noopener",
 				download: e.download ? e.name : void 0
-			}, e.name) : T(t, { class: "a_input_file__name" }, e.name);
+			}, e.name) : E(t, { class: "a_input_file__name" }, e.name);
 		},
-		renderFileStatus(e) {
-			return e.status === "error" || e.errorText ? T("span", { class: "a_input_file__status a_input_file__status_error" }, [T(a, {
-				icon: x,
+		renderFileStatus(r) {
+			return r.status === "error" || r.errorText ? E("span", { class: "a_input_file__status a_input_file__status_error" }, [E(e, {
+				icon: S,
 				class: "a_input_file__status_icon"
-			}), T(c, {
+			}), E(n, {
 				tag: "span",
-				text: e.errorText || "_A_INPUT_FILE_UPLOAD_ERROR_",
+				text: r.errorText || "_A_INPUT_FILE_UPLOAD_ERROR_",
 				alwaysTranslate: this.alwaysTranslate
-			})]) : e.status === "success" ? T("span", { class: "a_input_file__status a_input_file__status_success" }, [T(a, {
+			})]) : r.status === "success" ? E("span", { class: "a_input_file__status a_input_file__status_success" }, [E(e, {
 				icon: b,
 				class: "a_input_file__status_icon"
-			}), T(c, {
+			}), E(n, {
 				tag: "span",
 				text: "_A_INPUT_FILE_UPLOADED_",
 				alwaysTranslate: this.alwaysTranslate
-			})]) : e.status === "uploading" || !k(e.progress) ? T(s, {
+			})]) : r.status === "uploading" || !A(r.progress) ? E(m, {
 				class: "a_input_file__progress",
-				value: e.progress || 0,
-				indeterminate: k(e.progress),
+				value: r.progress || 0,
+				indeterminate: A(r.progress),
 				showValue: !1,
-				"aria-label": _({
+				"aria-label": t({
 					placeholder: "_A_INPUT_FILE_UPLOADING_{{name}}_",
-					extra: { name: e.name }
+					extra: { name: r.name }
 				})
 			}) : null;
 		},
 		renderFileList({ isReadonly: t } = {}) {
-			return T("ul", {
+			return E("ul", {
 				ref: t ? void 0 : "listRef",
 				class: "a_input_file__list"
 			}, this.modelValueListLocal.map((n, r) => {
-				let i = this.getPreviewUrl(n), o = this.isFileSize && !k(n.size);
-				return T("li", {
+				let o = this.getPreviewUrl(n), s = this.isFileSize && !A(n.size);
+				return E("li", {
 					key: `${n.name}_${r}`,
 					class: ["a_input_file__item", { a_input_file__item_error: n.status === "error" || !!n.errorText }]
 				}, [
-					i ? T("img", {
+					o ? E("img", {
 						class: "a_input_file__preview",
-						src: i,
+						src: o,
 						alt: ""
-					}) : T(a, {
-						icon: S,
+					}) : E(e, {
+						icon: C,
 						class: "a_input_file__file_icon"
 					}),
-					T("span", { class: "a_input_file__info" }, [
+					E("span", { class: "a_input_file__info" }, [
 						this.renderFileName({ model: n }),
-						o && T("span", { class: "a_input_file__size" }, y(n.size, {
+						s && E("span", { class: "a_input_file__size" }, a(n.size, {
 							units: "",
 							digits: n.size < 1024 ? 0 : 1
 						})),
 						!t && this.renderFileStatus(n)
 					]),
-					!t && this.isRemovable && !this.disabled && T(e, {
+					!t && this.isRemovable && !this.disabled && E(i, {
 						class: "a_btn a_btn_transparent_secondary a_btn_small a_input_file__remove",
-						iconLeft: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z\"/>\n</svg>",
+						iconLeft: x,
 						textScreenReader: "_A_INPUT_FILE_REMOVE_{{name}}_",
 						extra: { name: n.name },
 						onClick: () => this.onRemove({ index: r })
@@ -272,19 +272,19 @@ var A = {
 			}));
 		},
 		renderHint() {
-			return this.hintParts.length ? T("span", {
+			return this.hintParts.length ? E("span", {
 				id: this.hintId,
 				class: "a_input_file__hint"
 			}, this.hintParts.join(" · ")) : null;
 		},
 		renderInput() {
-			return T("label", { class: [
+			return E("label", { class: [
 				"a_input_file__button",
 				this.isDropzone ? "a_input_file__button_link" : "a_btn a_btn_secondary",
 				this.labelClass,
 				{ disabled: this.disabled }
 			] }, [
-				T("input", {
+				E("input", {
 					ref: "inputRef",
 					id: this.htmlIdLocal,
 					type: "file",
@@ -305,11 +305,11 @@ var A = {
 					onFocus: this.onFocus,
 					onBlur: this.onBlur
 				}),
-				!this.isDropzone && T(a, {
-					icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5\"/>\n  <path d=\"M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708z\"/>\n</svg>",
+				!this.isDropzone && E(e, {
+					icon: w,
 					class: "a_input_file__button_icon"
 				}),
-				T(c, {
+				E(n, {
 					id: this.buttonTextId,
 					tag: "span",
 					text: this.textLocal,
@@ -319,7 +319,7 @@ var A = {
 			]);
 		},
 		renderDropzone() {
-			return T("div", {
+			return E("div", {
 				class: ["a_input_file__dropzone", {
 					a_input_file__dropzone_active: this.isDragOver,
 					a_input_file__dropzone_disabled: this.disabled,
@@ -330,12 +330,12 @@ var A = {
 				onDragleave: this.onDragleave,
 				onDrop: this.onDrop
 			}, [
-				T(a, {
-					icon: C,
+				E(e, {
+					icon: w,
 					class: "a_input_file__dropzone_icon"
 				}),
-				T("span", { class: "a_input_file__dropzone_text" }, [
-					T(c, {
+				E("span", { class: "a_input_file__dropzone_text" }, [
+					E(n, {
 						tag: "span",
 						text: this.dropTextLocal,
 						extra: this.extra,
@@ -348,34 +348,34 @@ var A = {
 			]);
 		},
 		renderRejected() {
-			return T("div", { class: "a_input_file__live" }, [T("span", {
+			return E("div", { class: "a_input_file__live" }, [E("span", {
 				class: "a_sr_only",
 				"aria-live": "polite"
-			}, this.liveMessage), this.rejectedFiles.length > 0 && T("div", { class: "a_input_file__rejected" }, [T("div", { class: "a_input_file__rejected_header" }, [
-				T(a, {
-					icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4m.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2\"/>\n</svg>",
+			}, this.liveMessage), this.rejectedFiles.length > 0 && E("div", { class: "a_input_file__rejected" }, [E("div", { class: "a_input_file__rejected_header" }, [
+				E(e, {
+					icon: S,
 					class: "a_input_file__status_icon"
 				}),
-				T(c, {
+				E(n, {
 					tag: "strong",
 					text: "_A_INPUT_FILE_REJECTED_HEADER_",
 					alwaysTranslate: this.alwaysTranslate
 				}),
-				T(e, {
+				E(i, {
 					class: "a_btn a_btn_transparent_secondary a_btn_small a_input_file__rejected_close",
-					iconLeft: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z\"/>\n</svg>",
+					iconLeft: x,
 					textScreenReader: "_A_INPUT_FILE_REJECTED_CLOSE_",
 					onClick: this.closeRejected
 				})
-			]), T("ul", { class: "a_input_file__rejected_list" }, this.rejectedFiles.map((e, t) => T("li", { key: `${e.name}_${t}` }, [
-				T("span", { class: "a_input_file__name" }, e.name),
+			]), E("ul", { class: "a_input_file__rejected_list" }, this.rejectedFiles.map((e, t) => E("li", { key: `${e.name}_${t}` }, [
+				E("span", { class: "a_input_file__name" }, e.name),
 				": ",
 				e.text
 			])))])]);
 		}
 	},
 	render() {
-		return this.isRender ? this.readonly ? T(i, {
+		return this.isRender ? this.readonly ? E(u, {
 			...this.$attrs,
 			id: this.htmlIdLocal,
 			alwaysTranslate: this.alwaysTranslate,
@@ -390,7 +390,7 @@ var A = {
 			style: this.componentStyleHide,
 			type: this.type,
 			valueParentClass: this.readonlyValueParentClass
-		}, this.isModel ? () => this.renderFileList({ isReadonly: !0 }) : void 0) : T("div", {
+		}, this.isModel ? () => this.renderFileList({ isReadonly: !0 }) : void 0) : E("div", {
 			...this.$attrs,
 			class: [
 				"a_input_file",
@@ -399,8 +399,8 @@ var A = {
 			],
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
-		}, [T("div", { class: "a_form_element__parent" }, [
-			this.label && T(o, {
+		}, [E("div", { class: "a_form_element__parent" }, [
+			this.label && E(l, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -412,24 +412,24 @@ var A = {
 				type: this.type,
 				isError: this.isErrors
 			}),
-			T(r, {
+			E(c, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.labelDescription,
 				extra: this.extra
 			}),
-			this.isDropzone ? this.renderDropzone() : T("div", { class: "a_input_file__control" }, [this.renderInput(), this.renderHint()]),
+			this.isDropzone ? this.renderDropzone() : E("div", { class: "a_input_file__control" }, [this.renderInput(), this.renderHint()]),
 			this.renderRejected(),
 			this.isModel && this.renderFileList(),
-			T(n, {
+			E(s, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && T(t, {
+			this.isErrors && E(o, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -438,4 +438,5 @@ var A = {
 		])]) : null;
 	}
 };
-export { A as default };
+//#endregion
+export { j as default };

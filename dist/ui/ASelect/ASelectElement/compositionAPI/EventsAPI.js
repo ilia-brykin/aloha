@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/ui/ASelect/ASelectElement/compositionAPI/EventsAPI.js
+//#region src/ui/ASelect/ASelectElement/compositionAPI/EventsAPI.js
 function n(n, { emit: r }, { disabledElement: i = e(() => void 0), isChecked: a = e(() => !1), valueLocal: o = e(() => void 0) }) {
 	let s = t(n, "dataItem"), c = (e) => {
 		i.value || (r("changeModelValue", {
@@ -16,4 +16,5 @@ function n(n, { emit: r }, { disabledElement: i = e(() => void 0), isChecked: a 
 		}
 	};
 }
+//#endregion
 export { n as default };

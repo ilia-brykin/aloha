@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isNil as n } from "lodash-es";
-// src/ui/ARate/compositionAPI/DeprecatedAPI.js
+//#region src/ui/ARate/compositionAPI/DeprecatedAPI.js
 var r = {
 	big: "large",
 	medium: void 0
@@ -16,4 +16,5 @@ function i(i) {
 		voidIconLocal: b
 	};
 }
+//#endregion
 export { i as default };

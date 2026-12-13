@@ -1,7 +1,7 @@
 import { AKeyId as e, AKeyIndex as t, AKeyLabel as n } from "../../const/AKeys.js";
 import { computed as r, toRef as i } from "vue";
 import { cloneDeep as a, forEach as o, get as s, isNil as c } from "lodash-es";
-// src/ACarousel/compositionAPI/DataAPI.js
+//#region src/ACarousel/compositionAPI/DataAPI.js
 function l(l) {
 	let u = i(l, "data"), d = i(l, "keyId"), f = i(l, "keyLabel"), p = r(() => {
 		let r = a(u.value) || [];
@@ -15,4 +15,5 @@ function l(l) {
 		dataLocal: p
 	};
 }
+//#endregion
 export { l as default };

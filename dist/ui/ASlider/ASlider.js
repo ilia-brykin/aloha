@@ -1,26 +1,26 @@
-import e from "../../AElement/AElement.js";
-import t from "../AErrorsText/AErrorsText.js";
-import n from "../AFormHelpText/AFormHelpText.js";
-import r from "../AFormLabelDescription/AFormLabelDescription.js";
-import i from "../AFormReadonly/AFormReadonly.js";
+import e from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import t from "../../AElement/AElement.js";
+import n from "../AErrorsText/AErrorsText.js";
+import r from "../AFormHelpText/AFormHelpText.js";
+import i from "../AFormLabelDescription/AFormLabelDescription.js";
 import a from "../ALabel/ALabel.js";
-import o from "./compositionAPI/AriaAttributesAPI.js";
-import s from "./compositionAPI/AttributesAPI.js";
-import c from "./compositionAPI/DataAPI.js";
-import l from "./compositionAPI/DragAndDropAPI.js";
-import u from "./compositionAPI/LabelAPI.js";
-import d from "./compositionAPI/MarksAPI.js";
-import f from "./compositionAPI/SliderAPI.js";
-import p from "./compositionAPI/StopsAPI.js";
-import m from "./compositionAPI/StylesAPI.js";
-import h from "./compositionAPI/TitleAPI.js";
-import g from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import _ from "../compositionApi/UiAPI.js";
-import v from "../compositionApi/UiDisabledAPI.js";
-import y from "../compositionApi/UiStyleHideAPI.js";
-import { h as b, onBeforeUnmount as ee, onMounted as x } from "vue";
+import o from "../AFormReadonly/AFormReadonly.js";
+import s from "../compositionApi/UiAPI.js";
+import c from "../compositionApi/UiDisabledAPI.js";
+import l from "../compositionApi/UiStyleHideAPI.js";
+import u from "./compositionAPI/AriaAttributesAPI.js";
+import d from "./compositionAPI/AttributesAPI.js";
+import f from "./compositionAPI/DataAPI.js";
+import p from "./compositionAPI/DragAndDropAPI.js";
+import m from "./compositionAPI/LabelAPI.js";
+import h from "./compositionAPI/MarksAPI.js";
+import g from "./compositionAPI/SliderAPI.js";
+import _ from "./compositionAPI/StopsAPI.js";
+import v from "./compositionAPI/StylesAPI.js";
+import y from "./compositionAPI/TitleAPI.js";
+import { h as b, onBeforeUnmount as x, onMounted as ee } from "vue";
 import { uniqueId as S } from "lodash-es";
-// src/ui/ASlider/ASlider.js
+//#region src/ui/ASlider/ASlider.js
 var C = {
 	name: "ASlider",
 	inheritAttrs: !1,
@@ -258,16 +258,16 @@ var C = {
 		"input",
 		"change"
 	],
-	setup(e, t) {
-		let { disabledAttribut: n } = v(e), { attributesToExcludeFromRender: r } = g(e), { componentStyleHide: i } = y(e), { ariaDescribedbyLocal: a, changeModel: b, errorsId: S, helpTextId: C, htmlIdLocal: w, isErrors: T, isModel: E, labelDescriptionId: D, onBlur: O, onFocus: k } = _(e, t), { secondButtonHtmlId: A } = s(e, { htmlIdLocal: w }), { dataLocal: j, maxValueDataLocal: M, minValueDataLocal: N } = c(e), { clickLabel: P } = u(), { dragging: F, firstButtonRef: I, firstValue: L, getPosition: R, initSlider: z, maxValue: B, minValue: V, modelValueLocal: H, onButtonKeyDown: U, onMarkerClick: W, onSliderClick: G, resetSize: K, secondButtonRef: q, secondValue: J, setPosition: te, sliderRef: Y, sliderSize: X } = f(e, {
+	setup(t, n) {
+		let { disabledAttribut: r } = c(t), { attributesToExcludeFromRender: i } = e(t), { componentStyleHide: a } = l(t), { ariaDescribedbyLocal: o, changeModel: b, errorsId: S, helpTextId: C, htmlIdLocal: w, isErrors: T, isModel: E, labelDescriptionId: D, onBlur: O, onFocus: k } = s(t, n), { secondButtonHtmlId: A } = d(t, { htmlIdLocal: w }), { dataLocal: j, maxValueDataLocal: M, minValueDataLocal: N } = f(t), { clickLabel: P } = m(), { dragging: F, firstButtonRef: I, firstValue: L, getPosition: R, initSlider: z, maxValue: B, minValue: V, modelValueLocal: H, onButtonKeyDown: U, onMarkerClick: W, onSliderClick: G, resetSize: K, secondButtonRef: q, secondValue: J, setPosition: Y, sliderRef: te, sliderSize: X } = g(t, {
 			changeModel: b,
 			dataLocal: j,
 			maxValueDataLocal: M,
 			minValueDataLocal: N
-		}), { firstButtonTitle: Z, formatValueLocal: Q, secondButtonTitle: ne } = h(e, {
+		}), { firstButtonTitle: Z, formatValueLocal: Q, secondButtonTitle: ne } = y(t, {
 			firstValue: L,
 			secondValue: J
-		}), { draggingFirst: re, draggingSecond: ie, hoveringFirst: ae, hoveringSecond: oe, onButtonMouseDown: se, onButtonMouseEnter: ce, onButtonMouseLeave: le, removeEventListenersFirstButton: ue, removeEventListenersSecondButton: de } = l(e, {
+		}), { draggingFirst: re, draggingSecond: ie, hoveringFirst: ae, hoveringSecond: oe, onButtonMouseDown: se, onButtonMouseEnter: ce, onButtonMouseLeave: le, removeEventListenersFirstButton: ue, removeEventListenersSecondButton: de } = p(t, {
 			dragging: F,
 			firstValue: L,
 			getPosition: R,
@@ -275,23 +275,23 @@ var C = {
 			resetSize: K,
 			secondButtonHtmlId: A,
 			secondValue: J,
-			setPosition: te,
+			setPosition: Y,
 			sliderSize: X
-		}), { markList: fe } = d(e), { barStyle: pe, firstButtonStyle: me, runwayStyle: he, secondButtonStyle: ge } = m(e, {
+		}), { markList: fe } = h(t), { barStyle: pe, firstButtonStyle: me, runwayStyle: he, secondButtonStyle: ge } = v(t, {
 			firstValue: L,
 			getPosition: R,
 			secondValue: J
-		}), { buttonAriaLabelledby: _e, buttonAriaOrientation: ve, firstButtonAriaLabelObj: ye, firstButtonAriaValueMax: be, firstButtonAriaValueMin: $, secondButtonAriaLabelObj: xe, secondButtonAriaValueMax: Se, secondButtonAriaValueMin: Ce, sliderAriaLabelObj: we, sliderRole: Te } = o(e, {
+		}), { buttonAriaLabelledby: _e, buttonAriaOrientation: ve, firstButtonAriaLabelObj: ye, firstButtonAriaValueMax: be, firstButtonAriaValueMin: $, secondButtonAriaLabelObj: xe, secondButtonAriaValueMax: Se, secondButtonAriaValueMin: Ce, sliderAriaLabelObj: we, sliderRole: Te } = u(t, {
 			firstValue: L,
 			formatValueLocal: Q,
 			htmlIdLocal: w,
 			maxValueDataLocal: M,
 			minValueDataLocal: N,
 			secondValue: J
-		}), { getStopStyle: Ee, stops: De } = p(e, { dataLocal: j });
-		return x(() => {
+		}), { getStopStyle: Ee, stops: De } = _(t, { dataLocal: j });
+		return ee(() => {
 			z();
-		}), ee(() => {
+		}), x(() => {
 			ue(), de();
 		}), {
 			buttonAriaLabelledby: _e,
@@ -302,13 +302,13 @@ var C = {
 			draggingFirst: re,
 			draggingSecond: ie,
 			sliderRole: Te,
-			ariaDescribedbyLocal: a,
+			ariaDescribedbyLocal: o,
 			clickLabel: P,
-			attributesToExcludeFromRender: r,
+			attributesToExcludeFromRender: i,
 			barStyle: pe,
-			componentStyleHide: i,
+			componentStyleHide: a,
 			dataLocal: j,
-			disabledAttribut: n,
+			disabledAttribut: r,
 			firstButtonAriaLabelObj: ye,
 			errorsId: S,
 			firstButtonRef: I,
@@ -332,7 +332,7 @@ var C = {
 			maxValue: B,
 			minValue: V,
 			modelValueLocal: H,
-			modelValueReadonly: () => E.value ? e.range && Array.isArray(H.value) ? `${Q(H.value[0])} - ${Q(H.value[1])}` : Q(H.value) : e.readonlyDefault,
+			modelValueReadonly: () => E.value ? t.range && Array.isArray(H.value) ? `${Q(H.value[0])} - ${Q(H.value[1])}` : Q(H.value) : t.readonlyDefault,
 			onBlur: O,
 			onButtonKeyDown: U,
 			onButtonMouseDown: se,
@@ -347,12 +347,12 @@ var C = {
 			secondButtonStyle: ge,
 			secondButtonTitle: ne,
 			secondValue: J,
-			sliderRef: Y,
+			sliderRef: te,
 			stops: De
 		};
 	},
 	render() {
-		return this.isRender ? this.readonly ? b(i, {
+		return this.isRender ? this.readonly ? b(o, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -386,7 +386,7 @@ var C = {
 				required: this.required,
 				tag: "div"
 			}) : "",
-			b(r, {
+			b(i, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -412,7 +412,7 @@ var C = {
 					class: "a_slider__bar",
 					style: this.barStyle
 				}),
-				b(e, {
+				b(t, {
 					ref: "firstButtonRef",
 					id: this.htmlIdLocal,
 					type: "button",
@@ -441,7 +441,7 @@ var C = {
 					onMouseleave: () => this.onButtonMouseLeave(!0),
 					onKeydown: (e) => this.onButtonKeyDown(e, !0)
 				}, () => [b("div", { class: "a_slider__button__child" })]),
-				this.range && b(e, {
+				this.range && b(t, {
 					ref: "secondButtonRef",
 					id: this.secondButtonHtmlId,
 					type: "button",
@@ -485,14 +485,14 @@ var C = {
 					onClick: () => this.onMarkerClick(e.position)
 				}, e.mark)))]
 			])])]),
-			b(n, {
+			b(r, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && b(t, {
+			this.isErrors && b(n, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -501,4 +501,5 @@ var C = {
 		])]) : null;
 	}
 };
+//#endregion
 export { C as default };

@@ -1,7 +1,7 @@
 import e from "../../../compositionAPI/FocusByDestroyAPI.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { isUndefined as i } from "lodash-es";
-// src/AMenu/AMenuButtonToggle/compositionAPI/ToggleAPI.js
+//#region src/AMenu/AMenuButtonToggle/compositionAPI/ToggleAPI.js
 var a = n({});
 function o(n) {
 	let o = r(n, "buttonToggleProps"), s = r(n, "canChangeBodyClass"), c = r(n, "menuId"), { setFocusByDestroy: l } = e(n), u = () => {
@@ -29,4 +29,5 @@ function o(n) {
 		}
 	};
 }
+//#endregion
 export { o as default };

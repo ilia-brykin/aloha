@@ -7,6 +7,31 @@
 ---
 # Versions
 
+## 3.0.0-alpha.9
+
+Changes since 3.0.0-alpha.8.
+
+### Features
+
+- feat(ACard): new card component with a translated title (`headerText`, `headerTag`) and slots `header`, `default` (body), `actions` and `footer`. All sections are optional: header-only, body-only and footer-only cards keep their padding and rounded corners. Empty slots, including comments from `v-if`, whitespace and empty fragments, do not create sections. `isDivided` (default `true`) controls the lines between sections without removing the outer border. `tag` and section class props support customization; appearance defaults can be set with `AComponentsPlugin`.
+- feat(ACard): `href` or `to` makes the whole card clickable, including its padding and custom header; `to` takes precedence. A covering link keeps nested buttons, fields, links and cards independent. `target="_blank"` adds `rel="noopener noreferrer"`; `linkText` supplies an accessible link label. The `click` event receives `{ props, $event }`, is emitted once for card activation and allows navigation to be cancelled with `$event.preventDefault()`, including Vue Router links. A card without a link supports `tabindex="0"`, button semantics and activation with Enter or Space, without repeated activation from a held key.
+- feat(ACard): `isLoading` replaces the body with a skeleton and sets `aria-busy`. `skeleton` defaults to `true`, accepts an object with `ASkeleton` settings, or `false` for a spinner; the slot `skeleton` supports a custom layout. `loadingText` configures the loading announcement. `isDisabled` makes the card inert and sets `aria-disabled`; loading and disabled cards block navigation and activation.
+- feat(styles): component styles in `scss/components/ACard.scss`, classes `a_card` / `a_card__*` and CSS variables `--a_card_*`. Linked and focusable cards have hover and keyboard-focus styling; static, loading and disabled cards have no interactive hover treatment. Hover colors are configured with `--a_card_hover_bg`, `--a_card_hover_header_bg` and `--a_card_hover_border_color`.
+
+### Fixes
+
+- fix(tests): `VirtualPropsPassThrough.test.js` uses a small data fixture for `ASelectStyle` instead of rendering its complete built-in style catalogue. Prop-forwarding checks no longer depend on rendering hundreds of options, avoiding timeouts under a full parallel test run without increasing the timeout.
+
+### Refactoring and tests
+
+- refactor(ACard): interaction blocking, click handling and keyboard handling moved into `InteractionAPI`, `ClickAPI` and `KeyboardAPI`. Shared slot-content detection moved to `src/utils/utilsVNode.js` (`hasContent`).
+- test(ACard): component and composition API tests cover optional sections, loading, links, event propagation, cancellation of navigation, keyboard activation, disabled states and nested controls. Tests for `hasContent` cover comments, whitespace, elements, components, nested fragments and preservation of the input nodes.
+
+### Docs
+
+- docs(ACard): new documentation page with examples, props, slots, the `click` event and CSS variables; skeleton integration also documented on the `ASkeleton` page.
+- docs(types): TypeScript declarations, IDE metadata and generated AI documentation updated for `ACard`.
+
 ## 3.0.0-alpha.8
 
 ### Features

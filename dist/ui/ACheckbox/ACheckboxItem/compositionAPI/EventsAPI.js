@@ -1,7 +1,7 @@
 import e from "../../../../const/AKeysCode.js";
 import { computed as t, toRef as n } from "vue";
 import { cloneDeep as r } from "lodash-es";
-// src/ui/ACheckbox/ACheckboxItem/compositionAPI/EventsAPI.js
+//#region src/ui/ACheckbox/ACheckboxItem/compositionAPI/EventsAPI.js
 function i(i, { emit: a }, { disabledElement: o = t(() => void 0), isChecked: s = t(() => !1), valueLocal: c = t(() => void 0) }) {
 	let l = n(i, "dataItem"), u = n(i, "modelValue"), d = (e) => {
 		if (o.value) {
@@ -26,4 +26,5 @@ function i(i, { emit: a }, { disabledElement: o = t(() => void 0), isChecked: s 
 		}
 	};
 }
+//#endregion
 export { i as default };

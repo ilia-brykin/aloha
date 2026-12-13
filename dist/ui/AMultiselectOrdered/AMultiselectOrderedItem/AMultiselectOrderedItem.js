@@ -3,7 +3,7 @@ import t from "../../ASelect/ASelectLabelElement/ASelectLabelElement.js";
 import n from "./compositionAPI/AttributesAPI.js";
 import r from "./compositionAPI/EventsAPI.js";
 import { h as i } from "vue";
-// src/ui/AMultiselectOrdered/AMultiselectOrderedItem/AMultiselectOrderedItem.js
+//#region src/ui/AMultiselectOrdered/AMultiselectOrderedItem/AMultiselectOrderedItem.js
 var a = {
 	name: "AMultiselectOrderedItem",
 	props: {
@@ -176,4 +176,5 @@ var a = {
 		])]);
 	}
 };
+//#endregion
 export { a as default };

@@ -1,5 +1,5 @@
 import { isNil as e, toString as t } from "lodash-es";
-// src/filters/filterNewlines.js
+//#region src/filters/filterNewlines.js
 var n = {
 	"&": "&amp;",
 	"<": "&lt;",
@@ -10,4 +10,5 @@ var n = {
 function r(r) {
 	return e(r) ? "" : t(r).replace(/[&<>"']/g, (e) => n[e]).replace(/\r\n|\r|\n/g, "<br>");
 }
+//#endregion
 export { r as default };

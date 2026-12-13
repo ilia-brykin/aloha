@@ -1,7 +1,7 @@
 import e from "../AFiltersHorizontal/AFiltersHorizontalFilterUi/AFiltersHorizontalFilterUi.js";
 import t from "./compositionAPI/IdAPI.js";
 import { h as n } from "vue";
-// src/AFilters/AFilersRight/AFilersRight.js
+//#region src/AFilters/AFilersRight/AFilersRight.js
 var r = {
 	name: "AFilersRight",
 	props: {
@@ -66,4 +66,5 @@ var r = {
 		}, this.$slots))])]);
 	}
 };
+//#endregion
 export { r as default };

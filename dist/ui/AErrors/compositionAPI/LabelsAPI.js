@@ -1,64 +1,65 @@
-import e from "../../AValidatedJson/compositionAPI/AValidatedJsonErrorLabelsAPI.js";
-import { getHtmlId as t } from "../../compositionApi/UiAPI.js";
-import { AKeyChildren as n, AKeyId as r, AKeyLabel as i, AKeyLink as a } from "../../../const/AKeys.js";
+import { AKeyChildren as e, AKeyId as t, AKeyLabel as n, AKeyLink as r } from "../../../const/AKeys.js";
+import { getHtmlId as i } from "../../compositionApi/UiAPI.js";
+import a from "../../AValidatedJson/compositionAPI/AValidatedJsonErrorLabelsAPI.js";
 import { computed as o, toRef as s } from "vue";
 import { forEach as c, isUndefined as l } from "lodash-es";
-// src/ui/AErrors/compositionAPI/LabelsAPI.js
+//#region src/ui/AErrors/compositionAPI/LabelsAPI.js
 function u(u) {
-	let d = s(u, "optionsList"), f = s(u, "idPrefix"), p = s(u, "useFlatErrors"), { aValidatedJsonErrorLabels: m } = e(), h = ({ children: e }) => {
+	let d = s(u, "optionsList"), f = s(u, "idPrefix"), p = s(u, "useFlatErrors"), { aValidatedJsonErrorLabels: m } = a(), h = ({ children: a }) => {
 		let o = {};
-		return c(e, (e) => {
-			let s = t({
-				id: e.id,
-				idPrefix: e.idPrefix || f.value,
-				htmlId: e.htmlId
+		return c(a, (a) => {
+			let s = i({
+				id: a.id,
+				idPrefix: a.idPrefix || f.value,
+				htmlId: a.htmlId
 			});
-			o[e.id] = {
-				[i]: e.labelError || e.label,
-				[a]: l(e.isErrorLink) ? !0 : e.isErrorLink,
-				[r]: s
-			}, e.type === "validatedJson" && ["list", "json"].includes(e.mode) ? o[e.id][n] = _({
-				options: e,
+			o[a.id] = {
+				[n]: a.labelError || a.label,
+				[r]: l(a.isErrorLink) ? !0 : a.isErrorLink,
+				[t]: s
+			}, a.type === "validatedJson" && ["list", "json"].includes(a.mode) ? o[a.id][e] = _({
+				options: a,
 				htmlId: s
-			}) : e?.children?.length && (p.value ? o = {
+			}) : a?.children?.length && (p.value ? o = {
 				...o,
-				...h({ children: e.children })
-			} : o[e.id][n] = h({ children: e.children }));
+				...h({ children: a.children })
+			} : o[a.id][e] = h({ children: a.children }));
 		}), o;
 	}, g = o(() => {
-		let e = {};
+		let a = {};
 		return d.value.forEach((o) => {
-			let s = t({
+			let s = i({
 				id: o.id,
 				idPrefix: o.idPrefix || f.value,
 				htmlId: o.htmlId
 			});
-			e[o.id] = {
-				[i]: o.labelError || o.label,
-				[a]: l(o.isErrorLink) ? !0 : o.isErrorLink,
-				[r]: s
-			}, o.type === "validatedJson" && ["list", "json"].includes(o.mode) ? e[o.id][n] = _({
+			a[o.id] = {
+				[n]: o.labelError || o.label,
+				[r]: l(o.isErrorLink) ? !0 : o.isErrorLink,
+				[t]: s
+			}, o.type === "validatedJson" && ["list", "json"].includes(o.mode) ? a[o.id][e] = _({
 				options: o,
 				htmlId: s
-			}) : o.children && o.children.length && (p.value ? e = {
-				...e,
+			}) : o.children && o.children.length && (p.value ? a = {
+				...a,
 				...h({ children: o.children })
-			} : e[o.id][n] = h({ children: o.children }));
-		}), e;
+			} : a[o.id][e] = h({ children: o.children }));
+		}), a;
 	});
-	function _({ options: e, htmlId: o }) {
-		let s = {}, l = m.value[e.id];
+	function _({ options: a, htmlId: o }) {
+		let s = {}, l = m.value[a.id];
 		return l && c(l, (c, l) => {
 			s[l] = {
-				[i]: c,
-				[a]: !0,
-				[r]: t({
+				[n]: c,
+				[r]: !0,
+				[t]: i({
 					id: l,
 					idPrefix: `${o}_`
 				})
-			}, e?.children?.length && (s[l][n] = h({ children: e.children }));
+			}, a?.children?.length && (s[l][e] = h({ children: a.children }));
 		}), s;
 	}
 	return { labelsLocal: g };
 }
+//#endregion
 export { u as default };

@@ -1,6 +1,6 @@
 import e from "../../../const/AKeysCode.js";
 import { computed as t, toRef as n } from "vue";
-// src/ui/AOneCheckbox/compositionAPI/TrueFalseValueAPI.js
+//#region src/ui/AOneCheckbox/compositionAPI/TrueFalseValueAPI.js
 function r(r, { changeModel: i = () => {} }) {
 	let a = n(r, "modelValue"), o = n(r, "trueValue"), s = n(r, "falseValue"), c = n(r, "disabled"), l = t(() => a.value === o.value), u = (e) => {
 		c.value || (setTimeout(() => {
@@ -18,4 +18,5 @@ function r(r, { changeModel: i = () => {} }) {
 		}
 	};
 }
+//#endregion
 export { r as default };

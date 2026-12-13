@@ -1,16 +1,16 @@
-import { getTabHtmlId as e, prefersReducedMotion as t } from "../utils/utils.js";
-import { AKeyId as n } from "../../const/AKeys.js";
+import { AKeyId as e } from "../../const/AKeys.js";
+import { getTabHtmlId as t, prefersReducedMotion as n } from "../utils/utils.js";
 import { setFocusToElement as r } from "../../utils/utilsDOM.js";
 import { computed as i, nextTick as a, ref as o, toRef as s, watch as c } from "vue";
 import { findIndex as l, isNil as u } from "lodash-es";
-// src/ACarousel/compositionAPI/ActiveAPI.js
+//#region src/ACarousel/compositionAPI/ActiveAPI.js
 var d = 1500;
 function f(f, { emit: p }, { count: m = i(() => 0), dataLocal: h = i(() => []), isDisabledLocal: g = i(() => !1) }) {
-	let _ = s(f, "id"), v = s(f, "loop"), y = s(f, "modelValue"), b = s(f, "transition"), x = s(f, "type"), S = o(void 0), C = o(void 0), w = o("next"), T, E = i(() => l(h.value, [n, S.value])), D = i(() => h.value[E.value]), O = i(() => E.value !== -1), k = i(() => m.value <= 1 ? !1 : v.value || E.value > 0), A = i(() => m.value <= 1 ? !1 : v.value || E.value < m.value - 1), j = () => b.value !== "none" && x.value !== "card" && !t(), M = () => {
+	let _ = s(f, "id"), v = s(f, "loop"), y = s(f, "modelValue"), b = s(f, "transition"), x = s(f, "type"), S = o(void 0), C = o(void 0), w = o("next"), T, E = i(() => l(h.value, [e, S.value])), D = i(() => h.value[E.value]), O = i(() => E.value !== -1), k = i(() => m.value <= 1 ? !1 : v.value || E.value > 0), A = i(() => m.value <= 1 ? !1 : v.value || E.value < m.value - 1), j = () => b.value !== "none" && x.value !== "card" && !n(), M = () => {
 		T &&= (clearTimeout(T), void 0), C.value = void 0;
 	}, N = ({ previousId: e }) => {
 		M(), !u(e) && j() && (C.value = e, T = setTimeout(M, d));
-	}, P = (e) => l(h.value, [n, e]), F = ({ id: e, direction: t, isModelUpdate: n = !0 }) => {
+	}, P = (t) => l(h.value, [e, t]), F = ({ id: e, direction: t, isModelUpdate: n = !0 }) => {
 		let r = P(e);
 		if (r === -1 || e === S.value) return !1;
 		let i = S.value, a = D.value, o = E.value;
@@ -20,28 +20,28 @@ function f(f, { emit: p }, { count: m = i(() => 0), dataLocal: h = i(() => []), 
 			previousId: i,
 			previousItem: a
 		}), n && p("update:modelValue", e), !0;
-	}, I = ({ index: t }) => {
+	}, I = ({ index: e }) => {
 		a(() => {
-			r({ selector: `#${e({
+			r({ selector: `#${t({
 				parentId: _.value,
-				index: t
+				index: e
 			})}` });
 		});
-	}, L = ({ index: e, direction: t, withFocus: r }) => {
-		let i = h.value[e];
+	}, L = ({ index: t, direction: n, withFocus: r }) => {
+		let i = h.value[t];
 		i && (F({
-			id: i[n],
-			direction: t
-		}), r && I({ index: e }));
+			id: i[e],
+			direction: n
+		}), r && I({ index: t }));
 	};
 	return c(y, (e) => {
 		u(e) || e === S.value || F({
 			id: e,
 			isModelUpdate: !1
 		});
-	}), c(O, (e) => {
-		e || (m.value ? F({
-			id: h.value[0][n],
+	}), c(O, (t) => {
+		t || (m.value ? F({
+			id: h.value[0][e],
 			direction: "previous"
 		}) : S.value = void 0);
 	}), {
@@ -55,8 +55,8 @@ function f(f, { emit: p }, { count: m = i(() => 0), dataLocal: h = i(() => []), 
 		},
 		clearLeaving: M,
 		initActiveId: () => {
-			let e = !u(y.value);
-			e && P(y.value) !== -1 ? S.value = y.value : (S.value = h.value[0]?.[n], e && !u(S.value) && p("update:modelValue", S.value)), p("init", {
+			let t = !u(y.value);
+			t && P(y.value) !== -1 ? S.value = y.value : (S.value = h.value[0]?.[e], t && !u(S.value) && p("update:modelValue", S.value)), p("init", {
 				id: S.value,
 				item: D.value
 			});
@@ -98,4 +98,5 @@ function f(f, { emit: p }, { count: m = i(() => 0), dataLocal: h = i(() => []), 
 		}
 	};
 }
+//#endregion
 export { f as default };

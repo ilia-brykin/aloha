@@ -1,7 +1,7 @@
 import { AKeyId as e } from "../../const/AKeys.js";
 import { computed as t, toRef as n, watch as r } from "vue";
 import { forEach as i, get as a, isNil as o } from "lodash-es";
-// src/AAccordion/compositionAPI/IndexesForOpenAPI.js
+//#region src/AAccordion/compositionAPI/IndexesForOpenAPI.js
 function s(s, { idsForOpen: c = t(() => []), dataWithIds: l = t(() => []) }) {
 	let u = n(s, "indexesForOpen"), d = n(s, "keyChildren"), f = ({ indexForOpen: t }) => {
 		let n = `${t}`.replaceAll(".", `.${d.value}.`);
@@ -23,4 +23,5 @@ function s(s, { idsForOpen: c = t(() => []), dataWithIds: l = t(() => []) }) {
 		p({ isInit: !0 });
 	} };
 }
+//#endregion
 export { s as default };

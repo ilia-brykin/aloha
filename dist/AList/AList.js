@@ -1,13 +1,13 @@
-import e from "./AListItem/AListItem.js";
-import t from "./compositionAPI/PlainTextAPI.js";
-import n from "./compositionAPI/TagAPI.js";
-import r from "./compositionAPI/VirtualAPI.js";
-import { getVirtualProps as i } from "../compositionAPI/VirtualListAPI.js";
-import { getPropDefault as a } from "../plugins/AComponentsPlugin.js";
-import { isSkeleton as o, renderSkeleton as s } from "../ASkeleton/utils/renderSkeleton.js";
+import { getPropDefault as e } from "../plugins/AComponentsPlugin.js";
+import { isSkeleton as t, renderSkeleton as n } from "../ASkeleton/utils/renderSkeleton.js";
+import { getVirtualProps as r } from "../compositionAPI/VirtualListAPI.js";
+import i from "./AListItem/AListItem.js";
+import a from "./compositionAPI/PlainTextAPI.js";
+import o from "./compositionAPI/TagAPI.js";
+import s from "./compositionAPI/VirtualAPI.js";
 import { h as c } from "vue";
 import { get as l } from "lodash-es";
-// src/AList/AList.js
+//#region src/AList/AList.js
 var u = {
 	name: "AList",
 	props: {
@@ -91,7 +91,7 @@ var u = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => a({
+			default: () => e({
 				componentName: "AList",
 				propName: "skeleton",
 				defaultValue: !1
@@ -102,24 +102,24 @@ var u = {
 			required: !1,
 			default: "ul"
 		},
-		...i({ componentName: "AList" }),
+		...r({ componentName: "AList" }),
 		virtualHeight: {
 			type: [Number, String],
 			required: !1,
-			default: () => a({
+			default: () => e({
 				componentName: "AList",
 				propName: "virtualHeight"
 			})
 		}
 	},
 	setup(e) {
-		let { tagLocal: i } = n(e), { plainText: a } = t(e), { isVirtualActive: o, onFocusinVirtual: s, onFocusoutVirtual: c, virtualBlockTop: l, virtualItems: u, virtualItemSizeLocal: d, virtualListRef: f, virtualScrollRef: p, virtualStyleScroll: m, virtualTotalHeight: h } = r(e);
+		let { tagLocal: t } = o(e), { plainText: n } = a(e), { isVirtualActive: r, onFocusinVirtual: i, onFocusoutVirtual: c, virtualBlockTop: l, virtualItems: u, virtualItemSizeLocal: d, virtualListRef: f, virtualScrollRef: p, virtualStyleScroll: m, virtualTotalHeight: h } = s(e);
 		return {
-			isVirtualActive: o,
-			onFocusinVirtual: s,
+			isVirtualActive: r,
+			onFocusinVirtual: i,
 			onFocusoutVirtual: c,
-			plainText: a,
-			tagLocal: i,
+			plainText: n,
+			tagLocal: t,
 			virtualBlockTop: l,
 			virtualItems: u,
 			virtualItemSizeLocal: d,
@@ -130,17 +130,17 @@ var u = {
 		};
 	},
 	render() {
-		if (this.loading && o(this.skeleton)) return s(this.skeleton, { title: !1 });
-		let t = ({ item: t, itemIndex: n, attributes: r }) => {
-			let i = this.keyId ? l(t, this.keyId) : n;
-			return c(e, {
-				key: i,
-				...r,
+		if (this.loading && t(this.skeleton)) return n(this.skeleton, { title: !1 });
+		let e = ({ item: e, itemIndex: t, attributes: n }) => {
+			let r = this.keyId ? l(e, this.keyId) : t;
+			return c(i, {
+				key: r,
+				...n,
 				classItem: this.classItem,
 				classMain: this.classMain,
 				isDataSimpleArray: this.isDataSimpleArray,
-				item: t,
-				itemIndex: n,
+				item: e,
+				itemIndex: t,
 				keyChildren: this.keyChildren,
 				keyId: this.keyId,
 				keyLabel: this.keyLabel,
@@ -153,12 +153,12 @@ var u = {
 			}, this.$slots);
 		};
 		if (this.isVirtualActive) {
-			let e = this.data.length, n = this.tag === "ol", r = c(this.tag, {
+			let t = this.data.length, n = this.tag === "ol", r = c(this.tag, {
 				ref: "virtualListRef",
 				class: [this.classMain, "a_list_virtual"],
 				style: {
 					height: `${this.virtualTotalHeight}px`,
-					paddingInlineStart: n && `${e}`.length > 3 ? `calc(${`${e}`.length + 1}ch + 0.75rem)` : void 0
+					paddingInlineStart: n && `${t}`.length > 3 ? `calc(${`${t}`.length + 1}ch + 0.75rem)` : void 0
 				},
 				onFocusin: this.onFocusinVirtual,
 				onFocusout: this.onFocusoutVirtual
@@ -168,12 +168,12 @@ var u = {
 				class: "a_list_virtual__spacer",
 				role: "presentation",
 				style: { height: `${this.virtualBlockTop}px` }
-			}), ...this.virtualItems.map(({ item: r, itemIndex: i, pinnedStyle: a }) => t({
+			}), ...this.virtualItems.map(({ item: r, itemIndex: i, pinnedStyle: a }) => e({
 				item: r,
 				itemIndex: i,
 				attributes: {
 					"aria-posinset": i + 1,
-					"aria-setsize": e,
+					"aria-setsize": t,
 					class: "a_list_virtual__item",
 					"data-virtual-index": i,
 					isVirtual: !0,
@@ -191,10 +191,11 @@ var u = {
 				tabindex: 0
 			}, [r]) : r;
 		}
-		return this.isHtml ? c(this.tag, { class: this.classMain }, [this.data.map((e, n) => t({
-			item: e,
+		return this.isHtml ? c(this.tag, { class: this.classMain }, [this.data.map((t, n) => e({
+			item: t,
 			itemIndex: n
 		}))]) : c(this.tagLocal, null, this.plainText);
 	}
 };
+//#endregion
 export { u as default };

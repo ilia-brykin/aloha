@@ -1,10 +1,10 @@
-import e from "./AFieldset/AFieldset.js";
+import { AFormPluginOptions as e } from "../plugins/AFormPlugin.js";
 import t from "./AGroup/AGroup.js";
-import { AFormPluginOptions as n } from "../plugins/AFormPlugin.js";
-// src/ui/AUiContainerComponents.js
+import n from "./AFieldset/AFieldset.js";
+//#region src/ui/AUiContainerComponents.js
 var r = Object.defineProperties({}, {
 	fieldset: {
-		get: () => e,
+		get: () => n,
 		enumerable: !0,
 		configurable: !0
 	},
@@ -14,7 +14,7 @@ var r = Object.defineProperties({}, {
 		configurable: !0
 	}
 });
-Object.entries(n.containerComponents || {}).forEach(([e, t]) => {
+Object.entries(e.containerComponents || {}).forEach(([e, t]) => {
 	Object.defineProperty(r, e, {
 		value: t,
 		enumerable: !0,
@@ -22,4 +22,5 @@ Object.entries(n.containerComponents || {}).forEach(([e, t]) => {
 		writable: !0
 	});
 });
+//#endregion
 export { r as default };

@@ -1,6 +1,6 @@
 import { formatDate as e } from "../../../utils/index.js";
 import { computed as t, toRef as n } from "vue";
-// src/ui/ADatepicker/panel/APanelDate/compositionAPI/TableAPI.js
+//#region src/ui/ADatepicker/panel/APanelDate/compositionAPI/TableAPI.js
 function r(r, { dates: i = t(() => []) }) {
 	let a = n(r, "calendarMonth"), o = n(r, "currentLanguage"), s = n(r, "disabledDate"), c = n(r, "locale"), l = n(r, "dateFormat"), u = n(r, "endAt"), d = n(r, "firstDayOfWeek"), f = n(r, "id"), p = n(r, "range"), m = n(r, "rangeHover"), h = n(r, "startAt"), g = n(r, "value"), _ = t(() => {
 		let e = o.value.days, t = parseInt(d.value, 10);
@@ -59,4 +59,5 @@ function r(r, { dates: i = t(() => []) }) {
 		})
 	};
 }
+//#endregion
 export { r as default };

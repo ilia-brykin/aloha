@@ -4,7 +4,7 @@ import n from "./compositionAPI/EventsAPI.js";
 import r from "./compositionAPI/FirstLastAPI.js";
 import i from "./compositionAPI/HideAPI.js";
 import { h as a } from "vue";
-// src/AWizard/AWizardToolbar/AWizardToolbar.js
+//#region src/AWizard/AWizardToolbar/AWizardToolbar.js
 var o = {
 	name: "AWizardToolbar",
 	props: {
@@ -204,4 +204,5 @@ var o = {
 		]);
 	}
 };
+//#endregion
 export { o as default };

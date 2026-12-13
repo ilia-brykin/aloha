@@ -1,5 +1,5 @@
 import { ref as e, toRef as t } from "vue";
-// src/AAlert/compositionAPI/CloseAPI.js
+//#region src/AAlert/compositionAPI/CloseAPI.js
 function n(n, { emit: r }) {
 	let i = t(n, "closable"), a = t(n, "removeAlertOnClose"), o = e(!1);
 	return {
@@ -9,4 +9,5 @@ function n(n, { emit: r }) {
 		isHidden: o
 	};
 }
+//#endregion
 export { n as default };

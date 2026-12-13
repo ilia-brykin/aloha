@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { forEach as n } from "lodash-es";
-// src/ui/ARadio/compositionAPI/ReadonlyAPI.js
+//#region src/ui/ARadio/compositionAPI/ReadonlyAPI.js
 function r(r, { dataKeyByKeyIdLocal: i = e(() => ({})) }) {
 	let a = t(r, "isModelArray"), o = t(r, "modelValue");
 	return { modelValueItemReadonly: e(() => {
@@ -13,4 +13,5 @@ function r(r, { dataKeyByKeyIdLocal: i = e(() => ({})) }) {
 		return i.value[o.value];
 	}) };
 }
+//#endregion
 export { r as default };

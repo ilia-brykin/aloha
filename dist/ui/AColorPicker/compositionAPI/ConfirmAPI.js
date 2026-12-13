@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/ui/AColorPicker/compositionAPI/ConfirmAPI.js
+//#region src/ui/AColorPicker/compositionAPI/ConfirmAPI.js
 function n(n, { applyInput: r = () => !0, changeModel: i = () => {}, closePopover: a = () => {}, valueLocal: o = e(() => "") }) {
 	let s = t(n, "modelUndefined");
 	return {
@@ -17,4 +17,5 @@ function n(n, { applyInput: r = () => !0, changeModel: i = () => {}, closePopove
 		}
 	};
 }
+//#endregion
 export { n as default };

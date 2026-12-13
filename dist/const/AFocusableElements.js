@@ -1,4 +1,4 @@
-// src/const/AFocusableElements.js
+//#region src/const/AFocusableElements.js
 var e = [
 	"a[href]:not([tabindex='-1'])",
 	"button:not([disabled]):not([tabindex='-1'])",
@@ -10,4 +10,5 @@ var e = [
 	"[tabindex]:not([tabindex='-1'])",
 	"[contentEditable=true]:not([tabindex='-1'])"
 ], t = e.join(", ");
+//#endregion
 export { e as focusableList, t as focusableSelector };

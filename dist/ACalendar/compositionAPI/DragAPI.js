@@ -1,22 +1,22 @@
-import { getOccurrenceInfo as e } from "../utils/utils.js";
-import { addToDate as t, diffDates as n } from "../../utils/utilsDate.js";
+import { addToDate as e, diffDates as t } from "../../utils/utilsDate.js";
+import { getOccurrenceInfo as n } from "../utils/utils.js";
 import { getDayAtPoint as r, preventNextClick as i } from "../utils/dom.js";
 import { computed as a, onBeforeUnmount as o, ref as s, toRef as c } from "vue";
 import { isFunction as l } from "lodash-es";
-// src/ACalendar/compositionAPI/DragAPI.js
+//#region src/ACalendar/compositionAPI/DragAPI.js
 var u = 4, d = 8, f = 400;
 function p(p, { emit: m, getMinutesAtY: h = () => 0, isDayDisabled: g = () => !1, minuteStart: _ = a(() => 0), minutesCount: v = a(() => 1440) }) {
-	let y = c(p, "isDraggable"), b = null, x = null, S = null, C = s(void 0), w = s(void 0), T = s(void 0), E = (e) => l(y.value) ? !!y.value(e.item) : !!y.value, D = (e) => e.end.getTime() - e.start.getTime(), O = (e) => {
-		let r = n(e, x.grabDayKey, "days");
-		return t(x.event.start, r, "days");
-	}, k = ({ dayKey: e, element: n, clientY: r }) => {
-		if (!x.isTimed) return O(e);
+	let y = c(p, "isDraggable"), b = null, x = null, S = null, C = s(void 0), w = s(void 0), T = s(void 0), E = (e) => l(y.value) ? !!y.value(e.item) : !!y.value, D = (e) => e.end.getTime() - e.start.getTime(), O = (n) => {
+		let r = t(n, x.grabDayKey, "days");
+		return e(x.event.start, r, "days");
+	}, k = ({ dayKey: t, element: n, clientY: r }) => {
+		if (!x.isTimed) return O(t);
 		let i = h({
 			rect: n.getBoundingClientRect(),
 			clientY: r - x.grabOffsetY,
 			duration: Math.round(D(x.event) / 6e4)
 		});
-		return t(e, i, "minutes");
+		return e(t, i, "minutes");
 	}, A = ({ clientX: e, clientY: t }) => {
 		let n = r({
 			clientX: e,
@@ -73,15 +73,15 @@ function p(p, { emit: m, getMinutesAtY: h = () => 0, isDayDisabled: g = () => !1
 	function F(e) {
 		e.key === "Escape" && R();
 	}
-	function I(t) {
+	function I(e) {
 		if (x) {
-			let n = x.event;
-			S && S.start.getTime() !== n.start.getTime() && m("event-drop", {
-				event: n.item,
+			let t = x.event;
+			S && S.start.getTime() !== t.start.getTime() && m("event-drop", {
+				event: t.item,
 				start: S.start,
-				end: new Date(S.start.getTime() + D(n)),
-				occurrence: e(n),
-				$event: t
+				end: new Date(S.start.getTime() + D(t)),
+				occurrence: n(t),
+				$event: e
 			}), i();
 		}
 		R();
@@ -113,4 +113,5 @@ function p(p, { emit: m, getMinutesAtY: h = () => 0, isDayDisabled: g = () => !1
 		}
 	};
 }
+//#endregion
 export { p as default };

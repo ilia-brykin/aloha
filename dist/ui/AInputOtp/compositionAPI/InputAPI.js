@@ -1,5 +1,5 @@
 import { toRef as e } from "vue";
-// src/ui/AInputOtp/compositionAPI/InputAPI.js
+//#region src/ui/AInputOtp/compositionAPI/InputAPI.js
 function t(t, { charsLocal: n, clearChar: r = () => {}, focusInput: i = () => {}, setText: a = () => 0 }) {
 	let o = e(t, "disabled"), s = e(t, "length"), c = ({ value: e, oldChar: t }) => !t || e.length < 2 ? e : e.startsWith(t) ? e.slice(t.length) : e.endsWith(t) ? e.slice(0, -t.length) : e;
 	return {
@@ -31,4 +31,5 @@ function t(t, { charsLocal: n, clearChar: r = () => {}, focusInput: i = () => {}
 		}
 	};
 }
+//#endregion
 export { t as default };

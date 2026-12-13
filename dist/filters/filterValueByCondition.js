@@ -1,4 +1,4 @@
-// src/filters/filterValueByCondition.js
+//#region src/filters/filterValueByCondition.js
 var e = ({ expression: e, value: t }) => {
 	try {
 		return Function("value", `"use strict"; return (${e});`)(t);
@@ -33,4 +33,5 @@ function i(e, { conditions: t = [], defaultValue: i = "", defaultTemplate: a } =
 		valueResult: i
 	});
 }
+//#endregion
 export { i as default };

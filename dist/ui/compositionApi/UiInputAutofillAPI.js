@@ -1,5 +1,5 @@
 import { onBeforeUnmount as e, onMounted as t, ref as n } from "vue";
-// src/ui/compositionApi/UiInputAutofillAPI.js
+//#region src/ui/compositionApi/UiInputAutofillAPI.js
 function r({ inputRef: r = n(void 0) }) {
 	let i = n(void 0), a = () => {
 		i.value = !0;
@@ -17,4 +17,5 @@ function r({ inputRef: r = n(void 0) }) {
 		r.value && r.value.removeEventListener && r.value.removeEventListener("animationstart", s);
 	}), { isAutofill: i };
 }
+//#endregion
 export { r as default };

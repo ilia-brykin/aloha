@@ -1,5 +1,5 @@
 import { computed as e, ref as t, toRef as n } from "vue";
-// src/AFilters/AFiltersHorizontal/compositionAPI/DropdownAPI.js
+//#region src/AFilters/AFiltersHorizontal/compositionAPI/DropdownAPI.js
 function r(r) {
 	let i = n(r, "filtersGroup"), a = t(void 0);
 	return {
@@ -16,4 +16,5 @@ function r(r) {
 		}
 	};
 }
+//#endregion
 export { r as default };

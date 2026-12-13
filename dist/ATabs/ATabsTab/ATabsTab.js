@@ -1,14 +1,14 @@
-import e from "../../AElement/AElement.js";
-import t from "../../ATranslation/ATranslation.js";
-import n from "../compositionAPI/ATabAPI.js";
-import r from "./compositionAPI/AttributesAPI.js";
-import i from "./compositionAPI/ChangeAPI.js";
-import a from "./compositionAPI/DisabledAPI.js";
-import o from "./compositionAPI/LabelAPI.js";
-import s from "./compositionAPI/TitleAPI.js";
-import c from "../../const/placements.js";
+import e from "../../ATranslation/ATranslation.js";
+import t from "../../const/placements.js";
+import n from "../../AElement/AElement.js";
+import r from "../compositionAPI/ATabAPI.js";
+import i from "./compositionAPI/AttributesAPI.js";
+import a from "./compositionAPI/ChangeAPI.js";
+import o from "./compositionAPI/DisabledAPI.js";
+import s from "./compositionAPI/LabelAPI.js";
+import c from "./compositionAPI/TitleAPI.js";
 import { h as l } from "vue";
-// src/ATabs/ATabsTab/ATabsTab.js
+//#region src/ATabs/ATabsTab/ATabsTab.js
 var u = {
 	name: "ATabsTab",
 	props: {
@@ -61,18 +61,18 @@ var u = {
 			type: String,
 			required: !1,
 			default: "top",
-			validator: (e) => c.indexOf(e) !== -1
+			validator: (e) => t.indexOf(e) !== -1
 		}
 	},
 	emits: ["changeTab"],
 	setup(e, t) {
-		let { idForContent: c, idLocal: l, isActive: u, tabIdLocal: d } = n(e), { isDisabled: f } = a(e), { tabindexLocal: p } = r({ isActive: u }), { changeTabLocal: m } = i(e, t, {
+		let { idForContent: n, idLocal: l, isActive: u, tabIdLocal: d } = r(e), { isDisabled: f } = o(e), { tabindexLocal: p } = i({ isActive: u }), { changeTabLocal: m } = a(e, t, {
 			isDisabled: f,
 			tabIdLocal: d
-		}), { labelLocal: h } = o(e), { titleLocal: g } = s(e);
+		}), { labelLocal: h } = s(e), { titleLocal: g } = c(e);
 		return {
 			changeTabLocal: m,
-			idForContent: c,
+			idForContent: n,
 			idLocal: l,
 			isActive: u,
 			isDisabled: f,
@@ -83,8 +83,8 @@ var u = {
 		};
 	},
 	render() {
-		let n = null;
-		return this.tab.slotTab && this.$slots[this.tab.slotTab] ? n = this.$slots[this.tab.slotTab]({
+		let t = null;
+		return this.tab.slotTab && this.$slots[this.tab.slotTab] ? t = this.$slots[this.tab.slotTab]({
 			activeTabId: this.activeTabIdLocal,
 			contentId: this.idForContent,
 			index: this.index,
@@ -92,7 +92,7 @@ var u = {
 			parentId: this.parentId,
 			tab: this.tab,
 			tabId: this.tabIdLocal
-		}) : this.$slots.tab ? n = this.$slots.tab({
+		}) : this.$slots.tab ? t = this.$slots.tab({
 			activeTabId: this.activeTabIdLocal,
 			contentId: this.idForContent,
 			index: this.index,
@@ -100,13 +100,13 @@ var u = {
 			parentId: this.parentId,
 			tab: this.tab,
 			tabId: this.tabIdLocal
-		}) : this.labelLocal && (n = l(t, {
+		}) : this.labelLocal && (t = l(e, {
 			html: this.labelLocal,
 			tag: "span"
 		})), l("li", {
 			role: "presentation",
 			class: ["a_tabs__list__item", this.tab.classLi]
-		}, [l(e, {
+		}, [l(n, {
 			id: this.idLocal,
 			"aria-controls": this.idForContent,
 			"aria-disabled": this.isDisabled || void 0,
@@ -128,7 +128,8 @@ var u = {
 			type: "button",
 			title: this.titleLocal,
 			onClick: this.changeTabLocal
-		}, () => [n])]);
+		}, () => [t])]);
 	}
 };
+//#endregion
 export { u as default };

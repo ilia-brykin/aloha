@@ -1,7 +1,7 @@
 import e from "./PreviewRightRewAPI.js";
 import { computed as t, onBeforeUnmount as n, ref as r } from "vue";
 import { debounce as i, get as a } from "lodash-es";
-// src/ATable/compositionAPI/PreviewRightResizeAPI.js
+//#region src/ATable/compositionAPI/PreviewRightResizeAPI.js
 function o(o, { emit: s }, { aTableRef: c = r({}), previewBoxWidthRemLocal: l = t(() => 0), tableGrandparentRef: u = r({}) }) {
 	let { previewRef: d, removePreviewRef: f } = e(), p, m = 0, h = 0, g = 0, _ = () => {
 		c.value?.getBoundingClientRect && (h = c.value.getBoundingClientRect().left);
@@ -50,4 +50,5 @@ function o(o, { emit: s }, { aTableRef: c = r({}), previewBoxWidthRemLocal: l = 
 		togglePreviewResize: C
 	};
 }
+//#endregion
 export { o as default };

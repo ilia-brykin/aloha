@@ -21,6 +21,7 @@ const VIRTUAL_PROPS = {
   virtualOverscan: 7,
 };
 
+// Small fixtures keep prop-forwarding checks independent of the built-in style catalogue.
 const DATA = [
   { value: "a", label: "A" },
   { value: "b", label: "B" },
@@ -60,7 +61,7 @@ describe("props of the virtual list in the components built on ASelect", () => {
 
   it.each([
     ["ASelectIcon", ASelectIcon, {}],
-    ["ASelectStyle", ASelectStyle, {}],
+    ["ASelectStyle", ASelectStyle, { data: DATA }],
     ["AMultiselectOrdered", AMultiselectOrdered, { data: DATA, modelValue: [] }],
   ])("%s", (_, component, props) => {
     const wrapper = mountComponent(component, { ...props, ...VIRTUAL_PROPS });
@@ -70,7 +71,7 @@ describe("props of the virtual list in the components built on ASelect", () => {
 
   it.each([
     ["ASelectIcon", ASelectIcon, {}],
-    ["ASelectStyle", ASelectStyle, {}],
+    ["ASelectStyle", ASelectStyle, { data: DATA }],
     ["AMultiselectOrdered", AMultiselectOrdered, { data: DATA, modelValue: [] }],
   ])("%s: without the props the virtual list is off", (_, component, props) => {
     const wrapper = mountComponent(component, props);

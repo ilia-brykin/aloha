@@ -1,7 +1,7 @@
 import { typesModelArray as e, typesModelObject as t } from "../../../ui/const/AUiTypes.js";
 import { computed as n, ref as r, toRef as i } from "vue";
 import { cloneDeep as a, filter as o, forEach as s, isPlainObject as c } from "lodash-es";
-// src/AFilters/AFilters/compositionAPI/CloseFilterAPI.js
+//#region src/AFilters/AFilters/compositionAPI/CloseFilterAPI.js
 function l(l, { emit: u }, { filtersHorizontalRef: d = r(void 0), filtersVisibleAll: f = n(() => []), onUpdateModelFilters: p = () => {} }) {
 	let m = i(l, "appliedModel"), h = i(l, "unappliedModel"), g = () => {
 		d.value?.initModelFiltersSaved();
@@ -40,4 +40,5 @@ function l(l, { emit: u }, { filtersHorizontalRef: d = r(void 0), filtersVisible
 		}
 	};
 }
+//#endregion
 export { l as default };

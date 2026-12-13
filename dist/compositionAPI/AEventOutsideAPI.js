@@ -1,6 +1,6 @@
 import { computed as e, onBeforeUnmount as t } from "vue";
 import { forEach as n } from "lodash-es";
-// src/compositionAPI/AEventOutsideAPI.js
+//#region src/compositionAPI/AEventOutsideAPI.js
 var r = 600;
 function i({ $elements: i = e(() => []), clickOutsideCallback: a = () => {} }) {
 	let o = "ontouchend" in document ? ["touchstart", "click"] : ["click"], s = 0, c = (e) => {
@@ -20,4 +20,5 @@ function i({ $elements: i = e(() => []), clickOutsideCallback: a = () => {} }) {
 		destroyEventClickOutside: u
 	};
 }
+//#endregion
 export { i as default };

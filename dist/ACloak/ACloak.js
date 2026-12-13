@@ -1,17 +1,17 @@
-import e from "../ASpinner/ASpinner.js";
-import t from "../ATranslation/ATranslation.js";
-import n from "./compositionAPI/ClassAPI.js";
-import { getPropDefault as r } from "../plugins/AComponentsPlugin.js";
-import { isSkeleton as i, renderSkeleton as a } from "../ASkeleton/utils/renderSkeleton.js";
+import e from "../ATranslation/ATranslation.js";
+import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
+import { isSkeleton as n, renderSkeleton as r } from "../ASkeleton/utils/renderSkeleton.js";
+import i from "../ASpinner/ASpinner.js";
+import a from "./compositionAPI/ClassAPI.js";
 import { h as o } from "vue";
-// src/ACloak/ACloak.js
+//#region src/ACloak/ACloak.js
 var s = {
 	name: "ACloak",
 	props: {
 		align: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "align",
 				defaultValue: "center"
@@ -29,7 +29,7 @@ var s = {
 		extra: {
 			type: Object,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "extra"
 			})
@@ -37,7 +37,7 @@ var s = {
 		size: {
 			type: [String, Number],
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "size",
 				defaultValue: 6
@@ -55,7 +55,7 @@ var s = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "skeleton",
 				defaultValue: !1
@@ -64,7 +64,7 @@ var s = {
 		spinnerClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "spinnerClass",
 				defaultValue: "a_spinner"
@@ -73,10 +73,10 @@ var s = {
 		spinnerSafeHtml: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "spinnerSafeHtml",
-				defaultValue: r({
+				defaultValue: t({
 					componentName: "ASpinner",
 					propName: "safeHtml",
 					defaultValue: ""
@@ -86,10 +86,10 @@ var s = {
 		spinnerTag: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "spinnerTag",
-				defaultValue: r({
+				defaultValue: t({
 					componentName: "ASpinner",
 					propName: "tag",
 					defaultValue: "span"
@@ -99,7 +99,7 @@ var s = {
 		tag: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "tag",
 				defaultValue: "div"
@@ -108,7 +108,7 @@ var s = {
 		text: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "text",
 				defaultValue: "_A_CLOAK_LOADING_"
@@ -117,7 +117,7 @@ var s = {
 		textAlign: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ACloak",
 				propName: "textAlign",
 				defaultValue: "right"
@@ -126,26 +126,26 @@ var s = {
 		}
 	},
 	setup(e) {
-		let { classAlign: t, classForBox: r, classTextSize: i } = n(e);
+		let { classAlign: t, classForBox: n, classTextSize: r } = a(e);
 		return {
 			classAlign: t,
-			classForBox: r,
-			classTextSize: i
+			classForBox: n,
+			classTextSize: r
 		};
 	},
 	render() {
-		if (i(this.skeleton)) return a(this.skeleton, {
+		if (n(this.skeleton)) return r(this.skeleton, {
 			title: !1,
 			rows: 1,
 			text: this.text,
 			extra: this.extra
 		});
-		let n = this.textAlign === "left", r = o(t, {
+		let t = this.textAlign === "left", a = o(e, {
 			alwaysTranslate: this.alwaysTranslate,
 			tag: "span",
 			class: [
 				"a_cloak__text",
-				n ? "a_cloak__text_left" : "a_cloak__text_right",
+				t ? "a_cloak__text_left" : "a_cloak__text_right",
 				this.classTextSize
 			],
 			text: this.text,
@@ -155,8 +155,8 @@ var s = {
 			role: "status",
 			class: this.classAlign
 		}, [o("div", { class: ["a_cloak__box", this.classForBox] }, [
-			n ? r : "",
-			o(e, {
+			t ? a : "",
+			o(i, {
 				alwaysTranslate: this.alwaysTranslate,
 				class: ["a_cloak__spinner", this.spinnerClass],
 				"aria-hidden": "true",
@@ -164,8 +164,9 @@ var s = {
 				size: this.size,
 				tag: this.spinnerTag
 			}),
-			n ? "" : r
+			t ? "" : a
 		])]);
 	}
 };
+//#endregion
 export { s as default };

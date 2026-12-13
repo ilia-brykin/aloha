@@ -1,7 +1,7 @@
 import e from "../../const/AKeyBreadcrumbs.js";
 import { computed as t, toRef as n } from "vue";
 import { forEach as r } from "lodash-es";
-// src/AMenu/AMenuSearchPanelBreadcrumbs/compositionAPI/BreadcrumbsItemsAPI.js
+//#region src/AMenu/AMenuSearchPanelBreadcrumbs/compositionAPI/BreadcrumbsItemsAPI.js
 function i(i) {
 	let a = n(i, "item");
 	return { breadcrumbsItems: t(() => {
@@ -19,4 +19,5 @@ function i(i) {
 		}), t;
 	}) };
 }
+//#endregion
 export { i as default };

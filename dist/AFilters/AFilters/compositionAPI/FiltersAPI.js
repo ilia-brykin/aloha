@@ -1,16 +1,16 @@
-import { isModelForFilterNotEmpty as e } from "../../../utils/utilsUi.js";
-import { typesContainer as t } from "../../../ui/const/AUiTypes.js";
+import { typesContainer as e } from "../../../ui/const/AUiTypes.js";
+import { isModelForFilterNotEmpty as t } from "../../../utils/utilsUi.js";
 import { computed as n, ref as r, toRef as i } from "vue";
 import { cloneDeep as a, forEach as o } from "lodash-es";
-// src/AFilters/AFilters/compositionAPI/FiltersAPI.js
+//#region src/AFilters/AFilters/compositionAPI/FiltersAPI.js
 function s(s, { emit: c }) {
 	let l = i(s, "filters"), u = i(s, "filterMain"), d = i(s, "unappliedModel"), f = r({}), p = r(void 0), m = r([]), h = n(() => !!(l.value.length || u.value)), g = n(() => {
-		let e = {};
+		let t = {};
 		return o(a(l.value), (n) => {
-			e[n.id] = n, t.value[n.type] && n.children && n.children.length && o(n.children, (t) => {
-				e[t.id] = t;
+			t[n.id] = n, e.value[n.type] && n.children && n.children.length && o(n.children, (e) => {
+				t[e.id] = e;
 			});
-		}), e;
+		}), t;
 	}), _ = n(() => {
 		let e = {
 			alwaysVisible: [],
@@ -25,22 +25,22 @@ function s(s, { emit: c }) {
 			g.value[t] && e.push(g.value[t]);
 		}), e;
 	}), y = n(() => {
-		let e = [];
-		e.push(...l.value);
+		let t = [];
+		t.push(...l.value);
 		let n = [];
-		return o(e, (e) => {
-			n.push(e), t.value[e.type] && e.children && e.children.length && o(e.children, (e) => {
+		return o(t, (t) => {
+			n.push(t), e.value[t.type] && t.children && t.children.length && o(t.children, (e) => {
 				n.push(e);
 			});
 		}), n;
 	}), b = () => {
-		let t = [];
+		let e = [];
 		o(_.value.filters, (n) => {
-			e({
+			t({
 				filter: n,
 				modelObj: d.value
-			}) && t.push(n.id);
-		}), m.value = t;
+			}) && e.push(n.id);
+		}), m.value = e;
 	};
 	return {
 		filtersDataKeyById: f,
@@ -65,4 +65,5 @@ function s(s, { emit: c }) {
 		}
 	};
 }
+//#endregion
 export { s as default };

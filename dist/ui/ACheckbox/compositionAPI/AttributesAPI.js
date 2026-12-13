@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/ui/ACheckbox/compositionAPI/AttributesAPI.js
+//#region src/ui/ACheckbox/compositionAPI/AttributesAPI.js
 function n(n, { htmlIdLocal: r = e(() => "") }) {
 	let i = t(n, "label"), a = e(() => `${r.value}_group`);
 	return {
@@ -9,4 +9,5 @@ function n(n, { htmlIdLocal: r = e(() => "") }) {
 		groupId: a
 	};
 }
+//#endregion
 export { n as default };

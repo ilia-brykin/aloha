@@ -1,39 +1,40 @@
 import { aSortBy as e } from "../../../utils/utils.js";
-import t from "../../../const/AKeyId.js";
-import { aFirst as n, aLast as r } from "../../../utils/utilsArray.js";
+import { aFirst as t, aLast as n } from "../../../utils/utilsArray.js";
+import r from "../../../const/AKeyId.js";
 import { computed as i, toRef as a } from "vue";
 import { findIndex as o, findLastIndex as s, forEach as c, get as l, isNil as u, range as d, toNumber as f, uniqBy as p } from "lodash-es";
-// src/ui/ASlider/compositionAPI/DataAPI.js
+//#region src/ui/ASlider/compositionAPI/DataAPI.js
 function m(m) {
 	let h = a(m, "data"), g = a(m, "isDataSimpleArray"), _ = a(m, "keyId"), v = a(m, "max"), y = a(m, "min"), b = a(m, "step"), x = i(() => {
-		let e = d(y.value, v.value + b.value, b.value), n = b.value.toString().split(".")[1]?.length || 0, r = [];
+		let e = d(y.value, v.value + b.value, b.value), t = b.value.toString().split(".")[1]?.length || 0, n = [];
 		return c(e, (e) => {
-			let i = Number(e.toFixed(n));
-			r.push({ [t]: i });
-		}), r;
+			let i = Number(e.toFixed(t));
+			n.push({ [r]: i });
+		}), n;
 	}), S = i(() => {
-		let n = [];
+		let t = [];
 		g.value ? c(h.value, (e) => {
-			u(e) || n.push({ [t]: f(e) });
+			u(e) || t.push({ [r]: f(e) });
 		}) : c(h.value, (e) => {
-			let r = l(e, _.value);
-			u(r) || n.push({ [t]: f(r) });
+			let n = l(e, _.value);
+			u(n) || t.push({ [r]: f(n) });
 		});
-		let r = e(n, t);
-		if (r = p(r, t), !u(y.value)) {
-			let e = o(r, (e) => e[t] >= y.value);
-			e !== -1 && (r = r.slice(e));
+		let n = e(t, r);
+		if (n = p(n, r), !u(y.value)) {
+			let e = o(n, (e) => e[r] >= y.value);
+			e !== -1 && (n = n.slice(e));
 		}
 		if (!u(v.value)) {
-			let e = s(r, (e) => e[t] <= v.value);
-			e !== -1 && (r = r.slice(0, e + 1));
+			let e = s(n, (e) => e[r] <= v.value);
+			e !== -1 && (n = n.slice(0, e + 1));
 		}
-		return r;
-	}), C = i(() => h.value?.length && S.value.length ? S.value : x.value), w = i(() => n(C.value)?.[t]);
+		return n;
+	}), C = i(() => h.value?.length && S.value.length ? S.value : x.value), w = i(() => t(C.value)?.[r]);
 	return {
 		dataLocal: C,
-		maxValueDataLocal: i(() => r(C.value)?.[t]),
+		maxValueDataLocal: i(() => n(C.value)?.[r]),
 		minValueDataLocal: w
 	};
 }
+//#endregion
 export { m as default };

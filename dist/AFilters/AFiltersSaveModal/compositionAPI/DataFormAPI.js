@@ -1,6 +1,6 @@
 import { computed as e, ref as t, toRef as n } from "vue";
 import { forEach as r } from "lodash-es";
-// src/AFilters/AFiltersSaveModal/compositionAPI/DataFormAPI.js
+//#region src/AFilters/AFiltersSaveModal/compositionAPI/DataFormAPI.js
 function i(i, { model: a = t({}) }) {
 	let o = n(i, "filtersSaved"), s = e(() => {
 		let e = {};
@@ -22,4 +22,5 @@ function i(i, { model: a = t({}) }) {
 		isUpdate: c
 	};
 }
+//#endregion
 export { i as default };

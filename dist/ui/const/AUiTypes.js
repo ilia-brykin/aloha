@@ -1,5 +1,5 @@
 import { ref as e } from "vue";
-// src/ui/const/AUiTypes.js
+//#region src/ui/const/AUiTypes.js
 var t = e({
 	fieldset: !0,
 	group: !0
@@ -52,4 +52,5 @@ var t = e({
 		prevent: !0
 	}
 });
+//#endregion
 export { t as typesContainer, a as typesLabelProps, n as typesModelArray, r as typesModelObject, i as typesWithData };

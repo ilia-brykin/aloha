@@ -1,23 +1,23 @@
 import e from "../AIcon/AIcon.js";
-import t from "../ATranslation/ATranslation.js";
-import { getHighlightParts as n, getJsonValueText as r } from "./utils/utils.js";
-import i from "./compositionAPI/CheckAPI.js";
-import a from "./compositionAPI/ExpandAPI.js";
-import o from "./compositionAPI/FilterAPI.js";
-import s from "./compositionAPI/FocusAPI.js";
-import c from "./compositionAPI/KeyboardAPI.js";
+import { getTranslatedText as t } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import n from "../ATranslation/ATranslation.js";
+import { getPropDefault as r } from "../plugins/AComponentsPlugin.js";
+import { isSkeleton as i, renderSkeleton as a } from "../ASkeleton/utils/renderSkeleton.js";
+import { getVirtualProps as o } from "../compositionAPI/VirtualListAPI.js";
+import { getHighlightParts as s, getJsonValueText as c } from "./utils/utils.js";
+import l from "./compositionAPI/CheckAPI.js";
+import u from "./compositionAPI/ExpandAPI.js";
+import d from "./compositionAPI/FilterAPI.js";
+import f from "./compositionAPI/FocusAPI.js";
+import p from "./compositionAPI/KeyboardAPI.js";
 import ee from "./compositionAPI/LoadAPI.js";
-import l from "./compositionAPI/NodesAPI.js";
-import u from "./compositionAPI/VirtualAPI.js";
-import { getTranslatedText as d } from "../ATranslation/compositionAPI/UtilsAPI.js";
-import { getVirtualProps as f } from "../compositionAPI/VirtualListAPI.js";
-import { ChevronRight as p } from "./utils/icons.js";
-import { getPropDefault as m } from "../plugins/AComponentsPlugin.js";
-import { isSkeleton as h, renderSkeleton as g } from "../ASkeleton/utils/renderSkeleton.js";
-import { computed as _, h as v, onMounted as y, toRef as b, watch as x } from "vue";
-import { isNumber as S, uniqueId as C } from "lodash-es";
-// src/ATree/ATree.js
-var w = {
+import m from "./compositionAPI/NodesAPI.js";
+import h from "./compositionAPI/VirtualAPI.js";
+import { ChevronRight as g } from "./utils/icons.js";
+import { computed as _, h as v, onMounted as te, toRef as y, watch as b } from "vue";
+import { isNumber as x, uniqueId as S } from "lodash-es";
+//#region src/ATree/ATree.js
+var C = {
 	name: "ATree",
 	props: {
 		ariaLabel: {
@@ -58,7 +58,7 @@ var w = {
 		id: {
 			type: String,
 			required: !1,
-			default: () => C("a_tree_")
+			default: () => S("a_tree_")
 		},
 		indent: {
 			type: [Number, String],
@@ -146,7 +146,7 @@ var w = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => m({
+			default: () => r({
 				componentName: "ATree",
 				propName: "skeleton",
 				defaultValue: !1
@@ -157,11 +157,11 @@ var w = {
 			required: !1,
 			default: void 0
 		},
-		...f({ componentName: "ATree" }),
+		...o({ componentName: "ATree" }),
 		virtualHeight: {
 			type: [Number, String],
 			required: !1,
-			default: () => m({
+			default: () => r({
 				componentName: "ATree",
 				propName: "virtualHeight"
 			})
@@ -177,43 +177,43 @@ var w = {
 		"update:modelValue",
 		"update:selected"
 	],
-	setup(e, { emit: t, expose: n }) {
-		let r = b(e, "ariaLabel"), f = b(e, "indent"), p = b(e, "isExpandOnClickNode"), m = b(e, "isCheckOnClickNode"), h = b(e, "isCheckbox"), g = b(e, "isSelectable"), { getAncestors: v, getDescendants: C, getNode: w, isJson: T, loadedChildren: E, nodesByKey: D, rootNodes: O } = l(e), { countMatched: k, isFiltering: A, isNodeMatched: te, isNodeVisible: j, searchModelLocal: ne } = o(e, {
-			isJson: T,
-			nodesByKey: D
-		}), { collapseAll: re, collapseNode: ie, expandAll: ae, expandNode: M, expandToKey: N, initExpanded: P, isNodeExpanded: F } = a(e, {
-			emit: t,
-			getNode: w,
-			isFiltering: A,
-			isNodeVisible: j,
-			nodesByKey: D,
-			rootNodes: O
-		}), { checkNode: I, getCheckedItems: L, getCheckedState: R, getHalfCheckedKeys: z, setCheckedKeys: B } = i(e, {
-			emit: t,
+	setup(e, { emit: n, expose: r }) {
+		let i = y(e, "ariaLabel"), a = y(e, "indent"), o = y(e, "isExpandOnClickNode"), s = y(e, "isCheckOnClickNode"), c = y(e, "isCheckbox"), g = y(e, "isSelectable"), { getAncestors: v, getDescendants: S, getNode: C, isJson: w, loadedChildren: T, nodesByKey: E, rootNodes: D } = m(e), { countMatched: ne, isFiltering: O, isNodeMatched: re, isNodeVisible: k, searchModelLocal: ie } = d(e, {
+			isJson: w,
+			nodesByKey: E
+		}), { collapseAll: ae, collapseNode: A, expandAll: j, expandNode: M, expandToKey: N, initExpanded: P, isNodeExpanded: F } = u(e, {
+			emit: n,
+			getNode: C,
+			isFiltering: O,
+			isNodeVisible: k,
+			nodesByKey: E,
+			rootNodes: D
+		}), { checkNode: I, getCheckedItems: L, getCheckedState: R, getHalfCheckedKeys: z, setCheckedKeys: B } = l(e, {
+			emit: n,
 			getAncestors: v,
-			getDescendants: C,
-			getNode: w,
-			nodesByKey: D
+			getDescendants: S,
+			getNode: C,
+			nodesByKey: E
 		}), { loadChildren: V, loadingKeys: H } = ee(e, {
-			emit: t,
-			loadedChildren: E
-		}), U = () => !1, { focusNode: W, onFocusNode: G, setElement: K, tabbableKey: q, visibleNodes: J } = s(e, {
+			emit: n,
+			loadedChildren: T
+		}), U = () => !1, { focusNode: W, onFocusNode: G, setElement: K, tabbableKey: q, visibleNodes: J } = f(e, {
 			isNodeExpanded: F,
-			isNodeVisible: j,
-			rootNodes: O,
+			isNodeVisible: k,
+			rootNodes: D,
 			scrollToKey: (e) => U(e)
-		}), { isVirtualActive: oe, onFocusinVirtual: se, onFocusoutVirtual: ce, scrollToKeyVirtual: le, virtualEntries: ue, virtualItemSizeLocal: de, virtualListRef: fe, virtualScrollRef: pe, virtualStyleScroll: me, virtualTotalHeight: he } = u(e, {
+		}), { isVirtualActive: oe, onFocusinVirtual: se, onFocusoutVirtual: ce, scrollToKeyVirtual: le, virtualEntries: ue, virtualItemSizeLocal: de, virtualListRef: fe, virtualScrollRef: pe, virtualStyleScroll: me, virtualTotalHeight: he } = h(e, {
 			tabbableKey: q,
 			visibleNodes: J
 		});
 		U = le;
 		let Y = async ({ node: e, $event: t }) => {
-			e.isLazy && !e.isLoaded && (!await V({ node: e }) || (e = w(e.key) || e, e.isLeaf)) || M({
+			e.isLazy && !e.isLoaded && (!await V({ node: e }) || (e = C(e.key) || e, e.isLeaf)) || M({
 				node: e,
 				$event: t
 			});
 		}, X = ({ node: e, $event: t }) => {
-			ie({
+			A({
 				node: e,
 				$event: t
 			});
@@ -225,29 +225,29 @@ var w = {
 				node: e,
 				$event: t
 			});
-		}, Q = ({ node: e, $event: n }) => {
-			g.value && !e.disabled && (t("update:selected", e.key), t("node-click", {
+		}, Q = ({ node: e, $event: t }) => {
+			g.value && !e.disabled && (n("update:selected", e.key), n("node-click", {
 				item: e.item,
 				key: e.key,
-				$event: n
+				$event: t
 			}));
-		}, { onKeydown: ge } = c(e, {
+		}, { onKeydown: ge } = p(e, {
 			checkNode: I,
 			closeNode: X,
 			focusNode: W,
 			isNodeExpanded: F,
 			openNode: Y,
-			rootNodes: O,
+			rootNodes: D,
 			selectNode: Q,
 			visibleNodes: J
 		}), $ = ({ node: e, $event: t }) => {
 			W({ key: e.key }), Q({
 				node: e,
 				$event: t
-			}), h.value && m.value && I({
+			}), c.value && s.value && I({
 				node: e,
 				$event: t
-			}), !e.isLeaf && p.value && Z({
+			}), !e.isLeaf && o.value && Z({
 				node: e,
 				$event: t
 			});
@@ -262,38 +262,38 @@ var w = {
 				$event: t
 			});
 		}, ye = _(() => {
-			if (f.value !== void 0) return { "--a_tree_indent": S(f.value) ? `${f.value}px` : f.value };
-		}), be = _(() => r.value ? d({ placeholder: r.value }) : void 0), xe = _(() => A.value ? d({
+			if (a.value !== void 0) return { "--a_tree_indent": x(a.value) ? `${a.value}px` : a.value };
+		}), be = _(() => i.value ? t({ placeholder: i.value }) : void 0), xe = _(() => O.value ? t({
 			placeholder: "_A_TREE_FOUND_{{count}}_",
-			extra: { count: k.value }
+			extra: { count: ne.value }
 		}) : "");
-		return y(P), x(D, (e, t) => {
-			t && e.size !== 0 && t.size !== 0 || P();
-		}), n({
+		return te(P), b(E, (e, t) => {
+			(!t || e.size === 0 || t.size === 0) && P();
+		}), r({
 			checkNode: ({ key: e, checked: t }) => I({
-				node: w(e),
+				node: C(e),
 				checked: t
 			}),
-			collapseAll: re,
-			expandAll: ae,
+			collapseAll: ae,
+			expandAll: j,
 			expandToKey: N,
 			focus: ({ key: e } = {}) => W({ key: e ?? q.value }),
 			getCheckedItems: L,
 			getHalfCheckedKeys: z,
-			getNode: (e) => w(e)?.item,
+			getNode: (e) => C(e)?.item,
 			setCheckedKeys: B,
 			setSelected: (e) => {
-				e !== void 0 && N(e), t("update:selected", e);
+				e !== void 0 && N(e), n("update:selected", e);
 			}
 		}), {
 			ariaLabelTranslated: be,
 			getCheckedState: R,
-			isFiltering: A,
-			isJson: T,
+			isFiltering: O,
+			isJson: w,
 			isNodeExpanded: F,
-			isNodeMatched: te,
+			isNodeMatched: re,
 			isVirtualActive: oe,
-			isNodeVisible: j,
+			isNodeVisible: k,
 			loadingKeys: H,
 			onClickCheckbox: ve,
 			onFocusinVirtual: se,
@@ -302,8 +302,8 @@ var w = {
 			onClickToggle: _e,
 			onFocusNode: G,
 			onKeydown: ge,
-			rootNodes: O,
-			searchModelLocal: ne,
+			rootNodes: D,
+			searchModelLocal: ie,
 			setElement: K,
 			statusText: xe,
 			tabbableKey: q,
@@ -319,7 +319,7 @@ var w = {
 	},
 	methods: {
 		renderText(e) {
-			return this.isFiltering ? n({
+			return this.isFiltering ? s({
 				text: e,
 				searchModel: this.searchModelLocal
 			}).map((e) => e.isMatch ? v("mark", { class: "a_tree__mark" }, e.text) : e.text) : String(e);
@@ -331,14 +331,14 @@ var w = {
 					v("span", { class: "a_tree__json_key" }, this.renderText(e.label)),
 					v("span", { class: "a_tree__json_colon" }, ":"),
 					" ",
-					v("span", { class: ["a_tree__json_value", `a_tree__json_value_${t.jsonType}`] }, e.children ? r(t) : this.renderText(r(t)))
+					v("span", { class: ["a_tree__json_value", `a_tree__json_value_${t.jsonType}`] }, e.children ? c(t) : this.renderText(c(t)))
 				]);
 			}
 			return v("span", { class: "a_tree__label" }, this.renderText(e.label));
 		},
 		renderNode(t, n) {
 			if (!this.isNodeVisible(t)) return null;
-			let r = !!n, i = this.isNodeExpanded(t), a = this.loadingKeys.has(t.key), o = this.isCheckbox ? this.getCheckedState(t) : void 0, s = this.isSelectable && this.selected === t.key, c = i && !r ? (t.children || []).filter(this.isNodeVisible) : [];
+			let r = !!n, o = this.isNodeExpanded(t), s = this.loadingKeys.has(t.key), c = this.isCheckbox ? this.getCheckedState(t) : void 0, l = this.isSelectable && this.selected === t.key, u = o && !r ? (t.children || []).filter(this.isNodeVisible) : [];
 			return v("li", {
 				key: t.key,
 				ref: (e) => this.setElement({
@@ -346,7 +346,7 @@ var w = {
 					element: e
 				}),
 				class: ["a_tree__item", {
-					a_tree__item_selected: s,
+					a_tree__item_selected: l,
 					a_tree__item_disabled: t.disabled,
 					a_tree__item_matched: this.isNodeMatched(t),
 					a_tree__item_virtual: r
@@ -361,11 +361,11 @@ var w = {
 				"aria-level": t.level,
 				"aria-setsize": t.setSize,
 				"aria-posinset": t.index + 1,
-				"aria-expanded": t.isLeaf ? void 0 : i ? "true" : "false",
-				"aria-selected": this.isSelectable ? s ? "true" : "false" : void 0,
-				"aria-checked": o,
+				"aria-expanded": t.isLeaf ? void 0 : o ? "true" : "false",
+				"aria-selected": this.isSelectable ? l ? "true" : "false" : void 0,
+				"aria-checked": c,
 				"aria-disabled": t.disabled ? "true" : void 0,
-				"aria-busy": a ? "true" : void 0,
+				"aria-busy": s ? "true" : void 0,
 				tabindex: this.tabbableKey === t.key ? 0 : -1,
 				onKeydown: (e) => this.onKeydown({
 					$event: e,
@@ -388,18 +388,18 @@ var w = {
 						class: "a_tree__toggle a_tree__toggle_empty",
 						"aria-hidden": "true"
 					}) : v("span", {
-						class: ["a_tree__toggle", { a_tree__toggle_expanded: i }],
+						class: ["a_tree__toggle", { a_tree__toggle_expanded: o }],
 						"aria-hidden": "true",
 						onClick: (e) => this.onClickToggle({
 							node: t,
 							$event: e
 						})
-					}, [a ? v("span", { class: "a_spinner a_spinner_small a_tree__spinner" }) : v(e, {
-						icon: p,
+					}, [s ? v("span", { class: "a_spinner a_spinner_small a_tree__spinner" }) : v(e, {
+						icon: g,
 						class: "a_tree__toggle_icon"
 					})]),
 					this.isCheckbox && v("span", {
-						class: ["a_tree__checkbox", `a_tree__checkbox_${o}`],
+						class: ["a_tree__checkbox", `a_tree__checkbox_${c}`],
 						"aria-hidden": "true",
 						onClick: (e) => this.onClickCheckbox({
 							node: t,
@@ -411,25 +411,25 @@ var w = {
 						key: t.key,
 						label: t.label,
 						level: t.level,
-						isExpanded: i,
+						isExpanded: o,
 						isLeaf: t.isLeaf,
-						checked: o,
-						isSelected: s,
+						checked: c,
+						isSelected: l,
 						searchModel: this.searchModelLocal
 					}) : this.renderLabel(t)
 				]),
-				c.length > 0 && v("ul", {
+				u.length > 0 && v("ul", {
 					class: "a_tree__group",
 					role: "group"
-				}, c.map((e) => this.renderNode(e))),
-				a && !r && h(this.skeleton) && v("ul", {
+				}, u.map((e) => this.renderNode(e))),
+				s && !r && i(this.skeleton) && v("ul", {
 					class: "a_tree__group",
 					role: "none"
 				}, [v("li", {
 					class: "a_tree__item",
 					role: "none",
 					style: { "--a_tree_level": t.level }
-				}, [g(this.skeleton, {
+				}, [a(this.skeleton, {
 					title: !1,
 					rows: 2
 				})])])
@@ -441,7 +441,7 @@ var w = {
 		return v("div", {
 			class: "a_tree_wrapper",
 			style: this.treeStyle
-		}, [this.loading && h(this.skeleton) ? g(this.skeleton, {
+		}, [this.loading && i(this.skeleton) ? a(this.skeleton, {
 			title: !1,
 			rows: 5
 		}) : e ? (() => {
@@ -472,7 +472,7 @@ var w = {
 				class: "a_tree__virtual_scroll",
 				style: this.virtualStyleScroll
 			}, [t]) : t;
-		})() : v("div", { class: "a_tree__empty" }, this.$slots.empty ? this.$slots.empty() : [v(t, {
+		})() : v("div", { class: "a_tree__empty" }, this.$slots.empty ? this.$slots.empty() : [v(n, {
 			tag: "span",
 			text: this.isFiltering ? "_A_TREE_NOTHING_FOUND_" : this.emptyText
 		})]), v("span", {
@@ -481,4 +481,5 @@ var w = {
 		}, this.statusText)]);
 	}
 };
-export { w as default };
+//#endregion
+export { C as default };

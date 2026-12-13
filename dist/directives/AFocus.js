@@ -1,6 +1,13 @@
 import { isFunction as e, isNil as t, isPlainObject as n, isString as r } from "lodash-es";
-// src/directives/AFocus.js
-var i = "a[href],button:not([disabled]),input:not([disabled]):not([type=\"hidden\"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex=\"-1\"])", a = /* @__PURE__ */ new WeakMap();
+//#region src/directives/AFocus.js
+var i = [
+	"a[href]",
+	"button:not([disabled])",
+	"input:not([disabled]):not([type=\"hidden\"])",
+	"select:not([disabled])",
+	"textarea:not([disabled])",
+	"[tabindex]:not([tabindex=\"-1\"])"
+].join(","), a = /* @__PURE__ */ new WeakMap();
 function o(e, i = {}) {
 	let a = n(e) ? e : r(e) ? { selector: e } : { enabled: t(e) ? !0 : !!e };
 	return {
@@ -38,4 +45,5 @@ var d = {
 		l(e);
 	}
 };
+//#endregion
 export { d as default };

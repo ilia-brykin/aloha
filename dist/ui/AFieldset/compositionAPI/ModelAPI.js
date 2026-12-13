@@ -1,6 +1,6 @@
 import { toRef as e } from "vue";
 import { cloneDeep as t, isFunction as n, set as r } from "lodash-es";
-// src/ui/AFieldset/compositionAPI/ModelAPI.js
+//#region src/ui/AFieldset/compositionAPI/ModelAPI.js
 function i(i, { emit: a }) {
 	let o = e(i, "change"), s = e(i, "id"), c = e(i, "modelAll"), l = e(i, "modelValue"), u = e(i, "parentId"), d = e(i, "skipOwnIdInModelPath"), f = e(i, "useFlatModel");
 	return { onUpdateModelLocal: ({ currentModel: e, id: i, item: p, model: m, props: h, component: g, fullModel: _ }) => {
@@ -50,4 +50,5 @@ function i(i, { emit: a }) {
 		});
 	} };
 }
+//#endregion
 export { i as default };

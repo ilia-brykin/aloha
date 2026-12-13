@@ -1,5 +1,5 @@
 import { isFunction as e } from "lodash-es";
-// src/directives/AOnHooks.js
+//#region src/directives/AOnHooks.js
 var t = {
 	created(t, n) {
 		e(n.value?.created) && n.value.created(t, n);
@@ -17,4 +17,5 @@ var t = {
 		e(n.value?.unmounted) && n.value.unmounted(t, n);
 	}
 };
+//#endregion
 export { t as default };

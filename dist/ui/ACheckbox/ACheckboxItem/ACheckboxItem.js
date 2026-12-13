@@ -1,14 +1,14 @@
-import e from "../../../AElement/AElement.js";
-import t from "./compositionAPI/ButtonGroupAPI.js";
-import n from "./compositionAPI/CheckedAPI.js";
-import r from "./compositionAPI/EventsAPI.js";
-import i from "../../compositionApi/UiCheckboxRadioItemAPI.js";
-import a from "../../compositionApi/UiDisabledElementAPI.js";
-import o from "../../compositionApi/UiTitleElementAPI.js";
-import s from "../../compositionApi/UiVisibleElementWithSearchAPI.js";
-import c from "../../../directives/ASafeHtml.js";
+import e from "../../../directives/ASafeHtml.js";
+import t from "../../../AElement/AElement.js";
+import n from "./compositionAPI/ButtonGroupAPI.js";
+import r from "./compositionAPI/CheckedAPI.js";
+import i from "./compositionAPI/EventsAPI.js";
+import a from "../../compositionApi/UiCheckboxRadioItemAPI.js";
+import o from "../../compositionApi/UiDisabledElementAPI.js";
+import s from "../../compositionApi/UiTitleElementAPI.js";
+import c from "../../compositionApi/UiVisibleElementWithSearchAPI.js";
 import { h as l, withDirectives as u } from "vue";
-// src/ui/ACheckbox/ACheckboxItem/ACheckboxItem.js
+//#region src/ui/ACheckbox/ACheckboxItem/ACheckboxItem.js
 var d = {
 	name: "ACheckboxItem",
 	props: {
@@ -137,14 +137,14 @@ var d = {
 		}
 	},
 	emits: ["changeModelValue"],
-	setup(e, c) {
-		let { idLocal: l, labelLocal: u, valueLocal: d } = i(e), { classButton: f } = t(e), { isChecked: p } = n(e, { valueLocal: d }), { disabledElement: m } = a(e), { onClick: h, onKeydown: g } = r(e, c, {
+	setup(e, t) {
+		let { idLocal: l, labelLocal: u, valueLocal: d } = a(e), { classButton: f } = n(e), { isChecked: p } = r(e, { valueLocal: d }), { disabledElement: m } = o(e), { onClick: h, onKeydown: g } = i(e, t, {
 			isChecked: p,
 			valueLocal: d
-		}), { currentLabelFiltered: _, styleWithSearch: v } = s(e, {
+		}), { currentLabelFiltered: _, styleWithSearch: v } = c(e, {
 			labelLocal: u,
 			valueLocal: d
-		}), { titleLocal: y } = o(e);
+		}), { titleLocal: y } = s(e);
 		return {
 			classButton: f,
 			currentLabelFiltered: _,
@@ -160,7 +160,7 @@ var d = {
 		};
 	},
 	render() {
-		return this.readonly ? l(e, {
+		return this.readonly ? l(t, {
 			class: this.readonlyValueParentClass,
 			alwaysTranslate: this.alwaysTranslate,
 			classDefault: "",
@@ -177,7 +177,7 @@ var d = {
 			itemIndex: this.itemIndex,
 			label: this.labelLocal,
 			labelFiltered: this.currentLabelFiltered
-		}) : this.labelLocal && u(l("span", { class: "a_custom_control_label__text" }), [[c, this.currentLabelFiltered]])]) : this.isButtonGroup ? [l("input", {
+		}) : this.labelLocal && u(l("span", { class: "a_custom_control_label__text" }), [[e, this.currentLabelFiltered]])]) : this.isButtonGroup ? [l("input", {
 			id: this.idLocal,
 			checked: this.isChecked,
 			class: "a_btn_check",
@@ -188,7 +188,7 @@ var d = {
 			value: this.valueLocal,
 			onClick: this.onClick,
 			onKeydown: this.onKeydown
-		}), l(e, {
+		}), l(t, {
 			alwaysTranslate: this.alwaysTranslate,
 			class: this.classButton,
 			classDefault: "",
@@ -206,7 +206,7 @@ var d = {
 			itemIndex: this.itemIndex,
 			label: this.labelLocal,
 			labelFiltered: this.currentLabelFiltered
-		}) : this.labelLocal && u(l("span", {}), [[c, this.currentLabelFiltered]])])] : [l("div", {
+		}) : this.labelLocal && u(l("span", {}), [[e, this.currentLabelFiltered]])])] : [l("div", {
 			class: ["a_custom_control a_custom_checkbox", {
 				a_custom_control_invalid: this.isErrors,
 				a_custom_control_invalid_entry: this.dataItem.__invalidEntry__
@@ -222,7 +222,7 @@ var d = {
 			value: this.valueLocal,
 			onClick: this.onClick,
 			onKeydown: this.onKeydown
-		}), l(e, {
+		}), l(t, {
 			alwaysTranslate: this.alwaysTranslate,
 			class: {
 				a_custom_control_label: !0,
@@ -244,7 +244,7 @@ var d = {
 			itemIndex: this.itemIndex,
 			label: this.labelLocal,
 			labelFiltered: this.currentLabelFiltered
-		}) : this.labelLocal && u(l("span", { class: "a_custom_control_label__text" }), [[c, this.currentLabelFiltered]])])]), this.slotAppendName && this.$slots[this.slotAppendName] ? this.$slots[this.slotAppendName]({
+		}) : this.labelLocal && u(l("span", { class: "a_custom_control_label__text" }), [[e, this.currentLabelFiltered]])])]), this.slotAppendName && this.$slots[this.slotAppendName] ? this.$slots[this.slotAppendName]({
 			id: this.id,
 			item: this.dataItem,
 			itemIndex: this.itemIndex,
@@ -254,4 +254,5 @@ var d = {
 		}) : ""];
 	}
 };
+//#endregion
 export { d as default };

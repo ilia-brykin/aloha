@@ -1,10 +1,10 @@
-import e from "./compositionAPI/FocusAPI.js";
-import t from "./compositionAPI/FocusActiveAPI.js";
-import n from "./compositionAPI/MonthsAPI.js";
-import r from "../compositionAPI/PanelAPI.js";
+import e from "../compositionAPI/PanelAPI.js";
+import t from "./compositionAPI/FocusAPI.js";
+import n from "./compositionAPI/FocusActiveAPI.js";
+import r from "./compositionAPI/MonthsAPI.js";
 import i from "./compositionAPI/SelectAPI.js";
 import { h as a, onBeforeUnmount as o } from "vue";
-// src/ui/ADatepicker/panel/APanelMonth/APanelMonth.js
+//#region src/ui/ADatepicker/panel/APanelMonth/APanelMonth.js
 var s = {
 	name: "APanelMonth",
 	props: {
@@ -52,10 +52,10 @@ var s = {
 	},
 	emits: ["handleIconYear", "select"],
 	setup(a, s) {
-		let { getIdForMonth: c, isDisabled: l, months: u } = n(a), { keypress: d, selectMonth: f } = i(a, s, { isDisabled: l }), { idForFocus: p, monthIndexForFocus: m, pressButton: h, setDefaultMonthForFocus: g } = e(a, s, { getIdForMonth: c }), { attributesForMainElement: _, destroyEventBus: v, destroyListenerForPressButtons: y, idForHeader: b, setEventBus: x, setListenerForPressButtons: S } = r(a, {
+		let { getIdForMonth: c, isDisabled: l, months: u } = r(a), { keypress: d, selectMonth: f } = i(a, s, { isDisabled: l }), { idForFocus: p, monthIndexForFocus: m, pressButton: h, setDefaultMonthForFocus: g } = t(a, s, { getIdForMonth: c }), { attributesForMainElement: _, destroyEventBus: v, destroyListenerForPressButtons: y, idForHeader: b, setEventBus: x, setListenerForPressButtons: S } = e(a, {
 			idForFocus: p,
 			pressButton: h
-		}), { setFocusToActiveMonth: C } = t({
+		}), { setFocusToActiveMonth: C } = n({
 			idForFocus: p,
 			setDefaultMonthForFocus: g,
 			setListenerForPressButtons: S
@@ -94,4 +94,5 @@ var s = {
 		}, e.label))]);
 	}
 };
+//#endregion
 export { s as default };

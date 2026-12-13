@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/ATable/compositionAPI/PaginationModesAPI.js
+//#region src/ATable/compositionAPI/PaginationModesAPI.js
 function n(n, { isMobile: r = e(() => !1) }) {
 	let i = t(n, "pagination");
 	return { paginationModes: e(() => r.value ? i.value?.modes?.mobile || {
@@ -24,4 +24,5 @@ function n(n, { isMobile: r = e(() => !1) }) {
 		}
 	}) };
 }
+//#endregion
 export { n as PaginationModesAPI };

@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { get as n, isFunction as r } from "lodash-es";
-// src/ATableForm/ATableFormCellAction/compositionAPI/HiddenAPI.js
+//#region src/ATableForm/ATableFormCellAction/compositionAPI/HiddenAPI.js
 function i(i) {
 	let a = t(i, "actionsHideCallback"), o = t(i, "row"), s = t(i, "rowIndex");
 	return {
@@ -20,4 +20,5 @@ function i(i) {
 		})
 	};
 }
+//#endregion
 export { i as default };

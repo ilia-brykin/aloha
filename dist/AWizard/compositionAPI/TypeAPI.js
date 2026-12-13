@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/AWizard/compositionAPI/TypeAPI.js
+//#region src/AWizard/compositionAPI/TypeAPI.js
 function n(n) {
 	let r = t(n, "subType"), i = t(n, "type");
 	return { subTypeLocal: e(() => {
@@ -7,4 +7,5 @@ function n(n) {
 		if (i.value === "line") return "square";
 	}) };
 }
+//#endregion
 export { n as default };

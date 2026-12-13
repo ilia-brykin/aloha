@@ -1,9 +1,9 @@
-import e from "../../compositionAPI/AFloatingAPI.js";
-import t from "../../utils/EventBus.js";
+import e from "../../utils/EventBus.js";
+import t from "../../compositionAPI/AFloatingAPI.js";
 import { ref as n, toRef as r } from "vue";
-// src/ATooltip/compositionAPI/PopperAPI.js
+//#region src/ATooltip/compositionAPI/PopperAPI.js
 function i(i) {
-	let a = r(i, "timeClose"), o = n(void 0), s = n(!1), c = n(void 0), l = n(void 0), u = n(void 0), d = () => o.value?.$el || o.value, { isFloatingStarted: f, startFloating: p, stopFloating: m } = e(i, {}, {
+	let a = r(i, "timeClose"), o = n(void 0), s = n(!1), c = n(void 0), l = n(void 0), u = n(void 0), d = () => o.value?.$el || o.value, { isFloatingStarted: f, startFloating: p, stopFloating: m } = t(i, {}, {
 		arrowRef: l,
 		floatingRef: u,
 		getReference: d,
@@ -15,9 +15,9 @@ function i(i) {
 	}, _ = () => {
 		document.removeEventListener("keydown", h, !0);
 	}, v = () => {
-		t.$on("closeHtmlTitle", E);
+		e.$on("closeHtmlTitle", E);
 	}, y = () => {
-		t.$off("closeHtmlTitle", E);
+		e.$off("closeHtmlTitle", E);
 	}, b = () => {
 		m();
 	}, x = () => {
@@ -27,7 +27,7 @@ function i(i) {
 	}, S = () => {
 		s.value ? clearTimeout(c.value) : s.value = !0;
 	}, C = () => {
-		!f() && d() && u.value && (p(), t.$emit("closeHtmlTitle"), v(), g());
+		!f() && d() && u.value && (p(), e.$emit("closeHtmlTitle"), v(), g());
 	}, w = () => {
 		clearTimeout(c.value);
 	}, T = () => {
@@ -49,4 +49,5 @@ function i(i) {
 		titleRef: u
 	};
 }
+//#endregion
 export { i as default };

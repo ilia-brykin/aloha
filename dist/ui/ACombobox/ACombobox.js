@@ -1,34 +1,34 @@
-import e from "../AErrorsText/AErrorsText.js";
-import t from "../AFormElementBtnClear/AFormElementBtnClear.js";
-import n from "../AFormHelpText/AFormHelpText.js";
-import r from "../AFormLabelDescription/AFormLabelDescription.js";
-import i from "../AFormReadonly/AFormReadonly.js";
-import a from "../ALabel/ALabel.js";
-import o from "../../ASpinner/ASpinner.js";
-import s, { TEXTS_SUGGESTIONS_DEFAULT as c } from "./compositionAPI/ComboboxAPI.js";
-import l from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
-import u from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import e from "../../ATranslation/compositionAPI/PlaceholderAPI.js";
+import { getPropDefault as t } from "../../plugins/AComponentsPlugin.js";
+import n from "../../ASpinner/ASpinner.js";
+import { getFloatingProps as r } from "../../compositionAPI/AFloatingAPI.js";
+import i from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import a from "../AErrorsText/AErrorsText.js";
+import o from "../AFormHelpText/AFormHelpText.js";
+import s from "../AFormLabelDescription/AFormLabelDescription.js";
+import c from "../ALabel/ALabel.js";
+import l from "../AFormReadonly/AFormReadonly.js";
+import u from "../AFormElementBtnClear/AFormElementBtnClear.js";
 import d from "../compositionApi/UiAPI.js";
 import f from "../compositionApi/UiClearButtonAPI.js";
 import p from "../compositionApi/UiDisabledAPI.js";
 import m from "../compositionApi/UiStyleHideAPI.js";
-import { getFloatingProps as h } from "../../compositionAPI/AFloatingAPI.js";
 import "./utils/text.js";
-import { getVirtualProps as g } from "../../compositionAPI/VirtualListAPI.js";
-import { getPropDefault as _ } from "../../plugins/AComponentsPlugin.js";
+import { getVirtualProps as h } from "../../compositionAPI/VirtualListAPI.js";
+import g, { TEXTS_SUGGESTIONS_DEFAULT as _ } from "./compositionAPI/ComboboxAPI.js";
 import { renderListboxPopup as v, renderListboxStatus as y } from "./utils/render.js";
 import { computed as b, h as x, ref as S } from "vue";
 import { uniqueId as C } from "lodash-es";
-// src/ui/ACombobox/ACombobox.js
-var w = (e, t, n) => ({
+//#region src/ui/ACombobox/ACombobox.js
+var w = (e, n, r) => ({
 	type: e,
 	required: !1,
-	default: () => _({
+	default: () => t({
 		componentName: "ACombobox",
-		propName: t,
-		defaultValue: n
+		propName: n,
+		defaultValue: r
 	})
-}), T = c, E = {
+}), T = _, E = {
 	name: "ACombobox",
 	inheritAttrs: !1,
 	props: {
@@ -83,7 +83,7 @@ var w = (e, t, n) => ({
 		filterMode: {
 			type: String,
 			required: !1,
-			default: () => _({
+			default: () => t({
 				componentName: "ACombobox",
 				propName: "filterMode",
 				defaultValue: "contains"
@@ -122,7 +122,7 @@ var w = (e, t, n) => ({
 			default: () => ({})
 		},
 		inBody: w(Boolean, "inBody", !0),
-		...h({
+		...r({
 			componentName: "ACombobox",
 			floatingOffset: 4,
 			floatingShift: {
@@ -286,30 +286,30 @@ var w = (e, t, n) => ({
 			default: () => ({})
 		},
 		zIndex: w([Number, String], "zIndex", void 0),
-		...g({ componentName: "ACombobox" })
+		...h({ componentName: "ACombobox" })
 	},
 	emits: ["select", "update:modelValue"],
-	setup(e, t) {
-		let { disabledAttribut: n } = p(e), { placeholderAttributes: r } = l(e), { attributesToExcludeFromRender: i } = u(e), { componentStyleHide: a } = m(e), { ariaDescribedbyLocal: o, changeModel: c, clearModel: h, errorsId: g, helpTextId: _, htmlIdLocal: v, isErrors: y, isModel: x, labelDescriptionId: C } = d(e, t), { isClearButtonLocal: w } = f(e, { isModel: x }), E = S(void 0), D = b(() => ({
+	setup(t, n) {
+		let { disabledAttribut: r } = p(t), { placeholderAttributes: a } = e(t), { attributesToExcludeFromRender: o } = i(t), { componentStyleHide: s } = m(t), { ariaDescribedbyLocal: c, changeModel: l, clearModel: u, errorsId: h, helpTextId: _, htmlIdLocal: v, isErrors: y, isModel: x, labelDescriptionId: C } = d(t, n), { isClearButtonLocal: w } = f(t, { isModel: x }), E = S(void 0), D = b(() => ({
 			...T,
-			...e.texts
-		})), O = s(e, t, {
-			changeModel: c,
+			...t.texts
+		})), O = g(t, n, {
+			changeModel: l,
 			htmlIdLocal: v,
 			inputRef: E,
 			textsLocal: D
 		}), k = () => {
-			h(), O.close();
+			u(), O.close();
 		};
 		return {
-			placeholderAttributes: r,
+			placeholderAttributes: a,
 			...O,
-			ariaDescribedbyLocal: o,
-			attributesToExcludeFromRender: i,
+			ariaDescribedbyLocal: c,
+			attributesToExcludeFromRender: o,
 			clear: k,
-			componentStyleHide: a,
-			disabledAttribut: n,
-			errorsId: g,
+			componentStyleHide: s,
+			disabledAttribut: r,
+			errorsId: h,
 			helpTextId: _,
 			htmlIdLocal: v,
 			inputRef: E,
@@ -320,7 +320,7 @@ var w = (e, t, n) => ({
 	},
 	render() {
 		if (!this.isRender) return null;
-		if (this.readonly) return x(i, {
+		if (this.readonly) return x(l, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -337,13 +337,13 @@ var w = (e, t, n) => ({
 			required: this.required,
 			style: this.componentStyleHide
 		});
-		let s = `${this.htmlIdLocal}_listbox`, c = !!(this.label || this.labelScreenReader);
+		let e = `${this.htmlIdLocal}_listbox`, t = !!(this.label || this.labelScreenReader);
 		return x("div", {
 			...this.$attrs,
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
 		}, [x("div", { class: ["a_form_element__parent", { a_form_element__parent_not_empty: !!this.modelValue }] }, [
-			c && x(a, {
+			t && x(c, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -353,7 +353,7 @@ var w = (e, t, n) => ({
 				labelScreenReader: this.labelScreenReader,
 				required: this.required
 			}),
-			x(r, {
+			x(s, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -381,7 +381,7 @@ var w = (e, t, n) => ({
 					autocomplete: "off",
 					"aria-activedescendant": this.activeId,
 					"aria-autocomplete": this.inlineAutocomplete ? "both" : "list",
-					"aria-controls": s,
+					"aria-controls": e,
 					"aria-describedby": this.ariaDescribedbyLocal,
 					"aria-expanded": this.isListVisible ? "true" : "false",
 					"aria-invalid": this.isErrors ? "true" : void 0,
@@ -392,28 +392,28 @@ var w = (e, t, n) => ({
 					onInput: this.onInput,
 					onKeydown: this.onKeydown
 				}),
-				(this.loading || this.isClearButtonLocal) && x("div", { class: "a_form_control__actions a_combobox__actions" }, [this.loading && x(o, {
+				(this.loading || this.isClearButtonLocal) && x("div", { class: "a_form_control__actions a_combobox__actions" }, [this.loading && x(n, {
 					class: "a_spinner_small",
 					"aria-hidden": "true"
-				}), this.isClearButtonLocal && x(t, {
+				}), this.isClearButtonLocal && x(u, {
 					alwaysTranslate: this.alwaysTranslate,
 					disabled: this.disabled,
 					onClear: this.clear
 				})]),
 				v(this, {
-					listboxId: s,
-					hasLabel: c
+					listboxId: e,
+					hasLabel: t
 				}),
 				y(this)
 			]),
-			x(n, {
+			x(o, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && x(e, {
+			this.isErrors && x(a, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -422,4 +422,5 @@ var w = (e, t, n) => ({
 		])]);
 	}
 };
+//#endregion
 export { T as TEXTS_DEFAULT, E as default };

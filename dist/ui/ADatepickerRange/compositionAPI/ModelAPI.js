@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { cloneDeep as n } from "lodash-es";
-// src/ui/ADatepickerRange/compositionAPI/ModelAPI.js
+//#region src/ui/ADatepickerRange/compositionAPI/ModelAPI.js
 function r(r, { changeModel: i = () => ({}) }) {
 	let a = t(r, "keyFrom"), o = t(r, "keyUntil"), s = t(r, "modelValue");
 	return {
@@ -16,4 +16,5 @@ function r(r, { changeModel: i = () => ({}) }) {
 		modelValueUntil: e(() => s.value?.[o.value])
 	};
 }
+//#endregion
 export { r as default };

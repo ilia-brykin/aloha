@@ -1,7 +1,7 @@
 import { COLOR_FORMATS as e, detectColorFormat as t } from "../utils/colorUtils.js";
 import { computed as n, ref as r, toRef as i } from "vue";
 import { isArray as a, uniq as o } from "lodash-es";
-// src/ui/AColorPicker/compositionAPI/FormatAPI.js
+//#region src/ui/AColorPicker/compositionAPI/FormatAPI.js
 function s(s) {
 	let c = i(s, "colorFormats"), l = i(s, "modelValue"), u = n(() => {
 		let t = a(c.value) ? c.value : [c.value], n = o(t).filter((t) => e.indexOf(t) !== -1);
@@ -24,4 +24,5 @@ function s(s) {
 		}
 	};
 }
+//#endregion
 export { s as default };

@@ -1,5 +1,5 @@
 import { computed as e } from "vue";
-// src/ui/ADatepicker/panel/APanelTime/compositionAPI/FocusActiveAPI.js
+//#region src/ui/ADatepicker/panel/APanelTime/compositionAPI/FocusActiveAPI.js
 function t({ idForFocus: t = e(() => ""), setDefaultTimeForFocus: n = () => {}, setListenerForPressButtons: r = () => {} }) {
 	return { setFocusToActiveTime: () => {
 		setTimeout(() => {
@@ -7,4 +7,5 @@ function t({ idForFocus: t = e(() => ""), setDefaultTimeForFocus: n = () => {}, 
 		});
 	} };
 }
+//#endregion
 export { t as default };

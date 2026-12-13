@@ -1,8 +1,8 @@
-import e from "../compositionAPI/FloatingAPI.js";
-import { getFloatingProps as t } from "../../../compositionAPI/AFloatingAPI.js";
+import { getFloatingProps as e } from "../../../compositionAPI/AFloatingAPI.js";
+import t from "../compositionAPI/FloatingAPI.js";
 import { scrollIntoList as n } from "../../../utils/scrollIntoList.js";
 import { h as r, nextTick as i, onMounted as a, ref as o, watch as s } from "vue";
-// src/ui/ADateInput/ADateInputTimeList/ADateInputTimeList.js
+//#region src/ui/ADateInput/ADateInputTimeList/ADateInputTimeList.js
 var c = {
 	name: "ADateInputTimeList",
 	props: {
@@ -19,7 +19,7 @@ var c = {
 			type: Boolean,
 			required: !1
 		},
-		...t({
+		...e({
 			componentName: "ADateInput",
 			floatingOffset: 4
 		}),
@@ -43,29 +43,29 @@ var c = {
 		}
 	},
 	emits: ["close", "select"],
-	setup(t, { emit: r }) {
+	setup(e, { emit: r }) {
 		let c = o(void 0), l = o(void 0);
-		e(t, {
+		t(e, {
 			floatingRef: c,
 			onReferenceHidden: () => r("close", {
 				focusButton: !0,
 				preventScroll: !0
 			})
 		});
-		let u = () => t.options.findIndex((e) => !e.disabled), d = t.options.findIndex((e) => e.text === t.selected), f = o(d === -1 ? u() : d), p = (e) => `${t.id}_${e}`, m = () => {
+		let u = () => e.options.findIndex((e) => !e.disabled), d = e.options.findIndex((t) => t.text === e.selected), f = o(d === -1 ? u() : d), p = (t) => `${e.id}_${t}`, m = () => {
 			i(() => {
 				n(document.getElementById(p(f.value)), l.value);
 			});
 		};
 		s(f, m);
-		let h = (e, n) => {
-			let r = e;
+		let h = (t, n) => {
+			let r = t;
 			do
 				r += n;
-			while (r >= 0 && r < t.options.length && t.options[r].disabled);
-			r >= 0 && r < t.options.length && (f.value = r);
-		}, g = (e) => {
-			let n = t.options[e];
+			while (r >= 0 && r < e.options.length && e.options[r].disabled);
+			r >= 0 && r < e.options.length && (f.value = r);
+		}, g = (t) => {
+			let n = e.options[t];
 			n && !n.disabled && r("select", n);
 		};
 		return a(() => {
@@ -74,16 +74,16 @@ var c = {
 			activeIndex: f,
 			getOptionId: p,
 			listRef: l,
-			onKeydown: (e) => {
+			onKeydown: (t) => {
 				let n = {
 					ArrowDown: () => h(f.value, 1),
 					ArrowUp: () => h(f.value, -1),
 					Home: () => h(-1, 1),
-					End: () => h(t.options.length, -1),
+					End: () => h(e.options.length, -1),
 					Enter: () => g(f.value),
 					" ": () => g(f.value)
 				};
-				n[e.key] ? (e.preventDefault(), n[e.key]()) : e.key === "Escape" ? (e.preventDefault(), e.stopPropagation(), r("close", { focusButton: !0 })) : e.key === "Tab" && r("close", { focusButton: !1 });
+				n[t.key] ? (t.preventDefault(), n[t.key]()) : t.key === "Escape" ? (t.preventDefault(), t.stopPropagation(), r("close", { focusButton: !0 })) : t.key === "Tab" && r("close", { focusButton: !1 });
 			},
 			rootRef: c,
 			select: g
@@ -117,4 +117,5 @@ var c = {
 		}, e.text)))]);
 	}
 };
+//#endregion
 export { c as default };

@@ -1,6 +1,6 @@
 import { computed as e, toRef as t, toRefs as n } from "vue";
 import { cloneDeep as r } from "lodash-es";
-// src/ui/ARouterLinkConfig/compositionAPI/ModelLocalAPI.js
+//#region src/ui/ARouterLinkConfig/compositionAPI/ModelLocalAPI.js
 function i(i, { emit: a }) {
 	let o = t(i, "change"), s = t(i, "id"), c = t(i, "modelValue"), l = t(i, "type"), u = e(() => {
 		if (c.value) return c.value;
@@ -45,4 +45,5 @@ function i(i, { emit: a }) {
 		modelLocal: u
 	};
 }
+//#endregion
 export { i as default };

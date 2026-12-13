@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/AWizard/AWizardStep/compositionAPI/ErrorWarningAPI.js
+//#region src/AWizard/AWizardStep/compositionAPI/ErrorWarningAPI.js
 function n(n) {
 	let r = t(n, "step"), i = t(n, "stepIconError"), a = t(n, "stepIconErrorText"), o = t(n, "stepIconWarning"), s = t(n, "stepIconWarningText");
 	return {
@@ -13,4 +13,5 @@ function n(n) {
 		})
 	};
 }
+//#endregion
 export { n as default };

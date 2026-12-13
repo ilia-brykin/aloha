@@ -1,4 +1,4 @@
-// src/AMenu/utils/utils.js
+//#region src/AMenu/utils/utils.js
 function e({ menuId: e = "a_menu_", panelId: t = "" }) {
 	let r = `${`#${n({
 		menuId: e,
@@ -24,4 +24,5 @@ function t({ menuId: e = "a_menu_", id: t = "" }) {
 function n({ menuId: e = "a_menu_", id: t = "", suffix: n = "" }) {
 	return `${e}_${t}_${n}`;
 }
+//#endregion
 export { n as getElementId, t as getElementOpener, e as setFocusToFirstLinkInPanel };

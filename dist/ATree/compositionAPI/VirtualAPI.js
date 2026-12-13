@@ -1,15 +1,15 @@
-import e from "../../compositionAPI/VirtualListAPI.js";
-import { isBrowser as t } from "../../utils/isBrowser.js";
+import { isBrowser as e } from "../../utils/isBrowser.js";
+import t from "../../compositionAPI/VirtualListAPI.js";
 import { computed as n, nextTick as r, onMounted as i, onUpdated as a, ref as o, toRef as s } from "vue";
-// src/ATree/compositionAPI/VirtualAPI.js
+//#region src/ATree/compositionAPI/VirtualAPI.js
 var c = 32;
 function l(l, { tabbableKey: u = n(() => void 0), visibleNodes: d = n(() => []) }) {
 	let f = s(l, "isVirtual"), p = s(l, "virtualHeight"), m = s(l, "virtualItemSize"), h = s(l, "virtualMinItems"), g = s(l, "virtualOverscan"), _ = o(void 0), v = o(void 0), y = o(0), b = o(void 0), x = n(() => !!f.value && d.value.length >= h.value), S = n(() => {
 		let e = /* @__PURE__ */ new Map();
 		return x.value && d.value.forEach((t, n) => e.set(t.key, n)), e;
 	}), C = n(() => m.value || y.value || c), w = n(() => {
-		if (t() && x.value) return p.value ? _.value : window;
-	}), { blockTop: T, itemSizeLocal: E, pinnedExtra: D, range: O, refresh: k, scrollToIndex: A, totalHeight: j } = e({
+		if (e() && x.value) return p.value ? _.value : window;
+	}), { blockTop: T, itemSizeLocal: E, pinnedExtra: D, range: O, refresh: k, scrollToIndex: A, totalHeight: j } = t({
 		count: n(() => d.value.length),
 		enabled: x,
 		itemSize: C,
@@ -65,4 +65,5 @@ function l(l, { tabbableKey: u = n(() => void 0), visibleNodes: d = n(() => []) 
 		virtualTotalHeight: j
 	};
 }
+//#endregion
 export { l as default };

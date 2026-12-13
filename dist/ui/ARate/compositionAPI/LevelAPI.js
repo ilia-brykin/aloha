@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { isArray as n, isPlainObject as r, isString as i, keys as a, sortBy as o, toNumber as s } from "lodash-es";
-// src/ui/ARate/compositionAPI/LevelAPI.js
+//#region src/ui/ARate/compositionAPI/LevelAPI.js
 var c = [
 	"low",
 	"medium",
@@ -30,4 +30,5 @@ function u(n, { colorsLocal: r = e(() => void 0), iconsLocal: i = e(() => void 0
 		level: c
 	};
 }
+//#endregion
 export { u as default, l as getValueForLevel };

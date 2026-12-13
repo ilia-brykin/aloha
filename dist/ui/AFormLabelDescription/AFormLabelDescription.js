@@ -1,6 +1,6 @@
 import e from "../../ATranslation/ATranslation.js";
 import { h as t } from "vue";
-// src/ui/AFormLabelDescription/AFormLabelDescription.js
+//#region src/ui/AFormLabelDescription/AFormLabelDescription.js
 var n = {
 	name: "AFormLabelDescription",
 	props: {
@@ -42,4 +42,5 @@ var n = {
 		}) : "";
 	}
 };
+//#endregion
 export { n as default };

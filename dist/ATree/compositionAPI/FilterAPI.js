@@ -1,7 +1,7 @@
 import { getJsonValueText as e } from "../utils/utils.js";
 import { computed as t, toRef as n } from "vue";
 import { isFunction as r, toLower as i, trim as a } from "lodash-es";
-// src/ATree/compositionAPI/FilterAPI.js
+//#region src/ATree/compositionAPI/FilterAPI.js
 function o(o, { isJson: s, nodesByKey: c }) {
 	let l = n(o, "filterMethod"), u = n(o, "searchModel"), d = t(() => a(u.value || "")), f = t(() => !!d.value), p = (t) => {
 		if (r(l.value)) return !!l.value({
@@ -31,4 +31,5 @@ function o(o, { isJson: s, nodesByKey: c }) {
 		searchModelLocal: d
 	};
 }
+//#endregion
 export { o as default };

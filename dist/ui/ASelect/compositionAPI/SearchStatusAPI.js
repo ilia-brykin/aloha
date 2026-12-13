@@ -1,7 +1,7 @@
 import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
 import { computed as t, nextTick as n, ref as r, watch as i } from "vue";
 import { debounce as a } from "lodash-es";
-// src/ui/ASelect/compositionAPI/SearchStatusAPI.js
+//#region src/ui/ASelect/compositionAPI/SearchStatusAPI.js
 function o({ getVirtualCount: o = () => 0, loading: s = t(() => !1), menuRef: c = r(void 0), modelSearch: l = t(() => "") }) {
 	let u = r(""), d = a(() => {
 		n().then(() => {
@@ -21,4 +21,5 @@ function o({ getVirtualCount: o = () => 0, loading: s = t(() => !1), menuRef: c 
 		updateStatusCancel: () => d.cancel()
 	};
 }
+//#endregion
 export { o as default };

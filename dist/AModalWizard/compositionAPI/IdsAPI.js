@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/AModalWizard/compositionAPI/IdsAPI.js
+//#region src/AModalWizard/compositionAPI/IdsAPI.js
 function n(n) {
 	let r = t(n, "id");
 	return {
@@ -7,4 +7,5 @@ function n(n) {
 		wizardId: e(() => `${r.value}_wizard`)
 	};
 }
+//#endregion
 export { n as default };

@@ -1,7 +1,7 @@
 import e from "../../../compositionAPI/VirtualListAPI.js";
 import { computed as t, nextTick as n, onUpdated as r, ref as i, watch as a } from "vue";
 import { get as o, isNil as s } from "lodash-es";
-// src/ui/ACombobox/compositionAPI/VirtualAPI.js
+//#region src/ui/ACombobox/compositionAPI/VirtualAPI.js
 var c = 32;
 function l(l, { activeIndex: u = i(-1), isListVisible: d = t(() => !1), popupRef: f = i(void 0), suggestions: p = t(() => []) }) {
 	let m = i(void 0), h = i(0), g = t(() => !!l.isVirtual && p.value.length >= (l.virtualMinItems ?? 100)), _ = t(() => {
@@ -12,7 +12,7 @@ function l(l, { activeIndex: u = i(-1), isListVisible: d = t(() => !1), popupRef
 		let e = [], t = [], n;
 		return p.value.forEach((r, i) => {
 			let a = l.keyGroup ? o(r, l.keyGroup) : void 0;
-			s(a) || i !== 0 && a === n || e.push({
+			!s(a) && (i === 0 || a !== n) && e.push({
 				isGroup: !0,
 				group: a,
 				groupIndex: e.length
@@ -73,4 +73,5 @@ function l(l, { activeIndex: u = i(-1), isListVisible: d = t(() => !1), popupRef
 		virtualTotalHeight: E
 	};
 }
+//#endregion
 export { l as default };

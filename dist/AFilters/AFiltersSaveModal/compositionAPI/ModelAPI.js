@@ -1,5 +1,5 @@
 import { ref as e, toRef as t } from "vue";
-// src/AFilters/AFiltersSaveModal/compositionAPI/ModelAPI.js
+//#region src/AFilters/AFiltersSaveModal/compositionAPI/ModelAPI.js
 function n(n) {
 	let r = t(n, "isModelFilterSavedNew"), i = t(n, "modelFiltersSaved"), a = e({});
 	return {
@@ -12,4 +12,5 @@ function n(n) {
 		}
 	};
 }
+//#endregion
 export { n as default };

@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/AWizard/AWizardToolbar/compositionAPI/FirstLastAPI.js
+//#region src/AWizard/AWizardToolbar/compositionAPI/FirstLastAPI.js
 function n(n) {
 	let r = t(n, "steps"), i = t(n, "stepActiveComputed");
 	return {
@@ -7,4 +7,5 @@ function n(n) {
 		isStepActiveLast: e(() => i.value === r.value.length - 1)
 	};
 }
+//#endregion
 export { n as default };

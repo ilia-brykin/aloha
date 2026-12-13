@@ -1,5 +1,5 @@
 import { isInteger as e } from "lodash-es";
-// src/utils/utilsMath.js
+//#region src/utils/utilsMath.js
 function t(t) {
 	return e(t) ? Math.abs(t % 2) === 1 : !1;
 }
@@ -13,4 +13,5 @@ function r(e, t) {
 	let i = n.length;
 	return n.charAt(i - 1) === "5" && (n = `${n.slice(0, Math.max(0, i - 1))}6`), Number.parseFloat(Number(n).toFixed(t));
 }
+//#endregion
 export { n as isEven, t as isOdd, r as toPrecision };

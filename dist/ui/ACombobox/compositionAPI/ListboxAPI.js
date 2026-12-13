@@ -1,9 +1,9 @@
 import { AKeyId as e, AKeyLabel as t } from "../../../const/AKeys.js";
-import { foldText as n } from "../utils/text.js";
-import { scrollIntoList as r } from "../../../utils/scrollIntoList.js";
+import { scrollIntoList as n } from "../../../utils/scrollIntoList.js";
+import { foldText as r } from "../utils/text.js";
 import { computed as i, nextTick as a, ref as o, toRef as s, watch as c } from "vue";
 import { get as l, toString as u } from "lodash-es";
-// src/ui/ACombobox/compositionAPI/ListboxAPI.js
+//#region src/ui/ACombobox/compositionAPI/ListboxAPI.js
 var d = 10;
 function f(f, { emit: p }, { changeModel: m = () => {}, getInputElement: h = () => void 0, getOriginalItem: g = (e) => e, htmlIdLocal: _ = i(() => ""), loading: v = o(!1), onSelectOption: y = void 0, scrollToOption: b = () => !1, search: x = () => {}, setText: S = void 0, stopSearch: C = () => {}, suggestions: w = i(() => []), text: T = void 0 }) {
 	let E = s(f, "disabled"), D = s(f, "ignoreDiacritics"), O = s(f, "inlineAutocomplete"), k = s(f, "keyDisabled"), A = s(f, "minLength"), j = s(f, "openOnFocus"), M = o(!1), N = o(-1), P = o(null), F = !1, I = s(f, "modelValue"), L = T || i(() => u(I.value)), R = i(() => P.value ?? L.value ?? ""), z = (e) => `${_.value}_option_${e}`, B = i(() => M.value && N.value !== -1 ? z(N.value) : void 0), V = (e) => !!(k.value && l(e, k.value)), H = () => {
@@ -56,14 +56,14 @@ function f(f, { emit: p }, { changeModel: m = () => {}, getInputElement: h = () 
 		if (e && b(N.value)) return;
 		await a();
 		let t = e ? document.getElementById(e) : null;
-		r(t, t?.closest(".a_combobox__popup"));
+		n(t, t?.closest(".a_combobox__popup"));
 	});
 	let ee = () => {
 		if (!O.value || !F || !M.value || !L.value) return;
-		let e = n(L.value, { ignoreDiacritics: D.value }).folded, r = w.value.findIndex((t) => !V(t) && n(t._a_label, { ignoreDiacritics: D.value }).folded.startsWith(e));
-		if (r === -1) return;
-		let i = u(w.value[r][t]);
-		P.value = `${L.value}${i.slice(L.value.length)}`, N.value = r, a(() => {
+		let e = r(L.value, { ignoreDiacritics: D.value }).folded, n = w.value.findIndex((t) => !V(t) && r(t._a_label, { ignoreDiacritics: D.value }).folded.startsWith(e));
+		if (n === -1) return;
+		let i = u(w.value[n][t]);
+		P.value = `${L.value}${i.slice(L.value.length)}`, N.value = n, a(() => {
 			h()?.setSelectionRange?.(L.value.length, P.value?.length ?? 0);
 		});
 	};
@@ -88,4 +88,5 @@ function f(f, { emit: p }, { changeModel: m = () => {}, getInputElement: h = () 
 		selectOption: K
 	};
 }
+//#endregion
 export { f as default };

@@ -1,7 +1,7 @@
-import e from "./compositionAPI/SliderAPI.js";
-import { getTranslatedText as t } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import t from "./compositionAPI/SliderAPI.js";
 import { h as n } from "vue";
-// src/ui/AColorPicker/AColorPickerSlider/AColorPickerSlider.js
+//#region src/ui/AColorPicker/AColorPickerSlider/AColorPickerSlider.js
 var r = {
 	name: "AColorPickerSlider",
 	props: {
@@ -69,8 +69,8 @@ var r = {
 		}
 	},
 	emits: ["update:modelValue"],
-	setup(t, n) {
-		let { onKeydown: r, onPointerDown: i, thumbRef: a, thumbStyle: o, trackRef: s } = e(t, n);
+	setup(e, n) {
+		let { onKeydown: r, onPointerDown: i, thumbRef: a, thumbStyle: o, trackRef: s } = t(e, n);
 		return {
 			onKeydown: r,
 			onPointerDown: i,
@@ -95,7 +95,7 @@ var r = {
 			},
 			role: "slider",
 			tabindex: this.disabled ? -1 : 0,
-			"aria-label": t({
+			"aria-label": e({
 				placeholder: this.label,
 				alwaysTranslate: this.alwaysTranslate
 			}),
@@ -109,4 +109,5 @@ var r = {
 		})]);
 	}
 };
+//#endregion
 export { r as default };

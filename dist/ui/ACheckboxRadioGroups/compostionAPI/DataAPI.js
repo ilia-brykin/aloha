@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { filter as n, isNil as r } from "lodash-es";
-// src/ui/ACheckboxRadioGroups/compostionAPI/DataAPI.js
+//#region src/ui/ACheckboxRadioGroups/compostionAPI/DataAPI.js
 function i(i) {
 	let a = t(i, "levelIndex"), o = t(i, "groupsForLever"), s = t(i, "groupParentKey"), c = e(() => !!o.value[a.value]);
 	return {
@@ -11,4 +11,5 @@ function i(i) {
 		isComponentVisible: c
 	};
 }
+//#endregion
 export { i as default };

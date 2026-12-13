@@ -1,5 +1,5 @@
 import { computed as e, h as t, inject as n, ref as r } from "vue";
-// src/ui/AJsonEditor/AJsonEditorErrorSummary/AJsonEditorErrorSummary.js
+//#region src/ui/AJsonEditor/AJsonEditorErrorSummary/AJsonEditorErrorSummary.js
 var i = 5, a = {
 	name: "AJsonEditorErrorSummary",
 	setup() {
@@ -48,4 +48,5 @@ var i = 5, a = {
 		]);
 	}
 };
+//#endregion
 export { a as default };

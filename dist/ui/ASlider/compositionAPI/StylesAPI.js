@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/ui/ASlider/compositionAPI/StylesAPI.js
+//#region src/ui/ASlider/compositionAPI/StylesAPI.js
 function n(n, { firstValue: r = e(() => 0), getPosition: i = () => {}, secondValue: a = e(() => 0) }) {
 	let o = t(n, "height"), s = t(n, "range"), c = t(n, "vertical"), l = e(() => i({ value: r.value })), u = e(() => i({ value: a.value })), d = e(() => c.value ? { height: o.value || "100%" } : {});
 	return {
@@ -25,4 +25,5 @@ function n(n, { firstValue: r = e(() => 0), getPosition: i = () => {}, secondVal
 		})
 	};
 }
+//#endregion
 export { n as default };

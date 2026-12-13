@@ -2,7 +2,7 @@ import e from "./compositionAPI/ComponentsAPI.js";
 import t from "./compositionAPI/EmitsAPI.js";
 import { h as n } from "vue";
 import { isInteger as r } from "lodash-es";
-// src/APagination/APagination.js
+//#region src/APagination/APagination.js
 var i = {
 	name: "APagination",
 	props: {
@@ -96,4 +96,5 @@ var i = {
 		return n("div", { class: "a_pagination__parent" }, this.components);
 	}
 };
+//#endregion
 export { i as default };

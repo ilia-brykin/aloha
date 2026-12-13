@@ -1,10 +1,10 @@
-import e from "./compositionAPI/ClassBarAPI.js";
-import t from "./compositionAPI/DurationAPI.js";
-import n from "./compositionAPI/ValuePercentAPI.js";
-import r from "./compositionAPI/WidthAPI.js";
-import { getTranslatedAttributes as i } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import { getTranslatedAttributes as e } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import t from "./compositionAPI/ClassBarAPI.js";
+import n from "./compositionAPI/DurationAPI.js";
+import r from "./compositionAPI/ValuePercentAPI.js";
+import i from "./compositionAPI/WidthAPI.js";
 import { h as a } from "vue";
-// src/AProgress/AProgress.js
+//#region src/AProgress/AProgress.js
 var o = {
 	name: "AProgress",
 	props: {
@@ -73,8 +73,8 @@ var o = {
 			default: !1
 		}
 	},
-	setup(i) {
-		let { widthPercent: a } = r(i), { valuePercent: o } = n(i, { widthPercent: a }), { classProgressBarLocal: s } = e(i, { widthPercent: a }), { durationLocal: c } = t(i);
+	setup(e) {
+		let { widthPercent: a } = i(e), { valuePercent: o } = r(e, { widthPercent: a }), { classProgressBarLocal: s } = t(e, { widthPercent: a }), { durationLocal: c } = n(e);
 		return {
 			classProgressBarLocal: s,
 			durationLocal: c,
@@ -83,8 +83,8 @@ var o = {
 		};
 	},
 	render() {
-		let e;
-		return this.$slots.progressText ? e = a("span", { class: "a_progress__text" }, [this.$slots.progressText && this.$slots.progressText({ valuePercent: this.valuePercent })]) : this.showValue && (e = a("span", { class: "a_progress__text" }, this.valuePercent)), a("div", { class: ["a_progress", { a_progress_reverse: this.reverse }] }, [a("div", {
+		let t;
+		return this.$slots.progressText ? t = a("span", { class: "a_progress__text" }, [this.$slots.progressText && this.$slots.progressText({ valuePercent: this.valuePercent })]) : this.showValue && (t = a("span", { class: "a_progress__text" }, this.valuePercent)), a("div", { class: ["a_progress", { a_progress_reverse: this.reverse }] }, [a("div", {
 			class: [
 				"a_progress__bar",
 				{
@@ -95,7 +95,7 @@ var o = {
 				this.classProgressBarLocal
 			],
 			role: "progressbar",
-			...this.ariaLabel ? i({
+			...this.ariaLabel ? e({
 				attr: "aria-label",
 				placeholder: this.ariaLabel
 			}) : {},
@@ -106,7 +106,8 @@ var o = {
 				width: `${this.widthPercent}%`,
 				"animation-duration": this.durationLocal
 			}
-		}, [e])]);
+		}, [t])]);
 	}
 };
+//#endregion
 export { o as default };

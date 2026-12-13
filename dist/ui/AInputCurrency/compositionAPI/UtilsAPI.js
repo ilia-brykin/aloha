@@ -1,6 +1,6 @@
 import { toRef as e } from "vue";
 import { isNil as t, times as n } from "lodash-es";
-// src/ui/AInputCurrency/compositionAPI/UtilsAPI.js
+//#region src/ui/AInputCurrency/compositionAPI/UtilsAPI.js
 function r(r) {
 	let i = e(r, "decimalDivider"), a = e(r, "decimalPartLength"), o = e(r, "modelType"), s = e(r, "thousandDivider"), c = ({ value: e, thousandDivider: t }) => e.replaceAll(t, "").replaceAll("-", "").split("").reverse().join("").match(/.{1,3}/g).join(t).split("").reverse().join(""), l = (e) => {
 		let t = `${e}`, n = o.value === "number" && i.value !== "." && /^-?\d+\.\d+$/.test(t);
@@ -22,4 +22,5 @@ function r(r) {
 		normalizeValueFromModel: l
 	};
 }
+//#endregion
 export { r as default };

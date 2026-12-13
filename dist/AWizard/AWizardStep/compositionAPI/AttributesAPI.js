@@ -1,5 +1,5 @@
 import { computed as e, toRef as t } from "vue";
-// src/AWizard/AWizardStep/compositionAPI/AttributesAPI.js
+//#region src/AWizard/AWizardStep/compositionAPI/AttributesAPI.js
 function n(n) {
 	let r = t(n, "id"), i = t(n, "stepIndex"), a = e(() => `${r.value}_step_text_${i.value}`);
 	return {
@@ -7,4 +7,5 @@ function n(n) {
 		stepTextId: a
 	};
 }
+//#endregion
 export { n as default };

@@ -1,7 +1,7 @@
 import { AKeyId as e } from "../../const/AKeys.js";
 import { computed as t, toRef as n } from "vue";
 import { cloneDeep as r, forEach as i, get as a, isNil as o } from "lodash-es";
-// src/AAccordion/compositionAPI/DataAPI.js
+//#region src/AAccordion/compositionAPI/DataAPI.js
 function s(s) {
 	let c = n(s, "data"), l = n(s, "keyId"), u = n(s, "keyChildren"), d = ({ items: t, parentIds: n = "" }) => {
 		i(t, (t, r) => {
@@ -19,4 +19,5 @@ function s(s) {
 		return d({ items: e }), e;
 	}) };
 }
+//#endregion
 export { s as default };

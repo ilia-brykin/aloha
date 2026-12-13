@@ -1,4 +1,4 @@
-// src/utils/isReferenceHidden.js
+//#region src/utils/isReferenceHidden.js
 var e = /(auto|scroll|hidden|clip|overlay)/, t = (e, t) => ({
 	top: Math.max(e.top, t.top),
 	left: Math.max(e.left, t.left),
@@ -22,4 +22,5 @@ function n(n, r) {
 	}
 	return i.bottom <= o.top || i.top >= o.bottom || i.right <= o.left || i.left >= o.right;
 }
+//#endregion
 export { n as isReferenceHidden };

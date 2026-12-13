@@ -1,5 +1,5 @@
 import { isNil as e, isPlainObject as t } from "lodash-es";
-// src/directives/AScrollIntoView.js
+//#region src/directives/AScrollIntoView.js
 var n = /* @__PURE__ */ new WeakMap(), r = /* @__PURE__ */ new WeakMap();
 function i(n, r = {}) {
 	let i = t(n) ? n : { enabled: e(n) ? !0 : !!n };
@@ -40,4 +40,5 @@ var c = {
 		clearTimeout(r.get(e)), r.delete(e), n.delete(e);
 	}
 };
+//#endregion
 export { c as default };

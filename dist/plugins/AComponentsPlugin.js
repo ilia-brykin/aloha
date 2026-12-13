@@ -1,6 +1,6 @@
 import { isDev as e } from "../utils/isDev.js";
 import { forEach as t, isPlainObject as n } from "lodash-es";
-// src/plugins/AComponentsPlugin.js
+//#region src/plugins/AComponentsPlugin.js
 var r = {}, i = {
 	AModalForm: "AModal",
 	AModalWizard: "AModal",
@@ -40,4 +40,5 @@ var c = { install: (i, a = {}) => {
 		}), r[a] = s;
 	});
 } };
+//#endregion
 export { i as COMPONENTS_PARENTS, r as componentsPluginOptions, c as default, s as getComponentOption, o as getPropDefault };

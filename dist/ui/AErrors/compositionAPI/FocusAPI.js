@@ -1,5 +1,5 @@
 import { computed as e, ref as t, toRef as n } from "vue";
-// src/ui/AErrors/compositionAPI/FocusAPI.js
+//#region src/ui/AErrors/compositionAPI/FocusAPI.js
 function r(r, { hasErrors: i = e(() => !1) }) {
 	let a = n(r, "autoFocus"), o = t(void 0);
 	return {
@@ -11,4 +11,5 @@ function r(r, { hasErrors: i = e(() => !1) }) {
 		}
 	};
 }
+//#endregion
 export { r as default };

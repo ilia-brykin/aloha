@@ -1,5 +1,5 @@
 import e from "../compositionAPI/APageTabTitleAPI.js";
-// src/APageTabTitle/APageTabTitle.js
+//#region src/APageTabTitle/APageTabTitle.js
 var t = {
 	name: "APageTabTitle",
 	props: {
@@ -20,4 +20,5 @@ var t = {
 		return "";
 	}
 };
+//#endregion
 export { t as default };

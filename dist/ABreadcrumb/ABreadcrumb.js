@@ -1,10 +1,10 @@
-import e from "../AButton/AButton.js";
-import t from "../AIcon/AIcon.js";
-import n from "../ALink/ALink.js";
-import r from "../ATranslation/ATranslation.js";
-import { getTranslatedAttributes as i } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import e from "../AIcon/AIcon.js";
+import { getTranslatedAttributes as t } from "../ATranslation/compositionAPI/UtilsAPI.js";
+import n from "../ATranslation/ATranslation.js";
+import r from "../AButton/AButton.js";
+import i from "../ALink/ALink.js";
 import { h as a, nextTick as o } from "vue";
-// src/ABreadcrumb/ABreadcrumb.js
+//#region src/ABreadcrumb/ABreadcrumb.js
 var s = {
 	name: "ABreadcrumb",
 	props: {
@@ -60,38 +60,38 @@ var s = {
 				"aria-hidden": "true"
 			}, this.separator);
 		},
-		renderItem(e, i) {
-			let o = i === this.items.length - 1, s = !o && !!(e.to || e.href), c = e.extra || this.extra;
+		renderItem(t, r) {
+			let o = r === this.items.length - 1, s = !o && !!(t.to || t.href), c = t.extra || this.extra;
 			return a("li", {
-				key: e.id ?? i,
+				key: t.id ?? r,
 				class: "a_breadcrumb__item"
-			}, [this.renderSeparator(i), s ? a(n, {
+			}, [this.renderSeparator(r), s ? a(i, {
 				class: "a_breadcrumb__link",
 				alwaysTranslate: this.alwaysTranslate,
 				extra: c,
-				href: e.href,
-				iconLeft: e.icon,
-				text: e.label,
-				to: e.to,
-				attributes: e.to ? { ariaCurrentValue: "false" } : void 0
+				href: t.href,
+				iconLeft: t.icon,
+				text: t.label,
+				to: t.to,
+				attributes: t.to ? { ariaCurrentValue: "false" } : void 0
 			}) : a("span", {
 				class: ["a_breadcrumb__text", { a_breadcrumb__current: o }],
 				"aria-current": o ? "page" : void 0
-			}, [e.icon && a(t, {
+			}, [t.icon && a(e, {
 				class: "a_breadcrumb__icon",
-				icon: e.icon
-			}), a(r, {
+				icon: t.icon
+			}), a(n, {
 				alwaysTranslate: this.alwaysTranslate,
 				extra: c,
 				tag: "span",
-				text: e.label
+				text: t.label
 			})])]);
 		},
 		renderMore() {
 			return a("li", {
 				key: "a_breadcrumb__more",
 				class: "a_breadcrumb__item"
-			}, [this.renderSeparator(1), a(e, {
+			}, [this.renderSeparator(1), a(r, {
 				class: "a_btn a_btn_link a_breadcrumb__more",
 				alwaysTranslate: this.alwaysTranslate,
 				extra: { count: this.hiddenCount },
@@ -116,7 +116,7 @@ var s = {
 		] : this.items.map((e, t) => this.renderItem(e, t));
 		return a("nav", {
 			class: "a_breadcrumb",
-			...i({
+			...t({
 				attr: "aria-label",
 				placeholder: this.ariaLabel,
 				extra: this.extra
@@ -127,4 +127,5 @@ var s = {
 		}, e)]);
 	}
 };
+//#endregion
 export { s as default };

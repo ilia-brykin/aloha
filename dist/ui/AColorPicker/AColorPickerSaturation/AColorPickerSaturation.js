@@ -1,7 +1,7 @@
-import e from "./compositionAPI/SaturationAPI.js";
-import { getTranslatedText as t } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import { getTranslatedText as e } from "../../../ATranslation/compositionAPI/UtilsAPI.js";
+import t from "./compositionAPI/SaturationAPI.js";
 import { h as n } from "vue";
-// src/ui/AColorPicker/AColorPickerSaturation/AColorPickerSaturation.js
+//#region src/ui/AColorPicker/AColorPickerSaturation/AColorPickerSaturation.js
 var r = {
 	name: "AColorPickerSaturation",
 	props: {
@@ -36,8 +36,8 @@ var r = {
 		}
 	},
 	emits: ["change"],
-	setup(t, n) {
-		let { areaRef: r, areaStyle: i, onKeydown: a, onPointerDown: o, thumbRef: s, thumbStyle: c } = e(t, n);
+	setup(e, n) {
+		let { areaRef: r, areaStyle: i, onKeydown: a, onPointerDown: o, thumbRef: s, thumbStyle: c } = t(e, n);
 		return {
 			areaRef: r,
 			areaStyle: i,
@@ -63,14 +63,14 @@ var r = {
 			},
 			role: "slider",
 			tabindex: this.disabled ? -1 : 0,
-			"aria-label": t({
+			"aria-label": e({
 				placeholder: "_A_COLOR_PICKER_SATURATION_",
 				alwaysTranslate: this.alwaysTranslate
 			}),
 			"aria-valuemin": 0,
 			"aria-valuemax": 100,
 			"aria-valuenow": this.saturation,
-			"aria-valuetext": t({
+			"aria-valuetext": e({
 				placeholder: "_A_COLOR_PICKER_SATURATION_VALUE_{{saturation}}_{{brightness}}_",
 				alwaysTranslate: this.alwaysTranslate,
 				extra: {
@@ -83,4 +83,5 @@ var r = {
 		})]);
 	}
 };
+//#endregion
 export { r as default };

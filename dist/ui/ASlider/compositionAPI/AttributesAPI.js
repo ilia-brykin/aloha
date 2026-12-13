@@ -1,6 +1,7 @@
 import { computed as e } from "vue";
-// src/ui/ASlider/compositionAPI/AttributesAPI.js
+//#region src/ui/ASlider/compositionAPI/AttributesAPI.js
 function t(t, { htmlIdLocal: n = e(() => "") }) {
 	return { secondButtonHtmlId: e(() => `${n.value}_second`) };
 }
+//#endregion
 export { t as default };

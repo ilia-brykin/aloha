@@ -1,15 +1,15 @@
-import e from "../filters/filterBoolean.js";
-import t from "../filters/filterCapitalize.js";
-import n from "../filters/filterCurrency.js";
-import r from "../filters/filterDate.js";
-import i from "../filters/filterDateRelative.js";
-import a from "../filters/filterDefaultForEmpty.js";
-import o from "../filters/filterDuration.js";
-import s from "../filters/filterEmail.js";
-import c from "../filters/filterEscapeHtml.js";
-import l from "../filters/filterFileSize.js";
-import u from "../filters/filterFloat.js";
-import d from "../filters/filterInitials.js";
+import e from "../filters/filterInitials.js";
+import t from "../filters/filterBoolean.js";
+import n from "../filters/filterCapitalize.js";
+import r from "../filters/filterFloat.js";
+import i from "../filters/filterCurrency.js";
+import a from "../filters/filterDate.js";
+import o from "../filters/filterDateRelative.js";
+import s from "../filters/filterDefaultForEmpty.js";
+import c from "../filters/filterDuration.js";
+import l from "../filters/filterEmail.js";
+import u from "../filters/filterEscapeHtml.js";
+import d from "../filters/filterFileSize.js";
 import f from "../filters/filterJson.js";
 import p from "../filters/filterKeyValue.js";
 import m from "../filters/filterLimitTo.js";
@@ -28,52 +28,52 @@ import E from "../filters/filterTruncateMiddle.js";
 import D from "../filters/filterUpperCase.js";
 import O from "../filters/filterValueByCondition.js";
 import { ref as k } from "vue";
-// src/compositionAPI/AFiltersAPI.js
+//#region src/compositionAPI/AFiltersAPI.js
 var A = k({});
 function j() {
 	return {
-		filterBoolean: (t, { trueValue: n = "_YES_", falseValue: r = "_NO_", useNil: i = !0 } = {}) => e(t, {
+		filterBoolean: (e, { trueValue: n = "_YES_", falseValue: r = "_NO_", useNil: i = !0 } = {}) => t(e, {
 			trueValue: n,
 			falseValue: r,
 			useNil: i
 		}),
-		filterCapitalize: (e) => t(e),
-		filterCurrency: (e, { suffix: t = "€", digits: r = 2, digitGrouping: i = !0 } = {}) => n(e, {
+		filterCapitalize: (e) => n(e),
+		filterCurrency: (e, { suffix: t = "€", digits: n = 2, digitGrouping: r = !0 } = {}) => i(e, {
 			suffix: t,
-			digits: r,
-			digitGrouping: i
+			digits: n,
+			digitGrouping: r
 		}),
-		filterDate: (e, { format: t = "date", locale: n } = {}) => r(e, {
+		filterDate: (e, { format: t = "date", locale: n } = {}) => a(e, {
 			format: t,
 			locale: n
 		}),
-		filterDateRelative: (e, { now: t = /* @__PURE__ */ new Date(), numeric: n = "auto", locale: r } = {}) => i(e, {
+		filterDateRelative: (e, { now: t = /* @__PURE__ */ new Date(), numeric: n = "auto", locale: r } = {}) => o(e, {
 			now: t,
 			numeric: n,
 			locale: r
 		}),
-		filterDefaultForEmpty: (e, { emptyValue: t = "-" } = {}) => a(e, { emptyValue: t }),
-		filterDuration: (e, { sourceUnits: t = "s", format: n = "long", maxUnits: r = 0, showDays: i = !0 } = {}) => o(e, {
+		filterDefaultForEmpty: (e, { emptyValue: t = "-" } = {}) => s(e, { emptyValue: t }),
+		filterDuration: (e, { sourceUnits: t = "s", format: n = "long", maxUnits: r = 0, showDays: i = !0 } = {}) => c(e, {
 			sourceUnits: t,
 			format: n,
 			maxUnits: r,
 			showDays: i
 		}),
-		filterEmail: (e, { linkClass: t } = {}) => s(e, { linkClass: t }),
-		filterEscapeHtml: (e) => c(e),
-		filterFileSize: (e, { units: t = "kb", sourceUnits: n = "b", digits: r = 2 } = {}) => l(e, {
+		filterEmail: (e, { linkClass: t } = {}) => l(e, { linkClass: t }),
+		filterEscapeHtml: (e) => u(e),
+		filterFileSize: (e, { units: t = "kb", sourceUnits: n = "b", digits: r = 2 } = {}) => d(e, {
 			units: t,
 			sourceUnits: n,
 			digits: r
 		}),
-		filterFloat: (e, { suffix: t = "", digits: n = 2, digitGrouping: r = !0 } = {}) => u(e, {
+		filterFloat: (e, { suffix: t = "", digits: n = 2, digitGrouping: i = !0 } = {}) => r(e, {
 			suffix: t,
 			digits: n,
-			digitGrouping: r
+			digitGrouping: i
 		}),
-		filterInitials: (e, { limit: t = 2, isUppercase: n = !0 } = {}) => d(e, {
-			limit: t,
-			isUppercase: n
+		filterInitials: (t, { limit: n = 2, isUppercase: r = !0 } = {}) => e(t, {
+			limit: n,
+			isUppercase: r
 		}),
 		filterJson: (e, { replacer: t, space: n = 2, isHtml: r = !1, jsonClass: i = "a_code_content", tag: a = "pre" } = {}) => f(e, {
 			replacer: t,
@@ -150,4 +150,5 @@ function j() {
 		...A.value
 	};
 }
+//#endregion
 export { A as additionFilters, j as default };

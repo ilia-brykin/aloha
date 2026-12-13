@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { filter as n, forEach as r } from "lodash-es";
-// src/ui/ACheckbox/compositionAPI/ModelAPI.js
+//#region src/ui/ACheckbox/compositionAPI/ModelAPI.js
 function i(i, { dataKeyByKeyIdLocal: a = e(() => ({})) }) {
 	let o = t(i, "modelValue"), s = e(() => {
 		let e = {};
@@ -14,4 +14,5 @@ function i(i, { dataKeyByKeyIdLocal: a = e(() => ({})) }) {
 		modelValueObj: s
 	};
 }
+//#endregion
 export { i as default };

@@ -1,6 +1,6 @@
 import e from "../../utils/EventBus.js";
 import { toRef as t } from "vue";
-// src/AModal/compositionAPI/CloseFromOutsideAPI.js
+//#region src/AModal/compositionAPI/CloseFromOutsideAPI.js
 function n(n) {
 	let r = t(n, "close"), i = t(n, "isConfirm"), a = () => {
 		i.value || r.value();
@@ -14,4 +14,5 @@ function n(n) {
 		}
 	};
 }
+//#endregion
 export { n as default };

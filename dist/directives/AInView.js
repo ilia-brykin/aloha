@@ -1,5 +1,5 @@
 import { isFunction as e } from "lodash-es";
-// src/directives/AInView.js
+//#region src/directives/AInView.js
 var t = /* @__PURE__ */ new WeakMap();
 function n(t, n = {}) {
 	return {
@@ -52,4 +52,5 @@ var o = {
 		a(e);
 	}
 };
+//#endregion
 export { o as default };

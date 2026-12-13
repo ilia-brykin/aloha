@@ -1,7 +1,7 @@
 import { getTranslatedText as e } from "../ATranslation/compositionAPI/UtilsAPI.js";
 import t from "./filterFloat.js";
 import { isNaN as n, toNumber as r, toUpper as i } from "lodash-es";
-// src/filters/filterFileSize.js
+//#region src/filters/filterFileSize.js
 function a(a, { units: o = "kb", sourceUnits: s = "b", digits: c = 2 } = {}) {
 	let l = 1024, u = [
 		"b",
@@ -34,4 +34,5 @@ function a(a, { units: o = "kb", sourceUnits: s = "b", digits: c = 2 } = {}) {
 		digits: c
 	});
 }
+//#endregion
 export { a as default };

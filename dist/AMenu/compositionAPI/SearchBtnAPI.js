@@ -1,7 +1,7 @@
 import e from "../../const/AKeysCode.js";
 import { setFocusToElement as t } from "../../utils/utilsDOM.js";
 import { computed as n } from "vue";
-// src/AMenu/compositionAPI/SearchBtnAPI.js
+//#region src/AMenu/compositionAPI/SearchBtnAPI.js
 function r({ searchInputId: r = n(() => void 0), toggleMenu: i = () => {} }) {
 	let a = () => {
 		i({ isOpen: !0 }), window.isScrollDisabled || setTimeout(() => {
@@ -15,4 +15,5 @@ function r({ searchInputId: r = n(() => void 0), toggleMenu: i = () => {} }) {
 		}
 	};
 }
+//#endregion
 export { r as default };

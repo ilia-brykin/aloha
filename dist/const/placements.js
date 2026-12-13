@@ -1,4 +1,4 @@
-// src/const/placements.js
+//#region src/const/placements.js
 var e = [
 	"auto",
 	"auto-start",
@@ -16,4 +16,5 @@ var e = [
 	"left-start",
 	"left-end"
 ];
+//#endregion
 export { e as default };

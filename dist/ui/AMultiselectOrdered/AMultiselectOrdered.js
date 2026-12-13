@@ -1,37 +1,37 @@
-import e from "../../AElement/AElement.js";
-import t from "../AErrorsText/AErrorsText.js";
-import n from "../AFormHelpText/AFormHelpText.js";
-import r from "../AFormLabelDescription/AFormLabelDescription.js";
-import i from "../AFormReadonly/AFormReadonly.js";
-import a from "./AMultiselectOrderedItem/AMultiselectOrderedItem.js";
-import o from "../ASelect/ASelect.js";
-import s from "../ASelect/ASelectLabelElement/ASelectLabelElement.js";
-import c from "../../ATranslation/ATranslation.js";
-import l from "./compositionAPI/AllAPI.js";
-import u from "./compositionAPI/AttributesAPI.js";
-import d from "./compositionAPI/DataAPI.js";
-import f from "./compositionAPI/ModelAPI.js";
-import p from "./compositionAPI/TextsAPI.js";
-import ee from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import m from "../compositionApi/UiAPI.js";
-import h from "../compositionApi/UiDataFromServerAPI.js";
-import g from "../compositionApi/UiDataSortAPI.js";
-import _ from "../compositionApi/UiDataWatchEmitAPI.js";
-import v from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
-import te from "../compositionApi/UiLoadingAPI.js";
-import ne from "../compositionApi/UiStyleHideAPI.js";
-import y from "../compositionApi/UiTextAfterLabelAPI.js";
-import { getVirtualProps as b } from "../../compositionAPI/VirtualListAPI.js";
-import x from "../../const/placements.js";
-import S from "../../AIcon/Icons/ChevronDown.js";
-import C from "../../AIcon/Icons/ChevronUp.js";
-import w from "../../AIcon/Icons/Trash.js";
-import { AIsDataPreparedInjection as re } from "../const/UiInjectionKeys.js";
-import { AMultiselectOrderedTexts as T } from "./utils/texts.js";
-import { getPropDefault as E } from "../../plugins/AComponentsPlugin.js";
+import e from "../../ATranslation/ATranslation.js";
+import { getPropDefault as t } from "../../plugins/AComponentsPlugin.js";
+import n from "../../const/placements.js";
+import r from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import i from "../../AElement/AElement.js";
+import a from "../AErrorsText/AErrorsText.js";
+import o from "../AFormHelpText/AFormHelpText.js";
+import s from "../AFormLabelDescription/AFormLabelDescription.js";
+import c from "../AFormReadonly/AFormReadonly.js";
+import l from "../compositionApi/UiAPI.js";
+import { AIsDataPreparedInjection as u } from "../const/UiInjectionKeys.js";
+import d from "../compositionApi/UiStyleHideAPI.js";
+import f from "../compositionApi/UiDataFromServerAPI.js";
+import p from "../compositionApi/UiDataSortAPI.js";
+import m from "../compositionApi/UiDataWatchEmitAPI.js";
+import h from "../compositionApi/UiDataWithKeyIdAndLabelAPI.js";
+import ee from "../compositionApi/UiLoadingAPI.js";
+import g from "../compositionApi/UiTextAfterLabelAPI.js";
+import _ from "../../AIcon/Icons/ChevronDown.js";
+import { getVirtualProps as v } from "../../compositionAPI/VirtualListAPI.js";
+import y from "../ASelect/ASelectLabelElement/ASelectLabelElement.js";
+import b from "./AMultiselectOrderedItem/AMultiselectOrderedItem.js";
+import x from "../ASelect/ASelect.js";
+import S from "./compositionAPI/AllAPI.js";
+import C from "./compositionAPI/AttributesAPI.js";
+import te from "./compositionAPI/DataAPI.js";
+import ne from "./compositionAPI/ModelAPI.js";
+import { AMultiselectOrderedTexts as w } from "./utils/texts.js";
+import re from "./compositionAPI/TextsAPI.js";
+import T from "../../AIcon/Icons/ChevronUp.js";
+import E from "../../AIcon/Icons/Trash.js";
 import { computed as D, h as O, provide as k, watch as A } from "vue";
 import { uniqueId as j } from "lodash-es";
-// src/ui/AMultiselectOrdered/AMultiselectOrdered.js
+//#region src/ui/AMultiselectOrdered/AMultiselectOrdered.js
 var M = {
 	name: "AMultiselectOrdered",
 	inheritAttrs: !1,
@@ -48,7 +48,7 @@ var M = {
 		attributesBtnDeselectAll: {
 			type: Object,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "attributesBtnDeselectAll",
 				defaultValue: {}
@@ -57,7 +57,7 @@ var M = {
 		attributesBtnSelectAll: {
 			type: Object,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "attributesBtnSelectAll",
 				defaultValue: {}
@@ -66,7 +66,7 @@ var M = {
 		attributesFieldset: {
 			type: Object,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "attributesFieldset",
 				defaultValue: {}
@@ -75,7 +75,7 @@ var M = {
 		btnDeleteClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "btnDeleteClass",
 				defaultValue: "a_btn a_btn_primary"
@@ -84,16 +84,16 @@ var M = {
 		btnDeleteIcon: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "btnDeleteIcon",
-				defaultValue: w
+				defaultValue: E
 			})
 		},
 		btnDownClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "btnDownClass",
 				defaultValue: "a_btn a_btn_outline_secondary"
@@ -102,10 +102,10 @@ var M = {
 		btnDownIcon: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "btnDownIcon",
-				defaultValue: S
+				defaultValue: _
 			})
 		},
 		btnGroupClass: {
@@ -115,7 +115,7 @@ var M = {
 				Array
 			],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "btnGroupClass",
 				defaultValue: "a_btn_group"
@@ -124,7 +124,7 @@ var M = {
 		btnUpClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "btnUpClass",
 				defaultValue: "a_btn a_btn_outline_secondary"
@@ -133,10 +133,10 @@ var M = {
 		btnUpIcon: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "btnUpIcon",
-				defaultValue: C
+				defaultValue: T
 			})
 		},
 		change: {
@@ -147,7 +147,7 @@ var M = {
 		classFieldset: {
 			type: [String, Object],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "classFieldset"
 			})
@@ -199,7 +199,7 @@ var M = {
 		hasBorder: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "hasBorder",
 				defaultValue: !0
@@ -237,7 +237,7 @@ var M = {
 		isDeselectAll: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "isDeselectAll",
 				defaultValue: !1
@@ -255,7 +255,7 @@ var M = {
 		isSelectAll: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "isSelectAll",
 				defaultValue: !1
@@ -264,7 +264,7 @@ var M = {
 		keyDisabled: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "keyDisabled"
 			})
@@ -281,7 +281,7 @@ var M = {
 				Array
 			],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "keyGroup"
 			})
@@ -294,7 +294,7 @@ var M = {
 		keyId: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "keyId",
 				defaultValue: "value"
@@ -303,7 +303,7 @@ var M = {
 		keyLabel: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "keyLabel",
 				defaultValue: "label"
@@ -321,7 +321,7 @@ var M = {
 		},
 		labelClass: {
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "labelClass"
 			})
@@ -353,7 +353,7 @@ var M = {
 				Array
 			],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "listItemClass",
 				defaultValue: "a_list_group__item"
@@ -395,7 +395,7 @@ var M = {
 		readonlyDefault: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "readonlyDefault",
 				defaultValue: ""
@@ -409,7 +409,7 @@ var M = {
 		search: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "search",
 				defaultValue: !1
@@ -418,7 +418,7 @@ var M = {
 		searchApi: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "searchApi",
 				defaultValue: !1
@@ -427,7 +427,7 @@ var M = {
 		searchApiKey: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "searchApiKey"
 			})
@@ -435,7 +435,7 @@ var M = {
 		searchInGroup: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "searchInGroup",
 				defaultValue: !1
@@ -444,7 +444,7 @@ var M = {
 		searchOutside: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "searchOutside",
 				defaultValue: !1
@@ -453,7 +453,7 @@ var M = {
 		searchTextInHtml: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "searchTextInHtml",
 				defaultValue: !1
@@ -462,7 +462,7 @@ var M = {
 		searchTimeout: {
 			type: Number,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "searchTimeout",
 				defaultValue: 0
@@ -471,7 +471,7 @@ var M = {
 		selectButtonClass: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectButtonClass"
 			})
@@ -479,7 +479,7 @@ var M = {
 		selectButtonClassDefault: {
 			type: [String, Object],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectButtonClassDefault",
 				defaultValue: "a_form_control a_select_toggle"
@@ -488,16 +488,16 @@ var M = {
 		selectCaretIcon: {
 			type: [String, Object],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectCaretIcon",
-				defaultValue: S
+				defaultValue: _
 			})
 		},
 		selectHasCaret: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectHasCaret",
 				defaultValue: !0
@@ -506,7 +506,7 @@ var M = {
 		selectInBody: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectInBody",
 				defaultValue: !0
@@ -515,7 +515,7 @@ var M = {
 		selectIsCloseByClick: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectIsCloseByClick",
 				defaultValue: !1
@@ -524,7 +524,7 @@ var M = {
 		selectIsLabelFloat: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectIsLabelFloat",
 				defaultValue: !0
@@ -533,7 +533,7 @@ var M = {
 		selectLabelPosition: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectLabelPosition"
 			}),
@@ -546,7 +546,7 @@ var M = {
 		selectIsSelectionCloseable: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectIsSelectionCloseable",
 				defaultValue: !0
@@ -555,7 +555,7 @@ var M = {
 		selectLabel: {
 			type: [String, Number],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectLabel",
 				defaultValue: "_A_MULTISELECT_ORDERED_LABEL_SELECT_"
@@ -564,7 +564,7 @@ var M = {
 		selectLabelClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectLabelClass"
 			})
@@ -577,7 +577,7 @@ var M = {
 		selectMenuClass: {
 			type: [String, Object],
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectMenuClass"
 			})
@@ -585,7 +585,7 @@ var M = {
 		selectMenuWidthType: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectMenuWidthType",
 				defaultValue: "as_button"
@@ -600,17 +600,17 @@ var M = {
 		selectPlacement: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectPlacement",
 				defaultValue: "bottom-end"
 			}),
-			validator: (e) => x.indexOf(e) !== -1
+			validator: (e) => n.indexOf(e) !== -1
 		},
 		selectPopperContainerId: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "selectPopperContainerId",
 				defaultValue: "a_select_container"
@@ -619,7 +619,7 @@ var M = {
 		slotName: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "slotName"
 			})
@@ -627,7 +627,7 @@ var M = {
 		sortOrder: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "sortOrder",
 				defaultValue: "asc"
@@ -637,7 +637,7 @@ var M = {
 		sortOrderGroup: {
 			type: String,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "sortOrderGroup",
 				defaultValue: "asc"
@@ -647,16 +647,16 @@ var M = {
 		texts: {
 			type: Object,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "texts",
-				defaultValue: { ...T }
+				defaultValue: { ...w }
 			})
 		},
 		translateData: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "translateData",
 				defaultValue: !1
@@ -665,7 +665,7 @@ var M = {
 		translateGroup: {
 			type: Boolean,
 			required: !1,
-			default: () => E({
+			default: () => t({
 				componentName: "AMultiselectOrdered",
 				propName: "translateGroup",
 				defaultValue: !1
@@ -696,7 +696,7 @@ var M = {
 			required: !1,
 			default: void 0
 		},
-		...b({ componentName: "AMultiselectOrdered" })
+		...v({ componentName: "AMultiselectOrdered" })
 	},
 	emits: [
 		"blur",
@@ -707,20 +707,20 @@ var M = {
 		"updateData"
 	],
 	setup(e, t) {
-		let { attributesToExcludeFromRender: n } = ee(e), { componentStyleHide: r } = ne(e), { textAfterLabel: i } = y(e), { textBtnDeleteTitle: a, textBtnDownTitle: o, textBtnGroupAriaLabel: s, textBtnUpTitle: c, textDeselectAll: b, textGroupAllAriaLabel: x, textModelEmpty: S, textSelectAll: C } = p(e), { ariaDescribedbyLocal: w, changeModel: T, clearModel: E, errorsId: O, helpTextId: j, htmlIdLocal: M, isErrors: N, labelDescriptionId: P, onBlur: F, onFocus: I } = m(e, t), { idForSelect: L } = u(e, { htmlIdLocal: M }), { dataFromRetrieve: R, dataFromServer: z, dataExtraLocal: B, dataKeyByKeyIdLocal: V, dataLocal: H, hasDataExtra: U } = v(e), { loadDataFromServer: ie, loadDataFromServerForRetrieve: W, loadDataFromServerForSearchAPI: G, loadingDataFromServer: K, loadingSearchApi: q, updateUrlPropsComputed: J, urlPropsComputed: Y } = h(e, {
+		let { attributesToExcludeFromRender: n } = r(e), { componentStyleHide: i } = d(e), { textAfterLabel: a } = g(e), { textBtnDeleteTitle: o, textBtnDownTitle: s, textBtnGroupAriaLabel: c, textBtnUpTitle: _, textDeselectAll: v, textGroupAllAriaLabel: y, textModelEmpty: b, textSelectAll: x } = re(e), { ariaDescribedbyLocal: w, changeModel: T, clearModel: E, errorsId: O, helpTextId: j, htmlIdLocal: M, isErrors: N, labelDescriptionId: P, onBlur: F, onFocus: I } = l(e, t), { idForSelect: L } = C(e, { htmlIdLocal: M }), { dataFromRetrieve: R, dataFromServer: z, dataExtraLocal: B, dataKeyByKeyIdLocal: V, dataLocal: H, hasDataExtra: U } = h(e), { loadDataFromServer: ie, loadDataFromServerForRetrieve: W, loadDataFromServerForSearchAPI: G, loadingDataFromServer: K, loadingSearchApi: q, updateUrlPropsComputed: J, urlPropsComputed: Y } = f(e, {
 			changeModel: T,
 			dataExtraLocal: B,
 			dataFromRetrieve: R,
 			dataFromServer: z
-		}), { loadingLocal: ae } = te(e, { loadingDataFromServer: K });
-		_(t, {
+		}), { loadingLocal: ae } = ee(e, { loadingDataFromServer: K });
+		m(t, {
 			dataKeyByKeyIdLocal: V,
 			dataLocal: H
 		});
-		let { changeModelFromSelect: oe, deleteItem: se, modelValueFiltered: X, onDownItem: ce, onUpItem: le } = f(e, {
+		let { changeModelFromSelect: oe, deleteItem: se, modelValueFiltered: X, onDownItem: ce, onUpItem: le } = ne(e, {
 			changeModel: T,
 			dataKeyByKeyIdLocal: V
-		}), { dataSort: ue } = g(e, { data: H }), { dataExtraLocalFiltered: Z, dataSortFiltered: Q } = d(e, {
+		}), { dataSort: ue } = p(e, { data: H }), { dataExtraLocalFiltered: Z, dataSortFiltered: Q } = te(e, {
 			dataExtraLocal: B,
 			dataSort: ue,
 			modelValueFiltered: X
@@ -732,18 +732,18 @@ var M = {
 				isInvalid: !!n.__invalidEntry__,
 				modelValue: e
 			};
-		})), de = D(() => $.value.filter((e) => !e.isInvalid)), fe = D(() => $.value.filter((e) => e.isInvalid)), { deselectAll: pe, disabledDeselectAll: me, disabledSelectAll: he, selectAll: ge } = l(e, {
+		})), de = D(() => $.value.filter((e) => !e.isInvalid)), fe = D(() => $.value.filter((e) => e.isInvalid)), { deselectAll: pe, disabledDeselectAll: me, disabledSelectAll: he, selectAll: ge } = S(e, {
 			changeModel: T,
 			dataExtraLocalFiltered: Z,
 			dataSortFiltered: Q,
 			modelValueFiltered: X
 		});
-		return A(Y, J), k(re, !0), ie(), G(), (!e.url || e.searchApi) && W(), {
+		return A(Y, J), k(u, !0), ie(), G(), (!e.url || e.searchApi) && W(), {
 			ariaDescribedbyLocal: w,
 			attributesToExcludeFromRender: n,
 			changeModelFromSelect: oe,
 			clearModel: E,
-			componentStyleHide: r,
+			componentStyleHide: i,
 			dataExtraLocalFiltered: Z,
 			dataKeyByKeyIdLocal: V,
 			dataLocal: H,
@@ -768,20 +768,20 @@ var M = {
 			onFocus: I,
 			onUpItem: le,
 			selectAll: ge,
-			textAfterLabel: i,
-			textBtnDeleteTitle: a,
-			textBtnDownTitle: o,
-			textBtnGroupAriaLabel: s,
-			textBtnUpTitle: c,
-			textDeselectAll: b,
-			textGroupAllAriaLabel: x,
-			textModelEmpty: S,
-			textSelectAll: C,
+			textAfterLabel: a,
+			textBtnDeleteTitle: o,
+			textBtnDownTitle: s,
+			textBtnGroupAriaLabel: c,
+			textBtnUpTitle: _,
+			textDeselectAll: v,
+			textGroupAllAriaLabel: y,
+			textModelEmpty: b,
+			textSelectAll: x,
 			validOrderedItems: de
 		};
 	},
 	render() {
-		return this.isRender ? this.readonly ? O(i, {
+		return this.isRender ? this.readonly ? O(c, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -798,7 +798,7 @@ var M = {
 			required: this.required,
 			style: this.componentStyleHide,
 			type: "multiselectOrdered"
-		}, this.modelValueFiltered.length ? () => [O("ul", {}, [this.modelValueFiltered.map((e) => O(s, {
+		}, this.modelValueFiltered.length ? () => [O("ul", {}, [this.modelValueFiltered.map((e) => O(y, {
 			key: e,
 			alwaysTranslate: this.alwaysTranslate,
 			data: this.dataKeyByKeyIdLocal[e] || {},
@@ -825,7 +825,7 @@ var M = {
 				"aria-describedby": this.ariaDescribedbyLocal,
 				...this.attributesFieldset
 			}, [
-				this.label || this.labelScreenReader ? O(e, {
+				this.label || this.labelScreenReader ? O(i, {
 					type: "text",
 					alwaysTranslate: this.alwaysTranslate,
 					tag: "legend",
@@ -840,7 +840,7 @@ var M = {
 					textScreenReader: this.labelScreenReader,
 					textAfter: this.textAfterLabel
 				}) : "",
-				O(r, {
+				O(s, {
 					hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 					id: this.labelDescriptionId,
 					alwaysTranslate: this.alwaysTranslate,
@@ -849,7 +849,7 @@ var M = {
 					isLabelFloat: !1
 				}),
 				O("div", { class: ["a_fieldset__content"] }, [
-					this.validOrderedItems.length ? O("ul", { class: "a_list_group a_m_select_ordered__ul" }, this.validOrderedItems.map((e) => O(a, {
+					this.validOrderedItems.length ? O("ul", { class: "a_list_group a_m_select_ordered__ul" }, this.validOrderedItems.map((e) => O(b, {
 						id: this.htmlIdLocal,
 						key: `${e.modelValue}_${e.index}`,
 						alwaysTranslate: this.alwaysTranslate,
@@ -880,13 +880,13 @@ var M = {
 							class: "a_divider",
 							"aria-hidden": !0
 						}) : "",
-						O(c, {
+						O(e, {
 							alwaysTranslate: this.alwaysTranslate,
 							class: "text-muted",
 							tag: "strong",
 							text: "_A_MULTISELECT_ORDERED_GROUP_INVALID_ENTRIES_"
 						}),
-						O("ul", { class: "a_list_group a_m_select_ordered__ul text-muted" }, this.invalidOrderedItems.map((e) => O(a, {
+						O("ul", { class: "a_list_group a_m_select_ordered__ul text-muted" }, this.invalidOrderedItems.map((e) => O(b, {
 							id: this.htmlIdLocal,
 							key: `${e.modelValue}_${e.index}_invalid`,
 							alwaysTranslate: this.alwaysTranslate,
@@ -913,23 +913,23 @@ var M = {
 							onDownItem: this.onDownItem
 						}, this.$slots)))
 					]) : "",
-					this.isDeselectAll || this.isSelectAll || !this.modelValueFiltered.length ? O("div", { class: "a_m_select_ordered__panel" }, [this.modelValueFiltered.length ? "" : O(c, {
+					this.isDeselectAll || this.isSelectAll || !this.modelValueFiltered.length ? O("div", { class: "a_m_select_ordered__panel" }, [this.modelValueFiltered.length ? "" : O(e, {
 						class: "a_m_select_ordered__empty",
 						tag: "div",
 						html: this.textModelEmpty
-					}), O(c, {
+					}), O(e, {
 						"aria-label": this.textGroupAllAriaLabel,
 						role: "group",
 						class: "a_btn_group",
 						tag: "div"
-					}, () => [this.isSelectAll ? O(e, {
+					}, () => [this.isSelectAll ? O(i, {
 						"aria-disabled": this.disabledSelectAll,
 						type: "button",
 						text: this.textSelectAll,
 						onClick: this.selectAll,
 						...this.attributesBtnSelectAll,
 						class: [this.attributesBtnDeselectAll.class || "a_btn a_btn_outline_secondary", { disabled: this.disabledSelectAll }]
-					}) : "", this.isDeselectAll ? O(e, {
+					}) : "", this.isDeselectAll ? O(i, {
 						"aria-disabled": this.disabledDeselectAll,
 						type: "button",
 						text: this.textDeselectAll,
@@ -937,7 +937,7 @@ var M = {
 						...this.attributesBtnDeselectAll,
 						class: [this.attributesBtnDeselectAll.class || "a_btn a_btn_outline_secondary", { disabled: this.disabledDeselectAll }]
 					}) : ""])]) : "",
-					O(o, {
+					O(x, {
 						alwaysTranslate: this.alwaysTranslate,
 						buttonClass: this.selectButtonClass,
 						buttonClassDefault: this.selectButtonClassDefault,
@@ -985,14 +985,14 @@ var M = {
 					}, this.$slots)
 				])
 			]),
-			O(n, {
+			O(o, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && O(t, {
+			this.isErrors && O(a, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
@@ -1001,4 +1001,5 @@ var M = {
 		])]) : null;
 	}
 };
+//#endregion
 export { M as default };

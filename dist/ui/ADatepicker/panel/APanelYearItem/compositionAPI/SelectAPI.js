@@ -1,9 +1,9 @@
 import e from "../../../../../const/AKeysCode.js";
 import { computed as t, toRef as n } from "vue";
-// src/ui/ADatepicker/panel/APanelYearItem/compositionAPI/SelectAPI.js
+//#region src/ui/ADatepicker/panel/APanelYearItem/compositionAPI/SelectAPI.js
 function r(r, { emit: i }, { isDisabledLocal: a = t(() => !1) }) {
 	let o = n(r, "year"), s = (e, t) => {
-		e.stopPropagation(), e.preventDefault(), a.value || i("selectYear", {
+		e.stopPropagation(), e.preventDefault(), !a.value && i("selectYear", {
 			year: o.value,
 			isButtonClick: t
 		});
@@ -15,4 +15,5 @@ function r(r, { emit: i }, { isDisabledLocal: a = t(() => !1) }) {
 		selectYearLocal: s
 	};
 }
+//#endregion
 export { r as default };

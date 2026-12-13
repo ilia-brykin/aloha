@@ -1,12 +1,12 @@
-import e from "./compositionAPI/ComponentTypesAPI.js";
-import t from "./compositionAPI/ContainerAPI.js";
-import n from "./compositionAPI/FilterSpecificTypeAPI.js";
-import r from "./compositionAPI/IdAPI.js";
-import i from "./compositionAPI/ModelAPI.js";
-import a from "../../../ui/compositionApi/UIExcludeRenderAttributesAPI.js";
+import e from "../../../ui/compositionApi/UIExcludeRenderAttributesAPI.js";
+import t from "./compositionAPI/ComponentTypesAPI.js";
+import n from "./compositionAPI/ContainerAPI.js";
+import r from "./compositionAPI/FilterSpecificTypeAPI.js";
+import i from "./compositionAPI/IdAPI.js";
+import a from "./compositionAPI/ModelAPI.js";
 import o from "./compositionAPI/UpdateDataAPI.js";
 import { h as s } from "vue";
-// src/AFilters/AFiltersHorizontal/AFiltersHorizontalFilterUi/AFiltersHorizontalFilterUi.js
+//#region src/AFilters/AFiltersHorizontal/AFiltersHorizontalFilterUi/AFiltersHorizontalFilterUi.js
 var c = {
 	name: "AFiltersHorizontalFilterUi",
 	props: {
@@ -42,7 +42,7 @@ var c = {
 		}
 	},
 	setup(s) {
-		let { attributesToExcludeFromRender: c } = a(s), { isContainer: l } = t(s), { onUpdateModelFiltersLocal: u } = i(s, { isContainer: l }), { emitForComponentsWithData: d } = o(s), { idPrefix: f } = r(s), { componentTypesMapping: p } = e(), { filterSpecificAttributes: m } = n(s);
+		let { attributesToExcludeFromRender: c } = e(s), { isContainer: l } = n(s), { onUpdateModelFiltersLocal: u } = a(s, { isContainer: l }), { emitForComponentsWithData: d } = o(s), { idPrefix: f } = i(s), { componentTypesMapping: p } = t(), { filterSpecificAttributes: m } = r(s);
 		return {
 			attributesToExcludeFromRender: c,
 			componentTypesMapping: p,
@@ -68,4 +68,5 @@ var c = {
 		}, this.$slots);
 	}
 };
+//#endregion
 export { c as default };

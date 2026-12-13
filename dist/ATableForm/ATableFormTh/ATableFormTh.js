@@ -1,7 +1,7 @@
 import e from "../../ATranslation/ATranslation.js";
 import t from "../compositionAPI/StylesAPI.js";
 import { h as n } from "vue";
-// src/ATableForm/ATableFormTh/ATableFormTh.js
+//#region src/ATableForm/ATableFormTh/ATableFormTh.js
 var r = {
 	name: "ATableFormTh",
 	props: {
@@ -41,4 +41,5 @@ var r = {
 		}), this.isEditable && this.column.formElement?.required && n("span", { class: "a_label__required" }, "*")]);
 	}
 };
+//#endregion
 export { r as default };

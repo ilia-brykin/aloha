@@ -1,5 +1,5 @@
 import { ref as e, toRef as t } from "vue";
-// src/ui/AColorPicker/compositionAPI/ClearAPI.js
+//#region src/ui/AColorPicker/compositionAPI/ClearAPI.js
 function n(n, { changeModel: r = () => {}, toggleRef: i = e(void 0) }) {
 	let a = t(n, "modelUndefined");
 	return { clearModelFromToggle: () => {
@@ -9,4 +9,5 @@ function n(n, { changeModel: r = () => {}, toggleRef: i = e(void 0) }) {
 		}), i.value?.focus();
 	} };
 }
+//#endregion
 export { n as default };

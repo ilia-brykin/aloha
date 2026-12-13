@@ -56,7 +56,7 @@ import ee from "../../ui/ASelectStyle/i18n/es.js";
 import te from "../../ui/ASlider/i18n/es.js";
 import ne from "../../ui/ASwitch/i18n/es.js";
 import re from "../../ui/AValidatedJson/i18n/es.js";
-// src/i18n/languages/es.js
+//#region src/i18n/languages/es.js
 var ie = {
 	...e,
 	...t,
@@ -117,4 +117,5 @@ var ie = {
 	...ne,
 	...re
 };
+//#endregion
 export { ie as default };

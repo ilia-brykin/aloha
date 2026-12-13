@@ -1,6 +1,6 @@
 import { isUnsafeNumber as e } from "./format.js";
 import { isArray as t, isPlainObject as n } from "lodash-es";
-// src/ui/AJsonEditor/utils/types.js
+//#region src/ui/AJsonEditor/utils/types.js
 function r(e) {
 	return e === null ? "null" : t(e) ? "array" : n(e) ? "object" : typeof e == "bigint" ? "number" : typeof e;
 }
@@ -38,4 +38,5 @@ function o(t, n, { bigNumbers: r } = {}) {
 	}
 	return n === "boolean" ? { value: t === !0 || t === "true" } : n === "null" ? { value: null } : { value: `${t}` };
 }
+//#endregion
 export { a as convertType, i as getDefaultValue, r as getJsonType, o as parseInputValue };

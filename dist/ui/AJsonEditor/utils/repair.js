@@ -1,5 +1,5 @@
 import { parseJson as e } from "./format.js";
-// src/ui/AJsonEditor/utils/repair.js
+//#region src/ui/AJsonEditor/utils/repair.js
 function t(t) {
 	let n = `${t ?? ""}`, r = [], i = "", a = 0, o = [], s = "start", c = !1, l = (e) => n.slice(0, e).split("\n").length, u = (e, t = a) => {
 		r.push({
@@ -124,4 +124,5 @@ function t(t) {
 		changes: r
 	};
 }
+//#endregion
 export { t as repairJson };

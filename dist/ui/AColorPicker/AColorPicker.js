@@ -1,35 +1,35 @@
-import e from "../../AButton/AButton.js";
-import t from "./AColorPickerSaturation/AColorPickerSaturation.js";
-import n from "./AColorPickerSlider/AColorPickerSlider.js";
-import r from "../AErrorsText/AErrorsText.js";
-import i from "../AFormElementBtnClear/AFormElementBtnClear.js";
+import e from "../../AIcon/AIcon.js";
+import t from "../../ATranslation/ATranslation.js";
+import { getFloatingProps as n } from "../../compositionAPI/AFloatingAPI.js";
+import ee from "../compositionApi/UIExcludeRenderAttributesAPI.js";
+import r from "../../AButton/AButton.js";
+import i from "../AErrorsText/AErrorsText.js";
 import a from "../AFormHelpText/AFormHelpText.js";
 import o from "../AFormLabelDescription/AFormLabelDescription.js";
-import s from "../AFormReadonly/AFormReadonly.js";
-import c from "../../AIcon/AIcon.js";
-import l from "../AInput/AInput.js";
-import u from "../ALabel/ALabel.js";
-import d from "../../ATranslation/ATranslation.js";
-import f from "./compositionAPI/ClearAPI.js";
-import p from "./compositionAPI/ColorStateAPI.js";
-import m from "./compositionAPI/ConfirmAPI.js";
-import ee from "./compositionAPI/FormatAPI.js";
-import te from "./compositionAPI/IdAPI.js";
-import ne from "./compositionAPI/InputAPI.js";
-import h from "./compositionAPI/PopoverAPI.js";
-import g from "./compositionAPI/PredefineAPI.js";
-import _ from "./compositionAPI/ToggleClassAPI.js";
-import v from "../compositionApi/UIExcludeRenderAttributesAPI.js";
-import y from "../compositionApi/UiAPI.js";
-import b from "../compositionApi/UiClearButtonAPI.js";
-import x from "../compositionApi/UiDisabledAPI.js";
-import S from "../compositionApi/UiStyleHideAPI.js";
-import { getFloatingProps as C } from "../../compositionAPI/AFloatingAPI.js";
-import { COLOR_FORMATS as w } from "./utils/colorUtils.js";
-import { Teleport as T, h as E } from "vue";
-import { isArray as D, uniqueId as O } from "lodash-es";
-// src/ui/AColorPicker/AColorPicker.js
-var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)", A = {
+import s from "../ALabel/ALabel.js";
+import c from "../AFormReadonly/AFormReadonly.js";
+import l from "../AFormElementBtnClear/AFormElementBtnClear.js";
+import u from "../compositionApi/UiAPI.js";
+import d from "../compositionApi/UiClearButtonAPI.js";
+import te from "../compositionApi/UiDisabledAPI.js";
+import ne from "../compositionApi/UiStyleHideAPI.js";
+import f from "../AInput/AInput.js";
+import { COLOR_FORMATS as p } from "./utils/colorUtils.js";
+import m from "./AColorPickerSaturation/AColorPickerSaturation.js";
+import h from "./AColorPickerSlider/AColorPickerSlider.js";
+import g from "./compositionAPI/ClearAPI.js";
+import _ from "./compositionAPI/ColorStateAPI.js";
+import v from "./compositionAPI/ConfirmAPI.js";
+import y from "./compositionAPI/FormatAPI.js";
+import b from "./compositionAPI/IdAPI.js";
+import x from "./compositionAPI/InputAPI.js";
+import S from "./compositionAPI/PopoverAPI.js";
+import C from "./compositionAPI/PredefineAPI.js";
+import re from "./compositionAPI/ToggleClassAPI.js";
+import { Teleport as w, h as T } from "vue";
+import { isArray as E, uniqueId as D } from "lodash-es";
+//#region src/ui/AColorPicker/AColorPicker.js
+var O = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)", k = {
 	name: "AColorPicker",
 	inheritAttrs: !1,
 	props: {
@@ -51,7 +51,7 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 			type: [String, Array],
 			required: !1,
 			default: "hex",
-			validator: (e) => (D(e) ? e : [e]).every((e) => w.indexOf(e) !== -1)
+			validator: (e) => (E(e) ? e : [e]).every((e) => p.indexOf(e) !== -1)
 		},
 		dependencies: {
 			type: [Array, Object],
@@ -105,7 +105,7 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 		id: {
 			type: [String, Number],
 			required: !1,
-			default: () => O("a_color_picker_")
+			default: () => D("a_color_picker_")
 		},
 		idPrefix: {
 			type: String,
@@ -192,7 +192,7 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 			required: !1,
 			default: "#ff0000"
 		},
-		...C({
+		...n({
 			componentName: "AColorPicker",
 			floatingOffset: 4,
 			floatingShift: {
@@ -247,89 +247,89 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 		"update:modelValue"
 	],
 	setup(e, t) {
-		let { disabledAttribut: n } = x(e), { attributesToExcludeFromRender: r } = v(e), { componentStyleHide: i } = S(e), { currentFormat: a, isFormatSwitch: o, nextFormat: s, setFormatFromModel: c, switchFormat: l } = ee(e), { alphaBackground: u, alphaPercent: d, cssColorLocal: C, cssColorOpaqueLocal: w, hsva: T, hueCssColor: E, modelCssColor: D, modelTextColor: O, rgbaLocal: k, setAlphaPercent: A, setColor: j, setColorFromModel: M, setHue: N, setSaturationBrightness: P, valueLocal: F } = p(e, { currentFormat: a }), { ariaDescribedbyLocal: I, changeModel: L, errorsId: R, helpTextId: z, htmlIdLocal: B, isErrors: V, isModel: H, labelDescriptionId: U, onBlur: W, onFocus: G, isLabelFloatLocal: K, isLabelInset: q } = y(e, t), { closePopover: re, isOpen: J, isPositioned: Y, onPopupKeydown: X, onToggleKeydown: ie, popupId: ae, popupRef: oe, toggleRef: Z, togglePopover: se } = h(e, t, {
-			htmlIdLocal: B,
+		let { disabledAttribut: n } = te(e), { attributesToExcludeFromRender: r } = ee(e), { componentStyleHide: i } = ne(e), { currentFormat: a, isFormatSwitch: o, nextFormat: s, setFormatFromModel: c, switchFormat: l } = y(e), { alphaBackground: f, alphaPercent: p, cssColorLocal: m, cssColorOpaqueLocal: h, hsva: w, hueCssColor: T, modelCssColor: E, modelTextColor: D, rgbaLocal: O, setAlphaPercent: k, setColor: A, setColorFromModel: j, setHue: M, setSaturationBrightness: N, valueLocal: P } = _(e, { currentFormat: a }), { ariaDescribedbyLocal: F, changeModel: I, errorsId: L, helpTextId: R, htmlIdLocal: z, isErrors: B, isModel: V, labelDescriptionId: H, onBlur: U, onFocus: W, isLabelFloatLocal: G, isLabelInset: ie } = u(e, t), { closePopover: K, isOpen: q, isPositioned: J, onPopupKeydown: Y, onToggleKeydown: ae, popupId: oe, popupRef: se, toggleRef: X, togglePopover: ce } = S(e, t, {
+			htmlIdLocal: z,
 			setColorFromModel: () => {
-				c(), M();
+				c(), j();
 			}
-		}), { applyInput: Q, inputErrors: ce, inputText: le, onInputChange: ue, onInputKeydown: de } = ne({
-			setColor: j,
-			valueLocal: F
-		}), { clearColor: fe, confirmColor: pe, onFooterMousedown: me } = m(e, {
-			applyInput: Q,
-			changeModel: L,
-			closePopover: re,
-			valueLocal: F
-		}), { predefineLocal: he, selectPredefine: ge } = g(e, {
-			rgbaLocal: k,
-			setColor: j
-		}), { isClearButtonLocal: $ } = b(e, { isModel: H }), { hasErrorIcon: _e, toggleClassBtns: ve } = _(e, {
-			isClearButtonLocal: $,
-			isErrors: V
-		}), { labelId: ye, valueId: be } = te({ htmlIdLocal: B }), { clearModelFromToggle: xe } = f(e, {
-			changeModel: L,
-			toggleRef: Z
+		}), { applyInput: Z, inputErrors: le, inputText: ue, onInputChange: de, onInputKeydown: fe } = x({
+			setColor: A,
+			valueLocal: P
+		}), { clearColor: pe, confirmColor: me, onFooterMousedown: he } = v(e, {
+			applyInput: Z,
+			changeModel: I,
+			closePopover: K,
+			valueLocal: P
+		}), { predefineLocal: ge, selectPredefine: _e } = C(e, {
+			rgbaLocal: O,
+			setColor: A
+		}), { isClearButtonLocal: Q } = d(e, { isModel: V }), { hasErrorIcon: ve, toggleClassBtns: ye } = re(e, {
+			isClearButtonLocal: Q,
+			isErrors: B
+		}), { labelId: $, valueId: be } = b({ htmlIdLocal: z }), { clearModelFromToggle: xe } = g(e, {
+			changeModel: I,
+			toggleRef: X
 		});
 		return {
-			isLabelFloatLocal: K,
-			isLabelInset: q,
-			alphaBackground: u,
-			alphaPercent: d,
-			applyInput: Q,
-			ariaDescribedbyLocal: I,
+			isLabelFloatLocal: G,
+			isLabelInset: ie,
+			alphaBackground: f,
+			alphaPercent: p,
+			applyInput: Z,
+			ariaDescribedbyLocal: F,
 			attributesToExcludeFromRender: r,
-			clearColor: fe,
+			clearColor: pe,
 			clearModelFromToggle: xe,
 			componentStyleHide: i,
-			confirmColor: pe,
-			onFooterMousedown: me,
-			cssColorLocal: C,
-			cssColorOpaqueLocal: w,
+			confirmColor: me,
+			onFooterMousedown: he,
+			cssColorLocal: m,
+			cssColorOpaqueLocal: h,
 			currentFormat: a,
 			disabledAttribut: n,
-			errorsId: R,
-			hasErrorIcon: _e,
-			helpTextId: z,
-			hsva: T,
-			htmlIdLocal: B,
-			hueCssColor: E,
-			inputErrors: ce,
-			inputText: le,
-			isClearButtonLocal: $,
-			isErrors: V,
+			errorsId: L,
+			hasErrorIcon: ve,
+			helpTextId: R,
+			hsva: w,
+			htmlIdLocal: z,
+			hueCssColor: T,
+			inputErrors: le,
+			inputText: ue,
+			isClearButtonLocal: Q,
+			isErrors: B,
 			isFormatSwitch: o,
-			isModel: H,
-			isOpen: J,
-			isPositioned: Y,
-			labelDescriptionId: U,
-			labelId: ye,
-			modelCssColor: D,
-			modelTextColor: O,
+			isModel: V,
+			isOpen: q,
+			isPositioned: J,
+			labelDescriptionId: H,
+			labelId: $,
+			modelCssColor: E,
+			modelTextColor: D,
 			nextFormat: s,
-			onBlur: W,
-			onFocus: G,
-			onInputChange: ue,
-			onInputKeydown: de,
-			onPopupKeydown: X,
-			onToggleKeydown: ie,
-			popupId: ae,
-			popupRef: oe,
-			predefineLocal: he,
-			selectPredefine: ge,
-			setAlphaPercent: A,
-			setHue: N,
-			setSaturationBrightness: P,
+			onBlur: U,
+			onFocus: W,
+			onInputChange: de,
+			onInputKeydown: fe,
+			onPopupKeydown: Y,
+			onToggleKeydown: ae,
+			popupId: oe,
+			popupRef: se,
+			predefineLocal: ge,
+			selectPredefine: _e,
+			setAlphaPercent: k,
+			setHue: M,
+			setSaturationBrightness: N,
 			switchFormat: l,
-			toggleClassBtns: ve,
-			togglePopover: se,
-			toggleRef: Z,
+			toggleClassBtns: ye,
+			togglePopover: ce,
+			toggleRef: X,
 			valueId: be,
-			valueLocal: F
+			valueLocal: P
 		};
 	},
 	render() {
 		if (!this.isRender) return null;
-		if (this.readonly) return E(s, {
+		if (this.readonly) return T(c, {
 			...this.$attrs,
 			valueParentClass: this.readonlyValueParentClass,
 			id: this.htmlIdLocal,
@@ -346,17 +346,17 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 			required: this.required,
 			style: this.componentStyleHide,
 			type: this.type
-		}, this.isModel ? () => [E("span", { class: "a_color_picker__readonly" }, [E("span", {
+		}, this.isModel ? () => [T("span", { class: "a_color_picker__readonly" }, [T("span", {
 			class: "a_color_picker__swatch",
 			style: { "--a_color_picker_color": this.modelCssColor },
 			"aria-hidden": !0
-		}), E("span", {}, this.modelValue)])] : "");
-		let f = !!(this.label || this.labelScreenReader);
-		return E("div", {
+		}), T("span", {}, this.modelValue)])] : "");
+		let n = !!(this.label || this.labelScreenReader);
+		return T("div", {
 			...this.$attrs,
 			style: this.componentStyleHide,
 			...this.attributesToExcludeFromRender
-		}, [E("div", {
+		}, [T("div", {
 			class: ["a_form_element__parent a_color_picker", {
 				a_form_element__parent_float: this.isLabelFloatLocal,
 				a_form_element__parent_inset: this.isLabelInset,
@@ -369,7 +369,7 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 				"--a_color_picker_text_color": this.modelTextColor
 			} : void 0
 		}, [
-			f ? E(u, {
+			n ? T(s, {
 				id: this.htmlIdLocal,
 				alwaysTranslate: this.alwaysTranslate,
 				extra: this.extra,
@@ -381,7 +381,7 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 				required: this.required,
 				type: this.type
 			}) : "",
-			E(o, {
+			T(o, {
 				hideWithoutTranslation: this.hideLabelDescriptionWithoutTranslation,
 				id: this.labelDescriptionId,
 				alwaysTranslate: this.alwaysTranslate,
@@ -389,12 +389,12 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 				extra: this.extra,
 				isLabelFloat: this.isLabelFloatLocal
 			}),
-			E("div", { class: "a_form_element" }, [
-				this.hasErrorIcon ? E(c, {
+			T("div", { class: "a_form_element" }, [
+				this.hasErrorIcon ? T(e, {
 					icon: this.errorIcon,
 					class: "a_input__icon_error"
 				}) : "",
-				E("button", {
+				T("button", {
 					ref: "toggleRef",
 					id: this.htmlIdLocal,
 					type: "button",
@@ -411,59 +411,59 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 					"aria-haspopup": "dialog",
 					"aria-expanded": this.isOpen ? "true" : "false",
 					"aria-controls": this.isOpen ? this.popupId : void 0,
-					"aria-labelledby": f ? `${this.labelId} ${this.valueId}` : void 0,
+					"aria-labelledby": n ? `${this.labelId} ${this.valueId}` : void 0,
 					"aria-describedby": this.ariaDescribedbyLocal,
 					"aria-invalid": this.isErrors ? "true" : void 0,
 					onClick: this.togglePopover,
 					onKeydown: this.onToggleKeydown,
 					onFocus: this.onFocus,
 					onBlur: this.onBlur
-				}, [this.isModel ? E("span", {
+				}, [this.isModel ? T("span", {
 					id: this.valueId,
 					class: "a_color_picker__toggle__value"
-				}, this.modelValue) : E(d, {
+				}, this.modelValue) : T(t, {
 					id: this.valueId,
 					alwaysTranslate: this.alwaysTranslate,
-					class: ["a_color_picker__toggle__empty", { a_sr_only: this.isLabelFloatLocal && f }],
+					class: ["a_color_picker__toggle__empty", { a_sr_only: this.isLabelFloatLocal && n }],
 					tag: "span",
 					text: "_A_COLOR_PICKER_EMPTY_"
 				})]),
-				this.isClearButtonLocal ? E("div", { class: "a_form_control__actions" }, [E(i, {
+				this.isClearButtonLocal ? T("div", { class: "a_form_control__actions" }, [T(l, {
 					alwaysTranslate: this.alwaysTranslate,
 					disabled: this.disabled,
 					class: this.clearButtonClass,
 					onClear: this.clearModelFromToggle
 				})]) : ""
 			]),
-			E(a, {
+			T(a, {
 				hideWithoutTranslation: this.hideHelpTextWithoutTranslation,
 				id: this.helpTextId,
 				alwaysTranslate: this.alwaysTranslate,
 				html: this.helpText,
 				extra: this.extra
 			}),
-			this.isErrors && E(r, {
+			this.isErrors && T(i, {
 				id: this.errorsId,
 				alwaysTranslate: this.alwaysTranslate,
 				errors: this.errors,
 				errorsClass: this.errorsClass
 			})
-		]), E(T, { to: "body" }, [this.isOpen ? E("div", {
+		]), T(w, { to: "body" }, [this.isOpen ? T("div", {
 			ref: "popupRef",
 			id: this.popupId,
 			class: ["a_color_picker__popup", { a_color_picker__popup_positioning: !this.isPositioned }],
 			role: "dialog",
 			"aria-modal": "true",
-			"aria-labelledby": f ? this.labelId : void 0,
+			"aria-labelledby": n ? this.labelId : void 0,
 			onKeydown: this.onPopupKeydown
 		}, [
-			f ? "" : E(d, {
+			n ? "" : T(t, {
 				alwaysTranslate: this.alwaysTranslate,
 				class: "a_sr_only",
 				tag: "h2",
 				text: "_A_COLOR_PICKER_DIALOG_"
 			}),
-			E(t, {
+			T(m, {
 				id: `${this.htmlIdLocal}_saturation`,
 				alwaysTranslate: this.alwaysTranslate,
 				brightness: this.hsva.v,
@@ -472,10 +472,10 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 				thumbColor: this.cssColorOpaqueLocal,
 				onChange: this.setSaturationBrightness
 			}),
-			E("div", { class: "a_color_picker__controls" }, [E("div", { class: "a_color_picker__sliders" }, [E(n, {
+			T("div", { class: "a_color_picker__controls" }, [T("div", { class: "a_color_picker__sliders" }, [T(h, {
 				id: `${this.htmlIdLocal}_hue`,
 				alwaysTranslate: this.alwaysTranslate,
-				background: k,
+				background: O,
 				class: "a_color_picker_slider_hue",
 				label: "_A_COLOR_PICKER_HUE_",
 				largeStep: 15,
@@ -484,7 +484,7 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 				thumbColor: this.hueCssColor,
 				valueText: `${this.hsva.h}°`,
 				"onUpdate:modelValue": this.setHue
-			}), this.showAlpha ? E(n, {
+			}), this.showAlpha ? T(h, {
 				id: `${this.htmlIdLocal}_alpha`,
 				alwaysTranslate: this.alwaysTranslate,
 				background: this.alphaBackground,
@@ -495,12 +495,12 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 				thumbColor: this.cssColorLocal,
 				valueText: `${this.alphaPercent} %`,
 				"onUpdate:modelValue": this.setAlphaPercent
-			}) : ""]), E("span", {
+			}) : ""]), T("span", {
 				class: "a_color_picker__swatch a_color_picker__preview",
 				style: { "--a_color_picker_color": this.cssColorLocal },
 				"aria-hidden": !0
 			})]),
-			E("div", { class: "a_color_picker__value" }, [E(l, {
+			T("div", { class: "a_color_picker__value" }, [T(f, {
 				id: `${this.htmlIdLocal}_input`,
 				alwaysTranslate: this.alwaysTranslate,
 				class: "a_color_picker__input",
@@ -516,7 +516,7 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 				modelValue: this.inputText,
 				change: this.onInputChange,
 				onBlur: this.applyInput
-			}), this.isFormatSwitch ? E(e, {
+			}), this.isFormatSwitch ? T(r, {
 				alwaysTranslate: this.alwaysTranslate,
 				"aria-label": "_A_COLOR_PICKER_FORMAT_SWITCH_{{format}}_{{next}}_",
 				extra: {
@@ -530,18 +530,18 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 				onClick: this.switchFormat,
 				onMousedown: this.onFooterMousedown
 			}) : ""]),
-			this.predefineLocal.length ? E("div", {
+			this.predefineLocal.length ? T("div", {
 				class: "a_color_picker__predefine",
 				role: "group",
 				"aria-label": void 0,
 				"aria-labelledby": `${this.htmlIdLocal}_predefine_label`
-			}, [E(d, {
+			}, [T(t, {
 				id: `${this.htmlIdLocal}_predefine_label`,
 				alwaysTranslate: this.alwaysTranslate,
 				class: "a_sr_only",
 				tag: "span",
 				text: "_A_COLOR_PICKER_PREDEFINE_"
-			}), this.predefineLocal.map((e) => E("button", {
+			}), this.predefineLocal.map((e) => T("button", {
 				key: e.value,
 				type: "button",
 				class: ["a_color_picker__predefine__item", { a_color_picker__predefine__item_selected: e.isSelected }],
@@ -551,14 +551,14 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 				"aria-pressed": e.isSelected ? "true" : "false",
 				onClick: () => this.selectPredefine(e)
 			}))]) : "",
-			E("div", { class: "a_color_picker__footer" }, [E(e, {
+			T("div", { class: "a_color_picker__footer" }, [T(r, {
 				alwaysTranslate: this.alwaysTranslate,
 				class: "a_btn a_btn_link a_btn_small",
 				text: "_A_COLOR_PICKER_CLEAR_",
 				type: "button",
 				onClick: this.clearColor,
 				onMousedown: this.onFooterMousedown
-			}), E(e, {
+			}), T(r, {
 				alwaysTranslate: this.alwaysTranslate,
 				class: "a_btn a_btn_primary a_btn_small",
 				text: "_A_COLOR_PICKER_CONFIRM_",
@@ -569,4 +569,5 @@ var k = "linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 6
 		]) : ""])]);
 	}
 };
-export { A as default };
+//#endregion
+export { k as default };

@@ -1,6 +1,6 @@
 import { computed as e, toRef as t } from "vue";
 import { get as n } from "lodash-es";
-// src/ui/compositionApi/UiTitleElementAPI.js
+//#region src/ui/compositionApi/UiTitleElementAPI.js
 function r(r) {
 	let i = t(r, "dataItem"), a = t(r, "keyTitle"), o = t(r, "keyTitleCallback");
 	return { titleLocal: e(() => {
@@ -8,4 +8,5 @@ function r(r) {
 		if (a.value) return n(i.value, a.value);
 	}) };
 }
+//#endregion
 export { r as default };

@@ -1,7 +1,7 @@
-import e from "../../../const/AKeysCode.js";
-import { AKeyParent as t } from "../../../const/AKeys.js";
+import { AKeyParent as e } from "../../../const/AKeys.js";
+import t from "../../../const/AKeysCode.js";
 import { computed as n, inject as r, toRef as i } from "vue";
-// src/AMenu/AMenuPanelLink/compositionAPI/EventsAPI.js
+//#region src/AMenu/AMenuPanelLink/compositionAPI/EventsAPI.js
 function a(a, { id: o = n(() => void 0) }) {
 	let s = i(a, "isLinkInSearchPanel"), c = i(a, "item"), l = r("clickMenuLink"), u = r("isPanelMain"), d = r("togglePanel"), f = () => {
 		d({
@@ -11,19 +11,20 @@ function a(a, { id: o = n(() => void 0) }) {
 		});
 	};
 	return {
-		clickLink: ({ $event: e }) => {
+		clickLink: ({ $event: t }) => {
 			s.value && d({
-				parentId: c.value[t],
+				parentId: c.value[e],
 				isLinkInSearchPanel: s.value
 			}), l({
-				ctrlKey: e.ctrlKey || e.metaKey,
+				ctrlKey: t.ctrlKey || t.metaKey,
 				isPanelMain: u.value
 			});
 		},
-		onKeydown: (t) => {
-			(t.keyCode === e.enter || t.keyCode === e.space) && (f(), t.stopPropagation(), t.preventDefault());
+		onKeydown: (e) => {
+			(e.keyCode === t.enter || e.keyCode === t.space) && (f(), e.stopPropagation(), e.preventDefault());
 		},
 		openSubMenu: f
 	};
 }
+//#endregion
 export { a as default };

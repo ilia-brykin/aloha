@@ -1,10 +1,10 @@
 import e from "../ATranslation/ATranslation.js";
-import t from "../ACloak/compositionAPI/ClassAPI.js";
-import n from "../ASpinner/ASpinner.js";
-import { getPropDefault as r } from "../plugins/AComponentsPlugin.js";
-import { isSkeleton as i, renderSkeleton as a } from "../ASkeleton/utils/renderSkeleton.js";
+import { getPropDefault as t } from "../plugins/AComponentsPlugin.js";
+import { isSkeleton as n, renderSkeleton as r } from "../ASkeleton/utils/renderSkeleton.js";
+import i from "../ASpinner/ASpinner.js";
+import a from "../ACloak/compositionAPI/ClassAPI.js";
 import { h as o } from "vue";
-// src/ALoading/ALoading.js
+//#region src/ALoading/ALoading.js
 var s = {
 	name: "ALoading",
 	inheritAttrs: !1,
@@ -12,7 +12,7 @@ var s = {
 		align: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ALoading",
 				propName: "align",
 				defaultValue: "center"
@@ -30,7 +30,7 @@ var s = {
 		extra: {
 			type: Object,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ALoading",
 				propName: "extra"
 			})
@@ -43,7 +43,7 @@ var s = {
 		skeleton: {
 			type: [Boolean, Object],
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ALoading",
 				propName: "skeleton",
 				defaultValue: !1
@@ -52,7 +52,7 @@ var s = {
 		size: {
 			type: [String, Number],
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ALoading",
 				propName: "size",
 				defaultValue: 6
@@ -75,10 +75,10 @@ var s = {
 		spinnerSafeHtml: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ALoading",
 				propName: "spinnerSafeHtml",
-				defaultValue: r({
+				defaultValue: t({
 					componentName: "ASpinner",
 					propName: "safeHtml",
 					defaultValue: ""
@@ -88,10 +88,10 @@ var s = {
 		spinnerTag: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ALoading",
 				propName: "spinnerTag",
-				defaultValue: r({
+				defaultValue: t({
 					componentName: "ASpinner",
 					propName: "tag",
 					defaultValue: "span"
@@ -101,7 +101,7 @@ var s = {
 		tag: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ALoading",
 				propName: "tag",
 				defaultValue: "div"
@@ -110,7 +110,7 @@ var s = {
 		text: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ALoading",
 				propName: "text",
 				defaultValue: "_A_LOADING_LOADING_"
@@ -119,7 +119,7 @@ var s = {
 		textAlign: {
 			type: String,
 			required: !1,
-			default: () => r({
+			default: () => t({
 				componentName: "ALoading",
 				propName: "textAlign",
 				defaultValue: "right"
@@ -128,21 +128,21 @@ var s = {
 		}
 	},
 	setup(e) {
-		let { classAlign: n, classForBox: r, classTextSize: i } = t(e);
+		let { classAlign: t, classForBox: n, classTextSize: r } = a(e);
 		return {
-			classAlign: n,
-			classForBox: r,
-			classTextSize: i
+			classAlign: t,
+			classForBox: n,
+			classTextSize: r
 		};
 	},
 	render() {
-		if (this.isLoading && i(this.skeleton)) return a(this.skeleton, {
+		if (this.isLoading && n(this.skeleton)) return r(this.skeleton, {
 			title: !1,
 			rows: 3,
 			text: this.text,
 			extra: this.extra
 		});
-		let t = this.textAlign === "left", r = o(e, {
+		let t = this.textAlign === "left", a = o(e, {
 			alwaysTranslate: this.alwaysTranslate,
 			tag: "span",
 			class: [
@@ -159,8 +159,8 @@ var s = {
 			tabindex: -1,
 			class: ["a_loading", this.classAlign]
 		}, [o("div", { class: ["a_cloak__box", this.classForBox] }, [
-			t ? r : "",
-			o(n, {
+			t ? a : "",
+			o(i, {
 				alwaysTranslate: this.alwaysTranslate,
 				class: ["a_cloak__spinner", this.spinnerClass],
 				"aria-hidden": "true",
@@ -168,8 +168,9 @@ var s = {
 				size: this.size,
 				tag: this.spinnerTag
 			}),
-			t ? "" : r
+			t ? "" : a
 		])])];
 	}
 };
+//#endregion
 export { s as default };

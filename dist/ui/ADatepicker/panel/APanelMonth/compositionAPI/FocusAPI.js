@@ -2,7 +2,7 @@ import e from "../../../../../const/AKeysCode.js";
 import { setFocusToElement as t } from "../../../../../utils/utilsDOM.js";
 import { computed as n, ref as r, toRef as i } from "vue";
 import { isUndefined as a } from "lodash-es";
-// src/ui/ADatepicker/panel/APanelMonth/compositionAPI/FocusAPI.js
+//#region src/ui/ADatepicker/panel/APanelMonth/compositionAPI/FocusAPI.js
 function o(o, { emit: s }, { getIdForMonth: c = () => "" }) {
 	let l = i(o, "value"), u = r(void 0), d = n(() => a(u.value) ? "" : c(u.value)), f = n(() => l.value ? new Date(l.value).getMonth() : ""), p = n(() => f.value || (/* @__PURE__ */ new Date()).getMonth()), m = (e) => {
 		setTimeout(() => {
@@ -29,4 +29,5 @@ function o(o, { emit: s }, { getIdForMonth: c = () => "" }) {
 		}
 	};
 }
+//#endregion
 export { o as default };

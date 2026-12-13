@@ -1,7 +1,7 @@
 import { isColumnVisible as e } from "../utils/utils.js";
 import { computed as t, ref as n, toRef as r } from "vue";
 import { cloneDeep as i, forEach as a, keyBy as o } from "lodash-es";
-// src/ATable/compositionAPI/ColumnsAPI.js
+//#region src/ATable/compositionAPI/ColumnsAPI.js
 function s(s, { columnsScrollInvisible: c = n([]), indexFirstScrollInvisibleColumn: l = n(void 0), modelColumnsVisibleLocal: u = n({}), modelIsTableWithoutScrollComputed: d = t(() => !1), columnsOrderedFromSimpleTable: f = t(() => []) }) {
 	let p = r(s, "columns"), m = r(s, "isActionColumnVisible"), h = r(s, "isSimpleTable"), g = r(s, "modelColumnsOrdering"), _ = r(s, "multipleActions"), v = t(() => o(p.value, "id")), y = t(() => {
 		let e = {
@@ -49,4 +49,5 @@ function s(s, { columnsScrollInvisible: c = n([]), indexFirstScrollInvisibleColu
 		})
 	};
 }
+//#endregion
 export { s as default };

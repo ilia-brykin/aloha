@@ -1,7 +1,7 @@
-import e from "../../../compositionAPI/AEventOutsideAPI.js";
-import t from "../../../compositionAPI/AFloatingAPI.js";
+import e from "../../../compositionAPI/AFloatingAPI.js";
+import t from "../../../compositionAPI/AEventOutsideAPI.js";
 import { computed as n, onBeforeUnmount as r, ref as i, toRef as a } from "vue";
-// src/ui/ASelect/compositionAPI/ToggleAPI.js
+//#region src/ui/ASelect/compositionAPI/ToggleAPI.js
 var o = ".a_select__element_clickable:not([disabled]):not([data-hide])";
 function s(s, { emit: c }, { closePopup: l = () => {}, htmlIdLocal: u = n(() => ""), moveFocusVirtual: d = () => !1, onShowVirtual: f = () => {}, openPopup: p = () => {} }) {
 	let m = a(s, "disabled"), h = a(s, "menuWidthType"), g = i(void 0), _ = i(void 0), v = () => _.value || g.value, y = i(!1), b = i(void 0), x = i(void 0), S = i(void 0), C = n(() => [
@@ -10,7 +10,7 @@ function s(s, { emit: c }, { closePopup: l = () => {}, htmlIdLocal: u = n(() => 
 		b.value
 	]), w = n(() => {
 		if (h.value === "as_button") return v().clientWidth;
-	}), { setEventClickOutside: T, destroyEventClickOutside: E } = e({
+	}), { setEventClickOutside: T, destroyEventClickOutside: E } = t({
 		$elements: C,
 		clickOutsideCallback: K
 	}), D = () => Array.from(x.value?.querySelectorAll(o) || []), O = ({ key: e }) => {
@@ -54,7 +54,7 @@ function s(s, { emit: c }, { closePopup: l = () => {}, htmlIdLocal: u = n(() => 
 			"PageUp",
 			"PageDown"
 		].indexOf(e.key) !== -1 || j(e)) ? O({ key: e.key }) && e.preventDefault() : e.key === "Tab" && (K(), k());
-	}, { isFloatingStarted: N, startFloating: P, stopFloating: F } = t(s, {}, {
+	}, { isFloatingStarted: N, startFloating: P, stopFloating: F } = e(s, {}, {
 		floatingRef: x,
 		getReference: v,
 		onPositioned: () => {
@@ -88,7 +88,7 @@ function s(s, { emit: c }, { closePopup: l = () => {}, htmlIdLocal: u = n(() => 
 	}, U = () => {
 		y.value ? (K(), k()) : H();
 	}, W = (e) => {
-		e.key === "Enter" || e.key === " " ? (U(), e.preventDefault()) : y.value || e.key !== "ArrowUp" && e.key !== "ArrowDown" || (H(), e.preventDefault(), e.stopPropagation());
+		e.key === "Enter" || e.key === " " ? (U(), e.preventDefault()) : !y.value && (e.key === "ArrowUp" || e.key === "ArrowDown") && (H(), e.preventDefault(), e.stopPropagation());
 	}, G = () => {
 		S.value && (S.value = !1, document.removeEventListener("keydown", M));
 	};
@@ -105,4 +105,5 @@ function s(s, { emit: c }, { closePopup: l = () => {}, htmlIdLocal: u = n(() => 
 		toggleRef: _
 	};
 }
+//#endregion
 export { s as default };
