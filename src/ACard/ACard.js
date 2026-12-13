@@ -1,9 +1,6 @@
 import {
-  Comment,
-  Fragment,
   h,
   mergeProps,
-  Text,
 } from "vue";
 
 import ALink from "../ALink/ALink";
@@ -11,24 +8,19 @@ import ASkeleton from "../ASkeleton/ASkeleton";
 import ASpinner from "../ASpinner/ASpinner";
 import ATranslation from "../ATranslation/ATranslation";
 
+import ClickAPI from "./compositionAPI/ClickAPI";
+import InteractionAPI from "./compositionAPI/InteractionAPI";
+import KeyboardAPI from "./compositionAPI/KeyboardAPI";
+
 import {
   getPropDefault,
 } from "../plugins/AComponentsPlugin";
 import {
   getSkeletonProps,
 } from "../ASkeleton/utils/renderSkeleton";
-
-function hasContent(nodes) {
-  return nodes?.some(node => {
-    if (node.type === Comment) {
-      return false;
-    }
-    if (node.type === Fragment) {
-      return hasContent(node.children);
-    }
-    return node.type !== Text || !!node.children?.trim();
-  });
-}
+import {
+  hasContent,
+} from "../utils/utilsVNode";
 
 // @vue/component
 export default {
@@ -126,65 +118,37 @@ export default {
     },
   },
   emits: ["click"],
-  setup(props, { emit }) {
-    let spacePressed = false;
-    const blockInteraction = event => {
-      if (props.isDisabled || props.isLoading) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
+  setup(props, context) {
+    const {
+      blockInteraction,
+      isBlocked,
+    } = InteractionAPI(props);
+
+    const {
+      onClick,
+      onClickCapture,
+    } = ClickAPI(props, context, {
+      blockInteraction,
+      isBlocked,
+    });
+
+    const {
+      onBlur,
+      onKeydown,
+      onKeyup,
+    } = KeyboardAPI(props, {
+      isBlocked,
+    });
+
+    return {
+      blockInteraction,
+      isBlocked,
+      onBlur,
+      onClick,
+      onClickCapture,
+      onKeydown,
+      onKeyup,
     };
-    const onClick = (event, fromCapture = false) => {
-      if (props.isDisabled || props.isLoading) {
-        return;
-      }
-      const ROOT = event.currentTarget;
-      const TARGET = event.target?.nodeType === 1 ? event.target : event.target?.parentElement;
-      const CONTROL = TARGET?.closest("a, button, input, select, textarea, label, summary, [role='button'], [role='link'], [tabindex], [contenteditable], .a_card");
-      const IS_CARD_LINK = !!(CONTROL?.classList.contains("a_card__link") && CONTROL.parentElement === ROOT);
-      if (IS_CARD_LINK !== fromCapture || (CONTROL && CONTROL !== ROOT && !IS_CARD_LINK)) {
-        return;
-      }
-      emit("click", { props, $event: event });
-    };
-    const onClickCapture = event => {
-      blockInteraction(event);
-      // Emit before RouterLink handles the event so preventDefault can cancel navigation.
-      onClick(event, true);
-    };
-    const isKeyboardTarget = event => event.target === event.currentTarget
-      && !props.to && !props.href && props.tag !== "button"
-      && !props.isDisabled && !props.isLoading
-      && event.currentTarget.hasAttribute("tabindex")
-      && ["button", "link"].includes(event.currentTarget.getAttribute("role"));
-    const onKeydown = event => {
-      if (!isKeyboardTarget(event)) {
-        return;
-      }
-      if (event.key === "Enter") {
-        event.preventDefault();
-        if (!event.repeat) {
-          event.currentTarget.click();
-        }
-      } else if (event.key === " " && event.currentTarget.getAttribute("role") === "button") {
-        event.preventDefault();
-        spacePressed = true;
-      }
-    };
-    const onKeyup = event => {
-      if (event.key === " ") {
-        const WAS_PRESSED = spacePressed;
-        spacePressed = false;
-        if (WAS_PRESSED && isKeyboardTarget(event)) {
-          event.preventDefault();
-          event.currentTarget.click();
-        }
-      }
-    };
-    const onBlur = () => {
-      spacePressed = false;
-    };
-    return { blockInteraction, onBlur, onClick, onClickCapture, onKeydown, onKeyup };
   },
   render() {
     const HEADER = this.$slots.header?.();
@@ -196,24 +160,28 @@ export default {
     const HAS_BODY = hasContent(BODY) || this.isLoading;
     const HAS_FOOTER = hasContent(FOOTER);
     const HAS_LINK = !!(this.to || this.href);
-    const LINK_TEXT = this.linkText || this.headerText || this.$attrs["aria-label"] || this.href || (typeof this.to === "string" ? this.to : this.to?.path || this.to?.name);
-    const IS_BLOCKED = this.isDisabled || this.isLoading;
+    const LINK_TEXT = this.linkText || this.headerText || this.$attrs["aria-label"] || this.href || (typeof this.to === "string" ?
+      this.to :
+      this.to?.path || this.to?.name);
+    const IS_BLOCKED = this.isBlocked;
     const ROOT_ATTRS = { ...this.$attrs };
     const HAS_TABINDEX = ROOT_ATTRS.tabindex !== undefined && ROOT_ATTRS.tabindex !== null && Number.isFinite(Number(ROOT_ATTRS.tabindex));
     const IS_FOCUSABLE = HAS_TABINDEX || this.tag === "button";
     if (HAS_LINK) {
       delete ROOT_ATTRS.tabindex;
     }
-    const renderLoading = () => this.skeleton
-      ? h(ASkeleton, {
+    const renderLoading = () => this.skeleton ?
+      h(ASkeleton, {
         title: false,
         rows: 3,
         text: this.loadingText,
         extra: this.extra,
         ...getSkeletonProps(this.skeleton),
         loading: true,
-      }, this.$slots.skeleton ? { template: this.$slots.skeleton } : undefined)
-      : h("div", { class: "a_card__loading" }, [h(ASpinner, {
+      }, this.$slots.skeleton ?
+        { template: this.$slots.skeleton } :
+        undefined) :
+      h("div", { class: "a_card__loading" }, [h(ASpinner, {
         "aria-label": this.loadingText,
         alwaysTranslate: this.alwaysTranslate,
         extra: this.extra,
@@ -257,9 +225,9 @@ export default {
       (HAS_HEADER || this.headerText || HAS_ACTIONS) && h("div", {
         class: ["a_card__header a_d_flex a_align_items_center a_justify_content_between a_gap_3 a_flex_wrap", this.headerClass],
       }, [
-        HAS_HEADER
-          ? h("div", { inert: this.isLoading || undefined }, HEADER)
-          : this.headerText && h(ATranslation, {
+        HAS_HEADER ?
+          h("div", { inert: this.isLoading || undefined }, HEADER) :
+          this.headerText && h(ATranslation, {
             class: "a_card__title",
             alwaysTranslate: this.alwaysTranslate,
             extra: this.extra,
@@ -273,7 +241,9 @@ export default {
       ]),
       HAS_BODY && h("div", {
         class: ["a_card__body", this.bodyClass],
-      }, this.isLoading ? renderLoading() : BODY),
+      }, this.isLoading ?
+        renderLoading() :
+        BODY),
       HAS_FOOTER && h("div", {
         class: ["a_card__footer", this.footerClass],
         inert: IS_BLOCKED || undefined,
