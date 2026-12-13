@@ -144,6 +144,7 @@ In `setup()` they are also available with `const { filterCurrency } = AFiltersAP
 
 ### Components
 
+- [Card](llms/components/card.md) — ACard groups a title and content in a card, with optional header actions and a footer.
 - [Accordion](llms/components/accordion.md) — **AAccordion** shows sections that can be opened and closed, e.g.
 - [Alert](llms/components/alert.md) — Displays important alert messages.
 - [Avatar](llms/components/avatar.md) — The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.

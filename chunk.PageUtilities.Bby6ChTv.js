@@ -1,0 +1,83 @@
+import{t as e}from"./chunk.AlohaExample.CvNnoriR.js";import{t}from"./chunk.AlohaPage.Bjrg3jTz.js";import{t as n}from"./chunk.ATranslation.BS_RhtrQ.js";import{$t as r,An as i,Kt as a,Mn as o,Sn as s,Wt as c,Xt as l,Zt as u,gn as d,mn as f,nn as p,vn as m}from"./chunk.vendor.BtQAk4eC.js";import{t as h}from"./chunk._plugin-vue_export-helper.BDNMzG2s.js";function g(){let e=[100,75,50,25,0],t=[`none`,`sm`,`md`,`lg`],n=[`pointer`,`default`,`not_allowed`,`move`,`text`,`help`,`grab`,`grabbing`,`wait`,`crosshair`],r=[`a_radius_small`,`a_radius`,`a_radius_large`,`a_radius_xl`,`a_radius_2xl`,`a_pill_rounded`],i=[`primary`,`success`,`warning`,`danger`],a=[`1x1`,`4x3`,`16x9`,`21x9`],o=[`cover`,`contain`,`fill`,`none`,`scale_down`],s=[`fixed`,`backdrop`,`menu_mobile`,`modal`,`backdrop_confirm`,`confirm`,`dropdown`,`notification`,`tooltip`,`popup`].map(e=>({className:`a_z_index_${e}`,value:`var(--a_z_index_${e})`})),c=e.map(e=>`<div class="a_opacity_${e} a_bg_primary a_p_2">a_opacity_${e}</div>`).join(`
+`),l=t.map(e=>`<div class="a_shadow_${e} a_p_3">a_shadow_${e}</div>`).join(`
+`),u=n.map(e=>`<div class="a_cursor_${e}">a_cursor_${e}</div>`).join(`
+`),d=a.map(e=>`<div class="a_ratio_${e}">a_ratio_${e}</div>`).join(`
+`)+`
+
+<iframe class="a_ratio_16x9 a_width_100" src="..." title="Video"></iframe>`,f=o.map(e=>`<img class="a_object_fit_${e}" src="image.png" alt="" style="width: 10rem; height: 6rem;">`).join(`
+`),p=r.map(e=>`<div class="${e} a_border a_p_3">${e}</div>`).join(`
+`);return{codeBorderStyle:`<div class="a_border a_border_style_dashed">a_border_style_dashed</div>
+<div class="a_border a_border_style_dotted">a_border_style_dotted</div>
+
+<!-- also with one side or a color -->
+<div class="a_border_top a_border_style_dashed a_border_primary">...</div>
+
+${i.map(e=>`<div class="a_border a_border_${e}_subtle">a_border_${e}_subtle</div>`).join(`
+`)}`,codeCursor:u,codeDividerVertical:`<div class="a_hstack a_gap_3">
+  <span>Text</span>
+  <span class="a_divider_vertical" aria-hidden="true"></span>
+  <span>Text</span>
+  <span class="a_divider_vertical" aria-hidden="true"></span>
+  <button class="a_btn a_btn_primary" type="button">Button</button>
+</div>`,codeFocus:`<div class="a_focus_ring a_p_3 a_border" tabindex="0">
+  a_focus_ring
+</div>
+<div class="a_focus_ring_inset a_p_3 a_border" tabindex="0">
+  a_focus_ring_inset
+</div>`,codeHover:`<a class="a_link_muted" href="#">a_link_muted</a>
+
+<button class="a_btn a_bg_primary a_bg_primary_hover a_color_white" type="button">
+  a_bg_primary_hover
+</button>
+
+<div class="a_bg_primary_subtle_hover" tabindex="0">a_bg_primary_subtle_hover</div>`,codeObjectFit:f,codeOpacity:c,codeOrder:`<div class="a_d_flex a_gap_2">
+  <div class="a_order_last">1: a_order_last</div>
+  <div class="a_order_2">2: a_order_2</div>
+  <div class="a_order_first">3: a_order_first</div>
+  <div class="a_order_1">4: a_order_1</div>
+</div>
+
+<!-- only on mobile: the last element is shown first -->
+<div class="a_order_first_mobile">...</div>`,codePointerEvents:`<a class="a_pointer_events_none" href="#" tabindex="-1" aria-disabled="true">a_pointer_events_none</a>
+
+<div class="a_pointer_events_none">
+  <a class="a_pointer_events_auto" href="#">a_pointer_events_auto</a>
+</div>`,codePrint:`<nav class="a_print_none">...</nav>
+<div class="a_d_none a_print_block">Printed on ...</div>`,codeRadius:p,codeRatio:d,codeRoundedCircle:`<img class="a_rounded_circle" src="avatar.png" alt="" width="48" height="48">
+<span class="a_rounded_circle a_bg_success a_d_inline_block" style="width: .75rem; height: .75rem;"></span>`,codeShadow:l,codeSizing:`<div class="a_width_25">a_width_25</div>
+<div class="a_width_50">a_width_50</div>
+<div class="a_max_width_400px">a_max_width_400px</div>
+
+<!-- a_min_width_0: the flex item can shrink, the text is truncated -->
+<div class="a_hstack a_gap_2">
+  <div class="a_flex_shrink_0">Label</div>
+  <div class="a_min_width_0 a_text_truncate">A long text ...</div>
+</div>
+
+<!-- full height of the visible area, also on mobile with browser bars -->
+<div class="a_min_viewport_height_100dvh">...</div>
+
+<!-- only on mobile -->
+<div class="a_width_100_mobile">...</div>`,codeStack:`<div class="a_vstack a_gap_2">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+</div>
+
+<div class="a_hstack a_gap_2">
+  <div>1</div>
+  <div>2</div>
+  <div class="a_ml_auto">a_ml_auto</div>
+</div>`,codeStretchedLink:`<div class="a_position_relative a_border a_p_3 a_bg_primary_subtle_hover">
+  <p>The whole card is clickable.</p>
+  <a class="a_stretched_link" href="/details">a_stretched_link</a>
+</div>`,codeText:`<p class="a_text_muted">a_text_muted</p>
+<p class="a_text_emphasis">a_text_emphasis</p>`,codeTextSelect:`<span class="a_text_select_all a_text_monospace">3f9a1c7e-42b0-4d1e-9c55</span>
+<span class="a_text_select_none">Text</span>`,codeVisibility:`<!-- the element is hidden, but keeps its place -->
+<div class="a_invisible">...</div>
+
+<!-- the element is hidden and takes no place -->
+<div class="a_d_none">...</div>`,codeZIndex:`<div class="a_position_fixed a_z_index_popup">...</div>
+
+<!-- local stacking inside a component -->
+<div class="a_position_relative a_z_index_1">...</div>`,borderSubtleColors:i,cursors:n,objectFits:o,opacities:e,radii:r,ratios:a,shadows:t,zIndexLayers:s}}var _={name:`PageUtilities`,components:{AlohaExample:e,AlohaPage:t,ATranslation:n},setup(){let{borderSubtleColors:e,codeBorderStyle:t,codeCursor:n,codeDividerVertical:r,codeFocus:i,codeHover:a,codeObjectFit:o,codeOpacity:s,codeOrder:c,codePointerEvents:l,codePrint:u,codeRadius:d,codeRatio:f,codeRoundedCircle:p,codeShadow:m,codeSizing:h,codeStack:_,codeStretchedLink:v,codeText:y,codeTextSelect:b,codeVisibility:x,codeZIndex:S,cursors:C,objectFits:w,opacities:T,radii:E,ratios:D,shadows:O,zIndexLayers:k}=g();return{borderSubtleColors:e,codeBorderStyle:t,codeCursor:n,codeDividerVertical:r,codeFocus:i,codeHover:a,codeObjectFit:o,codeOpacity:s,codeOrder:c,codePointerEvents:l,codePrint:u,codeRadius:d,codeRatio:f,codeRoundedCircle:p,codeShadow:m,codeSizing:h,codeStack:_,codeStretchedLink:v,codeText:y,codeTextSelect:b,codeVisibility:x,codeZIndex:S,cursors:C,objectFits:w,opacities:T,radii:E,ratios:D,shadows:O,zIndexLayers:k}}},v={class:`a_d_flex a_gap_3 a_flex_wrap a_align_items_start`},y={class:`a_d_flex a_gap_3 a_flex_wrap`},b={class:`a_position_relative a_border a_p_3 a_bg_primary_subtle_hover a_max_width_400px`},x={class:`a_d_flex a_gap_3 a_flex_wrap a_align_items_center`},S={class:`a_d_flex a_gap_3 a_flex_wrap`},C={class:`a_d_flex a_gap_3 a_flex_wrap a_mt_3`},w={class:`a_d_flex a_gap_4 a_flex_wrap a_p_2`},T={class:`a_d_flex a_gap_2 a_flex_wrap`},E={class:`a_d_flex a_gap_3 a_flex_wrap a_align_items_center`},D={class:`a_pointer_events_none`},O={class:`a_d_flex a_gap_2 a_flex_wrap`},k={class:`aloha_table_properties`},A={scope:`col`},j={scope:`col`};function M(e,t,n,h,g,_){let M=m(`aloha-example`),N=m(`a-translation`),P=m(`aloha-page`);return f(),u(P,{"page-title":`_A_UTILITIES_PAGE_NAME_`,"page-title-h1":`_A_UTILITIES_PAGE_NAME_`},{body:s(()=>[p(M,{"code-html":e.codeFocus,header:`_A_UTILITIES_FOCUS_NAME_`,description:`_A_UTILITIES_FOCUS_DESCRIPTION_`},{default:s(()=>[...t[3]||=[l(`div`,{class:`a_d_flex a_gap_3 a_flex_wrap`},[l(`div`,{class:`a_focus_ring a_p_3 a_border`,tabindex:`0`},[l(`code`,null,`a_focus_ring`)]),l(`div`,{class:`a_focus_ring_inset a_p_3 a_border`,tabindex:`0`},[l(`code`,null,`a_focus_ring_inset`)])],-1)]]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeText,header:`_A_UTILITIES_TEXT_NAME_`,description:`_A_UTILITIES_TEXT_DESCRIPTION_`},{default:s(()=>[...t[4]||=[l(`p`,{class:`a_text_muted`},`a_text_muted`,-1),l(`p`,{class:`a_text_emphasis`},`a_text_emphasis`,-1)]]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeStack,header:`_A_UTILITIES_STACK_NAME_`,description:`_A_UTILITIES_STACK_DESCRIPTION_`},{default:s(()=>[...t[5]||=[l(`div`,{class:`a_vstack a_gap_2`},[l(`div`,{class:`a_p_2 a_border`},`a_vstack: 1`),l(`div`,{class:`a_p_2 a_border`},`a_vstack: 2`),l(`div`,{class:`a_p_2 a_border`},`a_vstack: 3`)],-1),l(`div`,{class:`a_hstack a_gap_2 a_mt_3`},[l(`div`,{class:`a_p_2 a_border`},`a_hstack: 1`),l(`div`,{class:`a_p_2 a_border`},`a_hstack: 2`),l(`div`,{class:`a_p_2 a_border a_ml_auto`},`a_ml_auto`)],-1)]]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeSizing,header:`_A_UTILITIES_SIZING_NAME_`,description:`_A_UTILITIES_SIZING_DESCRIPTION_`},{default:s(()=>[...t[6]||=[l(`div`,{class:`a_vstack a_gap_2`},[l(`div`,{class:`a_p_2 a_border a_width_25`},`a_width_25`),l(`div`,{class:`a_p_2 a_border a_width_50`},`a_width_50`),l(`div`,{class:`a_p_2 a_border a_max_width_400px`},`a_max_width_400px`)],-1),l(`div`,{class:`a_hstack a_gap_2 a_mt_3 a_border a_p_2 a_max_width_400px`},[l(`div`,{class:`a_flex_shrink_0 a_p_2 a_bg_primary_subtle`},`Label`),l(`div`,{class:`a_min_width_0 a_text_truncate`},`a_min_width_0: a long text that is truncated with an ellipsis instead of overflowing`)],-1)]]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeRatio,header:`_A_UTILITIES_RATIO_NAME_`,description:`_A_UTILITIES_RATIO_DESCRIPTION_`},{default:s(()=>[l(`div`,v,[(f(!0),r(a,null,d(e.ratios,e=>(f(),r(`div`,{class:i([`a_border a_d_flex a_align_items_center a_justify_content_center`,`a_ratio_${e}`]),key:e,style:{width:`10rem`}},[l(`code`,null,`a_ratio_`+o(e),1)],2))),128))])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeObjectFit,header:`_A_UTILITIES_OBJECT_FIT_NAME_`,description:`_A_UTILITIES_OBJECT_FIT_DESCRIPTION_`},{default:s(()=>[l(`div`,y,[(f(!0),r(a,null,d(e.objectFits,e=>(f(),r(`figure`,{class:`a_m_0`,key:e},[l(`img`,{class:i([`a_border a_d_block`,`a_object_fit_${e}`]),src:`./assets/Tennis_ball_purple_background.png`,alt:``,style:{width:`10rem`,height:`6rem`}},null,2),l(`figcaption`,null,[l(`code`,null,`a_object_fit_`+o(e),1)])]))),128))])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeStretchedLink,header:`_A_UTILITIES_STRETCHED_LINK_NAME_`,description:`_A_UTILITIES_STRETCHED_LINK_DESCRIPTION_`},{default:s(()=>[l(`div`,b,[t[7]||=l(`p`,{class:`a_mb_2`},`The whole card is clickable.`,-1),l(`a`,{class:`a_stretched_link`,href:`#`,onClick:t[0]||=c(()=>{},[`prevent`])},`a_stretched_link`)])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeHover,header:`_A_UTILITIES_HOVER_NAME_`,description:`_A_UTILITIES_HOVER_DESCRIPTION_`},{default:s(()=>[l(`div`,x,[l(`a`,{class:`a_link_muted`,href:`#`,onClick:t[1]||=c(()=>{},[`prevent`])},`a_link_muted`),t[8]||=l(`button`,{class:`a_btn a_bg_primary a_bg_primary_hover a_color_white`,type:`button`},`a_bg_primary_hover`,-1),t[9]||=l(`div`,{class:`a_p_2 a_border a_bg_primary_subtle_hover`,tabindex:`0`},`a_bg_primary_subtle_hover`,-1)])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeRadius,header:`_A_UTILITIES_RADIUS_NAME_`,description:`_A_UTILITIES_RADIUS_DESCRIPTION_`},{default:s(()=>[l(`div`,S,[(f(!0),r(a,null,d(e.radii,e=>(f(),r(`div`,{class:i([`a_p_3 a_border a_bg_primary_subtle`,e]),key:e},[l(`code`,null,o(e),1)],2))),128))])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeBorderStyle,header:`_A_UTILITIES_BORDER_STYLE_NAME_`,description:`_A_UTILITIES_BORDER_STYLE_DESCRIPTION_`},{default:s(()=>[t[10]||=l(`div`,{class:`a_d_flex a_gap_3 a_flex_wrap`},[l(`div`,{class:`a_p_3 a_border a_border_style_dashed`},[l(`code`,null,`a_border_style_dashed`)]),l(`div`,{class:`a_p_3 a_border a_border_style_dotted`},[l(`code`,null,`a_border_style_dotted`)])],-1),l(`div`,C,[(f(!0),r(a,null,d(e.borderSubtleColors,e=>(f(),r(`div`,{class:i([`a_p_3 a_border`,`a_border_${e}_subtle`]),key:e},[l(`code`,null,`a_border_`+o(e)+`_subtle`,1)],2))),128))])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeDividerVertical,header:`_A_UTILITIES_DIVIDER_VERTICAL_NAME_`,description:`_A_UTILITIES_DIVIDER_VERTICAL_DESCRIPTION_`},{default:s(()=>[...t[11]||=[l(`div`,{class:`a_hstack a_gap_3`},[l(`span`,null,`Text`),l(`span`,{class:`a_divider_vertical`,"aria-hidden":`true`}),l(`span`,null,`Text`),l(`span`,{class:`a_divider_vertical`,"aria-hidden":`true`}),l(`button`,{class:`a_btn a_btn_primary`,type:`button`},`Button`)],-1)]]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeShadow,header:`_A_UTILITIES_SHADOW_NAME_`,description:`_A_UTILITIES_SHADOW_DESCRIPTION_`},{default:s(()=>[l(`div`,w,[(f(!0),r(a,null,d(e.shadows,e=>(f(),r(`div`,{class:i([`a_p_3 a_border`,`a_shadow_${e}`]),style:{background:`var(--a_color_surface)`,"border-radius":`var(--a_border_radius)`},key:e},[l(`code`,null,`a_shadow_`+o(e),1)],2))),128))])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeRoundedCircle,header:`_A_UTILITIES_ROUNDED_CIRCLE_NAME_`,description:`_A_UTILITIES_ROUNDED_CIRCLE_DESCRIPTION_`},{default:s(()=>[...t[12]||=[l(`div`,{class:`a_d_flex a_gap_3 a_flex_wrap a_align_items_center`},[l(`div`,{class:`a_rounded_circle a_bg_primary a_color_white a_d_flex a_align_items_center a_justify_content_center`,style:{width:`3rem`,height:`3rem`}},`AB`),l(`div`,{class:`a_rounded_circle a_bg_success`,style:{width:`.75rem`,height:`.75rem`}}),l(`code`,null,`a_rounded_circle`)],-1)]]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeVisibility,header:`_A_UTILITIES_VISIBILITY_NAME_`,description:`_A_UTILITIES_VISIBILITY_DESCRIPTION_`},{default:s(()=>[...t[13]||=[l(`div`,{class:`a_d_flex a_gap_2 a_flex_wrap`},[l(`div`,{class:`a_p_2 a_border`},`1`),l(`div`,{class:`a_p_2 a_border a_invisible`},`2: a_invisible`),l(`div`,{class:`a_p_2 a_border`},`3`)],-1),l(`div`,{class:`a_d_flex a_gap_2 a_flex_wrap a_mt_2`},[l(`div`,{class:`a_p_2 a_border`},`1`),l(`div`,{class:`a_p_2 a_border a_d_none`},`2: a_d_none`),l(`div`,{class:`a_p_2 a_border`},`3`)],-1)]]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeCursor,header:`_A_UTILITIES_CURSOR_NAME_`,description:`_A_UTILITIES_CURSOR_DESCRIPTION_`},{default:s(()=>[l(`div`,T,[(f(!0),r(a,null,d(e.cursors,e=>(f(),r(`div`,{class:i([`a_p_2 a_border`,`a_cursor_${e}`]),key:e},[l(`code`,null,`a_cursor_`+o(e),1)],2))),128))])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codePointerEvents,header:`_A_UTILITIES_POINTER_EVENTS_NAME_`,description:`_A_UTILITIES_POINTER_EVENTS_DESCRIPTION_`},{default:s(()=>[l(`div`,E,[t[14]||=l(`a`,{class:`a_pointer_events_none`,href:`#`,tabindex:`-1`,"aria-disabled":`true`},`a_pointer_events_none`,-1),l(`div`,D,[l(`a`,{class:`a_pointer_events_auto`,href:`#`,onClick:t[2]||=c(()=>{},[`prevent`])},`a_pointer_events_auto`)])])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeTextSelect,header:`_A_UTILITIES_TEXT_SELECT_NAME_`,description:`_A_UTILITIES_TEXT_SELECT_DESCRIPTION_`},{default:s(()=>[...t[15]||=[l(`div`,null,[l(`code`,{class:`a_color_danger a_mr_2`},`.a_text_select_all`),l(`span`,{class:`a_text_select_all a_text_monospace`},`3f9a1c7e-42b0-4d1e-9c55`)],-1),l(`div`,null,[l(`code`,{class:`a_color_danger a_mr_2`},`.a_text_select_none`),l(`span`,{class:`a_text_select_none`},`Text`)],-1)]]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeOpacity,header:`_A_UTILITIES_OPACITY_NAME_`,description:`_A_UTILITIES_OPACITY_DESCRIPTION_`},{default:s(()=>[l(`div`,O,[(f(!0),r(a,null,d(e.opacities,e=>(f(),r(`div`,{class:i([`a_bg_primary a_color_white a_p_2`,`a_opacity_${e}`]),key:e},`a_opacity_`+o(e),3))),128))])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeOrder,header:`_A_UTILITIES_ORDER_NAME_`,description:`_A_UTILITIES_ORDER_DESCRIPTION_`},{default:s(()=>[...t[16]||=[l(`div`,{class:`a_d_flex a_gap_2 a_flex_wrap`},[l(`div`,{class:`a_order_last a_p_2 a_border`},`1: a_order_last`),l(`div`,{class:`a_order_2 a_p_2 a_border`},`2: a_order_2`),l(`div`,{class:`a_order_first a_p_2 a_border`},`3: a_order_first`),l(`div`,{class:`a_order_1 a_p_2 a_border`},`4: a_order_1`)],-1)]]),_:1},8,[`code-html`]),p(M,{"code-html":e.codeZIndex,header:`_A_UTILITIES_Z_INDEX_NAME_`,description:`_A_UTILITIES_Z_INDEX_DESCRIPTION_`},{default:s(()=>[l(`table`,k,[l(`thead`,null,[l(`tr`,null,[l(`th`,A,[p(N,{html:`_TXT_CLASS_`,tag:`span`})]),l(`th`,j,[p(N,{html:`_A_TABLE_VALUES_`,tag:`span`})])])]),l(`tbody`,null,[(f(!0),r(a,null,d(e.zIndexLayers,e=>(f(),r(`tr`,{key:e.className},[l(`td`,null,[l(`code`,null,o(e.className),1)]),l(`td`,null,[l(`code`,null,`z-index: `+o(e.value),1)])]))),128)),t[17]||=l(`tr`,null,[l(`td`,null,[l(`code`,null,`a_z_index_0 … a_z_index_3, a_z_index_auto`)]),l(`td`,null,[l(`code`,null,`z-index: 0 … 3, auto`)])],-1)])])]),_:1},8,[`code-html`]),p(M,{"code-html":e.codePrint,header:`_A_UTILITIES_PRINT_NAME_`,description:`_A_UTILITIES_PRINT_DESCRIPTION_`},{default:s(()=>[...t[18]||=[l(`p`,{class:`a_print_none`},[l(`code`,null,`a_print_none`)],-1),l(`p`,{class:`a_d_none a_print_block`},[l(`code`,null,`a_print_block`)],-1)]]),_:1},8,[`code-html`])]),_:1})}var N=h(_,[[`render`,M]]);export{N as default};
