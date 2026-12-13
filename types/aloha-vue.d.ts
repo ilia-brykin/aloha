@@ -302,6 +302,35 @@ export interface ACalendarProps {
 }
 export declare const ACalendar: DefineComponent<ACalendarProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("day-click" | "day-select" | "event-click" | "event-drop" | "event-resize" | "more-click" | "range-change" | "time-click" | "time-select" | "update:modelValue" | "update:view")[]>;
 
+export interface ACardProps {
+  actionsClass?: string | any[] | Record<string, any>;
+  alwaysTranslate?: boolean;
+  bodyClass?: string | any[] | Record<string, any>;
+  extra?: Record<string, any>;
+  footerClass?: string | any[] | Record<string, any>;
+  headerClass?: string | any[] | Record<string, any>;
+  /** @default "p" */
+  headerTag?: string;
+  headerText?: string;
+  href?: string;
+  /** @default false */
+  isDisabled?: boolean;
+  /** @default true */
+  isDivided?: boolean;
+  /** @default false */
+  isLoading?: boolean;
+  linkText?: string;
+  /** @default "_A_LOADING_LOADING_" */
+  loadingText?: string;
+  /** @default true */
+  skeleton?: boolean | Record<string, any>;
+  /** @default "div" */
+  tag?: string;
+  target?: string;
+  to?: string | Record<string, any>;
+}
+export declare const ACard: DefineComponent<ACardProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, ("click")[]>;
+
 export interface ACarouselProps {
   ariaDisabled?: boolean;
   ariaLabel: string;
@@ -5189,6 +5218,7 @@ declare module "vue" {
     ABreadcrumb: typeof ABreadcrumb;
     AButton: typeof AButton;
     ACalendar: typeof ACalendar;
+    ACard: typeof ACard;
     ACarousel: typeof ACarousel;
     ACheckbox: typeof ACheckbox;
     ACheckboxRadioGroups: typeof ACheckboxRadioGroups;

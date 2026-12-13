@@ -4,6 +4,8 @@ The **ASkeleton** component shows gray placeholders in the shape of the content 
 
 Other components can show a skeleton instead of the spinner: the prop `skeleton` (`true` or an object with the props of ASkeleton, e.g. `{ rows: 5, avatar: true }`) is available in ATable, ACloak, ALoading, AModal (with `isLoadingContent`), AModalForm, AModalWizard, ACalendar, AFilters, ATree, AList, AAccordion, ATabs (with `loading`), AWizard and in ASelect, ARadio, ACheckbox. The default of the prop is `false` (the old behavior) and can be changed for each component with AComponentsPlugin.
 
+ACard also supports skeleton (true or an ASkeleton props object) with is-loading. In ACard, skeleton defaults to true; set it to false for a spinner. The skeleton slot accepts a custom layout and receives the repetition index.
+
 ## Basic usage
 
 Without props the skeleton shows a title and three rows.

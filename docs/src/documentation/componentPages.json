@@ -1,4 +1,8 @@
 {
+  "PageCard": {
+    "label": "ACard",
+    "searchKeys": ["Card", "Title", "Header", "Content", "Footer", "Tile"]
+  },
   "PageAccordion": {
     "label": "AAccordion",
     "searchKeys": [

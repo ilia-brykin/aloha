@@ -147,6 +147,35 @@
       "plugin": true
     }
   },
+  "ACard": {
+    "actions-class": {
+      "plugin": true
+    },
+    "body-class": {
+      "plugin": true
+    },
+    "footer-class": {
+      "plugin": true
+    },
+    "header-class": {
+      "plugin": true
+    },
+    "header-tag": {
+      "plugin": true
+    },
+    "is-divided": {
+      "plugin": true
+    },
+    "loading-text": {
+      "plugin": true
+    },
+    "skeleton": {
+      "plugin": true
+    },
+    "tag": {
+      "plugin": true
+    }
+  },
   "ACarousel": {
     "direction": {
       "values": "horizontal, vertical"

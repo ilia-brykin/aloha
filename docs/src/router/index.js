@@ -8,6 +8,11 @@ import {
 } from "../documentation/sections";
 
 const ROUTES = [
+  {
+    path: "/card",
+    name: "PageCard",
+    component: () => import("../views/Components/PageCard/PageCard.vue"),
+  },
   ...DOCUMENTATION_SECTIONS.map(section => ({
     path: section.path,
     name: section.routeName,

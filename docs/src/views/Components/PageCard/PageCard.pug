@@ -1,0 +1,158 @@
+aloha-page(
+  page-title="ACard"
+)
+  template(v-slot:body)
+    p ACard groups a title and content in a card, with optional header actions and a footer. Its styles use the current theme colors, including dark themes.
+
+    aloha-example(
+      header="Title and content"
+      :code-html="codeBasic"
+    )
+      a-card(header-text="Portfolio" header-tag="h2")
+        p.a_mb_0 Applications selected for the next round.
+
+    aloha-example(
+      header="Actions and footer"
+      :code-html="codeSlots"
+    )
+      a-card(header-text="Decision draft" header-tag="h2")
+        template(v-slot:actions)
+          button.a_btn.a_btn_secondary(type="button") Edit
+        p.a_mb_0 Funding of 18,000 € for the project.
+        template(v-slot:footer) Review by a second person is required.
+
+    aloha-example(
+      header="Custom header and styles"
+      :code-html="codeHeader"
+    )
+      a-card.a_shadow_md
+        template(v-slot:header)
+          h2.a_fs_5.a_m_0
+            | Budget 
+            small 2026
+        p.a_mb_0 1.33 of 2.0 million € allocated.
+
+    aloha-example(
+      header="Root tag and section classes"
+      :code-html="codeClasses"
+    )
+      a-card(
+        tag="section"
+        aria-label="Applications"
+        header-text="Applications"
+        header-tag="h2"
+        header-class="a_bg_primary_subtle"
+        body-class="a_p_0"
+        footer-class="a_text_right"
+        actions-class="a_ml_auto"
+      )
+        template(v-slot:actions)
+          button.a_btn.a_btn_secondary(type="button") Add
+        ul.a_my_3
+          li Project Aloha
+          li Community garden
+        template(v-slot:footer) 2 applications
+
+    aloha-example(
+      header="Without separator lines"
+      :code-html="codeUndivided"
+    )
+      a-card(:is-divided="false" header-text="Portfolio" header-tag="h2")
+        p.a_mb_0 Content without separator lines.
+        template(v-slot:footer) Updated today
+
+    aloha-example(
+      header="Optional sections"
+      description="Each section is optional. Only populated sections are rendered; the first and last sections keep their rounded corners. A header next to a footer gets one separator. Empty conditional slots do not leave padding behind."
+      :code-html="codeSections"
+    )
+      .a_d_flex.a_flex_column.a_gap_3
+        a-card(header-text="Header only" header-tag="h2")
+        a-card Body only
+        a-card
+          template(v-slot:footer) Footer only
+        a-card(header-text="Header and footer" header-tag="h2")
+          template(v-slot:footer) No empty body or double separator.
+
+    aloha-example(
+      header="Loading and skeleton settings"
+      description="is-loading controls loading. Configure skeleton with the props of ASkeleton or set it to false for a spinner. The body is replaced during loading; header and footer remain visible with their actions blocked."
+      :code-html="codeLoading"
+      :code-js="codeLoadingJs"
+    )
+      button.a_btn.a_btn_secondary.a_mb_3(type="button" @click="loading = !loading") Toggle loading
+      a-card(
+        header-text="Projects"
+        header-tag="h2"
+        :is-loading="loading"
+        :skeleton="{ rows: 4, avatar: true, animated: false }"
+        loading-text="Fetching projects"
+      ) Projects have loaded.
+      a-card.a_mt_3(:is-loading="true" :skeleton="false" loading-text="Fetching projects")
+
+    aloha-example(
+      header="Custom skeleton layout"
+      :code-html="codeSkeleton"
+    )
+      a-card(:is-loading="true" :skeleton="{ count: 2 }")
+        template(v-slot:skeleton="{ index }")
+          a-skeleton-item(variant="heading" :width="index ? '50%' : '70%'")
+          a-skeleton-item.a_mt_2
+
+    aloha-example(
+      header="Whole-card links"
+      description="href and to make the entire card clickable, including its padding. The link supports Tab, Enter, modified clicks and opening in a new tab. Buttons, fields and other links inside remain independent. With both props, to wins. Custom header slots and body-only or footer-only cards also support navigation; use link-text for an accessible label."
+      :code-html="codeLinks"
+    )
+      a-card(header-text="Projects" header-tag="h2" href="https://example.com/projects" target="_blank") Click anywhere on this card to open the external link.
+      a-card.a_mt_3(header-text="Buttons documentation" :to="{ name: 'PageButton' }") The whole card is a Vue Router link.
+
+      a-card.a_mt_3(href="/projects" link-text="Open projects") Body-only card: no title is needed.
+      a-card.a_mt_3(href="/projects" link-text="Open projects")
+        template(v-slot:header)
+          h2.a_m_0.a_fs_5 Custom header
+        | The custom header also belongs to the clickable card.
+
+    aloha-example(
+      header="Click event and keyboard actions"
+      description="For a card without href/to, add tabindex=0 and handle click. The card gets role=button and supports Enter and Space; repeated keydown does not repeat the action. Nested controls keep their own click behavior. For linked cards, tabindex is passed to the covering link, keeping a single tab stop."
+      :code-html="codeClick"
+      :code-js="codeClickJs"
+    )
+      a-card(tabindex="0" header-text="Project actions" header-tag="h2" @click="cardClickCount++")
+        | Click the card, or focus it and press Enter or Space.
+        template(v-slot:actions)
+          button.a_btn.a_btn_secondary(type="button" @click="editClickCount++") Edit
+      p Card activations: {{ cardClickCount }}; Edit clicks: {{ editClickCount }}
+
+    p Linked cards and cards with a numeric tabindex have hover and keyboard-focus styling. Static informational cards have no hover treatment. Loading and disabled cards do not activate or show interactive hover styling. Customize --a_card_hover_bg, --a_card_hover_header_bg and --a_card_hover_border_color to match your theme. Native button cards keep native keyboard behavior.
+
+    aloha-example(
+      header="Disabled card"
+      description="The disabled card is inert: card navigation, slotted buttons and form controls cannot be activated or focused."
+      :code-html="codeDisabled"
+      :code-js="codeDisabledJs"
+    )
+      button.a_btn.a_btn_secondary.a_mb_3(type="button" @click="disabled = !disabled") Toggle disabled
+      a-card(:is-disabled="disabled" header-text="Project" href="/projects")
+        template(v-slot:actions)
+          button.a_btn.a_btn_secondary(type="button" @click="actionCount++") Edit
+        label
+          | Project name 
+          input(type="text")
+      p Edit clicks: {{ actionCount }}
+
+    p Use utility classes for shadows, border colors and height (a_shadow_md, a_border_primary_subtle, a_height_100). Set is-divided to false to remove internal lines; the outer border stays visible. For a seamless dashboard card, also set --a_card_header_bg: transparent. All a_card CSS variables apply to ACard. Native attributes, classes and listeners are passed to the root element. Configure default appearance with AComponentsPlugin.
+
+    aloha-table-props(:data="dataProps")
+    aloha-table-props(
+      table-label="Slots"
+      :data="dataSlots"
+      :columns="['name', 'description']"
+    )
+    aloha-table-props(
+      table-label="Events"
+      :data="dataEvents"
+      :columns="['name', 'description']"
+    )
+    aloha-table-css-vars(files="components/ACard")

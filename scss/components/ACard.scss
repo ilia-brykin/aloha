@@ -1,0 +1,124 @@
+@use "../utils/focus";
+
+// Card: a box on the surface with a border and rounded corners.
+// Parts: .a_card__header, .a_card__body, .a_card__footer (all optional).
+.a_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--a_card_color);
+  background-color: var(--a_card_bg);
+  border: var(--a_card_border_width) var(--a_border_style) var(--a_card_border_color);
+  border-radius: var(--a_card_border_radius);
+  box-shadow: var(--a_card_shadow);
+}
+
+.a_card__header,
+.a_card__footer {
+  padding: var(--a_card_header_padding_y) var(--a_card_padding_x);
+  background-color: var(--a_card_header_bg);
+}
+
+.a_card__header {
+  font-weight: var(--a_card_header_font_weight);
+}
+
+.a_card__title {
+  margin: 0;
+  font-size: var(--a_card_title_font_size);
+}
+
+.a_card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.a_card_interactive {
+  @include focus.focus-visible;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &:has(> .a_card__link:focus-visible) {
+    background-color: var(--a_card_hover_bg);
+    border-color: var(--a_card_hover_border_color);
+    --a_card_header_bg: var(--a_card_hover_header_bg);
+  }
+}
+
+// Interactive content remains independent of the card's covering link.
+.a_card_linked :where(a, button, input, select, textarea, label, summary, [role="button"], [role="link"], [tabindex], [contenteditable], .a_card__actions, .a_card):not(.a_card__link) {
+  position: relative;
+  z-index: 2;
+}
+
+.a_card[aria-disabled="true"] {
+  opacity: var(--a_card_disabled_opacity);
+}
+
+.a_card__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--a_card_loading_min_height);
+}
+
+.a_card > .a_card__header,
+.a_card > .a_card__body,
+.a_card > .a_card__footer {
+  // Keep backgrounds inside the corners without clipping dropdowns or focus rings.
+  &:first-child {
+    border-top-left-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+    border-top-right-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+  }
+
+  &:last-child {
+    border-bottom-right-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+    border-bottom-left-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+  }
+}
+
+.a_card > .a_card__link + :is(.a_card__header, .a_card__body, .a_card__footer) {
+  border-top-left-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+  border-top-right-radius: calc(var(--a_card_border_radius) - var(--a_card_border_width));
+}
+
+.a_card__body {
+  flex: 1 1 auto;
+  padding: var(--a_card_padding_y) var(--a_card_padding_x);
+}
+
+.a_card > :is(.a_card__header, .a_card__body, .a_card__footer) + :is(.a_card__header, .a_card__body, .a_card__footer) {
+  border-top: var(--a_card_separator_width) solid var(--a_card_border_color);
+}
+
+.a_card_no_dividers {
+  --a_card_separator_width: 0px;
+}
+
+// ---------------------------------------------------------------------------
+// Component tokens
+// ---------------------------------------------------------------------------
+:where(.a_card) {
+  --a_card_padding_x: var(--a_space_md); // Horizontal padding of all parts.
+  --a_card_padding_y: var(--a_space_md); // Vertical padding of the body.
+  --a_card_header_padding_y: var(--a_space_sm); // Vertical padding of the header and the footer.
+  --a_card_color: var(--a_color_text); // Text color.
+  --a_card_bg: var(--a_color_surface); // Background.
+  --a_card_border_width: var(--a_border_width); // Width of the outer border and default width of the section separators.
+  --a_card_separator_width: var(--a_card_border_width); // Width of the lines between adjacent sections, independent of the outer border. Set to 0px to hide the lines.
+  --a_card_border_color: var(--a_border_color); // Border color. The classes .a_border_{color} and .a_border_{color}_subtle also work.
+  --a_card_border_radius: var(--a_border_radius_large); // Corner radius.
+  --a_card_shadow: none; // Shadow. The classes .a_shadow_sm / _md / _lg also work.
+  --a_card_header_bg: var(--a_color_surface_subtle); // Background of the header and the footer.
+  --a_card_header_font_weight: var(--a_font_weight_semibold); // Font weight of the header.
+  --a_card_title_font_size: 1.25rem; // Font size of the generated title.
+  --a_card_disabled_opacity: .65; // Opacity of a disabled card.
+  --a_card_loading_min_height: 4rem; // Minimum height of the spinner area when skeleton is false.
+  --a_card_hover_bg: var(--a_color_surface_subtle); // Body background on hover and keyboard focus for interactive cards.
+  --a_card_hover_header_bg: var(--a_color_surface_subtle); // Header and footer background on hover and keyboard focus for interactive cards.
+  --a_card_hover_border_color: var(--a_color_primary); // Border color on hover and keyboard focus for interactive cards.
+}

@@ -9,6 +9,14 @@ export default function ComponentItemsAPI() {
     },
     children: [
       {
+        id: "card",
+        label: "Card",
+        class: "test_menu_card",
+        to: {
+          name: "PageCard",
+        },
+      },
+      {
         id: "accordion",
         label: "Accordion",
         class: "test_menu_accordion",

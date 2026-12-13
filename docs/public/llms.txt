@@ -22,6 +22,7 @@ Start with [AGENTS.md](https://ilia-brykin.github.io/aloha/AGENTS.md): setup in 
 
 ## Components
 
+- [Card](https://ilia-brykin.github.io/aloha/llms/components/card.md): ACard groups a title and content in a card, with optional header actions and a footer.
 - [Accordion](https://ilia-brykin.github.io/aloha/llms/components/accordion.md): **AAccordion** shows sections that can be opened and closed, e.g.
 - [Alert](https://ilia-brykin.github.io/aloha/llms/components/alert.md): Displays important alert messages.
 - [Avatar](https://ilia-brykin.github.io/aloha/llms/components/avatar.md): The **AAvatar** component shows a person or an organization as a picture, as initials or as an icon.
