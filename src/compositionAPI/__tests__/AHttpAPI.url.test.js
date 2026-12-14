@@ -38,6 +38,11 @@ describe("setUrlForArray", () => {
   it("without url", () => {
     expect(setUrlForArray({ array: ["a"], id: "id" })).toBe("id=a");
   });
+
+  it("encodes keys and values, the comma of fields and ordering stays a separator", () => {
+    expect(setUrlForArray({ array: ["R&D", "a b"], url: "", id: "tag[]" })).toBe("tag%5B%5D=R%26D&tag%5B%5D=a%20b");
+    expect(setUrlForArray({ array: ["-name", "a,b"], url: "", id: "ordering" })).toBe("ordering=-name,a%2Cb");
+  });
 });
 
 describe("setUrlWithParams", () => {
@@ -85,6 +90,23 @@ describe("setUrlWithParams", () => {
 
   it("mixed params keep their order", () => {
     expect(setUrlWithParams({ url: "i", params: { a: 1, list: [1, 2], o: { k: "v" }, z: 3 } })).toBe("i?a=1&list=1&list=2&k=v&z=3");
+  });
+
+  it("encodes keys and values so that user input stays one parameter", () => {
+    const QUERY = setUrlWithParams({ url: "items/", params: { search: "R&D", q: "C#", x: "x+z", limit: 25, "a b": "ä/?=" } });
+
+    expect(QUERY).toBe("items/?search=R%26D&q=C%23&x=x%2Bz&limit=25&a%20b=%C3%A4%2F%3F%3D");
+    expect(Object.fromEntries(new URL(QUERY, "http://h/").searchParams)).toEqual({
+      search: "R&D",
+      q: "C#",
+      x: "x+z",
+      limit: "25",
+      "a b": "ä/?=",
+    });
+  });
+
+  it("encodes the keys and values of an object", () => {
+    expect(setUrlWithParams({ url: "i", params: { filter: { "k&": "v#" } } })).toBe("i?k%26=v%23");
   });
 
   it("the setUrlForArray of API_CONFIG is used", () => {
