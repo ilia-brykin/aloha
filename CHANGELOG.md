@@ -7,6 +7,11 @@
 ---
 # Versions
 
+## 3.0.0-alpha.10
+
+- fix(http): URL-encode query parameter keys and values
+
+
 ## 3.0.0-alpha.9
 
 Changes since 3.0.0-alpha.8.

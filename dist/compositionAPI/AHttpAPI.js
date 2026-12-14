@@ -264,15 +264,15 @@ function I({ url: e, params: r }) {
 			array: e,
 			url: s
 		}) : a(e) ? t(e, (e, t) => {
-			e && (s && (s += "&"), s += `${t}=${e}`);
-		}) : i(e) || (s && (s += "&"), s += `${r}=${e}`);
+			e && (s && (s += "&"), s += `${encodeURIComponent(t)}=${encodeURIComponent(e)}`);
+		}) : i(e) || (s && (s += "&"), s += `${encodeURIComponent(r)}=${encodeURIComponent(e)}`);
 	}), `${o}${s && o ? o.indexOf("?") === -1 ? "?" : "&" : ""}${s}`;
 }
 function L({ array: e, url: n, id: r }) {
 	if (!e.length) return n;
 	let i = n || "";
-	return r === "fields" || r === "ordering" ? (i && (i += "&"), i += `${r}=`, i += e.join(",")) : t(e, (e) => {
-		i && (i += "&"), i += `${r}=${e}`;
+	return r === "fields" || r === "ordering" ? (i && (i += "&"), i += `${encodeURIComponent(r)}=`, i += e.map((e) => encodeURIComponent(e)).join(",")) : t(e, (e) => {
+		i && (i += "&"), i += `${encodeURIComponent(r)}=${encodeURIComponent(e)}`;
 	}), i;
 }
 function R({ data: e, keyId: t }) {
