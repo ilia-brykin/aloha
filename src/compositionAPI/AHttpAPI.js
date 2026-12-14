@@ -461,6 +461,7 @@ function checkErrorStatus({ error, showError, client, resolve, reject }) {
   return ERROR_CALLBACK();
 }
 
+// Keys and values are URL-encoded: user input such as "R&D", "C#" or "x+z" must stay one value.
 export function setUrlWithParams({ url, params }) {
   const URL = url || "";
   let urlParams = "";
@@ -473,14 +474,14 @@ export function setUrlWithParams({ url, params }) {
           if (urlParams) {
             urlParams += "&";
           }
-          urlParams += `${ k }=${ v }`;
+          urlParams += `${ encodeURIComponent(k) }=${ encodeURIComponent(v) }`;
         }
       });
     } else if (!isNil(value)) {
       if (urlParams) {
         urlParams += "&";
       }
-      urlParams += `${ key }=${ value }`;
+      urlParams += `${ encodeURIComponent(key) }=${ encodeURIComponent(value) }`;
     }
   });
   const prefix = urlParams && URL ? URL.indexOf("?") === -1 ? "?" : "&" : "";
@@ -497,14 +498,15 @@ export function setUrlForArray({ array, url, id }) {
     if (URL) {
       URL += "&";
     }
-    URL += `${ id }=`;
-    URL += array.join(",");
+    URL += `${ encodeURIComponent(id) }=`;
+    // The comma stays a separator; commas inside a value are encoded.
+    URL += array.map(v => encodeURIComponent(v)).join(",");
   } else {
     forEach(array, v => {
       if (URL) {
         URL += "&";
       }
-      URL += `${ id }=${ v }`;
+      URL += `${ encodeURIComponent(id) }=${ encodeURIComponent(v) }`;
     });
   }
   return URL;
