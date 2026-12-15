@@ -7,6 +7,10 @@
 ---
 # Versions
 
+## 2.87.3
+
+- fix(ATableForm): show edit action before delete action
+
 ## 2.87.2
 
 - fix(ATranslation): avoid rendering undefined HTML
