@@ -184,16 +184,7 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				rowIndex: this.rowIndex,
 				trigger: "cancel"
 			})
-		})] : [(this.isDeletable || this.isDeletableConfirm) && !this.isDeleteHidden && l(t, {
-			id: this.idBtnDelete,
-			class: ["a_table_form__action_button", this.actionsClasses.delete],
-			disabled: this.isDeleteDisabled,
-			extra: this.extra,
-			iconLeft: f,
-			title: this.deleteTitle,
-			textScreenReader: this.deleteTitle,
-			onClick: this.onDeleteClick
-		}), this.isEditable && !this.isEditHidden && l(t, {
+		})] : [this.isEditable && !this.isEditHidden && l(t, {
 			id: this.idBtnEdit,
 			class: ["a_table_form__action_button", this.actionsClasses.edit],
 			disabled: this.isEditDisabled,
@@ -206,6 +197,15 @@ var u = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fi
 				row: this.row,
 				rowIndex: this.rowIndex
 			})
+		}), (this.isDeletable || this.isDeletableConfirm) && !this.isDeleteHidden && l(t, {
+			id: this.idBtnDelete,
+			class: ["a_table_form__action_button", this.actionsClasses.delete],
+			disabled: this.isDeleteDisabled,
+			extra: this.extra,
+			iconLeft: f,
+			title: this.deleteTitle,
+			textScreenReader: this.deleteTitle,
+			onClick: this.onDeleteClick
 		})])]);
 	}
 };
