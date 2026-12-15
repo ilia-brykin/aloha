@@ -256,19 +256,6 @@ export default {
               }),
             ] :
             [
-              (this.isDeletable || this.isDeletableConfirm) && !this.isDeleteHidden && h(AButton, {
-                id: this.idBtnDelete,
-                class: [
-                  "a_table_form__action_button",
-                  this.actionsClasses.delete,
-                ],
-                disabled: this.isDeleteDisabled,
-                extra: this.extra,
-                iconLeft: Trash,
-                title: this.deleteTitle,
-                textScreenReader: this.deleteTitle,
-                onClick: this.onDeleteClick,
-              }),
               this.isEditable && !this.isEditHidden && h(AButton, {
                 id: this.idBtnEdit,
                 class: [
@@ -285,6 +272,19 @@ export default {
                   row: this.row,
                   rowIndex: this.rowIndex,
                 }),
+              }),
+              (this.isDeletable || this.isDeletableConfirm) && !this.isDeleteHidden && h(AButton, {
+                id: this.idBtnDelete,
+                class: [
+                  "a_table_form__action_button",
+                  this.actionsClasses.delete,
+                ],
+                disabled: this.isDeleteDisabled,
+                extra: this.extra,
+                iconLeft: Trash,
+                title: this.deleteTitle,
+                textScreenReader: this.deleteTitle,
+                onClick: this.onDeleteClick,
               }),
             ]),
     ]);
